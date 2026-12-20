@@ -46,6 +46,12 @@ O [piloto do Ollama](../experiments/2026-12-20-qwen14/README.md) usa 20 pergunta
 
 Cada pergunta vale cinco pontos percentuais no total e vinte pontos dentro de seu nível. Reportar ganhos e perdas por pergunta, distinguir a aceitação da igualdade de projeção e manter o protocolo local separado das tabelas do CBMS. A quantização e o banco diferem dos originais da UFMG. `python3 -m research.qwen_tables` reconstrói as tabelas do piloto sem reexecutar os SQLs.
 
+## Comparação completa com Qwen2.5-Coder 14B
+
+A [rodada no SIHRD9](../experiments/2026-12-20-qwen400/README.md) gerou novamente as 20 perguntas do piloto dentro das 400. Use somente a rodada completa para os totais. Foram duas chamadas por pergunta, uma para o zero-shot adaptado da UFMG e uma para C.3. D.1 reutilizou C.3 sem alterar SQL. A verificação `python3 -m research.qwen400_tables` reconstrói o pareamento e as métricas.
+
+O agente teve seis aceites a mais em 400, com 28 ganhos e 22 perdas. A diferença caiu a dois no modo exato. O zero-shot teve CM maior e seis execuções a mais. Reportar os dois critérios de aceitação, as falhas e a incerteza. Este estudo exploratório de desenvolvimento usa DuckDB, outro modelo e outro avaliador. Mantê-lo separado do artigo sobre SQLite.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

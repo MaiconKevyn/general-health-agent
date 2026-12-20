@@ -1,0 +1,15 @@
+# Qwen2.5-Coder 14B no SIHRD9 completo
+
+Plano registrado antes da geração. Base `4c673d496aba7b5392b68a7ad384094b34b74ffc`, Python 3.14.6, ambiente D.1, DuckDB 1.5.5, PyYAML 6.0.3 e sqlparse 0.6.1. Conferir os [arquivos](../2026-12-20-sihrd9/inputs.sha256), o [banco](../2026-12-20-sihrd9/database.sha256) e as 400 referências v3.2 antes de gerar. Conjunto de desenvolvimento com resultados prévios conhecidos, incluindo o [piloto](../2026-12-20-qwen14/protocol.md). Usar todas as perguntas em nova rodada, inclusive as vinte do piloto, sem misturar previsões antigas.
+
+## Comparação
+
+Hipótese exploratória de que o agente aumente a aceitação, com risco de perdas por restrições de formato ou de interpretação. Comparar o zero-shot adaptado da [Figura 2 de Fonseca et al.](https://sol.sbc.org.br/index.php/sbbd/article/view/43992/43755) com o General Health Agent D.1 no adaptador DuckDB. Conservar do piloto os prompts, a extração de SQL e a configuração local. O zero-shot solicita SQL puro e admite remover uma cerca Markdown externa. C.3 pede JSON e acrescenta orientações de projeção e ordenação e eventuais candidatos dos 17 catálogos públicos. D.1 valida grafia localmente na mesma resposta de C.3. Registrar C.3 antes dessa validação como controle. Manter D.1 SQLite congelado. A comparação entre sistemas inclui diferenças de formato. A UFMG usou outros dados e NF4.
+
+Ollama local 0.40.24, Apple M4 Pro, Qwen2.5-Coder 14B Instruct Q4_K_M, SHA-256 `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`. Temperatura 0, semente 42, contexto 8.192, até 1.536 tokens de saída. Mesmo DDL das 22 tabelas, pergunta em português, instruções em inglês. Nenhum exemplo, histórico, nível, ID, relógio ou gabarito na geração. Duas chamadas independentes por pergunta, uma por vez. Intercalar os quatro níveis na ordem do manifesto dentro de cada nível. Alternar quem começa a cada rodada de quatro perguntas, 50 vezes por condição em cada nível. Retomar somente chamadas sem resposta salva. Não corrigir erros do modelo.
+
+## Análise
+
+Medida primária de aceitação do avaliador SIHRD9 v3.2 sobre as 400 perguntas e por nível (100 cada). Contar como erros as falhas, saídas inválidas ou truncadas e abstenções. Informar acertos compartilhados, ganhos e perdas por pergunta e diferença em pontos percentuais. Teste de McNemar bilateral exato apenas no total D.1 versus zero-shot, descritivo, sem supor independência entre perguntas da mesma família para inferir generalização. Separar o modo exato após normalização, as colunas adicionais e as séries. Medir CM-DAVINT v1 no SQL extraído, zero sem SQL. Relatar execução, falhas, abstenções, mudanças de grafia, tokens, tempo e custo de API. As referências são SQL e a pontuação não avalia texto narrativo nem prova equivalência semântica.
+
+Após a geração, usar o [executor local](../../research/sihrd9_score.py) em leitura com séries internas habilitadas em todas as condições, oito threads, 20 GB de memória, 8 GB temporários, 30 segundos, 100 mil linhas e 32 MB por consulta. Reutilizar o resultado de SQL idêntico dentro da mesma pergunta. Manter perguntas, previsões e resultados clínicos fora do Git.

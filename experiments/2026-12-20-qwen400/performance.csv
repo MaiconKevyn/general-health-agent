@@ -1,0 +1,4 @@
+arm,calls,input_tokens,output_tokens,elapsed_s,median_s,decode_tokens_s,normal_stops
+zero,400,517009,50960,3359.278,5.148,16.24,399
+c3,400,757082,56559,3770.428,5.350,16.16,400
+total,800,1274091,107519,7129.707,5.245,16.20,799

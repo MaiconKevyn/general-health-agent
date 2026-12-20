@@ -90,6 +90,10 @@ python -m healthbench.cm --source runs/baseline-d1
 
 Na [avaliação separada de transferência para DuckDB](experiments/2026-12-20-sihrd9/README.md), usamos uma geração do GPT-6 Luna por pergunta. D.1-DuckDB teve 246 de 400 resultados SQL aceitos (61,50%). Ao permitir duas funções internas de séries, foram 252 (63,00%). O CM foi de 40,43%. A validação de grafia não alterou as previsões. O adaptador experimental opera sobre um banco local autorizado e preserva o D.1 original em SQLite.
 
+### Qwen2.5-Coder 14B com Ollama
+
+Na [comparação local de 400 perguntas](experiments/2026-12-20-qwen400/README.md), o SIHRD9 aceitou 151 resultados do D.1 (37,75%) e 145 do zero-shot adaptado da UFMG (36,25%). O agente ganhou 28 pares e perdeu 22. A diferença de 1,50 ponto percentual foi inconclusiva (McNemar bilateral exato, p = 0,480). A validação de grafia manteve os 400 SQLs de C.3. Execute `python3 -m research.qwen400_tables` para conferir os resultados sem modelo ou banco.
+
 ### Descoberta automática E.1–E.5
 
 As [variantes de descoberta](experiments/2026-12-20-discovery/README.md) acrescentam ao contexto de D.1 estatísticas de colunas (E.1), chaves e relações candidatas (E.2), busca aproximada de valores (E.3), cobertura e ordem temporal (E.4) ou as quatro evidências em conjunto (E.5). A validação local de grafia é a mesma. Para conferir as 2.000 respostas do GPT-6 Luna a partir dos resultados pareados, execute `python3 -m research.discovery_tables`.
