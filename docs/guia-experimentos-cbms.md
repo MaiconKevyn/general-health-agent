@@ -22,6 +22,12 @@ O manuscrito [*What Execution Accuracy Hides in Clinical Text-to-SQL*](../paper/
 
 Os [dados e testes por tabela](../paper/README.md) permitem conferir o artigo sem gerar novas respostas. A [versão anterior](../paper/history/2026-12-20-mini.tex) conserva a numeração usada nos relatórios históricos. O título novo não altera o diretório de edição no Solaris.
 
+## Transferência em português fora do artigo
+
+O [estudo SIHRD9 v3.2](../experiments/2026-12-20-sihrd9/README.md) avaliou uma geração por pergunta com o GPT-6 Luna e outras condições de execução. O esquema autorizado contém 22 tabelas em DuckDB. A recuperação consulta apenas 17 catálogos. A avaliação inicial aceitou 246/400 resultados e a sensibilidade com séries locais aceitou 252/400. O especialista obteve 390/400 na primeira rodada histórica. Com o mesmo número de colunas do gabarito e as normalizações do avaliador, as contagens foram 250/400 e 291/400, respectivamente, na comparação com séries. O critério de projeção afeta a diferença entre os sistemas.
+
+O conjunto contém apenas perguntas respondíveis de desenvolvimento. Não misture estes totais com as 6.275 perguntas do manuscrito, que investiga estabilidade em SQLite sob outro protocolo. O experimento em português não repetiu as gerações do generalista nem aplicou as intervenções da RQ3.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

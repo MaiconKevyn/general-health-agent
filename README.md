@@ -74,6 +74,10 @@ python -m healthbench.cm --source runs/baseline-d1
 
 [Protocolo, resultados e sensibilidade do CM](experiments/2026-12-20-cm/README.md). Em MIMIC-IV, validar a grafia elevou a EX de 71,75% para 77,55% com Luna em R1. O CM permaneceu em 37,18%. Não use CM para aprovar uma consulta ou concluir equivalência semântica.
 
+## SIHRD9 em português
+
+Na [avaliação separada de transferência para DuckDB](experiments/2026-12-20-sihrd9/README.md), usamos uma geração do GPT-6 Luna por pergunta. D.1-DuckDB teve 246 de 400 resultados SQL aceitos (61,50%). Ao permitir duas funções internas de séries, foram 252 (63,00%). O CM foi de 40,43%. A validação de grafia não alterou as previsões. O adaptador experimental opera sobre um banco local autorizado e preserva o D.1 original em SQLite.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
