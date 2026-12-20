@@ -1,0 +1,8 @@
+openai==3.74.1
+python-dotenv==1.2.4
+gdown==7.0.0
+numpy==2.5.5
+tqdm==4.70.2
+sqlparse==0.6.1
+pytest==9.2.0
+pydantic==2.14.4

@@ -1,0 +1,65 @@
+{
+  "audit": {
+    "null_only": 1,
+    "over100": 18,
+    "sql": 2402
+  },
+  "clock": "2105-12-31 23:59:00",
+  "decisions": 25046,
+  "files": {
+    "agent.sha256": "8b0f979548704e58d582d5d90c57e410bf2fe18326061bdd339c9d539c6db475",
+    "audit.sha256": "62f8422c845040ab070265e3749c8d478c6fbefb6a07827a79e3c230bd342e53",
+    "environment.txt": "55dff4a52da7ce34a584266cdd9b4071c62bad8a81fe38d21f59d53c0d72c9aa",
+    "generation.json": "aa930d605beefeedfc34231f86cb5ebfb244bbf13cd2ccc34e6e5a28f27d0b71",
+    "metrics.csv": "13147709e7c74f7eb027bac4a951b38b3b8813ba6084b1da6511bfe44acc0b12",
+    "outcomes.csv": "5c444fb6ba687b253fc7440049c2ca57fd95f416a8ebdfb530410f95338d0516",
+    "paired.csv": "1dff483832f75f306d7faf909fa74e8a80211687d1bc56c348934bf565e99bf1",
+    "preflight.sha256": "4318c922e9830435458c9a8102505a814a4b723713f398763bc9dc1389efcf36",
+    "protocol.md": "4513ce3ebf6c0c25475e05536f09ce486456521764008d128b1d1a2798a04463",
+    "templates.csv": "2a7d8a73b45b6b981f897d9180bb83844fe9ce2736d62aec3cbddde706331afe"
+  },
+  "inputs": {
+    "dataset/ehrsql/eicu/test.json": "64dae91d50ab88140b10e994cb0f690286e8b62272101f9d911e75a588e757fa",
+    "dataset/ehrsql/mimic_iii/test.json": "fdf73447c55a18c0ea201d8a19cdf645539715add49046d41fa394d3acfe51f3",
+    "eicu.sqlite": "603463940a791912f9c552c31d65eace0657dbc5fe576ff0730b458d140f6f3e",
+    "evaluate.py": "564ee38626c07d2dcbdad7f6d61b4f2bf77f43adbba3bae79bb7fcf57254b4c1",
+    "mimic_iii.sqlite": "a5d6041a3f6e9d09de7236d763d459b3480de3a10ef058812ab709a9743b908a"
+  },
+  "runs": {
+    "a": {
+      "config": "d186f6bc1612afb921f26a7d7b7ec0b2c4e49a86585010cb25ef484c3724027d",
+      "predictions": "278777f022bc12bf0dce1e6c490f56adb88588cd3783a478dcd74b6a9a1b6be1"
+    },
+    "b": {
+      "config": "52fa67da5a58d235295b124a81198630e6c7a4494267cb9602247aec21c98542",
+      "predictions": "d4589109dc103c14231fed55885b1646db88fbc9c5f68eb27282d02f17203145"
+    },
+    "b1": {
+      "config": "5eb86475ae1c514dcb8254e674b4d99d88acc7e39b9b1fa52cb4cc148858b0cd",
+      "predictions": "92c711bf6b8015e281caf4dd5c67443162d548e702e2bbbd12ea8cead588b9b4"
+    },
+    "b2": {
+      "config": "b1df78aa87db02399d9b15914bc3d755457b9237f685a02eeba31282b99e7569",
+      "predictions": "5f9c17827b7ed651dcc1038969c58ea0d4c6f1485327b5eeb0b24fefd516fe2b"
+    },
+    "c1": {
+      "config": "20df879db80f07ab2b4fc4c5caba26ae0b2626dc3e919c8cd4bfe4230ef67e84",
+      "predictions": "904ce72000b8e60d73d66a87c13656c801e199942bde25ca1cb7c37758b1d446"
+    },
+    "c2": {
+      "config": "5dd9377f7e7cbed3132afdac7e27031912936206faa2a8cc7aef04443adea04f",
+      "predictions": "e4d7bdced592fc51b2f1ccb10d94bcb5edc70bc616356c2f85b4d5c0bf4c509c"
+    },
+    "c3": {
+      "config": "1ae087adbdce264f3802003e56ceec1694c75ac68d69bbf810f8a0234e1a107c",
+      "predictions": "21e91a796a702f3c5b4056dee50dc2fb8c4f3f9c855974b2a4da20fd0a966a60"
+    }
+  },
+  "scripts": {
+    "transfer.py": "9b623d8c83673478bb901bb90133273d31bdc6435b48c177337f0fd56a5e72a6",
+    "transfer_freeze.py": "5fe14d8b12f6a2a0cd3989b0db9e251f6b7691c5d275661e9ba98f2ae8ac805c",
+    "transfer_score.py": "351620f25155a30c12ba7e8801f7c193f55edc5bbc37876954f03a099a8a3906",
+    "transfer_tables.py": "fd1e2c4aac1ce6a234fe0f62e3bce15ea303e10696b87805e05a3220277f5162"
+  },
+  "source": "01241a3c55bda895561c76923251ea2421d2e892"
+}

@@ -1,0 +1,23 @@
+dataset,ordinal,conditions,previous,replay,seconds
+eicu,1106,c3 d1 case_d1,sql_error,correct_sql,49.1922
+eicu,1106,case_c3,wrong_result,wrong_result,49.113
+eicu,1106,nocase,correct_sql,correct_sql,49.1282
+eicu,1106,case_nocase,correct_sql,correct_sql,49.1579
+mimic_iii,836,c3 d1 case_d1,sql_error,correct_sql,53.2313
+mimic_iii,836,case_c3,wrong_result,wrong_result,53.2803
+mimic_iii,836,nocase,sql_error,correct_sql,53.4264
+mimic_iii,836,case_nocase,correct_sql,correct_sql,53.3004
+mimic_iii,1109,c3 case_c3 d1 case_d1,sql_error,wrong_result,25.7366
+mimic_iii,1109,nocase case_nocase,wrong_result,wrong_result,25.5951
+mimic_iii,1118,c3 d1 case_d1,sql_error,wrong_result,25.6105
+mimic_iii,1118,case_c3,wrong_result,wrong_result,25.544
+mimic_iii,1118,nocase,wrong_result,wrong_result,25.3788
+mimic_iii,1118,case_nocase,wrong_result,wrong_result,25.4311
+mimic_iii,1153,c3 case_c3 d1 case_d1,sql_error,correct_sql,41.9937
+mimic_iii,1153,nocase case_nocase,correct_sql,correct_sql,42.0537
+mimic_iii,1154,c3 case_c3 d1 case_d1,sql_error,wrong_result,39.2472
+mimic_iii,1154,nocase case_nocase,wrong_result,wrong_result,39.2063
+mimic_iii,1155,c3 case_c3 d1 case_d1,sql_error,wrong_result,39.2936
+mimic_iii,1155,nocase case_nocase,wrong_result,wrong_result,39.0625
+mimic_iii,1157,c3 case_c3 d1 case_d1,sql_error,correct_sql,38.2019
+mimic_iii,1157,nocase case_nocase,correct_sql,correct_sql,38.9973

@@ -1,0 +1,3 @@
+# Manter hashes dos scripts e estudos reproduzíveis em diferentes checkouts.
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol

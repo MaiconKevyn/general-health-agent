@@ -1,0 +1,16 @@
+case	field	assessment	observation
+v205	lab_label	residual	Primeira observação reduzida a uma linha e exclui medições nulas. Há risco com empates.
+v652	procedure_title	residual	A referência filtra o ano de cobrança. A previsão filtra o ano de admissão.
+v714	procedure_title	compatible	Pessoa distinta, procedimento por título e ano de ocorrência.
+v727	diagnosis_and_procedure	uncertain	Títulos resolvidos em conjunto. O limite de dois meses exige revisar ordem e coincidência de episódios.
+v733	procedure_title	compatible	Conta procedimentos com título e ano correspondentes.
+e72	lab_label	compatible	Subtração da medida anterior da posterior nos dois horários.
+e201	route	compatible	Via registrada e mês civil anterior com seleção da última prescrição.
+e223	diagnosis	residual	Permite simultaneidade e vincula ao mesmo episódio da unidade.
+e263	lab_label	compatible	Mínimo do exame por pessoa dentro do mês solicitado.
+e546	admission_source	residual	A previsão não exige ausência de alta para identificar a internação corrente.
+m415	diagnosis	uncertain	Resolve o diagnóstico pelo título longo em vez do curto e usa mínimo.
+m507	item_label	residual	Última internação na UTI em vez de internação sem saída.
+m666	item_label	compatible	Existência de entrada pelo rótulo em mês e ano explícitos.
+m679	item_label	compatible	Existência de medida acima do limiar no mês indicado do ano anterior.
+m1120	sex	uncertain	O filtro de sexo foi ajustado. Multiplicidade e janelas entre eventos ainda admitem coincidência.

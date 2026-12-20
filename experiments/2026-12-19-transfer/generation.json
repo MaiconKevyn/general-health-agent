@@ -1,0 +1,111 @@
+{
+  "a": {
+    "agent": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+    "evidence": false,
+    "model": "gpt-6-luna",
+    "sdk": "3.74.1"
+  },
+  "b": {
+    "agent": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+    "evidence": false,
+    "linking": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "catalog.py": "1a65f49d36b0b483ebd99e65bf2c2312bb283b6e849f729561f248f0cf66de61",
+      "context.py": "05701ddbafbe5af8ea973986e82334971ff3f5a953da3a02b01a71c1eae45722",
+      "linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce"
+    },
+    "model": "gpt-6-luna",
+    "pydantic": "2.14.4",
+    "sdk": "3.74.1",
+    "variant": "b"
+  },
+  "b1": {
+    "agent": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+    "evidence": false,
+    "linking": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "catalog.py": "1a65f49d36b0b483ebd99e65bf2c2312bb283b6e849f729561f248f0cf66de61",
+      "context.py": "05701ddbafbe5af8ea973986e82334971ff3f5a953da3a02b01a71c1eae45722",
+      "linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce"
+    },
+    "model": "gpt-6-luna",
+    "output": "0a76404508a0c694ea0c3df46f3d54605bae3b67fecfd979e21a104892bfd2b4",
+    "pydantic": "2.14.4",
+    "sdk": "3.74.1",
+    "variant": "b1"
+  },
+  "b2": {
+    "agent": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+    "evidence": false,
+    "linking": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "catalog.py": "1a65f49d36b0b483ebd99e65bf2c2312bb283b6e849f729561f248f0cf66de61",
+      "context.py": "05701ddbafbe5af8ea973986e82334971ff3f5a953da3a02b01a71c1eae45722",
+      "linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce"
+    },
+    "model": "gpt-6-luna",
+    "planning": "8ea10781b6d0e5fae16c3a376c2716911c759a7ef71bd3484693f8a7bf612887",
+    "pydantic": "2.14.4",
+    "sdk": "3.74.1",
+    "variant": "b2"
+  },
+  "c1": {
+    "agent": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+    "evidence": false,
+    "linking": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "catalog.py": "1a65f49d36b0b483ebd99e65bf2c2312bb283b6e849f729561f248f0cf66de61",
+      "context.py": "05701ddbafbe5af8ea973986e82334971ff3f5a953da3a02b01a71c1eae45722",
+      "linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce"
+    },
+    "model": "gpt-6-luna",
+    "output": "0a76404508a0c694ea0c3df46f3d54605bae3b67fecfd979e21a104892bfd2b4",
+    "projection": "7f9146a4c841744d84830e5c6fadd63573299bcc08ac08daae6f90631518f034",
+    "pydantic": "2.14.4",
+    "sdk": "3.74.1",
+    "variant": "c1"
+  },
+  "c2": {
+    "agent": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+    "evidence": false,
+    "linking": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "catalog.py": "1a65f49d36b0b483ebd99e65bf2c2312bb283b6e849f729561f248f0cf66de61",
+      "context.py": "05701ddbafbe5af8ea973986e82334971ff3f5a953da3a02b01a71c1eae45722",
+      "linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce"
+    },
+    "model": "gpt-6-luna",
+    "output": "0a76404508a0c694ea0c3df46f3d54605bae3b67fecfd979e21a104892bfd2b4",
+    "pydantic": "2.14.4",
+    "ranking": "5a3a77903b02b8a5bd8464ad67a1990e1517b167b6d666d506104256f7a9f883",
+    "sdk": "3.74.1",
+    "sql_only": "8eaa732d4a543da56e31384f285a3728ad04f1e32d5eb839598fc575770e4693",
+    "variant": "c2"
+  },
+  "c3": {
+    "agent": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+    "combined": "6fdefb969ab45f51fa9e11bd84f1b4f8b96dbefd1d7b7a4c7234a85824fde655",
+    "evidence": false,
+    "instructions_sha256": "c506ff108a56e7c016d72cdd78567a8c519f8cd84104d7ac8afb127dbda02350",
+    "linking": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "catalog.py": "1a65f49d36b0b483ebd99e65bf2c2312bb283b6e849f729561f248f0cf66de61",
+      "context.py": "05701ddbafbe5af8ea973986e82334971ff3f5a953da3a02b01a71c1eae45722",
+      "linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce"
+    },
+    "model": "gpt-6-luna",
+    "output": "0a76404508a0c694ea0c3df46f3d54605bae3b67fecfd979e21a104892bfd2b4",
+    "projection": "7f9146a4c841744d84830e5c6fadd63573299bcc08ac08daae6f90631518f034",
+    "pydantic": "2.14.4",
+    "ranking": "5a3a77903b02b8a5bd8464ad67a1990e1517b167b6d666d506104256f7a9f883",
+    "sdk": "3.74.1",
+    "sql_only": "8eaa732d4a543da56e31384f285a3728ad04f1e32d5eb839598fc575770e4693",
+    "variant": "c3"
+  }
+}

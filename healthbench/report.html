@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Resultados de Text-to-SQL</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153049;--sub:#48627a;--line:#cedbe2;--teal:#08756d;--blue:#416daa;--orange:#b84a2d;--slate:#7b8b9c}
+body{margin:0;color:var(--ink);font:16px/1.5 "Avenir Next",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:36px 4vw 80px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-1.6px}
+p,small{color:var(--sub)}header p{margin:10px 0 24px}h2{font-size:24px;letter-spacing:-.6px}
+button,select,input{color:inherit;font:inherit;border:1px solid #b4c6d1;border-radius:5px;background:white;padding:7px 12px;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,summary:hover{background:#edf6f8}
+:focus-visible{outline:3px solid #1564c4;outline-offset:2px}
+#bars>button{display:grid;grid-template-columns:170px 1fr 110px;gap:20px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+#bars>button[aria-pressed=true]{background:#edf6f8}
+b,small{display:block}
+strong{display:block;font-size:23px;letter-spacing:-.6px}
+.end{text-align:right}
+.track{display:flex;height:27px;border-radius:3px;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 21px;margin:16px 0 11px;color:var(--sub);font-size:14px}
+i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:2px;margin-right:6px}
+#method{font-size:14px;max-width:86ch}
+section{margin-top:34px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.controls{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:10px;margin:14px 0;font-size:14px}
+details{border-top:1px solid var(--line)}
+summary{padding:14px 5px;display:grid;grid-template-columns:20px 1fr 180px;gap:8px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";font-size:22px;color:var(--sub)}
+details[open] summary:before{content:"−"}
+summary small{font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+summary>span{overflow-wrap:anywhere}
+.status{font-size:14px;text-align:right;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px 33px}
+.pair>div{min-width:0;background:#f2f6f8;padding:15px;border-radius:4px}
+.pair.compare>div:last-child{grid-column:1/-1;background:#f6f6f4}
+.delta{font-weight:600;font-size:14px}
+.positive{color:var(--teal)}.negative{color:var(--orange)}
+#coverage,#intent{font-size:14px;margin-bottom:12px;max-width:100%}
+#reference{margin-bottom:10px}
+#ref{margin-left:6px;color:var(--teal);font-weight:600}
+.plan{margin:0 0 12px 33px;background:#edf6f8;padding:14px;border-radius:4px}
+.plan dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 20px;font-size:14px;margin:8px 0 0}
+.plan dd{margin:0;overflow-wrap:anywhere}
+.plan dt{color:var(--sub)}
+.pair b{font-size:14px}
+pre{font:13px/1.6 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}
+nav{margin-top:12px}button:disabled{opacity:.45;cursor:default}
+@media(max-width:720px){
+main{padding-top:24px}.controls{grid-template-columns:1fr 1fr}.controls select{padding-inline:5px;font-size:13px}
+#bars>button{grid-template-columns:1fr auto;gap:7px}
+.track{grid-row:2;grid-column:1/-1;height:20px}
+summary{grid-template-columns:16px 1fr}.status{grid-column:2;text-align:left}
+.plan{margin-left:0}.plan dl{grid-template-columns:1fr}.plan dd{margin-bottom:6px}.pair{grid-template-columns:1fr;margin-left:0}h2{font-size:20px}
+}
+</style>
+<main>
+<header><h1>Resultados de Text-to-SQL</h1><p id="protocol"></p></header>
+<div id="reference" hidden><label>Comparar com<select id="ref"></select></label></div>
+<div id="bars"></div>
+<div class="legend" id="legend"></div>
+<p id="method"></p>
+<section>
+<div class="line"><h2>Revisão das consultas</h2><small id="count" aria-live="polite"></small></div>
+<div class="controls">
+<input id="search" type="search" placeholder="Buscar casos" aria-label="Buscar pergunta, ID ou SQL">
+<select id="dataset" aria-label="Conjunto"><option value="">Todos os conjuntos</option></select>
+<select id="db" aria-label="Banco"></select>
+<select id="filter" aria-label="Resultado"><option value="errors">Todos os erros</option><option value="">Todos os resultados</option></select>
+</div>
+<select id="coverage" hidden aria-label="Valores candidatos"><option value="">Com e sem candidatos</option><option value="linked">Com candidatos</option><option value="unlinked">Sem candidatos</option></select>
+<select id="intent" hidden aria-label="Intenção do plano"><option value="">Todas as intenções</option></select>
+<div id="cases"></div>
+<nav class="line" aria-label="Páginas"><button id="prev">Anterior</button><span id="page"></span><button id="next">Próxima</button></nav>
+</section>
+</main>
+<script id="raw" type="application/json">__RUN_DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const {rows,stats,model,evidence,variant,comparisons}=JSON.parse($("raw").textContent);
+const names={spider:"Spider 1.0",bird:"BIRD Mini-Dev",ehrsql:"EHRSQL 2024"};
+const statuses={correct_sql:"SQL correto",correct_abstention:"Abstenção correta",wrong_result:"Resultado diferente",missed:"Abstenção indevida",sql_error:"Erro de execução",unanswerable_attempt:"Tentativa indevida",invalid:"Saída inválida"};
+const groups=[
+  ["SQL correto","teal",["correct_sql"]],
+  ["Abstenção correta","blue",["correct_abstention"]],
+  ["Resultado diferente","orange",["wrong_result"]],
+  ["Demais erros","slate",["missed","sql_error","unanswerable_attempt","invalid"]]
+];
+const fmt=(n,d=0)=>n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+function elem(tag,text="",cls=""){const el=document.createElement(tag);el.textContent=text;el.className=cls;return el}
+function dot(color){const el=elem("i");el.style.background="var(--"+color+")";return el}
+const labels={a:"A",b:"B",b1:"B.1",b2:"B.2",c1:"C.1",c2:"C.2",c3:"C.3"}, baseline=labels[variant];
+const intents={lookup:"Consulta pontual",list:"Lista",aggregate:"Agregação",existence:"Existência",comparison:"Comparação",ranking:"Ranking",other:"Outra"};
+const references=Object.keys(comparisons).sort().reverse();
+const paired=references.length>0;
+if(["c1","c2","c3"].includes(variant) && references.includes("b1")){
+  references.splice(references.indexOf("b1"),1);
+  references.unshift("b1");
+}
+let ref=references[0];
+document.querySelector("h1").textContent="Resultados do Baseline "+baseline;
+$("reference").hidden=references.length<2;
+for(const id of references)$("ref").add(new Option("Baseline "+labels[id],id));
+function updateIntent(){
+  $("intent").hidden=variant!=="b2"&&ref!=="b2";
+  if($("intent").hidden)$("intent").value="";
+}
+updateIntent();
+for(const [id,text] of Object.entries(intents))$("intent").add(new Option(text,id));
+if(paired){
+  $("filter").add(new Option("Acertos ganhos","gained"));
+  $("filter").add(new Option("Acertos perdidos","lost"));
+  $("filter").add(new Option("Ganhos e perdas","changed"));
+  $("filter").value="changed";
+}
+$("coverage").hidden=variant==="a";
+$("protocol").textContent="Baseline "+baseline+" · "+fmt(rows.length)+" perguntas · "+model+" · SQLite com esquema completo"+(variant!=="a"?" · Busca de valores":"")+(variant==="b1"?" · Instruções de saída sem plano":variant==="b2"?" · Plano estruturado":variant==="c1"?" · Projeção dinâmica":variant==="c2"?" · Ranking e empates":variant==="c3"?" · Projeção, ranking e empates":"")+(stats.bird?(evidence?" · BIRD com pistas":" · BIRD sem pistas"):"");
+for(const id of Object.keys(names))if(stats[id])$("dataset").add(new Option(names[id],id));
+function showStats(){
+$("bars").replaceChildren();
+for(const id of Object.keys(names)){
+  if(!stats[id])continue;
+  const s=stats[id];
+
+  const btn=elem("button"),title=elem("span"),track=elem("span","","track"),score=elem("span","","end");
+  title.append(elem("b",names[id]),elem("small",fmt(s.correct)+" de "+fmt(s.n)+" acertos"));
+  for(const [label,color,group] of groups){
+    const amount=group.reduce((n,k)=>n+(s.status[k]||0),0);
+    if(!amount)continue;
+    const part=elem("span");part.style.width=100*amount/s.n+"%";part.style.background="var(--"+color+")";
+    part.title=label+" · "+fmt(amount);track.append(part)
+  }
+  score.append(elem("strong",fmt(100*s.correct/s.n,2)+"%"),elem("small",id==="ehrsql"?"RS(0)":"Acerto (EX)"));
+  if(paired){
+    const change=comparisons[ref][id].all;
+    const prior=change["correct_"+ref];
+    title.append(elem("small",labels[ref]+" · "+fmt(100*prior/change.n,2)+"%"));
+    const d=change.delta_pp;
+    title.append(elem("small",fmt(change.gained)+" ganhos · "+fmt(change.lost)+" perdas"));
+    score.append(elem("small",(d>0?"+":"")+fmt(d,2)+" p.p.","delta "+(d>0?"positive":d<0?"negative":"")));
+  }
+  btn.append(title,track,score);btn.dataset.id=id;
+  btn.onclick=()=>{$("dataset").value=$("dataset").value===id?"":id;databases();reset()};
+  $("bars").append(btn)
+}
+
+$("method").textContent=(stats.spider?"Spider usa os bancos originais. ":"")+(stats.ehrsql?
+  "No EHRSQL, "+fmt(stats.ehrsql.ex_answerable_pct??0,2)+"% das perguntas respondíveis tiveram SQL correto. O RS(10) foi "+fmt(stats.ehrsql.rs10,2)+" com penalidade de dez pontos por erro de resposta.":"");
+if(paired)$("method").textContent+=" As barras mostram "+baseline+". Ganhos e perdas em relação a "+labels[ref]+" incluem as abstenções do EHRSQL.";
+}
+showStats();
+for(const [label,color] of groups){const key=elem("span");key.append(dot(color),label);$("legend").append(key)}
+$("ref").onchange=()=>{ref=$("ref").value;updateIntent();showStats();reset()};
+for(const [id,label] of Object.entries(statuses))$("filter").add(new Option(label,id));
+function databases(){
+  const db=$("db");db.replaceChildren(new Option("Todos os bancos",""));
+  for(const name of [...new Set(rows.filter(r=>!$("dataset").value||r.dataset===$("dataset").value).map(r=>r.db))].sort())db.add(new Option(name,name))
+}
+let page=0;const size=20;
+function reset(){page=0;render()}
+function planFor(row){return row.plan || (ref==="b2" ? row.plan_b2 : null)}
+function render(){
+  const keyword=$("search").value.trim().toLowerCase(), dataset=$("dataset").value, db=$("db").value, filter=$("filter").value;
+  for(const btn of $("bars").children)btn.setAttribute("aria-pressed",btn.dataset.id===dataset);
+  const coverage=$("coverage").value;
+  const change=r=>r["change_vs_"+ref];
+  const matches=r=>!filter||(filter==="errors"?r.correct==="False":filter==="changed"?change(r)!=="same":r.status===filter||change(r)===filter);
+  const list=rows.filter(r=>(!dataset||r.dataset===dataset)&&(!db||r.db===db)&&matches(r)&&(!$("intent").value||planFor(r)?.intent===$("intent").value)&&(!coverage||(coverage==="linked")===!!r.linked_columns)&&
+    (!keyword||[r.question,r.key,r.sql,r["sql_"+ref],r.gold,JSON.stringify(planFor(r))].join(" ").toLowerCase().includes(keyword)));
+  $("cases").replaceChildren();$("count").textContent=fmt(list.length)+" de "+fmt(rows.length);
+  if(!list.length)$("cases").append(elem("p","Nenhum caso encontrado. Tente outro filtro."));
+  for(const r of list.slice(page*size,(page+1)*size)){
+    const row=elem("details"),head=elem("summary"),title=elem("span",r.question),status=elem("span","","status");
+    title.append(elem("small",[r.db,r.key,r.difficulty,fmt(+r.elapsed_s,2)+" s"].filter(Boolean).join(" · ")));
+    if(variant!=="a")title.append(elem("small",r.linked_columns?fmt(r.linked_columns)+(r.linked_columns===1?" coluna":" colunas")+" com candidatos":"Sem candidatos"));
+    if(paired&&change(r)!=="same")status.append(elem("small",change(r)==="gained"?"Ganho":"Perda",change(r)==="gained"?"positive":"negative"));
+    status.append(dot(groups.find(g=>g[2].includes(r.status))[1]),statuses[r.status]);
+    head.append(title,status);row.append(head);
+    if(planFor(r)){
+      const p=planFor(r), panel=elem("div","","plan"),dl=elem("dl");
+      panel.append(elem("b","Plano de B.2"+" · "+intents[p.intent]));
+      for(const [label,val] of [["Entidade",p.entity],["Uma linha por",p.row_grain],["Agregação",p.aggregation],["Filtros",p.filters],["Agrupamento",p.group_by],["Ranking",p.ranking],["Colunas de saída",p.output_columns]]){
+        const text=Array.isArray(val)?val.join(" · "):val;
+        if(text)dl.append(elem("dt",label),elem("dd",text));
+      }
+      panel.append(dl);row.append(panel)
+    }
+    const pair=elem("div","",paired?"pair compare":"pair");
+    const current=paired?baseline+" · "+statuses[r.status]:"SQL previsto";
+    const columns=[[current,r.sql??(r.status==="invalid"?"Saída inválida":"Abstenção")],["Referência",r.gold??"Pergunta sem resposta"]];
+    if(paired)columns.unshift([labels[ref]+" · "+statuses[r["status_"+ref]],r["sql_"+ref]??(r["status_"+ref]==="invalid"?"Saída inválida":"Abstenção")]);
+    for(const [label,value] of columns){
+      const col=elem("div");col.append(elem("b",label),elem("pre",value));
+      if(label===current&&r.error)col.append(elem("pre",r.error));pair.append(col)
+    }
+    row.append(pair);$("cases").append(row)
+  }
+  $("prev").disabled=page===0;$("next").disabled=(page+1)*size>=list.length;
+  $("page").textContent=list.length?(page+1)+" / "+Math.ceil(list.length/size):"";
+}
+$("dataset").onchange=()=>{databases();reset()};$("db").onchange=$("filter").onchange=$("coverage").onchange=$("intent").onchange=$("search").oninput=reset;
+for(const [id,direction] of [["prev",-1],["next",1]])$(id).onclick=()=>{page+=direction;render();document.querySelector("section").scrollIntoView()};
+databases();render()
+</script>
+</html>

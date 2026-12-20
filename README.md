@@ -1,0 +1,287 @@
+# General Health Agent
+
+O General Health Agent transforma perguntas em SQL, executa a consulta localmente em um banco SQLite e devolve as linhas ou se abstém. O objetivo é testar quanto um agente consegue aprender sobre um esquema em tempo de execução sem instruções específicas de um hospital. A avaliação cobre Spider, BIRD Mini-Dev e três esquemas do EHRSQL. O projeto é experimental e não foi validado para atendimento clínico.
+
+[Instruções do projeto](AGENTS.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex)
+
+## Início rápido
+
+### Conferir os resultados sem API ou bancos
+
+Com Python 3.12+ na raiz do repositório, reconstrua as tabelas de desenvolvimento, transferência e revisão semântica. Os dados derivados estão em [experiments/](experiments/). Os comandos não precisam de pacotes externos.
+
+```bash
+python3 -m research.d1_tables
+python3 -m research.external_d1_tables
+python3 -m research.semantic_tables
+```
+
+### Testar o agente sem consumir créditos
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-d1.txt
+python -m pytest -q -m "not integration"
+```
+
+Para ver como D.1 valida uma resposta com SQLite sintético e um cliente simulado, execute `python -m pytest -q tests/test_d1.py::test_same_call_with_local_value_validation`. Para os testes de integração, prepare os bancos com `python -m healthbench.prepare` e rode `python -m pytest -q -rs`. A [transferência externa](experiments/2026-12-19-transfer/README.md) usa bancos adicionais.
+
+### Fazer uma pergunta com o modelo
+
+Depois de preparar os bancos, configure `OPENAI_API_KEY` no ambiente ou em um arquivo local `.env` conforme [.env.example](.env.example). Este comando é pago e envia ao provedor a pergunta, o esquema e possíveis valores candidatos. Use somente material autorizado.
+
+```bash
+python -m healthbench.d1 ask \
+  data/raw/spider_data/database/concert_singer/concert_singer.sqlite \
+  "Quantos cantores são da França?" --model gpt-6-luna
+```
+
+Examine o SQL gerado (`raw_sql`), as verificações locais (`grounding`), a consulta final (`sql`), o estado (`status`) e as linhas (`rows`). Para usar outro banco, troque o caminho e a pergunta. Para avaliar em lote, veja o [exemplo com nove perguntas](AGENTS.md#testar-o-fluxo-c3-e-d1-em-nove-perguntas) e o [protocolo completo](experiments/2026-12-19-d1/README.md).
+
+### Contribuir
+
+Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, revise a documentação e mantenha o [artigo no Solaris e no repositório](paper/README.md) sincronizado. Faça commit e push para `main` por padrão e confira o SHA remoto. O repositório público contém código, protocolos e resultados derivados. Bancos, credenciais, previsões, planos e relatórios detalhados ficam exclusivamente no ambiente local.
+
+## Variantes
+
+| Variante | Mudança em relação à base indicada |
+|---|---|
+| A | Esquema completo, sem recuperação de valores |
+| B | A com busca local de valores categóricos |
+| B.1 | B com instruções sobre o resultado esperado |
+| B.2 | B com plano estruturado e SQL na mesma geração |
+| C.1 | B.1 com interpretação das colunas de saída |
+| C.2 | B.1 com interpretação de rankings e empates |
+| C.3 | B.1 com as orientações de C.1 e C.2 |
+| D.1 | Mesma geração de C.3 com validação local da grafia de literais |
+
+[Resultados de A](docs/resultado-baseline.md) · [Comparação entre A e B](docs/resultado-baseline-b.md) · [Resultados de B.2](docs/resultado-baseline-b2.md) · [Ablação de B.1](docs/resultado-baseline-b1.md) · [Diagnóstico de B.1 e reprodução dos testes retrospectivos](docs/diagnostico-baseline-b1/README.md) · [Resultados de C.1](docs/resultado-baseline-c1.md) · [Resultados de C.2](docs/resultado-baseline-c2.md) · [Resultados de C.3](docs/resultado-baseline-c3.md) · [Diagnóstico dos erros de C.3](docs/diagnostico-baseline-c3/README.md) · Relatório interativo das sete versões (`runs/baseline-c3/report.html`)
+
+## Estudo para o CBMS
+
+A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução da Tabela VIII](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
+
+A [reaplicação de D.1 sem chamadas ao modelo](docs/reaplicacao-d1.md) confirmou o empate com C.3 sob o avaliador original. A [reexecução das 184 consultas alteradas](experiments/2026-12-19-d1-recheck/README.md) confirmou os 107 ganhos na sensibilidade com grafia preservada. Antes da correção, 46 dessas consultas retornavam apenas valores nulos, 34 não retornavam linhas e 27 retornavam zero.
+
+**D.1 congelado e avaliado em eICU e MIMIC-III.** Reutilizamos 3.578 gerações externas de C.3. A normalização do EHRSQL original apagou as 184 mudanças de grafia. C.3 e D.1 empataram com 709/1.204 e 738/1.198 acertos. O controle simples ganhou uma e duas respostas após falhas de execução, diferenças que desapareceram na reexecução dirigida. Em análise separada preservando a caixa dos literais verificados, D.1 recuperou 33 e 74 acertos. A reprodução offline usa `python3 -m research.external_d1_tables`.
+
+[Análise externa de D.1 e NOCASE](docs/resultados-d1-transferencia.md) · [Comandos e auditoria](experiments/2026-12-19-d1-transfer/README.md) · [Pares e intervalos](experiments/2026-12-19-d1-transfer/paired.csv)
+
+[Transferência externa para eICU e MIMIC-III](docs/resultados-transferencia.md) · [Auditoria, geração e reprodução](experiments/2026-12-19-transfer/README.md) · [Protocolo](experiments/2026-12-19-transfer/protocol.md)
+
+O estudo de transferência aplica as sete configurações congeladas a 3.578 perguntas de dois esquemas adicionais. As 25.046 decisões externas são separadas das 18.879 da série inicial e das 2.697 novas gerações compartilhadas por C.3r e D.1 no desenvolvimento. Para verificar os dois conjuntos de tabelas sem chamadas ao modelo, execute `python3 -m research.tables --study experiments/2026-12-19-c3` e `python3 -m research.transfer_tables` na raiz.
+
+[Resultado de D.1](docs/resultado-baseline-d1.md) · Revisão local das alterações (`runs/baseline-d1/report.html`) · [Critérios de parada para o CBMS](docs/decisao-cbms.md)
+
+Em 2.697 novas gerações, o D.1 mudou 106 consultas, com 66 ganhos e uma perda. Sobre o mesmo SQL antes da validação (C.3r), a EX passou de 668 para 722 acertos em 931 perguntas respondíveis no EHRSQL (+5,80 pp), de 231 para 239 em 500 no BIRD (+1,60 pp) e de 803 para 806 em 1.034 no Spider (+0,29 pp). A abstenção permaneceu idêntica. O controle posterior com `COLLATE NOCASE` empatou em todas as 895 consultas verificadas. D.1 liderou entre as variantes no EHRSQL e BIRD, A no Spider e B.2 nas recusas corretas. Estes resultados são exploratórios.
+
+Na série anterior de sete variantes, C.3 acertou 657/931 respondíveis (70,57%), 31 a mais que C.1 e 91 a mais que B.1. Acertou 202/232 recusas. B.2 liderou nas recusas (212/232), A no Spider (814/1.034) e B no BIRD (236/500). Estas são comparações exploratórias de uma execução por condição.
+
+[Manuscrito LaTeX](paper/main.tex) · [Edição no Solaris, fontes e verificação das tabelas](paper/README.md)
+
+Comece pelo [guia de arquitetura, resultados e limites](docs/guia-experimentos-cbms.md) e pelo [protocolo de reprodução](experiments/2026-12-19-d1/README.md). O [plano inicial](docs/arquitetura-e-benchmarks.md) também descreve etapas futuras. Os caminhos em `runs/` referem-se a arquivos gerados localmente.
+
+Para conferir as 24.273 avaliações de 21.576 gerações de desenvolvimento e recalcular as tabelas, use Python 3.12+ na raiz. Esse comando funciona sem instalar pacotes, baixar dados, fornecer chave ou chamar o modelo.
+
+```bash
+python3 -m research.d1_tables
+```
+
+[Resultados por conjunto](experiments/2026-12-19-d1/metrics.csv) · [Por banco](experiments/2026-12-19-d1/by_database.csv) · [Ganhos e perdas](experiments/2026-12-19-d1/paired.csv) · [Interação entre os blocos](experiments/2026-12-19-c3/factorial.csv) · [Hashes](experiments/2026-12-19-d1/manifest.json)
+
+São resultados exploratórios de desenvolvimento e validação. Para reavaliar previsões salvas sem sobrescrever o histórico ou fazer uma repetição independente, use as [instruções por nível](experiments/2026-12-19-d1/README.md). Os exemplos abaixo usam as pastas padrão e servem para uma instalação nova ou retomada.
+
+## Reproduzir o Baseline A
+
+Use Python 3.12 ou superior em macOS ou Linux, Git e curl. A execução de referência usou Python 3.14.6 e SQLite 3.50.4. Reserve cerca de 3 GB para os dados e o ambiente. Consulte os termos dos conjuntos antes de baixá-los.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-d1.txt
+python -m healthbench.prepare
+python -m pytest -q
+python -m healthbench.run audit
+```
+
+A preparação baixa os arquivos públicos, verifica versões e hashes, extrai somente os bancos necessários e usa o SQLite já preparado e publicado pelo EHRSQL. A auditoria executa os gabaritos em modo de leitura e confere os IDs e as respostas publicadas. Essas etapas não usam um modelo.
+
+Defina `OPENAI_API_KEY` no ambiente ou em um arquivo `.env` local. O modelo vem de `--model`, depois de `SQL_MODEL` e por último do padrão `gpt-6-luna`. O caminho de banco configurado para outros projetos é ignorado. Para reproduzir a configuração de referência, use os comandos abaixo.
+
+```bash
+python -m healthbench.run run --workers 16 --model gpt-6-luna
+python -m healthbench.score
+python -m healthbench.report
+```
+
+O primeiro comando faz chamadas pagas para os casos pendentes. Ele também audita automaticamente uma pasta nova. Repita o mesmo comando após interrupção. O segundo reavalia as previsões localmente, sem fazer novas chamadas. O terceiro gera o relatório interativo (`runs/baseline/report.html`) que abre pelo navegador, sem servidor ou conexão de rede. Clique no conjunto para filtrar e em uma pergunta para comparar as consultas. Para uma repetição independente, passe a mesma pasta nova com `--out runs/repeticao-2` aos três comandos.
+
+## Reproduzir o Baseline B
+
+Depois da preparação, execute os comandos abaixo na raiz. O primeiro audita os dados e chama o modelo para as perguntas pendentes. Os demais funcionam localmente. A comparação pressupõe que a execução A tenha sido avaliada em `runs/baseline`.
+
+```bash
+python -m healthbench.run run --variant b --workers 32 --model gpt-6-luna
+python -m healthbench.score --out runs/baseline-b
+python -m healthbench.report --out runs/baseline-b --compare runs/baseline
+```
+
+O relatório comparativo (`runs/baseline-b/report.html`) mostra as consultas de A e B junto do gabarito. Use os filtros de ganho, perda e presença de candidatos. Os arquivos `comparison.csv` e `comparison.json` registram as transições por ID e os totais. Omita `--compare` para visualizar somente B. Um diretório de saída diferente permite repetir o experimento. O executor rejeita a mistura de variantes ou mudanças nos módulos de B ao retomar uma pasta existente.
+
+### Como B recupera valores
+
+1. O [DataProfiler](healthbench/linking/profiler.py) abre cada banco pendente em leitura e examina as colunas textuais de tabelas físicas. Ignora chaves primárias e nomes de colunas que indicam campos pessoais ou texto livre. Descarta o campo inteiro se houver mais de 4.096 valores distintos, entradas com mais de 96 caracteres, caracteres de controle ou sinais de endereço eletrônico.
+2. O [DatabaseCatalog](healthbench/linking/catalog.py) representa vocabulários de tabela e coluna em memória. Cada banco ganha um índice reutilizado pelas perguntas desta execução.
+3. O [ValueLinker](healthbench/linking/linker.py) compara sequências de palavras inteiras, ignorando caixa, acentos e pontuação na busca. Mantém a grafia armazenada e conserva alternativas ambíguas. Para campos citados pelo nome, pode fornecer um domínio curto de até dez valores. A busca é lexical e não traduz conceitos entre idiomas.
+4. O [ContextBuilder](healthbench/linking/context.py) inclui os candidatos de até oito colunas no campo de contexto do gerador. O SQL continua sendo produzido em uma chamada. Sem candidatos, a mensagem é idêntica à de A. A opção `--evidence` controla separadamente a pista externa do BIRD, desligada nas duas execuções de referência.
+
+A variante B é experimental e destinada a bases públicas. Envia valores candidatos ao provedor. A filtragem por heurísticas não garante anonimização. Para usar dados sensíveis, estabeleça previamente quais campos e valores podem sair do ambiente local.
+
+## Reproduzir o Baseline B.1
+
+O [controle de instruções](healthbench/output.py) conserva o formato de B e as orientações semânticas de B.2. Ele não pede um plano. Com os três lotes históricos já avaliados, os comandos abaixo executam B.1, comparam por pergunta e criam um novo estudo. Use uma pasta inédita para repetir B.1 quando já existirem previsões. Para executar as quatro variantes do zero, veja o [protocolo da ablação](experiments/2026-12-19-b1/README.md).
+
+```bash
+python -m healthbench.run audit --out runs/baseline-b1
+python -m healthbench.run run --variant b1 --workers 32 --model gpt-6-luna
+python -m healthbench.score --out runs/baseline-b1 --workers 4
+python -m healthbench.report --out runs/baseline-b1 --compare runs/baseline runs/baseline-b runs/baseline-b2
+python -m research.freeze --include-b1 --study experiments/minha-ablacao
+```
+
+O relatório mostra ganhos de B.1 sobre a referência selecionada e abre com B.2. Já os CSVs do estudo usam a ordem A, B, B.1, B.2 e medem o acréscimo do plano como B.2 menos B.1. O [estudo anterior](experiments/2026-12-19/README.md) continua verificável com `python3 -m research.tables` sem argumentos.
+
+## Reproduzir o Baseline B.2
+
+Com os mesmos dados de A e B, execute na raiz do projeto. Apenas o primeiro comando chama o provedor.
+
+```bash
+python -m healthbench.run run --variant b2 --workers 32 --model gpt-6-luna
+python -m healthbench.score --out runs/baseline-b2
+python -m healthbench.report --out runs/baseline-b2 --compare runs/baseline runs/baseline-b
+```
+
+O [módulo de planejamento](healthbench/planning.py) estende as instruções de B com um contrato de resposta. O schema JSON exige os campos `plan` e `sql`, nessa ordem, na mesma geração. O plano especifica intenção, entidade, significado de cada linha, agregação, filtros, agrupamentos, ranking e colunas de saída. O modelo pode usar chaves de agrupamento e ordenação sem incluí-las no resultado. Para perguntas de sim ou não, a instrução sugere booleano SQLite quando a pergunta não define outra representação.
+
+Quando a pergunta não tem resposta no banco, os dois campos devem ser nulos. Estrutura inválida, resposta incompleta ou apenas um dos campos nulo resulta em saída inválida. O validador verifica o contrato estrutural. A pontuação continua baseada no SQL original e nas abstenções. Não há segunda chamada para executar o plano, corrigir o SQL ou interpretar o resultado.
+
+O relatório abre com B como referência. Alterne para A para atualizar ganhos e perdas. É possível filtrar pela intenção e abrir uma pergunta para inspecionar o plano, as duas consultas e o gabarito. O arquivo `comparison.csv` guarda uma linha por ID, com status, acertos, transições, intenção e número de colunas planejadas. O arquivo `comparison.json` contém as comparações pareadas e os hashes dos lotes. Para comparar apenas com B, use `--compare runs/baseline-b`. Para avaliar B.2 isoladamente, omita `--compare`.
+
+As variantes B, B.1, B.2, C.1, C.2 e C.3 usam a mesma busca de valores, destinada a dados públicos. Os planos locais podem repetir termos da pergunta e valores candidatos. Os artefatos detalhados permanecem fora do Git.
+
+## Reproduzir o Baseline C.1
+
+O [módulo de projeção](healthbench/projection.py) usa as instruções de B.1 e pede ao modelo que escolha os campos visíveis de acordo com a pergunta. A decisão ocorre na mesma geração do SQL. A consulta é executada como recebida. O [estudo das cinco variantes](experiments/2026-12-19-c1/README.md) descreve uma repetição isolada com os controles anteriores e o recálculo dos diagnósticos.
+
+Após preparar o ambiente e os quatro lotes de referência, use a sequência abaixo para uma primeira execução de C.1. Se a pasta já estiver completa, prefira conferir o estudo congelado com o comando do início deste README. O relatório local abre com B.1 como referência e permite escolher A, B ou B.2.
+
+```bash
+python -m healthbench.run audit --out runs/baseline-c1
+python -m healthbench.run run --variant c1 --workers 32 --model gpt-6-luna
+python -m healthbench.score --out runs/baseline-c1 --workers 4
+python -m healthbench.report --out runs/baseline-c1 --compare runs/baseline runs/baseline-b runs/baseline-b1 runs/baseline-b2
+python -m research.freeze --include-c1 --study experiments/minha-projecao
+python3 -m research.tables --study experiments/minha-projecao
+```
+
+## Reproduzir o Baseline C.2
+
+O [módulo de ranking](healthbench/ranking.py) acrescenta instruções a B.1 para distinguir posições, valores distintos e limites de linhas. A interpretação ocorre em uma geração. C.2 não inclui a extensão de C.1. Para uma repetição isolada consulte o [estudo de seis variantes](experiments/2026-12-19-c2/README.md). Para uma primeira execução, com os cinco lotes anteriores disponíveis e o ambiente configurado, use a sequência abaixo. O relatório abre com B.1 como referência.
+
+```bash
+python -m healthbench.run audit --out runs/baseline-c2
+python -m healthbench.run run --variant c2 --workers 32 --model gpt-6-luna
+python -m healthbench.score --out runs/baseline-c2 --workers 4
+python -m healthbench.report --out runs/baseline-c2 --compare runs/baseline runs/baseline-b runs/baseline-b1 runs/baseline-b2 runs/baseline-c1
+python -m research.freeze --include-c2 --study experiments/meu-ranking
+python3 -m research.tables --study experiments/meu-ranking
+```
+
+## Reproduzir o Baseline C.3
+
+A [composição](healthbench/combined.py) preserva os textos e a ordem B.1 + projeção + ranking. Para uma instalação nova com os seis controles disponíveis, execute a sequência abaixo. Para repetir o estudo com outro identificador, siga o [protocolo completo](experiments/2026-12-19-c3/README.md). Somente a geração usa a API.
+
+```bash
+python -m healthbench.run audit --out runs/baseline-c3
+cmp runs/baseline-b1/dataset.json runs/baseline-c3/dataset.json
+cmp runs/baseline-b1/audit.json runs/baseline-c3/audit.json
+python -m healthbench.run run --out runs/baseline-c3 --variant c3 --workers 32 --model gpt-6-luna
+python -m healthbench.score --out runs/baseline-c3 --workers 4
+python -m healthbench.report --out runs/baseline-c3 --compare runs/baseline runs/baseline-b runs/baseline-b1 runs/baseline-b2 runs/baseline-c1 runs/baseline-c2
+python -m research.freeze --include-c3 --study experiments/minha-combinacao
+python3 -m research.tables --study experiments/minha-combinacao
+```
+
+## Reproduzir o Baseline D.1
+
+Os [comandos da rodada pareada](experiments/2026-12-19-d1/README.md) usam `healthbench.run run --variant c3` para gerar o controle bruto e `healthbench.d1 validate` para materializar D.1. A mesma resposta alimenta as duas avaliações. O gerador C.3 fica congelado. Para uma pergunta, com a chave configurada e um banco autorizado, use o comando abaixo.
+
+```bash
+.venv/bin/python -m pip install -r requirements-d1.txt
+.venv/bin/python -m healthbench.d1 ask caminho/banco.sqlite "Quantos eventos foram registrados?"
+```
+
+O [validador](healthbench/grounding.py) usa a tabela e a coluna resolvidas no SQL para conferir literais no próprio SQLite. Só substitui uma grafia inequívoca que difira em caixa ASCII. Preserva abstenções. A validação pode acessar colunas omitidas do perfil categórico e a saída contém SQL e resultados. Use somente em bases e campos autorizados.
+
+### Execuções menores e controles
+
+```bash
+# Três casos por conjunto, em uma pasta isolada
+python -m healthbench.run run --limit 3 --out runs/smoke
+python -m healthbench.score --out runs/smoke
+
+# Experimento opcional com as pistas de cada pergunta do BIRD
+python -m healthbench.run run --datasets bird --evidence --out runs/bird-evidence
+python -m healthbench.score --out runs/bird-evidence
+
+# Suítes adicionais do Spider, se o download dos autores estiver disponível
+python -m healthbench.spider_suite
+```
+
+O limite escolhe os primeiros itens de cada arquivo e serve para verificar a integração. Não use esse recorte para estimar acurácia. A opção `--datasets` aceita um ou mais nomes entre `spider`, `bird` e `ehrsql`. A opção `--wait 3600` do avaliador permite acompanhar uma execução já iniciada e aguardar previsões por até uma hora. Resultados incompletos não são publicados.
+
+### Experimentar uma pergunta
+
+```bash
+python -m healthbench.ask \
+  data/raw/spider_data/database/concert_singer/concert_singer.sqlite \
+  "Quantos cantores estão cadastrados?"
+```
+
+O comando usa A por padrão. Acrescente `--variant b` para ativar a busca de valores em um banco público, `--variant b1` para usar instruções de saída, `--variant b2` para obter também o plano estruturado, `--variant c1` para interpretar a projeção, `--variant c2` para orientar rankings e empates ou `--variant c3` para combinar os dois blocos. Ele aceita um arquivo SQLite local e retorna a consulta e as linhas ou uma abstenção. O DDL e o texto da pergunta vão ao provedor do modelo. Os resultados ficam no computador. Use apenas material autorizado para esse envio. Perguntas, definições de visões e SQL salvo podem conter valores sensíveis.
+
+## Protocolo
+
+| Conjunto | Partição | Casos | Bancos | Como o resultado é comparado |
+|---|---|---:|---:|---|
+| [Spider 1.0](https://yale-lily.github.io/spider) | dev | 1.034 | 20 | Comparador de resultados dos autores, com valores previstos e DISTINCT preservado. Considera multiplicidades, permutações de colunas e ordem quando há ORDER BY no gabarito. |
+| [BIRD Mini-Dev](https://huggingface.co/datasets/birdsql/bird_mini_dev) | mini_dev_sqlite, revisão de outubro de 2026 | 500 | 11 | Igualdade de conjuntos de tuplas, conforme o [avaliador EX](https://github.com/bird-bench/mini_dev/blob/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ex.py). Ignora ordem de linhas e duplicatas. Sem evidence por padrão. |
+| [EHRSQL 2024](https://github.com/glee4810/ehrsql-2024) | valid v1.1.2 | 1.163 | 1 | 931 perguntas com SQL e 232 sem resposta. Pós-processamento e pontuação dos autores, com verificação contra answer.json. Horário de referência fixo em 31/12/2100 às 23h59. |
+
+Cada variante usa instruções comuns a todos os bancos. O [agente](healthbench/agent.py) fornece a mensagem de base. O modelo recebe as definições de tabelas, visões e índices disponíveis em sqlite_schema, a pergunta original e, quando aplicável, o relógio da tarefa. O modelo não recebe o ID do conjunto, o gabarito, exemplos de perguntas resolvidas nem linhas de amostra. B, B.1, B.2, C.1, C.2 e C.3 recebem candidatos extraídos do mesmo perfil categórico. A resposta estruturada contém SQL ou null e, em B.2, o plano correspondente. O esquema é sempre integral. Não há regras específicas por banco no prompt, reparo de SQL ou síntese textual. O SDK pode repetir requisições por erros de transporte.
+
+O [executor](healthbench/database.py) abre o banco em modo somente leitura. Usa o autorizador do SQLite, limite de 30 segundos via monitor de progresso, até 100 mil linhas e limite aproximado de 32 MB por resultado. Consulta interrompida ou saída inválida conta como erro. Uma falha de transporte que esgote as tentativas interrompe a geração e pode ser retomada.
+
+A comparação principal do Spider usa cada banco original. A [Test Suite Accuracy](https://github.com/taoyds/test-suite-sql-eval) exige bases adicionais. O comando de suíte aceita `--directory /caminho/database` com as pastas dos 20 bancos e grava `spider_suite.json` separadamente. Recusa uma pasta com só o banco original. A suíte usa os valores da previsão e mantém DISTINCT.
+
+No EHRSQL, RS(0) mede acertos incluindo abstenções corretas. RS(10) soma um ponto por acerto, zero por abstenção em pergunta respondível e menos dez por erro de resposta ou tentativa em caso irrespondível. O total é dividido pelo número de perguntas e multiplicado por 100. Valores negativos são possíveis. A acurácia de execução nas 931 perguntas respondíveis é apresentada à parte.
+
+## Artefatos locais
+
+Por padrão, `runs/baseline/` guarda os seguintes arquivos.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `dataset.json`, `audit.json` | Banco, partição, hashes de dados e código, IDs, contagens e verificações do gabarito |
+| `config.json` | Modelo, SDK, hash do agente, condição de evidência e, para B, B.1, B.2, C.1, C.2 e C.3, hashes da busca de valores e da orquestração. B.1 inclui o hash das instruções e B.2 inclui o do planejamento. C.1 registra as instruções de B.1 e a extensão de projeção. C.2 registra B.1, ranking e o transporte SQL. C.3 inclui os módulos de ambas as extensões e o hash do texto concatenado |
+| `predictions/*.json` | Uma saída por caso com SQL ou abstenção, uso de tokens e latência da geração |
+| `cases.csv` | Status, acerto, execução, erros e custo estimado por caso |
+| `report.html` | Revisão local por conjunto, banco, tipo de erro e busca no SQL ou pergunta |
+| `summary.json` | Métricas por conjunto, banco e dificuldade, inclusive cobertura, mediana e p95 |
+
+Os resultados distinguem `correct_sql`, `wrong_result`, `sql_error`, `correct_abstention`, `missed`, `unanswerable_attempt` e `invalid`. Uma consulta que devolve o mesmo resultado do gabarito em uma instância ainda pode expressar outra intenção.
+
+Os custos são estimativas com a [tabela de preços da API](https://developers.openai.com/api/docs/pricing) para GPT-6 Luna Standard e os tokens reportados, incluindo cache. Modelos ou condições desconhecidas ficam sem estimativa. A latência é a duração da chamada ao modelo sob concorrência, sem a execução local do SQL.
+
+Os downloads e as previsões detalhadas ficam fora do Git. O [EHRSQL](https://sites.google.com/view/ehrsql-2024) usa o [MIMIC-IV Demo 2.2](https://physionet.org/content/mimic-iv-demo/2.2/). Observe os termos de uso e atribuição de cada fonte. A preparação e as revisões fixadas estão em [prepare.py](healthbench/prepare.py).

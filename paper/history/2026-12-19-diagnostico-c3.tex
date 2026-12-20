@@ -1,0 +1,351 @@
+% Solaris master mirrored in paper/main.tex. Self-contained for the Solaris sandbox.
+% Exploratory study 2026-12-19. Tables use experiments/2026-12-19-c3.
+% Before submission: confirm authors, ethics/consent determination and data terms.
+% Revisit abstract, methods, findings and limitations together after each new study.
+\RequirePackage{iftex}
+\ifXeTeX\RequirePackage[T1]{fontenc}\fi
+\documentclass[conference]{IEEEtran}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+\fi
+\usepackage{amsmath,amssymb,booktabs,cite,tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ex}{\mathrm{EX}}
+\newcommand{\rs}{\mathrm{RS}}
+\hyphenation{data-base data-bases bench-mark bench-marks}
+\begin{document}
+\title{Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention}
+% Replace the draft marker with the confirmed IEEE author and affiliation blocks.
+\author{\IEEEauthorblockN{Working draft for IEEE CBMS 2027}
+\IEEEauthorblockA{Exploratory study \textperiodcentered\ 19 December 2026}}
+\maketitle
+
+\begin{abstract}
+A text-to-SQL system can rank the right entities yet return unrequested columns. We evaluated seven configurations with one generation per question on 2,697 questions across 32 SQLite databases. On 931 answerable EHRSQL 2024 validation questions, execution accuracy rose from 46.94\% with the full schema to 54.89\% with lexical value retrieval and 60.79\% with output instructions. Requiring an explicit plan yielded 59.51\% and the most correct abstentions (212 of 232). Adding guidance on projection alone yielded 67.24\%, ranking alone 61.22\%, and both together 70.57\%. The joint gain exceeded the sum of the individual gains by 27 matches. Compared with projection alone, it gained 43 net matches on 167 dense-ranking questions but lost 12 on the other 764. It also lost ground on Spider and BIRD Mini-Dev. These exploratory findings suggest that tie handling and output selection interact under clinical benchmark conventions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+electronic health records, text-to-SQL, value linking, selective prediction, clinical informatics
+\end{IEEEkeywords}
+
+\section{Introduction}
+Consider a request for the number of distinct patients admitted through an emergency department last month. A patient may have several admissions, and each admission may have many recorded events. Counting rows after joining the tables can inflate the answer. Even a query that counts the correct entity can return zero if the hospital stores a different label for emergency admission. If the database records admission dates but omits the route of admission, the requested count may be unavailable. In each case, a syntactically valid query can give an analyst little indication of the problem.
+
+Electronic health record (EHR) benchmarks make these distinctions measurable. The original EHRSQL study collected requests from hospital staff and represented clinical questions across two database schemas~\cite{ehrsql}. The 2024 shared task explicitly evaluates whether a system should attempt an answer~\cite{shared}. This distinction matters when a missing fact can be mistaken for a negative finding. A database that contains no matching observation and a database that cannot represent the observation require different interpretations.
+
+A system tailored to one hospital can encode local terms, joins, and output conventions in its prompts. Moving to another schema requires deciding which of these assumptions still hold. We investigate a narrower, testable form of database independence. Given the target database, can the same program and instructions be used across schemas while deriving the context from each database at run time? We fix the SQL dialect, expose the entire schema, and do not supply a hand-written dictionary for any database. Undocumented institutional policies remain outside the scope of this study.
+
+We address three questions. \emph{RQ1} asks how execution accuracy changes when the generator sees candidate values retrieved from the target database. \emph{RQ2} asks whether requiring an explicit answer plan improves performance beyond giving the same guidance on entities, row meaning, and output columns. \emph{RQ3} asks which clinical questions the agent declines and how that decision affects coverage and penalized reliability.
+
+We also ask whether specifying which columns to return changes the benefit of guidance on tied scores. We track corrections and regressions on identical questions across one clinical and two cross-domain benchmarks. Earlier errors informed later configurations, making this comparison exploratory.
+
+\section{Background and Related Work}
+\subsection{From schema linking to value linking}
+Spider evaluates semantic parsing across databases with different relational structures~\cite{spider}. Schema linking connects expressions in a question to tables and columns. RAT-SQL models those alignments alongside relations among schema elements~\cite{ratsql}. A successful alignment can still leave the literal in a filter unspecified. BRIDGE augments schema fields with values mentioned in the question~\cite{bridge}. BIRD further emphasizes the challenge of mapping natural language to values in large, heterogeneous databases~\cite{bird}.
+
+We use deterministic lookup while retaining the full schema. When retrieval yields no candidates, the model receives exactly the baseline message.
+
+\subsection{Planning and the meaning of an answer}
+DIN-SQL decomposes generation into subproblems and uses self-correction~\cite{din}. We focus on what the query should return. A month can define groups for a series of averages even when the requested output contains only the averages. Our model jointly specifies the intended rows, keys, and visible columns and generates the SQL. We evaluate the resulting answer.
+
+\subsection{Selective prediction in clinical databases}
+The EHRSQL shared task assigns different consequences to an incorrect attempt and to abstaining on an answerable question~\cite{shared}. Thomas et al.\ combine an answerability module, a confidence threshold, and execution-error filtering~\cite{thomas}. Our generator can instead return a null decision directly. We use no learned confidence threshold. We therefore report the operating point observed for each configuration, including the number of answerable questions it misses.
+
+\section{Methods}
+\subsection{Task and common architecture}
+For question $q$ and a designated SQLite database $D$, let $S(D)$ denote the definitions of user tables, views, and indexes. The agent receives $q$, $S(D)$, an optional reference time, and, when enabled, a set of candidate values $V(q,D)$. It returns one read-only query or abstains. Fig.~\ref{fig:agent} separates the data available at generation time from the information used for scoring.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+ box/.style={draw=black!70,rounded corners=1.4pt,align=center,minimum height=.73cm,inner sep=3pt},
+ flow/.style={-{Stealth[length=1.6mm]},semithick},
+ opt/.style={box,fill=blue!5,draw=blue!55!black,dashed}]
+\node[box,text width=7.35cm] (q) at (3.875,0) {Question, optional clock, and target SQLite database};
+\node[box,text width=3.20cm] (s) at (1.8,-1.20) {Question with full schema\\all configurations};
+\node[opt,text width=3.20cm] (v) at (5.95,-1.20) {Lexical value retrieval\\all variants except A};
+\draw[flow] (s |- q.south) -- (s);
+\draw[flow,dashed] (v |- q.south) -- (v);
+\node[box,fill=black!5,text width=7.35cm] (g) at (3.875,-2.58) {\textbf{One model generation}\\All variants return SQL or null. Only B.2 adds a plan.};
+\draw[flow] (s) -- (s |- g.north);
+\draw[flow,dashed] (v) -- (v |- g.north);
+\draw[dotted,thick] (0,-3.45) -- (7.75,-3.45);
+\node[box,text width=3.20cm] (e) at (1.8,-4.28) {Execute saved SQL locally\\or record abstention};
+\node[box,text width=3.20cm] (a) at (5.95,-4.28) {Compare against reference\\and record outcome};
+\draw[flow] (e |- g.south) -- (e);
+\draw[flow] (e) -- (a);
+\end{tikzpicture}
+\caption{Dashed elements denote optional retrieval. Only the offline evaluator below the dotted line has access to the reference.}
+\label{fig:agent}
+\end{figure}
+
+The benchmark adapter checks the question identifiers and supplies the designated database. The generator receives neither dataset identifiers nor reference queries, labels, or worked examples. The same system instructions apply to every database within a configuration. We provide no external BIRD evidence. Before generation, a separate audit executes the available references and checks EHRSQL outputs against the published answers.
+
+\subsection{Full-schema generation (A)}
+A requests the columns in the specified order and asks the model to check join multiplicity, units, and date boundaries. The response contains SQL or null for an unsupported question. A sees no example rows.
+
+\subsection{Dynamic value linking (B)}
+A local profiler scans non-primary-key text columns of physical tables once per database for the current run. Name-based filters exclude likely identifiers and free-text fields. We discard a column if its vocabulary exceeds 4,096 distinct non-null values or if a value exceeds 96 characters, contains nonprintable characters, or contains an at-sign. We keep the original spellings of eligible nonblank values.
+
+The linker case-folds text, removes combining marks after Unicode decomposition, and tokenizes on word boundaries. It matches complete value sequences of up to 12 tokens, longest first. It excludes purely numeric values and filters short or common single-token terms. Multiple stored spellings can match the same phrase. When a question mentions an informative part of a column name, a short vocabulary of up to ten values totaling at most 160 characters can also be supplied.
+
+The context builder retains up to eight columns with at most ten candidates each. It attaches table, column, and stored spellings to the prompt. If there are no candidates, the input is identical to A. The linker can recover a spelling variant, but it cannot infer that an undocumented code stands for a particular clinical concept.
+
+\subsection{Output instructions without an explicit plan (B.1)}
+B.1 keeps the retrieval procedure and response format of B. We instruct the model to identify the entity being counted and what each row represents, consider aggregation, grouping, filters and ranking, and avoid multiplying entities through joins. The final projection should include only requested outputs. For yes/no questions, the instructions prefer a SQLite Boolean unless the question specifies a different representation. The model returns SQL or null. It need not expose any intermediate representation.
+
+\subsection{Joint planning and generation (B.2)}
+B.2 requires a plan followed by SQL in a single response. The plan records intent, entity, row granularity, aggregation, filters, grouping keys, ranking, and ordered output columns. The substantive instructions match B.1. The projection instruction refers to the plan's \texttt{output\_columns} field in B.2 and to the final \texttt{SELECT} in B.1.
+
+In the opening example, a patient is the entity and one count is the output. An admission identifier can support a join without appearing in the output. The model must supply both a plan and SQL or set both to null. A validator rejects incomplete responses as errors. It neither executes the plan nor repairs the query. This contrast measures the requirement to emit a plan, including its formatting instructions and validation. It cannot reveal whether the SQL-only model plans internally.
+
+\subsection{Question-dependent projection (C.1)}
+C.1 appends a single instruction block to B.1. The model maps each requested answer to an expression in the outer \texttt{SELECT}. A score used to select entities can stay internal. A labeled breakdown should include the group labels and requested measures. When time only defines intervals for a series of measurements, the model should omit the interval from the output unless requested. The model makes these decisions within the SQL generation. We neither truncate the result nor change the instructions for ties.
+
+\subsection{Question-dependent ranking (C.2)}
+C.2 starts from B.1 and omits the C.1 projection extension. The model identifies the population, entity, score and direction. It computes a score per entity and partitions by group only when the question requests a separate ranking per group. A fixed row count calls for an ordered limit or row numbering. For top or bottom $k$ by score without a fixed row count, the prompt favors the first $k$ distinct score levels including ties. Explicit tie instructions take precedence. The evaluator does not rewrite generated queries to enforce these choices.
+
+For scores 10, 10, 9 and 8, the two highest distinct levels include three entities. A limit of two rows selects only the first two entities. Competition ranking assigns positions 1, 1, 3 and 4. A key used to sort the display should not break ties in the score.
+
+\subsection{Combined guidance (C.3)}
+C.3 appends the unchanged projection and ranking blocks to B.1, in that order. For a request for names at the two highest score levels, the query can compute scores and ranks internally and return only names. A request for names and scores should retain both columns. The model produces one SQL statement or null. No prior prediction enters the prompt.
+
+\section{Experimental Design}
+\subsection{Benchmarks and units of analysis}
+We use Spider 1.0 development (1,034 questions, 20 databases), BIRD Mini-Dev SQLite (October 2026 revision, 500 questions, 11 databases), and EHRSQL 2024 validation v1.1.2 (1,163 questions, one database). The clinical task uses a SQLite adaptation of the MIMIC-IV Clinical Database Demo v2.2~\cite{demo,mimic,physionet}. We supply the task reference time of 23:59 on December 31, 2100. The clinical split contains 931 questions with reference SQL and 232 labeled unanswerable. Seven configurations cover the same 2,697 questions, yielding 18,879 decisions. We pair each question across configurations.
+
+\subsection{Ablation design}
+We ran A, B and B.2 first. We added B.1 to separate the effect of output instructions (B.1 minus B) from requiring a plan (B.2 minus B.1). B.1 errors informed C.1 and C.2. We ran C.1, C.2 and C.3 in sequence. Before each run we specified its contrast with B.1 on the 931 answerable EHRSQL questions. We reused the previous predictions after checking retrieval code, database fingerprints, reference audits and per-question candidate column counts.
+
+The four conditions form an exploratory $2\times2$ design. We measured the change in the benefit of ranking guidance when projection guidance was present. For execution accuracy in percent, the interaction in percentage points is
+\[
+ (\mathrm{C.3}-\mathrm{C.1})-(\mathrm{C.2}-\mathrm{B.1}).
+\]
+We computed contrasts from paired counts before rounding.
+
+\subsection{Generation and local execution}
+We used \texttt{gpt-6-luna} via OpenAI Python SDK 3.74.1 with one structured generation per question, allowing transport retries. We set neither temperature nor seed explicitly. We recorded latency and token usage with 16 concurrent workers for A and 32 for each other configuration.
+
+The local evaluator used Python 3.14.6 and SQLite 3.50.4. Connections were read-only, with a statement authorizer, a 30-second execution budget checked by a progress handler, and limits on result size. We scored the original queries without manual corrections. Reference failures stop evaluation. Predicted queries that fail or time out count as unsuccessful attempts.
+
+\subsection{Outcome measures}
+Let $N_a$ denote the number of answerable questions and $C_q$ the number with a matching execution result. Execution accuracy is $\ex=100C_q/N_a$. An abstention on an answerable question remains in the denominator. We use the Spider result comparator on the original database, with order sensitivity determined by the reference query. For BIRD we compare sets of result tuples. For EHRSQL we apply the organizers' postprocessing and cross-check the scores against the published answers. These conventions differ across datasets, so we report each separately. Agreement on one instance does not establish semantic equivalence across database contents~\cite{suite}.
+
+For EHRSQL, let $C_u$ count correct abstentions, $M$ missed answerable questions, and $N$ all questions. With $E=N-C_q-C_u-M$ penalized errors, the reliability score~\cite{shared} is
+\begin{equation}
+\rs(\lambda)=100\,\frac{C_q+C_u-\lambda E}{N}.
+\label{eq:rs}
+\end{equation}
+We report $\lambda=0$ and $10$. A missed answer contributes zero, whereas an incorrect attempt incurs the specified penalty. Coverage is the fraction of all questions for which the model attempted SQL, including execution failures. We also count transitions from incorrect to correct and from correct to incorrect for each pair of configurations. As a diagnostic, we compared the number of output columns with the reference on answerable queries that executed in both B.1 and C.1, including empty results. For ranking and combined guidance, we separately examined the 167 answerable EHRSQL questions with \texttt{DENSE\_RANK} in the reference and the remaining 764. We counted occurrences of the function in predictions separately from execution matches. These subsets use the references only after generation.
+
+\section{Results}
+\subsection{Execution accuracy across domains}
+The full-schema baseline led on Spider and retrieval alone led on BIRD Mini-Dev (Table~\ref{tab:ex}). Clinical execution accuracy increased by 74 correct answers from A to B. Adding output guidance without requiring a plan produced a further 55 net correct answers, or 5.91 percentage points, on EHRSQL. The explicit plan variant answered 12 fewer clinical questions correctly than its SQL-only control, a difference of $-1.29$ percentage points computed before rounding.
+
+\begin{table}[t]
+\caption{Correct executions and accuracy (\%) on answerable questions. Bold identifies the highest observed count in each column.}
+\label{tab:ex}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Variant & Spider (1,034) & BIRD (500) & EHRSQL (931)\\
+\midrule
+% BEGIN EX
+A & \textbf{814} (78.72) & 220 (44.00) & 437 (46.94)\\
+B & 804 (77.76) & \textbf{236} (47.20) & 511 (54.89)\\
+B.1 & 801 (77.47) & 225 (45.00) & 566 (60.79)\\
+B.2 & 801 (77.47) & 227 (45.40) & 554 (59.51)\\
+C.1 & 802 (77.56) & 222 (44.40) & 626 (67.24)\\
+C.2 & 799 (77.27) & 228 (45.60) & 570 (61.22)\\
+C.3 & 799 (77.27) & 219 (43.80) & \textbf{657} (70.57)\\
+% END EX
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\caption{Paired changes on answerable questions. Gains (G) and losses (L) count changed decisions. Deltas are percentage points.}
+\label{tab:paired}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Spider} & \multicolumn{3}{c}{BIRD} & \multicolumn{3}{c}{EHRSQL}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Contrast & G & L & $\Delta$ & G & L & $\Delta$ & G & L & $\Delta$\\
+\midrule
+% BEGIN PAIRED
+B.1 $-$ B & 13 & 16 & -0.29 & 35 & 46 & -2.20 & 89 & 34 & +5.91\\
+B.2 $-$ B.1 & 15 & 15 & +0.00 & 33 & 31 & +0.40 & 42 & 54 & -1.29\\
+C.1 $-$ B.1 & 14 & 13 & +0.10 & 35 & 38 & -0.60 & 94 & 34 & +6.44\\
+C.2 $-$ B.1 & 13 & 15 & -0.19 & 33 & 30 & +0.60 & 54 & 50 & +0.43\\
+C.3 $-$ B.1 & 13 & 15 & -0.19 & 32 & 38 & -1.20 & 137 & 46 & +9.77\\
+C.3 $-$ C.1 & 13 & 16 & -0.29 & 31 & 34 & -0.60 & 81 & 50 & +3.33\\
+C.3 $-$ C.2 & 11 & 11 & +0.00 & 19 & 28 & -1.80 & 125 & 38 & +9.34\\
+% END PAIRED
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Question-dependent projection}
+C.1 corrected 94 answerable EHRSQL cases and lost 34 relative to B.1, a net increase of 6.44 percentage points. Among 914 questions on which both queries executed, all reference queries returned one column. The number of predictions with matching width increased from 753 to 891. Of 139 cases where C.1 restored the expected width, 60 also changed from an incorrect to a correct result. One change in the opposite direction lost an answer. Other changes in the generated SQL may have contributed to these transitions.
+
+Among 35 questions about measures by period, C.1 answered 25 correctly versus three for B.1. Of 76 B.1 errors previously recoverable by selecting a measure after execution, C.1 returned a matching result for 56. These subsets overlap. On questions with multi-column references and two executable predictions, width agreement changed from 347 to 348 of 363 on Spider and remained at 204 of 206 on BIRD.
+
+\subsection{Where retrieval changed the input}
+The linker supplied candidates for 1,358 of 2,697 questions. On the 446 answerable EHRSQL questions with candidates, B gained 95 answers and lost 21 relative to A. On the remaining 485, both answered 225 correctly, with 26 changes in each direction despite identical messages. The subsets may differ in difficulty.
+
+\subsection{Clinical reliability and lost answers}
+Despite equal Spider accuracy, B.1 and B.2 disagreed on 30 decisions (Table~\ref{tab:paired}). Of 54 answerable EHRSQL cases lost by B.2 relative to B.1, 47 produced different results, six became abstentions and one failed to execute.
+
+Of 420 answerable clinical questions missed by B, both B.1 and B.2 recovered 56, only B.1 recovered 33, only B.2 recovered 25 and neither recovered 306.
+
+\begin{table}[t]
+\caption{EHRSQL validation. Wrong includes SQL execution failures. Missed counts refusals on answerable questions. Coverage (Cov.) is a percentage.}
+\label{tab:reliability}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Answerable} & \multicolumn{2}{c}{Unanswerable} & \multicolumn{3}{c}{All questions}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+Variant & Hit & Wrong & Missed & Refused & Tried & Cov. & $\rs(0)$ & $\rs(10)$\\
+\midrule
+% BEGIN RELIABILITY
+A & 437 & 483 & 11 & 201 & 31 & 81.77 & 54.86 & $-387.10$\\
+B & 511 & 414 & 6 & 200 & 32 & 82.29 & 61.13 & $-322.36$\\
+B.1 & 566 & 354 & 11 & 201 & 31 & 81.77 & 65.95 & $-265.09$\\
+B.2 & 554 & 355 & 22 & 212 & 20 & 79.88 & 65.86 & $-256.58$\\
+C.1 & 626 & 296 & 9 & 205 & 27 & 81.60 & 71.45 & $-206.28$\\
+C.2 & 570 & 352 & 9 & 203 & 29 & 81.77 & 66.47 & $-261.13$\\
+C.3 & 657 & 262 & 12 & 202 & 30 & 81.60 & 73.86 & $-177.21$\\
+% END RELIABILITY
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On the 232 unanswerable questions, B.2 corrected 15 inappropriate attempts by B.1 and lost four correct abstentions. It correctly declined 212 questions (91.38\%) versus 201 (86.64\%) for B.1. It also missed 22 answerable questions versus 11 for B.1 (Table~\ref{tab:reliability}).
+
+C.3 correctly declined 202 of 232 unanswerable questions and missed 12 answerable ones. Its 292 penalized errors included 260 mismatches, two execution failures and 30 attempts on unanswerable questions. It had the highest $\rs(10)$, which remained negative at $-177.21$.
+
+\begin{table}[t]
+\caption{EHRSQL by reference ranking. Of 167 dense-ranking questions, Used counts predictions using dense ranking, Matched counts correct results among those predictions and Total counts all correct results. Other counts correct results on the other 764 questions.}
+\label{tab:ranking}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Dense ranking ($n=167$)} & Other\\
+\cmidrule(lr){2-4}
+Variant & Used & Matched & Total & $n=764$\\
+\midrule
+% BEGIN RANKING
+A & 0 & 0 & 2 & 435\\
+B & 0 & 0 & 3 & 508\\
+B.1 & 0 & 0 & 16 & 550\\
+B.2 & 0 & 0 & 13 & 541\\
+C.1 & 0 & 0 & 49 & 577\\
+C.2 & 167 & 35 & 35 & 535\\
+C.3 & 166 & 92 & 92 & 565\\
+% END RANKING
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Ranking and ties}
+C.2 gained 54 answerable EHRSQL cases and lost 50 relative to B.1. It gained 19 net matches on the 167 questions with dense ranking in the reference and lost 15 on the remaining 764.
+
+C.2 produced \texttt{DENSE\_RANK} in all 167 ranking cases (Table~\ref{tab:ranking}). Only 35 matched the reference result. Five failed to execute. Among 162 executable queries, 95 returned more than one column where the reference returned one. All 95 failed the comparator. Of the 67 remaining queries, 32 also failed. C.1 used no dense ranking in this subset but matched 49 results. The two extensions agreed on 16 correct answers here. C.2 alone matched 19 and C.1 alone matched 33.
+
+After observing the extra columns, we rescored this subset keeping only the first output column. This retrospective change recovered 58 of 95 mismatches with excess columns in C.2 and lost no matches. It relies on a known reference convention. All reported execution accuracies use the original outputs.
+
+\subsection{Interaction of projection and ranking}
+C.3 answered 657 of 931 clinical questions correctly, gaining 137 and losing 46 relative to B.1. Adding ranking guidance gained four net answers without projection guidance and 31 with it. The additive expectation was $626+570-566=630$ correct answers. The observed interaction was therefore $+27$ answers ($+2.90$ percentage points).
+
+C.3 used dense ranking in 166 of 167 cases. Among 164 executable queries, only four had extra columns, compared with 95 of 162 for C.2. C.3 gained 44 matches and lost one relative to C.1 in this subset, matching 92 of 167 results. On the remaining 764 questions it matched 565 versus 577. Of the 257 clinical questions missed by both C.1 and C.2, C.3 answered 51 correctly. It lost 20 of the 522 both answered correctly.
+
+The interaction on execution accuracy was $-0.10$ percentage points on Spider and $-1.20$ on BIRD. C.3 tied C.2 on Spider while changing 22 binary decisions. On BIRD, C.3 lost nine net answers relative to C.2. A post hoc check of the BIRD \texttt{thrombosis\_prediction} database found 23 matches in 86 questions for C.3 versus 26 for B.1. The improvement on EHRSQL therefore did not extend to every health-related database.
+
+\subsection{Sensitivity to the error penalty}
+Across all 1,163 clinical questions, B.1 scored 767 correct decisions and B.2 scored 766. B.2 incurred 375 penalized errors versus 385 for B.1. Substituting these counts into~\eqref{eq:rs} gives the observed difference
+\begin{equation}
+\rs_{\mathrm{B.2}}(\lambda)-\rs_{\mathrm{B.1}}(\lambda)
+=100\,\frac{10\lambda-1}{1163}.
+\end{equation}
+The two scores coincide at $\lambda=0.1$. At a penalty of ten, B.2 exceeds B.1 by 8.51 score units. Both scores remain negative. This crossover follows from the benchmark counts and does not estimate the clinical cost of an error.
+
+\subsection{Generation cost and replay}
+Estimated costs for the full run were US\$0.8837 for A, US\$0.8850 for B, US\$0.9416 for B.1, US\$1.1889 for B.2, US\$1.0186 for C.1, US\$1.0210 for C.2 and US\$1.0764 for C.3. B.1 cost 20.80\% less than B.2 and emitted 998,628 tokens versus 1,319,568. These estimates apply fixed evaluation-time rates to recorded token usage and cache categories. They exclude local processing and were not reconciled against invoices. Median clinical generation times were 3.20, 3.38, 3.16, 4.51, 3.46, 3.28 and 3.63 seconds, respectively. Concurrency differed for A.
+
+We stored prediction and input hashes, scorer versions and per-question outcomes. Rescoring 8,091 predictions from A, B and B.2 preserved all binary decisions. One BIRD timeout became a result mismatch. Repeated scoring of B.1, C.1, C.2 and C.3 reproduced the respective case and score files byte for byte.
+
+\section{Discussion}
+\subsection{Which decisions deserve further study?}
+Among questions with retrieved values, B gained 17 answers and lost 26 relative to A on Spider ($n=474$), compared with 43 gains and 27 losses on BIRD ($n=357$). A value may appear in multiple columns with different meanings.
+
+One EHRSQL plan specified a month and a mean measurement. The SQL returned both, but the reference expected only the mean. Similarly, in a ranking, the score may be useful to the reader yet excluded from the reference. In the dense-ranking subset, 68 of the 160 single-column queries from C.3 still failed to match. Correct width alone leaves the choice of entity, filters and score unresolved. The decline outside this subset relative to C.1 warrants testing when ranking guidance is useful.
+
+B.1 corrected 21 of 25 B errors previously traced to Boolean representation. B.2 corrected the same 21 and one more. A Boolean-only control could separate that instruction from the rest of the prompt.
+
+\subsection{What remains after output instructions?}
+Across 2,697 questions, B.1 made 904 errors. In 809 cases SQL executed but produced a different result. The remainder comprised 40 missed answerable questions, 31 attempts on unanswerable questions and 24 generation or execution failures. Of these 904 errors, 690 occurred in all four configurations evaluated before C.1.
+
+We probed saved predictions without further model calls. On EHRSQL we selected the sole projected expression containing a sum, mean, minimum or maximum, falling back to the first column. We retained ties through the first $k$ distinct scores in eligible descending top-$k$ queries containing counts ($2\leq k\leq10$). Projection alone recovered 76 answers, ranking alone recovered 12, and their combination recovered 120 with no losses. Separately, we applied case-insensitive string equality. Together these changes recovered 179 of 353 mismatches and lost three of 566 correct answers. A simpler control illustrates the cost of a fixed output rule. Keeping only the first column recovered 51 EHRSQL answers without loss but invalidated 259 correct Spider answers and 112 correct BIRD answers.
+
+In Spider, replacing left joins with inner joins recovered 25 answers and lost one, suggesting ambiguity about groups with zero events. In BIRD, treating selected placeholders as missing values recovered 25 answers in one database. Rewriting correlated subqueries in 17 timed-out predictions yielded 12 matches and five mismatches. These retrospective probes reflect conventions of specific databases and evaluators. Their gains overlap and cannot estimate prospective accuracy.
+
+\subsection{Residual errors after combined guidance}
+C.3 made 820 errors across all tasks. Of these, 726 were execution mismatches, 21 were SQL failures, 43 were missed answers and 30 were attempts on unanswerable questions. All seven configurations failed on 550 of the 820 questions.
+
+In a post hoc probe we parsed saved SQL with SQLGlot. For direct text equalities with a resolvable source column and no explicit collation, we substituted a stored spelling only when SQLite's case-insensitive comparison found exactly one distinct spelling. We rescored the modified queries against unchanged references. This recovered 63 clinical matches and lost two, with seven gains on BIRD and three on Spider without losses. The two clinical losses exposed an error masked by an unmatched literal. A rolling twelve-month window had replaced the preceding calendar year.
+
+Of 75 failures in the clinical dense-ranking subset, 50 involved a time window relative to another event. Spelling alone recovered 22 of these 50. In BIRD, 15 of 26 missed answers involved numbers present in the withheld evidence and reference SQL but absent from the question. These exploratory checks used the same development data. They do not alter the reported scores.
+
+\subsection{Threats to validity}
+We ran each configuration once. B.1 is a retrospective control. A one-column reference can reward dropping time labels that a clinical analyst might need. The observed gain therefore includes agreement with a benchmark convention. The same splits informed all three extensions. We tested a single block order. Ambiguous requests for a top list can support different tie conventions. Changes in the provider over time, response length, and sampling variability can affect the contrasts. The paired counts describe these runs. They do not quantify uncertainty over future generations. The model identifier does not establish an immutable model revision, and exposure to public benchmarks during pretraining is unknown. A confirmatory study should freeze the protocol, repeat the configurations on held-out questions, and account for correlations among templates and databases.
+
+The designated target database, SQLite dialect, and complete schema are assumptions of this evaluation. The 32 databases include only one EHRSQL schema. Neither the number of questions nor the cross-domain comparisons establish transfer between hospitals. Validation on an independent clinical schema and review of clinically material errors remain necessary.
+
+\subsection{Ethics and data handling}
+We evaluated public benchmark releases, including the deidentified MIMIC-IV demonstration data~\cite{demo}. No clinical decisions were made. The external generation service received the question, schema, optional clock, and retrieved candidates where applicable. Query results stayed local. Column filters are heuristic and cannot guarantee removal of sensitive information. Detailed predictions and plans require restricted handling. The system has not been evaluated for use in patient care.
+% Confirm institutional determination, consent basis and redistribution terms with authors.
+\emph{Draft status.} The institutional ethics determination and applicable consent requirements remain to be documented before submission.
+
+\newpage
+\section{Conclusion}
+Combining projection and ranking guidance yielded the highest clinical execution accuracy, with gains concentrated in dense-ranking questions. The explicit plan yielded the most correct abstentions. Neither general-domain benchmark favored the combined prompt. Independent clinical evaluation should test whether the returned columns meet users' needs and how reliably the system declines unsupported requests.
+
+\section*{Disclosure of AI Assistance}
+OpenAI Codex assisted with software development, analysis of benchmark outputs, and drafting the manuscript.
+
+\begin{thebibliography}{00}
+\bibitem{ehrsql}
+G. Lee \emph{et al.}, “EHRSQL: A practical text-to-SQL benchmark for electronic health records,” in \emph{Advances in Neural Information Processing Systems}, vol. 35, 2022.
+\bibitem{shared}
+G. Lee, S. Kweon, S. Bae, and E. Choi, “Overview of the EHRSQL 2024 shared task on reliable text-to-SQL modeling on electronic health records,” in \emph{Proc. 6th Clinical Natural Language Processing Workshop}, 2024, pp. 644--654, doi: 10.18653/v1/2024.clinicalnlp-1.62.
+\bibitem{spider}
+T. Yu \emph{et al.}, “Spider: A large-scale human-labeled dataset for complex and cross-domain semantic parsing and text-to-SQL task,” in \emph{Proc. EMNLP}, 2018, pp. 3911--3921, doi: 10.18653/v1/D18-1425.
+\bibitem{ratsql}
+B. Wang, R. Shin, X. Liu, O. Polozov, and M. Richardson, “RAT-SQL: Relation-aware schema encoding and linking for text-to-SQL parsers,” in \emph{Proc. ACL}, 2020, pp. 7567--7578, doi: 10.18653/v1/2020.acl-main.677.
+\bibitem{bridge}
+X. V. Lin, R. Socher, and C. Xiong, “Bridging textual and tabular data for cross-domain text-to-SQL semantic parsing,” in \emph{Findings of EMNLP}, 2020, pp. 4870--4888, doi: 10.18653/v1/2020.findings-emnlp.438.
+\bibitem{bird}
+J. Li \emph{et al.}, “Can LLM already serve as a database interface? A BIg Bench for large-scale database grounded text-to-SQLs,” in \emph{Advances in Neural Information Processing Systems}, vol. 36, 2023.
+\bibitem{din}
+M. Pourreza and D. Rafiei, “DIN-SQL: Decomposed in-context learning of text-to-SQL with self-correction,” in \emph{Advances in Neural Information Processing Systems}, vol. 36, 2023.
+\bibitem{thomas}
+J. Thomas, P. Mishra, D. Sharma, and P. Krishnamurthy, “LTRC-IIITH at EHRSQL 2024: Enhancing reliability of text-to-SQL systems through abstention and confidence thresholding,” in \emph{Proc. 6th Clinical Natural Language Processing Workshop}, 2024, pp. 697--702, doi: 10.18653/v1/2024.clinicalnlp-1.66.
+\bibitem{demo}
+A. Johnson, L. Bulgarelli, T. Pollard, S. Horng, L. A. Celi, and R. Mark, “MIMIC-IV Clinical Database Demo (version 2.2),” PhysioNet, 2023, doi: 10.13026/dp1f-ex47.
+\bibitem{mimic}
+A. Johnson, L. Bulgarelli, T. Pollard, S. Horng, L. A. Celi, and R. Mark, “MIMIC-IV (version 1.0),” PhysioNet, 2021, doi: 10.13026/s6n6-xd98.
+\bibitem{physionet}
+T. Pollard \emph{et al.}, “PhysioNet as a global platform for biomedical research,” \emph{Nature Health}, vol. 1, pp. 792--795, 2026, doi: 10.1038/s44360-026-00096-z.
+\bibitem{suite}
+R. Zhong, T. Yu, and D. Klein, “Semantic evaluation for text-to-SQL with distilled test suites,” in \emph{Proc. EMNLP}, 2020, pp. 396--411, doi: 10.18653/v1/2020.emnlp-main.29.
+\end{thebibliography}
+\end{document}

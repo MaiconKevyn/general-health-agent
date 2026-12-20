@@ -1,0 +1,18 @@
+{
+  "audit": "74db2a8d03d793ccbfa22c829b0cf2baa8e414f2405a909837c4258d7fd43787",
+  "files": {
+    "environment.txt": "4b5f169cd8dd97d8780cde77601e209972a39d3dbbb7bb225a696fa3726f05b2",
+    "metrics.csv": "af2c8a80bf4a19d59523bff0a927dc1a6762cb8fc23cdfc352f3637f79162ed6",
+    "outcomes.csv": "5de09db3a7442e0f677920c63f4a2a1cd44f5678843e607f85f02d0076876b46",
+    "paired.csv": "bb1f364e577e1db2d85cc7e0ce4792890305ae9a03ef45405c0ec5706dfd4e49",
+    "preflight.sha256": "d031ac59c5194c4494844643be1fe6807161978dd935555f5016ffc44ef971c4",
+    "protocol.md": "488ee7e129f7b8d035bd77e82cbc14544d3aa3f1ec002d836d9198d7ca825ded",
+    "validation.csv": "740bcc25d2c533de410356edfc237dbe3a56211cc576fd7053c16ff7aac7e8f2"
+  },
+  "reporting": {
+    "external_d1.py": "897b470322ff59d8ab0993758c8a780b5d4b609fc5bb9892be5aa006e286db22",
+    "external_d1_freeze.py": "35c6f0336375121751d96ecc85e4f0c098d70b0b6e956f2767ddd4ec1a98886f",
+    "external_d1_tables.py": "311161213642fa492a8e1bd972673e47f813d5b7b15659a4cc10f7fb75fdec26"
+  },
+  "source": "d2829b30ce8d005623c488cbfff045de78cf7bae8e7d44340e6907036f63da24"
+}

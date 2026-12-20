@@ -1,0 +1,87 @@
+# Manuscrito para o IEEE CBMS
+
+O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. A figura em TikZ, as tabelas e a bibliografia ficam dentro do mesmo arquivo. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão com D.1, a transferência externa e a revisão semântica ocupa seis páginas e foi organizada para o formato regular.
+
+A seção *Code and reproducibility* aponta para o [repositório público](https://github.com/MaiconKevyn/general-health-agent). A reconstrução das tabelas usa os desfechos derivados. Para executar as consultas novamente, siga as instruções de acesso aos bancos e às previsões de cada estudo. A cada mudança, siga o [procedimento de revisão do artigo](../AGENTS.md#artigo-do-cbms-em-toda-mudança).
+
+## Como manter o texto sincronizado
+
+A cópia de edição fica no Solaris. A cópia no repositório serve para revisão e reprodução. Não há sincronização automática. Antes de editar, confira eventuais alterações no Solaris e no repositório. Em caso de diferença, reconcilie as versões antes de continuar. Preserve as edições manuais e confira o texto novamente depois de salvar.
+
+```bash
+solaris="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention.tex"
+diff -u paper/main.tex "$solaris"
+python3 -m research.tables --study experiments/2026-12-19-c3
+python3 -m research.d1_tables
+python3 -m research.transfer_tables
+python3 -m research.external_d1_tables
+python3 -m research.d1_recheck_tables
+python3 -m research.semantic_tables
+.venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
+```
+
+A prévia do Solaris usa Tectonic. Para compilar em um ambiente com Tectonic disponível no PATH, execute na raiz do projeto.
+
+```bash
+mkdir -p runs/paper-build
+tectonic --untrusted --outdir runs/paper-build paper/main.tex
+```
+
+A primeira compilação pode baixar os arquivos da distribuição TeX. O PDF é um produto derivado e fica fora do Git. Confira visualmente a paginação e as citações.
+
+## De onde vêm os números
+
+A Tabela VIII e a seção sobre negativos incorretos usam a [auditoria semântica](../experiments/2026-12-19-semantic/README.md). [Casos](../experiments/2026-12-19-semantic/cases.csv), [rótulos](../experiments/2026-12-19-semantic/review.tsv) e [testes](../tests/test_semantic.py) sustentam a [versão arquivada](history/2026-12-19-semantic.tex). Os denominadores de FN e FP excluem respostas sem previsão binária. Os diagnósticos retrospectivos e cenários sintéticos não atualizam a EX. A [interpretação](../docs/revisao-semantica.md) explica os limites da revisão por IA e a etapa clínica pendente.
+
+A Tabela VII mantém as contagens da primeira rodada de D.1. Os ganhos e perdas foram verificados na [repetição](../experiments/2026-12-19-d1-recheck/reproduced/paired.csv). A [análise dos campos e resultados anteriores à correção](../experiments/2026-12-19-d1-recheck/fields.csv) e as [reexecuções das consultas editadas](../experiments/2026-12-19-d1-recheck/edits.csv) fundamentam a interpretação. A [versão anterior à repetição](history/2026-12-19-d1-transfer.tex) preserva a análise original.
+
+A seção de transferência e a Tabela VI usam as [métricas externas](../experiments/2026-12-19-transfer/metrics.csv), os [contrastes pareados e intervalos](../experiments/2026-12-19-transfer/paired.csv) e os [recortes por família](../experiments/2026-12-19-transfer/templates.csv). A verificação de `python3 -m research.transfer_tables` é independente da de `research.tables`. O [protocolo](../experiments/2026-12-19-transfer/protocol.md) antecede as chamadas. O [relatório](../docs/resultados-transferencia.md) separa os novos resultados do desenvolvimento.
+
+### Experimentos de desenvolvimento
+
+| Trecho | Evidência |
+|---|---|
+| Tabela VII, resumo e discussão | [EX externa por modo](../experiments/2026-12-19-d1-transfer/metrics.csv), [intervalos e famílias](../experiments/2026-12-19-d1-transfer/paired.csv), [atividade do validador](../experiments/2026-12-19-d1-transfer/validation.csv), [reexecução das falhas](../experiments/2026-12-19-d1-transfer/replay.csv) e [verificação do formato de ano](../experiments/2026-12-19-d1-transfer/year_pairs.csv). O modo Preserve altera o avaliador das previsões. |
+| Tabela V e resumo de D.1 | [EX e RS](../experiments/2026-12-19-d1/metrics.csv), [alterações e tempos](../experiments/2026-12-19-d1/validation.csv), [famílias](../experiments/2026-12-19-d1/clinical_bootstrap.csv), [campos alterados](../experiments/2026-12-19-d1/fields.csv) e [controle retrospectivo](../experiments/2026-12-19-d1/nocase.csv). Uma geração compartilhada por C.3r e D.1. |
+| Tabelas I e III | [Métricas por conjunto](../experiments/2026-12-19-c3/metrics.csv) com percentuais calculados a partir das contagens sem arredondamento intermediário |
+| Tabela II, ganhos e regressões | [Pares](../experiments/2026-12-19-c3/paired.csv) e [decisões originais](../experiments/2026-12-19-c3/outcomes.csv) por conjunto e ordinal |
+| Sobreposição dos acertos de B, B.1, B.2, C.1, C.2 e C.3 | [Padrões pareados](../experiments/2026-12-19-c3/patterns.csv) |
+| Análise posterior de um banco do BIRD | [Resultados por banco](../experiments/2026-12-19-c3/by_database.csv), filtrando `thrombosis_prediction` em B.1 e C.3 |
+| Perguntas com e sem candidatos | [Análise de B](../docs/resultado-baseline-b.md) |
+| Booleanos, projeção e medidas por período | [Recortes da ablação](../experiments/2026-12-19-c1/clinical-subsets.csv) e [Análise retrospectiva de B.2](../docs/resultado-baseline-b2.md) |
+| Método C.1 e comparação de projeção | [Prompt](../healthbench/projection.py), [protocolo](../experiments/2026-12-19-c1/protocol.md), [recortes](../experiments/2026-12-19-c1/clinical-subsets.csv) e [largura observada](../experiments/2026-12-19-c1/projection-width.csv). Os números sobre a largura de C.1 usam o estudo anterior, com contraste C.1 menos B.1. |
+| Diagnóstico histórico de C.2 | [Diagnóstico por variante](../experiments/2026-12-19-c2/ranking.csv), [subconjuntos de EHRSQL](../experiments/2026-12-19-c2/clinical-subsets.csv), [protocolo](../experiments/2026-12-19-c2/protocol.md) e [instrução de ranking](../healthbench/ranking.py). Os ganhos e perdas do suplemento comparam C.2 com B.1. |
+| Tabela IV e resultados de C.3 | [Diagnóstico das sete variantes](../experiments/2026-12-19-c3/ranking.csv) e [recortes clínicos](../experiments/2026-12-19-c3/clinical-subsets.csv). Os ganhos e perdas deste segundo arquivo comparam C.3 com B.1. |
+| Interação entre os blocos | [Composição](../healthbench/combined.py), [protocolo](../experiments/2026-12-19-c3/protocol.md) e [contrastes fatoriais](../experiments/2026-12-19-c3/factorial.csv). A linha de EHRSQL com `answerable=1` corresponde à EX clínica. |
+| Discussão, erros residuais de B.1 | [Classificação](../docs/diagnostico-baseline-b1/grupos.csv), [intervenções](../docs/diagnostico-baseline-b1/intervencoes.csv) e [método retrospectivo](../docs/diagnostico-baseline-b1/README.md). A combinação de medida e empates em todas as consultas executadas usa a linha `rank_metric_all`. |
+| Discussão, erros residuais de C.3 | [Grupos](../docs/diagnostico-baseline-c3/grupos.csv), [recortes](../docs/diagnostico-baseline-c3/recortes.csv), [testes locais](../docs/diagnostico-baseline-c3/intervencoes.csv) e [revisão](../docs/diagnostico-baseline-c3/revisao.md). As sondagens são posteriores à geração. |
+| Versões, reexecução e divergência de timeout | [Primeiro estudo](../experiments/2026-12-19/README.md), [ablação de planejamento](../experiments/2026-12-19-b1/README.md), [protocolo de C.1](../experiments/2026-12-19-c1/README.md), [estudo de ranking](../experiments/2026-12-19-c2/README.md) e [manifesto com sete variantes](../experiments/2026-12-19-c3/manifest.json) |
+
+Os [testes do manuscrito](../tests/test_manuscript.py), os [testes de D.1](../tests/test_d1.py) e os [testes externos de D.1](../tests/test_external_d1.py) verificam os sete blocos de tabela e as chaves das citações. As frases, os recortes exploratórios e a fidelidade das referências precisam de revisão humana. Ao incorporar novas rodadas, atualize também os testes, a origem de cada resultado e as seções que citam números. Mantenha a distinção entre resultados medidos e planos futuros.
+
+A [versão anterior ao diagnóstico](history/2026-12-19-c3.tex) preserva o manuscrito do estudo congelado. Para validar os hashes históricos de C.3 com a versão atual do artigo, use o comando a seguir na raiz.
+
+```bash
+sed 's|  paper/main.tex$|  paper/history/2026-12-19-c3.tex|' experiments/2026-12-19-c3/supplements.sha256 | shasum -a 256 -c -
+```
+
+O [manuscrito congelado com D.1](history/2026-12-19-d1.tex) preserva a versão de seis páginas da rodada. O [diagnóstico anterior a D.1](history/2026-12-19-diagnostico-c3.tex) conserva a versão da análise dos erros de C.3. Os [testes de D.1](../tests/test_d1.py) verificam também a quinta tabela.
+
+```bash
+sed -e 's|  paper/main.tex$|  paper/history/2026-12-19-diagnostico-c3.tex|' -e 's|  tests/test_manuscript.py$|  paper/history/2026-12-19-c3-tests.py.txt|' docs/diagnostico-baseline-c3/SHA256SUMS | shasum -a 256 -c -
+```
+
+A [versão anterior à aplicação externa do D.1](history/2026-12-19-transfer.tex) e a [versão com a Tabela VII](history/2026-12-19-d1-transfer.tex) foram preservadas. O texto de decisão de desenvolvimento e o teste antigo de C.3 foram recuperados do pacote original e verificados pelos hashes históricos. Para conferir também o material suplementar da rodada de desenvolvimento, execute na raiz.
+
+```bash
+sed 's|  docs/decisao-cbms.md$|  docs/history/2026-12-19-d1-decisao-cbms.md|' experiments/2026-12-19-d1/supplements.sha256 | shasum -a 256 -c -
+```
+
+## Próximas revisões
+
+- Seguir os [critérios de parada e avaliação externa](../docs/decisao-cbms.md). A transferência de A a D.1 e o controle simples estão no rascunho. A adjudicação clínica independente continua em aberto.
+
+- Confirmar autoria, ordem, afiliações e contatos. Substituir o marcador de rascunho apenas com dados confirmados.
+- Documentar a decisão institucional aplicável sobre ética e consentimento, os termos de uso dos dados e o envio de contexto ao provedor. Revisar a declaração de assistência de IA.
+- A ablação de B.1 foi executada depois de B.2. As falhas observadas em B.1 orientaram a formulação de C.1 e C.2. C.3 reúne os blocos de C.1 e C.2 sobre B.1, na ordem projeção e ranking. Uma única ordem foi testada. Manter seu caráter exploratório explícito e acrescentar repetições e avaliação clínica independente quando existirem.
+- Reavaliar título, resumo, resultados e limitações em conjunto. Conferir referências, formato, paginação e requisitos vigentes antes de submeter.

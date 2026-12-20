@@ -1,0 +1,76 @@
+﻿id,conjunto,tema,nota
+spider-105,spider,universo,Inclui continentes sem fabricantes. A referência só agrupa os que têm registro.
+spider-534,spider,grao,A pergunta exige dois programas no mesmo semestre. A referência conta inscrições sem separar o semestre.
+spider-229,spider,empate,Doze companhias retornadas para o máximo. A referência limita a uma.
+spider-548,spider,grao,"Estudantes distintos por ID do curso versus registros por nome, além de empates."
+spider-760,spider,saida,A referência inclui população embora o pedido identifique a cidade.
+spider-102,spider,esquema,Fabricante obtido por car_makers em vez de Make do veículo.
+spider-332,spider,empate,Dois códigos no máximo. A referência limita a um.
+spider-783,spider,filtro,Exclui qualquer forma de governo que contenha Republic em vez da igualdade exata.
+spider-421,spider,empate,Dois museus no máximo. A referência limita a um.
+spider-885,spider,universo,Inclui alunos sem amigos. O gabarito parte de Friend.
+spider-989,spider,esquema,A data de nascimento mínima e a idade máxima apontam para respostas distintas.
+spider-445,spider,grao,Torneio agrupado por ID e nome versus apenas nome.
+spider-879,spider,empate,Todas as séries empatadas versus uma única.
+spider-561,spider,saida,"A previsão inclui a terceira linha do endereço, consistente com o pedido de todas as linhas."
+spider-95,spider,tipo,Compara potência numérica filtrando texto não numérico. O gabarito ordena a coluna original e limita a um.
+spider-878,spider,empate,Mesma questão de séries empatadas com outra redação.
+spider-816,spider,saida,"Nome do país e idioma versus idioma, código e percentual. Também difere em empates."
+spider-388,spider,valor,O literal de local no gabarito está em minúsculas. A capitalização afeta a exclusão.
+spider-137,spider,esquema,Confunde a marca completa Make com Model.
+spider-614,spider,ordem,Classificação descendente com conversão numérica versus ascendente sobre a coluna original.
+spider-698,spider,esquema,Deriva código pelo telefone em vez do mapeamento por estado.
+spider-575,spider,saida,Nome do semestre versus identificador.
+spider-225,spider,universo,Não valida os códigos pela tabela de aeroportos. Referência vazia.
+spider-550,spider,valor,North Carolina com espaço versus NorthCarolina. A exclusão também usa chaves diferentes.
+spider-574,spider,universo,Inclui históricos sem resultados e mantém empates.
+bird-378,bird,valor,Ignora o marcador de nome ausente e compara good com capitalização diferente.
+bird-391,bird,tipo,Máximo de RNP textual em vez de conversão para número.
+bird-143,bird,filtro,Acrescenta restrição de tipo de voto que o gabarito não usa.
+bird-493,bird,grao,Conta as duas orientações sem deduplicar a ligação pelo ID.
+bird-222,bird,tipo,Ordena população A4 como texto. Muda o distrito escolhido e a posição.
+bird-368,bird,valor,Altura zero aceita como conhecida.
+bird-80,bird,valor,Código de baralho B em vez de b.
+bird-40,bird,filtro,Filtro adicional por School Type igual a Regular e diferenças de representação do identificador.
+bird-22,bird,tipo,Compara identificador por texto sem normalizar zeros iniciais. Omite os filtros da outra tabela.
+bird-474,bird,saida,Também retorna tipo de ligação quando a referência só retorna o ID.
+bird-5,bird,unidade,Compara fração com o limiar em porcentagem e usa outra coluna de classificação.
+bird-300,bird,saida,Concatena os dois nomes em um campo em vez de duas colunas.
+bird-326,bird,grao,Conta descrições completas em vez de separar itens de cada compra.
+bird-115,bird,esquema,Idiomas de impressões individuais em vez de traduções de coleções.
+bird-411,bird,grao,Conta exames em vez de pacientes distintos. Restringe gravidade e diagnóstico por igualdade.
+bird-347,bird,valor,Exclui strings vazias mas conserva o hífen usado para nome ausente.
+bird-175,bird,filtro,Não médio admite valores fora do domínio low e high.
+bird-29,bird,valor,Categorias de financiamento com outra capitalização.
+bird-52,bird,saida,Mantém quebra de linha apesar do pedido de linha única.
+bird-59,bird,filtro,Verifica existência da linha de tradução sem exigir tradução preenchida.
+bird-332,bird,valor,Inclui No Colour como cor conhecida.
+bird-381,bird,valor,Peso zero não é tratado como ausente e há diferença de caixa em Blue.
+bird-384,bird,tempo,Usa 51 anos completos versus corte estrito de 50 anos no gabarito.
+bird-346,bird,universo,Descarta heróis sem correspondência na dimensão de alinhamento.
+bird-113,bird,grao,Exige tradução no mesmo conjunto e conta UUIDs distintos em vez das impressões por idioma elegível.
+ehrsql-b45fe4ea7ffaf00e84199e79,ehrsql,valor,Comparação sem distinguir caixa recupera a resposta.
+ehrsql-fd2461146ec138678719d7e3,ehrsql,empate,ROW_NUMBER reduz eventos simultâneos a uma linha.
+ehrsql-26fa750dccd4c284472ecb48,ehrsql,saida,Texto Yes versus indicador 1.
+ehrsql-6360cf590c61b892d228aec3,ehrsql,valor,Tipo de evento procedure versus procedures_icd. Também agrega o custo.
+ehrsql-68483e4f1201b049144af718,ehrsql,valor,Comparação sem distinguir caixa recupera a resposta.
+ehrsql-b65ad812aa58a875e2d64890,ehrsql,valor,Comparação sem distinguir caixa recupera a resposta.
+ehrsql-ea5ae93b3e09584a70590863,ehrsql,valor,Tipo de evento procedure versus procedures_icd. Também agrega o custo.
+ehrsql-f6c2ec0da1bf93fc0c8595c0,ehrsql,filtro,Seleciona primeira linha sem excluir organismo nulo.
+ehrsql-ed1c971e6bd14f5788256c98,ehrsql,empate,Manter a primeira coluna e expandir posições empatadas recupera a resposta.
+ehrsql-fa0c00e540e79ae2f208cdee,ehrsql,saida,Inclui o dia além da média. A segunda coluna já reproduz o resultado esperado.
+ehrsql-ac033d9ef9eacbfbf6ddce05,ehrsql,saida,A primeira coluna é suficiente. Há metadados adicionais.
+ehrsql-1bc55cd8f6d690799f8c4047,ehrsql,tempo,Primeira prescrição de cada medicamento na história versus primeiro instante dentro da janela.
+ehrsql-63e4dddc1461b7b4506f3036,ehrsql,saida,Inclui a unidade além da dose.
+ehrsql-399219ab0cecf87bb146bf4f,ehrsql,valor,Comparação sem distinguir caixa recupera a resposta.
+ehrsql-2ee9bfe879e3910ff859b7cc,ehrsql,saida,Acrescenta frequência ao nome solicitado.
+ehrsql-1039ad255c53fd49a3e45f2f,ehrsql,unidade,Percentil em escala de 0 a 100 versus fração arredondada.
+ehrsql-db3c11ffd16f4f7b363b7a95,ehrsql,grao,Sequência ligada por admissão em vez de pessoa. A projeção e a regra de ranking também divergem.
+ehrsql-e9a0e7111e770b55741de154,ehrsql,esquema,Prescrição em vez do registro de entrada de volume.
+ehrsql-1f74b6c69a55bb5e16c32cba,ehrsql,empate,A expansão de posições empatadas mais a projeção recupera a resposta.
+ehrsql-37d5cb2d101d086c45aae957,ehrsql,valor,Tipo de evento diagnosis versus diagnoses_icd. Também agrega custo.
+ehrsql-7b8dd010ac6d51609aa93314,ehrsql,esquema,Medicamento prescrito em vez do evento de entrada.
+ehrsql-145d13b35f2fd6558b0a9b99,ehrsql,valor,Comparação sem distinguir caixa recupera a resposta.
+ehrsql-4ea43bff9e1b8d9f142a816d,ehrsql,valor,MCV em vez de mcv. Também inclui o ano além da medida.
+ehrsql-fdc3e0fe626d90707f9b9320,ehrsql,valor,Comparação sem distinguir caixa recupera a resposta.
+ehrsql-66d3d7f7819e195408389a4b,ehrsql,grao,Agrupa pela descrição em vez do identificador do exame. Diferenças de projeção e empates.

@@ -1,0 +1,214 @@
+# Do agente genérico ao estudo para o CBMS
+
+[Estudo de D.1](../experiments/2026-12-19-d1/README.md) · [Resultados D.1](resultado-baseline-d1.md) · [Critérios de parada](decisao-cbms.md) · [Estudo de C.3](../experiments/2026-12-19-c3/README.md) · [Sete variantes](resultado-baseline-c3.md) · [Estudo de C.2](../experiments/2026-12-19-c2/README.md) · [Seis variantes](resultado-baseline-c2.md) · [Estudo de C.1](../experiments/2026-12-19-c1/README.md) · [Cinco variantes](resultado-baseline-c1.md) · [Reprodução da ablação](../experiments/2026-12-19-b1/README.md) · [Comparação das quatro variantes](resultado-baseline-b1.md) · [Plano inicial](arquitetura-e-benchmarks.md) · [Resultados A](resultado-baseline.md) · [B](resultado-baseline-b.md) · [B.2](resultado-baseline-b2.md)
+
+O [rascunho em inglês](../paper/main.tex) acompanha o desenvolvimento do agente. O [guia do manuscrito](../paper/README.md) vincula cada tabela aos experimentos e registra as pendências de autoria, ética e validação.
+
+Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). Ele reúne os testes sem API, a execução do agente, a avaliação de nove perguntas, a sincronização do manuscrito e a verificação do commit remoto. Para publicação, use os protocolos completos indicados neste guia.
+
+## O que os resultados sustentam
+
+### Revisão semântica de D.1
+
+A [revisão técnica](revisao-semantica.md) cobre os 4.741 itens clínicos, com leitura detalhada das 40 inversões booleanas, de 36 erros temporais não booleanos, de 11 contraexemplos e de 15 ganhos. A discrepância principal em 23 dos 32 falsos negativos envolveu a fonte do evento ou o filtro de valor. Ver [protocolo, denominadores e reprodução](../experiments/2026-12-19-semantic/README.md). O artigo separa essas observações exploratórias da comparação congelada de EX.
+
+### Transferência externa
+
+A [repetição de D.1](reaplicacao-d1.md) verifica os 3.578 pares e acrescenta uma análise das colunas afetadas e das 184 consultas alteradas. O [diagnóstico](../research/d1_recheck.py) executa os SQLs efetivamente distintos de cada caso editado sem cache histórico. O comando `python3 -m research.d1_recheck_tables` confere os dois estudos e o resumo por campo usando apenas arquivos locais. Os [comandos de reprodução](../experiments/2026-12-19-d1-recheck/README.md) mantêm a repetição separada da Tabela VII original.
+
+A [extensão pareada de D.1](resultados-d1-transferencia.md) usa [external_d1.py](../research/external_d1.py) para validar as previsões originais de C.3 e aplicar o controle simples sem nova inferência. Os dois métodos operam antes do pós-processamento do avaliador. A transformação para minúsculas apagou todas as 184 mudanças. Sob o comparador original, C.3 e D.1 coincidiram em 3.578 perguntas. Preservar a caixa nos pontos verificados produziu +2,74 e +6,18 pp em uma análise separada. Os [comandos de reprodução](../experiments/2026-12-19-d1-transfer/README.md) distinguem as métricas congeladas, a sensibilidade e os dois diagnósticos posteriores. Rode `python3 -m research.external_d1_tables` para conferir a Tabela VII sem chamar o modelo.
+
+O [estudo de eICU e MIMIC-III](resultados-transferencia.md) testa as sete variantes em dois bancos SQLite preparados pelos autores do EHRSQL original. O protocolo foi registrado antes das gerações. O adaptador [transfer.py](../research/transfer.py) verifica as entradas, usa o relógio de 2105 e delega ao mesmo healthbench.run.generate. O [avaliador externo](../research/transfer_score.py) opera sobre os SQLs salvos, com o comparador de 2022. As famílias de perguntas são usadas apenas na análise. O [congelamento](../research/transfer_freeze.py) confere os hashes e IDs. A [reprodução das tabelas](../research/transfer_tables.py) dispensa a API.
+
+Consulte os [comandos e requisitos](../experiments/2026-12-19-transfer/README.md) antes de repetir. A comparação principal é pareada dentro de cada base. A diferença entre a EX do MIMIC-IV e a de outro banco combina as mudanças de esquema, perguntas e convenções de avaliação. Os resultados permitem avaliar transferência limitada a esses benchmarks. Não há avaliação em um hospital independente com dados clínicos originais.
+
+### Desenvolvimento
+
+[D.1](resultado-baseline-d1.md) alcançou EX de 722/931 (77,55%) no EHRSQL, 239/500 (47,80%) no BIRD e 806/1.034 (77,95%) no Spider. Sobre as mesmas 2.697 gerações antes do ajuste (C.3r), os ganhos líquidos foram +54, +8 e +3. A maior EX entre as oito variantes foi de D.1 nos dois primeiros e A no Spider. O RS(10) clínico melhorou de −169,39 para −118,31 com as mesmas 30 tentativas indevidas. Os títulos de diagnósticos ou procedimentos concentram 52/55 ganhos clínicos. A EX mede concordância por execução no banco de avaliação.
+
+Na série inicial de sete configurações, [C.3](resultado-baseline-c3.md) combinou projeção e ranking em uma única geração e alcançou a maior EX no EHRSQL, com 657/931 (70,57%). Recuperou 137 acertos e perdeu 46 frente a B.1. Com a projeção presente, o ganho de ranking foi de 31 acertos líquidos, contra quatro sem ela. A interação foi de +27 acertos (+2,90 pp). Em relação a C.1, o saldo foi +43 nas 167 perguntas de ranking denso, −12 nas demais 764 e −3 nas 232 recusas. C.3 obteve o maior RS(10) (−177,21), ainda negativo. B.2 liderou em recusas corretas com 212/232, ante 202/232 de C.3.
+
+No Spider (799/1.034) e no BIRD (219/500), o saldo de C.3 frente a B.1 foi de −2 e −6 acertos. A liderou no Spider e B no BIRD. O custo estimado do lote de C.3 foi US$ 1,0764 (+14,32% contra B.1). O [estudo com sete variantes](../experiments/2026-12-19-c3/README.md) contém 18.879 observações e separa as chamadas novas das seis execuções reutilizadas.
+
+[C.2](resultado-baseline-c2.md) acrescentou só as orientações de ranking a B.1, com uma geração. No EHRSQL, o saldo de quatro acertos (570/931, 61,22%) decompõe-se em +19 nas 167 referências com ranking denso e −15 nas demais 764 respondíveis. O saldo foi −2 no Spider e +3 no BIRD. A comparação inicial de projeção e a de ranking partem de B.1. C.1 liderou entre essas seis condições no conjunto clínico. O custo estimado de C.2 foi US$ 1,0210. O [estudo com seis variantes](../experiments/2026-12-19-c2/README.md) reúne 16.182 decisões.
+
+[C.1](resultado-baseline-c1.md) acertou 626/931 perguntas respondíveis do EHRSQL (67,24%), recuperou 94 e perdeu 34 frente a B.1. O saldo foi de +1 no Spider e −3 no BIRD. Entre as 232 irrespondíveis, C.1 recusou 205 corretamente e B.2 recusou 212. C.1 teve o maior RS(10) até aquela rodada (−206,28), ainda negativo, e custou aproximadamente US$ 1,0186 no conjunto completo, 8,18% acima de B.1. Os resultados indicam uma vantagem de projeção concentrada no benchmark clínico, com dependência da convenção de saída em uma coluna. As decisões de abstenção e os custos precisam acompanhar a EX.
+
+A [ablação de B.1](resultado-baseline-b1.md) mostrou a maior EX clínica entre as quatro primeiras versões, sem emissão de plano. B.1 acertou 566/931 (60,79%), contra 554/931 (59,51%) em B.2, com custo estimado 20,80% menor no lote completo. B.2 recusou corretamente 212/232 irrespondíveis contra 201/232 em B.1 e teve o melhor RS(10) entre as quatro versões anteriores. A liderou no Spider e B no BIRD. Esse estudo anterior cobre 10.788 decisões em 2.697 perguntas, uma geração por pergunta e variante.
+
+Essas são observações de desenvolvimento em 19/12/2026, com uma geração por caso e variante. C.3 foi gerado uma segunda vez para o contraste pareado de D.1. Os erros observados em A e B orientaram as etapas seguintes. É possível reproduzir as tabelas e, com os artefatos privados e os bancos, reexecutar a avaliação. Uma nova chamada a um serviço de modelo pode mudar a saída. Temos evidência de desempenho neste protocolo e ainda precisamos de validação independente para sustentar generalização clínica.
+
+A [auditoria de reprodução](../experiments/2026-12-19/README.md#auditoria-da-reprodução) confirmou as mesmas decisões de acerto e erro em 8.091 previsões salvas. Um erro do BIRD mudou de categoria por causa do limite de tempo. A acurácia foi preservada nos três conjuntos. A reexecução adicional de B.1 reproduziu integralmente os arquivos de casos e resumo.
+
+## 1. Arquitetura implementada
+
+A hipótese de engenharia é que a estrutura do banco e os valores autorizados possam substituir parte das configurações manuais por banco. O fluxo usa módulos Python, SQLite, SDK OpenAI e Pydantic. O código controla a ordem de cada etapa. O modelo fica restrito à geração de uma resposta estruturada. Não há roteamento entre agentes, treinamento local ou ciclo de autocorreção.
+
+```mermaid
+flowchart TD
+    D[Adaptadores e bancos SQLite] --> U[Auditoria local de referências]
+    U -->|Casos validados| R[Executor do experimento]
+    D --> S[Esquema completo]
+    D --> P[Perfil de valores em B, B.1, B.2, C.1, C.2, C.3 e D.1]
+    P --> L[Correspondência lexical com a pergunta]
+    L --> C[Contexto]
+    S --> C
+    R -->|Pergunta e relógio se aplicável| C
+    C --> G[Uma geração estruturada]
+    G -->|SQL ou abstenção e plano em B.2| F[Previsão salva]
+    F --> E[Execução local somente leitura]
+    F -->|D.1| W[Validar grafias no SQLite]\n    W --> E\n    U -->|Gabarito apenas para avaliação| V[Comparador por conjunto]
+    E --> V
+    V --> T[Métricas por caso e tabelas pareadas]
+```
+
+| Módulo | Responsabilidade e separação |
+|---|---|
+| [prepare.py](../healthbench/prepare.py) | Fixa revisões de fontes e avaliadores externos, verifica hashes de downloads e extrai os arquivos necessários. |
+| [datasets.py](../healthbench/datasets.py) | Converte os três formatos para objetos `Case`. Verifica cardinalidade e IDs. O banco correto já vem indicado. Escolher entre bancos é uma tarefa futura. |
+| [run.py](../healthbench/run.py) | Audita referências antes de gerar, registra entradas, cria contexto por banco, controla concorrência, impede mistura de configurações incompatíveis e salva um JSON por caso com escrita atômica. Falha de transporte interrompe o lote e permite retomada. |
+| [database.py](../healthbench/database.py) | Lê o DDL de tabelas, visões e índices de usuário em `sqlite_schema`. Executa com abertura somente leitura, `query_only`, autorizador e limites de tempo (~30 s), linhas (100 mil) e volume. |
+| [agent.py](../healthbench/agent.py) | Monta as mensagens comuns, recebe apenas as entradas de geração e valida o retorno de A e B. Gabaritos, IDs de benchmark e exemplos resolvidos ficam fora do prompt. |
+| [linking/](../healthbench/linking/) | Em B, B.1, B.2, C.1, C.2, C.3 e D.1, prepara vocabulários textuais locais e acrescenta valores candidatos. Não recorta tabelas ou colunas do DDL. |
+| [output.py](../healthbench/output.py) | B.1 acrescenta instruções de granularidade, projeção e formato ao prompt de B e preserva o contrato SQL ou nulo. |
+| [projection.py](../healthbench/projection.py) | C.1 importa as instruções de B.1 e orienta a distinção entre colunas de resposta, rótulos pedidos e expressões auxiliares. |
+| [ranking.py](../healthbench/ranking.py) e [sql_only.py](../healthbench/sql_only.py) | C.2 importa as instruções de B.1, acrescenta a decisão sobre posições e empates e usa o mesmo contrato de SQL ou nulo. |
+| [d1.py](../healthbench/d1.py) e [grounding.py](../healthbench/grounding.py) | Reutilizam a geração de C.3 e verificam localmente em SQLite grafias únicas nas colunas resolvidas por SQLGlot. Guardam o SQL bruto e o rastro por comparação. |
+| [combined.py](../healthbench/combined.py) | C.3 reúne os dois blocos em uma mensagem. O modelo decide as colunas solicitadas e a regra de empate na mesma geração. |
+| [planning.py](../healthbench/planning.py) | Em B.2, adiciona instruções e um contrato JSON estrito para plano e SQL. Valida sua estrutura com Pydantic. |
+| [evaluation.py](../healthbench/evaluation.py) e [score.py](../healthbench/score.py) | Executam referências e previsões, calculam acertos, verificam as respostas oficiais do EHRSQL e separam custo, latência e erros. Uma falha do gabarito interrompe a avaliação. |
+| [comparison.py](../healthbench/comparison.py) e [report.py](../healthbench/report.py) | Pareiam previsões e geram relatórios locais para inspecionar perguntas, planos, consultas, regressões e ganhos. |
+| [research/](../research/) | Exporta medidas sem conteúdo das perguntas, recalcula tabelas com biblioteca padrão e verifica a reexecução privada das consultas. |
+
+No uso interativo, [ask.py](../healthbench/ask.py) lê o banco fornecido e retorna SQL e linhas locais ou abstenção. Não existe síntese textual clínica. O esquema e a pergunta vão ao provedor. As variantes com busca também podem transmitir valores. Filtros por nome e tamanho de campo não garantem anonimização. Qualquer uso com dados sensíveis depende de autorização, finalidade e controles apropriados.
+
+### A · Qual é o desempenho com esquema completo?
+
+O modelo recebe a pergunta, o DDL integral e o horário de referência quando fornecido. A instrução pede uma consulta SQLite de leitura com a granularidade e as colunas solicitadas. A resposta é um objeto com `sql` ou `sql: null`. O modelo precisa inferir sozinho as relações e a grafia dos valores. Não são fornecidas linhas de exemplo, definições de negócio manuais ou pistas externas do BIRD.
+
+O [diagnóstico de A](diagnostico-baseline/README.md) registrou 1.025 falhas considerando as irrespondíveis. Em 940 delas houve execução com resultado divergente. Um teste retrospectivo de comparação textual recuperou 111 casos, 94 no EHRSQL. Isso motivou a busca de valores antes da geração.
+
+### B · O que muda quando recuperamos a grafia armazenada?
+
+1. [DataProfiler](../healthbench/linking/profiler.py) examina colunas textuais de tabelas físicas, ignora chaves primárias e campos potencialmente pessoais ou livres. Descarta vocabulários com mais de 4.096 entradas, valores acima de 96 caracteres e outros padrões de risco.
+2. [DatabaseCatalog](../healthbench/linking/catalog.py) representa os vocabulários por tabela e coluna em memória.
+3. [ValueLinker](../healthbench/linking/linker.py) normaliza caixa, acentos e pontuação e procura sequências completas de até 12 palavras. Conserva a grafia original e ambiguidades. A menção ao nome de uma coluna também pode ativar um domínio curto de até dez valores.
+4. [ContextBuilder](../healthbench/linking/context.py) envia candidatos de até oito colunas. Sem candidatos, a mensagem é a mesma de A. Isso ocorreu em 1.339 de 2.697 casos. Houve nova geração inclusive nesses casos.
+
+Exemplo didático fora do benchmark. Se o usuário escrever “internações de urgência” e o banco armazenar `URGÊNCIA`, o índice pode devolver a grafia exata. Se armazenar apenas `U`, o significado depende de outra fonte. O agente ainda não aprende automaticamente tabelas de códigos, regras de faturamento, sinônimos médicos ou relações implícitas.
+
+O [diagnóstico de B](diagnostico-baseline-b/README.md) encontrou 946 falhas. No EHRSQL, entre 185 resultados divergentes com várias colunas, 97 continham a resposta em uma coluna isolada. Esse achado motivou explicitar a saída antes do SQL. Escolher a coluna retrospectivamente com o gabarito seria uma vantagem indevida.
+
+### B.1 · Controle das instruções de saída
+
+Implementamos B.1 depois de medir B.2. A comparação B.1 − B mede a mudança associada às orientações de saída. B.2 − B.1 mede a exigência de produzir o plano em JSON, com as instruções e a validação necessárias para esse contrato. O texto compartilhado sobre entidade, granularidade, filtros, ranking, projeção e booleanos é o mesmo. Em B.1, a instrução de projeção aponta para o SELECT final. Em B.2, aponta para o campo do plano. Os testes comparam literalmente o trecho comum e verificam uma chamada lógica por caso, inclusive nas abstenções.
+
+Esse controle não revela se o modelo planeja internamente sem expor o plano. É uma ablação retrospectiva com uma execução por versão e com os resultados anteriores conhecidos.
+
+O [diagnóstico de B.1](diagnostico-baseline-b1/README.md) contabilizou 904 falhas, com 809 resultados divergentes e 690 erros comuns às quatro variantes. Nos testes retrospectivos, selecionar a medida e preservar empates recuperou 120 respostas no EHRSQL, sem perdas nessa partição. Manter apenas a primeira coluna perdeu 259 acertos no Spider e 112 no BIRD. Essa observação motivou separar o teste da projeção em C.1 de um futuro teste de empates. Investigar também vocabulários de alta cardinalidade, marcadores de ausência e grupos sem eventos. Os testes usaram previsões salvas e não alteraram a geração, os resultados ou os custos originais. O [protocolo de diagnóstico](diagnostico-baseline-b1/README.md#6-reprodução-e-limites) registra os comandos e a dependência opcional de SQLGlot.
+
+### B.2 · O que muda quando o modelo declara a resposta esperada?
+
+O contexto de B é preservado. A mesma geração devolve primeiro `plan` e depois `sql`. O plano declara `intent`, `entity`, `row_grain`, `aggregation`, `filters`, `group_by`, `ranking` e `output_columns`. A instrução também pede booleanos SQLite quando apropriado. Uma chave usada apenas para ordenar não precisa aparecer na saída.
+
+Por exemplo, para “Quantos pacientes distintos foram internados no mês?”, a entidade é paciente, a granularidade é um total no período e a saída tem uma coluna de contagem distinta. A chave de identificação serve à contagem. A validação estrutural não prova que a janela temporal, a chave escolhida ou o SQL estejam corretos.
+
+Plano e SQL devem existir juntos ou ser ambos nulos. Saída incompleta ou incompatível conta como inválida. Não há chamada extra de validação ou correção. O SDK permite até três novas tentativas por falha de requisição, com timeout configurado em 100 s. “Uma chamada” descreve uma geração lógica por pergunta. Os registros não contabilizam todas as tentativas HTTP.
+
+### C.1 · Projeção orientada pela pergunta
+
+O modelo associa cada parte solicitada a uma expressão do SELECT externo, na mesma geração de SQL ou nulo. Em uma lista de entidades escolhidas por frequência, a frequência pode ficar no cálculo. Quando se pede o nome e a contagem de cada grupo, ambos devem aparecer. Em séries temporais, a pergunta determina se o intervalo deve aparecer ou apenas definir o cálculo. Nenhum módulo remove colunas depois da geração. O texto comum, os valores, o relógio, a política de abstenção e os parâmetros do modelo acompanham B.1. O bloco novo não ensina uma política de empates.
+
+A [comparação pareada](resultado-baseline-c1.md) cobre 13.485 decisões em cinco variantes. O estudo de [projeção](../experiments/2026-12-19-c1/README.md) registra o protocolo, a reprodução das tabelas e os comandos para reavaliar os SQLs. O diagnóstico de largura usa metadados do SQLite após a avaliação. Ele permite distinguir a escolha do número de colunas de um acerto por execução. A largura e a referência só são consultadas na análise.
+
+### C.2 · Interpretação de ranking e empates
+
+O [protocolo](../experiments/2026-12-19-c2/protocol.md) fixa o contraste principal de C.2 menos B.1. O modelo identifica a entidade, a população elegível e a medida antes de ordenar. A instrução distingue três leituras. Com pontuações 10, 10, 9 e 8, as duas primeiras posições distintas com empates incluem três entidades (`DENSE_RANK`). Uma classificação competitiva atribui as posições 1, 1, 3 e 4 (`RANK`). Um pedido de exatamente duas linhas admite um critério de desempate e limite (`ROW_NUMBER` ou `LIMIT`). Um critério apenas de apresentação não deve desfazer o empate.
+
+Na ausência de outra especificação, o prompt favorece níveis distintos em pedidos de top k por escore. A política é uma hipótese de interpretação, sujeita a ambiguidade. C.2 não herda `PROJECTION` de C.1, não executa SQL intermediário e não escolhe uma política pelo identificador do conjunto. A [avaliação após a geração](../research/ranking.py) separa uso do operador, largura e acerto por execução. O [relatório](resultado-baseline-c2.md) apresenta os efeitos dentro e fora das 167 referências clínicas com ranking denso.
+
+### C.3 · Interação entre projeção e ranking
+
+A partir das mesmas instruções de saída de B.1, o agente recebe nenhum bloco adicional (B.1), só projeção (C.1), só ranking (C.2) ou ambos nessa ordem (C.3). O [protocolo](../experiments/2026-12-19-c3/protocol.md) usa B.1 como controle principal. A ordem inversa não foi avaliada.
+
+Por exemplo, ao pedir os dois níveis mais altos por frequência, incluindo empates, a consulta pode calcular a frequência e a posição internamente. Se forem pedidos apenas os nomes, o SELECT externo deve projetar somente os nomes. Se forem pedidos nomes e frequências, deve preservar ambos. A instrução vale para qualquer esquema. A aplicação não escolhe entre consultas, corta colunas ou faz uma segunda chamada.
+
+O [contraste fatorial](../experiments/2026-12-19-c3/factorial.csv) mede quanto o ganho de ranking muda quando a projeção já está presente, (C.3 − C.1) − (C.2 − B.1). A mesma conta mede como o efeito da projeção varia na presença do ranking. Usamos contagens pareadas e arredondamos só no fim. O [relatório](resultado-baseline-c3.md) separa as 167 referências clínicas com ranking denso das demais 764. Os recortes são usados só na avaliação.
+
+### Diagnóstico retrospectivo de C.3
+
+O [inventário de C.3](diagnostico-baseline-c3/README.md) cobre 820 decisões incorretas, das quais 550 falharam em todas as sete condições e 726 produziram resultados divergentes. Sem chamadas adicionais, a validação de grafia única na coluna recuperou 63 acertos e perdeu dois no EHRSQL, recuperou sete no BIRD e três no Spider sem perdas. As duas regressões expuseram janelas temporais incorretas. Em rankings clínicos, 50 dos 75 erros envolviam uma janela relativa a outro evento. Em BIRD, 15 das 26 recusas indevidas tinham números presentes nas pistas omitidas e no SQL de referência e ausentes da pergunta. Consultar as [instruções de reprodução](diagnostico-baseline-c3/README.md#6-método-e-reprodução) e a [revisão qualitativa](diagnostico-baseline-c3/revisao.md). Os testes não modificam o agente nem sua EX.
+
+### D.1 · Efeito da validação local
+
+Uma única geração, dois escores. Na pergunta individual, `healthbench.d1 ask` chama C.3 e valida o resultado em leitura. No lote, `healthbench.d1 validate` lê as previsões brutas congeladas. A checagem usa igualdade direta e uma consulta parametrizada à coluna física. Havendo duas grafias candidatas, conserva-se o literal. Falhas de análise ou de consulta preservam o SQL original. A [rodada](../experiments/2026-12-19-d1/README.md) documenta execução e auditoria. Com Python 3.12+, `python3 -m research.d1_tables` reconstrói as tabelas principais offline. As sondagens retrospectivas anteriores permanecem separadas, inclusive quando coincidem numericamente com uma rodada posterior.
+
+## 2. Protocolo e fontes
+
+| Conjunto | Casos e escopo | Comparação |
+|---|---|---|
+| [Spider 1.0, Yu et al.](https://aclanthology.org/D18-1425/) | dev, 1.034 perguntas em 20 bancos | Comparador dos autores no banco original, com multiplicidade, permutação de colunas e ordem quando solicitada na referência. A métrica usada é EX. A Test Suite Accuracy dependeria das bases adicionais. |
+| [BIRD, Li et al.](https://papers.nips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) | [Mini-Dev SQLite](https://huggingface.co/datasets/birdsql/bird_mini_dev), 500 perguntas em 11 bancos, sem `evidence` | Igualdade de conjuntos de tuplas, conforme o [avaliador EX](https://github.com/bird-bench/mini_dev/blob/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ex.py). Ignora duplicação e ordem das linhas. |
+| [EHRSQL 2024, tarefa compartilhada](https://aclanthology.org/2024.clinicalnlp-1.62/) | [valid v1.1.2](https://github.com/glee4810/ehrsql-2024), 1.163 perguntas em um SQLite do [MIMIC-IV Demo 2.2](https://physionet.org/content/mimic-iv-demo/2.2/). Relógio fixo em 31/12/2100 23h59 | 931 referências SQL e 232 irrespondíveis. Pós-processamento e funções dos autores. Conferência por caso também contra `answer.json`. |
+
+As 32 bases incluem 31 de benchmarks multitemáticos e **um banco no benchmark clínico**. O sistema usa o mesmo prompt por variante em todos os bancos. As regras de pontuação e os adaptadores são específicos de cada conjunto. A auditoria confere executabilidade e consistência com os arquivos disponíveis. Ela não é uma validação clínica de cada gabarito.
+
+- **EX** é a fração das respondíveis cujo resultado coincide com a referência. Abstenções indevidas entram no denominador. Consultas diferentes podem coincidir por acaso em uma instância do banco. Não medimos equivalência lógica ou similaridade textual do SQL.
+- **Cobertura** é a proporção de perguntas com SQL tentado, incluindo erros de execução. **Recall de abstenção** é a fração de irrespondíveis recusadas corretamente.
+- **RS(0)** é a porcentagem de acertos em todas as perguntas do EHRSQL, incluindo abstenções corretas. **RS(10)** é 100 × (acertos − 10 × erros penalizados) / 1.163. Uma recusa indevida vale zero. Uma saída inválida ou tentativa incorreta sofre penalidade. O escore pode ser negativo.
+
+## 3. Estudo inicial de A, B e B.2
+
+Esta seção preserva as comparações históricas. A [ablação posterior](resultado-baseline-b1.md) detalha a comparação com B.1.
+
+[Contagens e tempos](../experiments/2026-12-19/metrics.csv) · [Pares](../experiments/2026-12-19/paired.csv) · [Por banco](../experiments/2026-12-19/by_database.csv)
+
+| EX nas respondíveis | A | B | B.2 | B − A | B.2 − B |
+|---|---:|---:|---:|---:|---:|
+| Spider, 1.034 | 814 (78,72%) | 804 (77,76%) | 801 (77,47%) | −10 | −3 |
+| BIRD, 500 | 220 (44,00%) | 236 (47,20%) | 227 (45,40%) | +16 | −9 |
+| EHRSQL, 931 | 437 (46,94%) | 511 (54,89%) | 554 (59,51%) | +74 | +43 |
+| Agregado, 2.465 | 1.471 (59,68%) | 1.551 (62,92%) | 1.582 (64,18%) | +80 | +31 |
+
+O agregado atribui o mesmo peso a cada pergunta e mistura comparadores. Use os conjuntos individualmente como resultados principais. B.2 ganhou 137 e perdeu 106 acertos de B. No EHRSQL, foram 81 ganhos e 38 perdas nas respondíveis. Em relação a A, B.2 acertou mais 117 perguntas clínicas respondíveis, ou 12,57 pontos percentuais.
+
+| EHRSQL, todas as perguntas | A | B | B.2 |
+|---|---:|---:|---:|
+| Recusas corretas / 232 | 201 | 200 | 212 |
+| Tentativas indevidas nas 232 | 31 | 32 | 20 |
+| Recusas indevidas nas 931 | 11 | 6 | 22 |
+| Cobertura | 81,77% | 82,29% | 79,88% |
+| Total de acertos / 1.163 | 638 | 711 | 766 |
+| RS(0) | 54,86% | 61,13% | 65,86% |
+| RS(10) | −387,10 | −322,36 | −256,58 |
+
+Uma das 31 tentativas indevidas de A falhou na execução. No CSV ela está em `sql_error`. Filtre também por `answerable=0` para contá-la. Os percentuais exibidos foram calculados a partir das contagens originais e arredondados uma vez.
+
+| Recursos por execução | A | B | B.2 |
+|---|---:|---:|---:|
+| Custo estimado total, US$ | 0,8837 | 0,8850 | 1,1889 |
+| Mediana da geração no EHRSQL, s | 3,20 | 3,38 | 4,51 |
+| p95 da geração no EHRSQL, s | 8,21 | 8,96 | 10,94 |
+
+B.2 custou cerca de 34,34% a mais que B segundo os coeficientes históricos de [estimate_usd](../healthbench/score.py), incluindo cache. Isso é estimativa de consumo registrado, sem conferência da fatura. Os tempos medem a requisição sob concorrência, excluindo perfil e execução SQL. O protocolo histórico usou 16 trabalhadores em A e 32 em B e B.2. Evite inferir desempenho causal dessa comparação.
+
+### Interpretação anterior à ablação
+
+- Manter A como controle simples e B como controle de recuperação de valores. B.2 obteve o maior RS(10) na comparação inicial entre A, B e B.2. A cobertura menor e o RS(10) negativo mostram o risco residual.
+- Entre os 25 erros de B atribuídos à representação textual de booleanos no EHRSQL, B.2 acertou 22. Entre 35 questões sobre medidas por período, A, B e B.2 acertaram apenas uma cada. Entre 167 referências com `DENSE_RANK`, os acertos passaram de 2 para 3 e 13. Esses recortes vêm da [análise exploratória de B.2](resultado-baseline-b2.md), podem se sobrepor e não isolam causas.
+- Os cenários retrospectivos de 73,47% e 77,55% no EHRSQL usaram intervenções definidas após ver os erros. Eles ajudam a formular hipóteses e devem ficar fora da tabela de desempenho dos agentes.
+
+## 4. O que falta para o paper
+
+Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. Encerrar as variações de prompt, preservar os resultados externos sem reajuste e revisar o significado dos ganhos e perdas. A contribuição principal proposta é o efeito da validação de valores na mesma geração e seus limites.
+
+1. **Preservar a avaliação externa.** As etapas [A a C.3](resultados-transferencia.md) e [D.1 e controle simples](resultados-d1-transferencia.md) foram congeladas separadamente. Reportar o contraste com normalização original como principal e identificar sempre as análises modificadas.
+2. **Obter revisão clínica independente.** Usar a auditoria técnica como ponto de partida. Ocultar variante e escore, incluir também acertos sem contraexemplo e registrar discordâncias antes da adjudicação.
+3. **Quantificar variação.** Se viável, priorizar três gerações independentes do par focal, mantendo a dependência por pergunta e família. O único banco do EHRSQL 2024 impede inferência entre hospitais.
+4. **Controlar proveniência.** Versionar código e prompts antes de rodar e preservar o ambiente. Hoje o manifesto registra hashes parciais da geração. A não registrou a versão do orquestrador. B registra um hash de versão anterior. O pacote atual preserva o estado da auditoria. Não há commit histórico recuperado, versão datada imutável do modelo, semente ou temperatura explicitamente fixada. O identificador registrado é `gpt-6-luna`, SDK 3.74.1. As tabelas e a reavaliação das previsões são a referência verificável.
+5. **Definir comparadores e escopo.** Comparar com trabalhos que usem a mesma partição, evidência, avaliador e política de abstenção. Uma comparação com leaderboard em outra condição requer uma rodada compatível. Discutir a possibilidade de exposição anterior do modelo a benchmarks públicos e a ausência de validação clínica prospectiva.
+6. **Ética e dados.** Documentar a origem e as licenças, a autorização para transmissão ao provedor, as restrições de redistribuição, o uso de IA e a decisão institucional aplicável sobre ética e consentimento. A disponibilidade pública dos dados por si só não estabelece dispensa. Preservar previsões e scripts exploratórios em acesso restrito. Revisar qualquer material antes da divulgação.
+
+A [chamada oficial do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) informa submissão até **20 de janeiro de 2027, 23h59 AoE**. Artigo regular em inglês, PDF de duas colunas no formato IEEE, seis páginas incluindo referências e figuras, com até duas páginas extras pagas. Artigo curto de até quatro páginas para resultados preliminares. A revisão é simples-cega, com nomes e afiliações no PDF. A chamada pede discussão ética. Conferir eventuais atualizações antes do envio.
+
+Sugestão de organização para seis páginas. Introdução e trabalhos relacionados apresentam o problema de confiabilidade clínica. Métodos descrevem o fluxo comum, as intervenções e o protocolo congelado. Resultados apresentam EX por conjunto, RS e cobertura clínica, regressões pareadas e custo. Discussão inclui o efeito dos booleanos, erros temporais e de ranking, validação externa, ética e limitações. O material de reprodução deve identificar a revisão exata e distinguir o pacote de tabelas dos dados privados.

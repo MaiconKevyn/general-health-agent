@@ -1,0 +1,4 @@
+10512893d1a7b6b8930ffb6e6377d3da02d1dd1759df94c73e4bc6e160be4de3  experiments/2026-12-19-d1-transfer/manifest.json
+f5ab5928a63bf6d8f8c0bff8c003e349a09f5e1cbf1e83f65a0e604596190130  experiments/2026-12-19-d1-transfer/replay.md
+890c163c3dc2257f82909b45a5863e62d61d5b764f3f15788cbf085de7fac8f9  research/external_replay.py
+311161213642fa492a8e1bd972673e47f813d5b7b15659a4cc10f7fb75fdec26  research/external_d1_tables.py

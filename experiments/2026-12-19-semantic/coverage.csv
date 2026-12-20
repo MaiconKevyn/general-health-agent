@@ -1,0 +1,4 @@
+dataset,n,answerable,stable,failures,drift,missed,false_attempts,wrong_stable,informative_reference,empty,null
+mimic_iv,1163,931,921,1,0,9,30,199,198,15,25
+eicu,1792,1204,1108,2,0,68,149,399,398,31,43
+mimic_iii,1786,1198,1135,1,0,13,136,397,397,60,57

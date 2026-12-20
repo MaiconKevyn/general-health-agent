@@ -1,0 +1,5 @@
+dataset,answerable,n,b1,c1,c2,c3,additive,interaction,interaction_pp
+spider,1,1034,801,802,799,799,800,-1,-0.0967
+bird,1,500,225,222,228,219,225,-6,-1.2
+ehrsql,1,931,566,626,570,657,630,27,2.9001
+ehrsql,0,232,201,205,203,202,207,-5,-2.1552
