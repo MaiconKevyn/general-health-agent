@@ -1,5 +1,23 @@
 # Manuscrito para a FAMOUS no IEEE CBMS 2027
 
+## Versão científica congelada
+
+A tag [`cbms-2027-famous-scientific-freeze`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper) preserva o texto, a bibliografia e os resultados usados no artigo. Em relação à [versão 6451bfe](https://github.com/MaiconKevyn/general-health-agent/tree/6451bfe67086d8bde2cd107404352929eb7680cc/paper), a única alteração no manuscrito foi a primeira frase do resumo. Ela distingue a concordância repetida com a referência da repetição da mesma consulta SQL.
+
+Para recuperar o projeto para o Overleaf sem alterar a cópia de trabalho, execute na raiz do repositório. O ZIP contém `main.tex` e `references.bib` na raiz.
+
+```bash
+tag=cbms-2027-famous-scientific-freeze
+git fetch origin tag "$tag"
+mkdir -p runs
+git archive --format=zip --output="runs/$tag.zip" "$tag:paper" main.tex references.bib
+git diff "$tag" -- paper/main.tex paper/references.bib
+```
+
+**Pendências para submissão.** Preencher a autoria, as afiliações e os contatos. Concluir a declaração ética com os autores. Registrar esses preenchimentos em um novo commit, preservando a tag. Revisar o diff e recompilar para confirmar as seis páginas com os dados definitivos.
+
+## Formato e histórico
+
 O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. O arquivo [references.bib](references.bib) é a fonte da bibliografia. As três figuras e as seis tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão atual tem seis páginas e 24 referências. O [parecer científico](../docs/revisao-cientifica-cbms.md) documenta a revisão anterior.
 
 A seção *Code and reproducibility* aponta para o [repositório público](https://github.com/MaiconKevyn/general-health-agent). A reconstrução das tabelas usa os desfechos derivados. Para executar as consultas novamente, siga as instruções de acesso aos bancos e às previsões de cada estudo. A cada mudança, siga o [procedimento de revisão do artigo](../AGENTS.md#artigo-do-cbms-em-toda-mudança).
@@ -10,11 +28,9 @@ O [segundo parecer simulado](../docs/parecer-famous-rq3.md) examina a [versão 1
 
 A revisão de escrita científica sobre a [versão bafb90d](https://github.com/MaiconKevyn/general-health-agent/tree/bafb90d978033a67269775e60c754e6cc226e0cb/paper) preservou os estudos congelados. O resumo explicita o limiar numérico da RQ3. A seção III-B descreve como C.1 infere as colunas pela pergunta e a III-D separa a variação de EX entre rodadas das mudanças por pergunta. A seção V-B distingue os três [efeitos brutos de uma recusa no RS(10)](../docs/guia-experimentos-cbms.md#como-interpretar-o-saldo-de-abstenções). A conclusão relaciona a cobertura da auditoria, a normalização do avaliador e a comparação entre B.1 e B.2. Os comandos abaixo verificam as contagens e a pontuação a partir dos desfechos registrados.
 
-**Pendências para submissão.** Preencher autoria, afiliações e contatos e concluir a declaração ética com os autores. Recompilar após esses preenchimentos e conferir o limite de seis páginas, incluindo referências.
-
 ## O que a revisão para a FAMOUS avalia
 
-[*What Execution Accuracy Hides in Clinical Text-to-SQL*](main.tex) segue o [tema A da trilha](https://sites.google.com/unicz.it/famous-ieeecbms2027/), dedicado a falhas, resultados negativos e replicação. As [três perguntas](../docs/guia-experimentos-cbms.md#perguntas-da-famous-2027) organizam retrospectivamente os mesmos resultados. *Failure Analysis and Discussion* separa observações de hipóteses e propõe práticas de avaliação. O artigo continua em rascunho.
+[*What Execution Accuracy Hides in Clinical Text-to-SQL*](main.tex) segue o [tema A da trilha](https://sites.google.com/unicz.it/famous-ieeecbms2027/), dedicado a falhas, resultados negativos e replicação. As [três perguntas](../docs/guia-experimentos-cbms.md#perguntas-da-famous-2027) organizam retrospectivamente os mesmos resultados. *Failure Analysis and Discussion* separa observações de hipóteses e propõe práticas de avaliação.
 
 | Elemento atual | Evidência e interpretação |
 |---|---|
@@ -136,11 +152,10 @@ A [versão anterior à aplicação externa do D.1](history/2026-12-19-transfer.t
 )
 ```
 
-## Próximas revisões
+## Conferência antes do envio
 
 - Seguir os [critérios de parada e avaliação externa](../docs/decisao-cbms.md). Manter a adjudicação clínica independente como trabalho futuro.
-
 - Confirmar autoria, ordem, afiliações e contatos. Substituir o marcador de rascunho apenas com dados confirmados.
 - Documentar a decisão institucional aplicável sobre ética e consentimento, os termos de uso dos dados e o envio de contexto ao provedor. Revisar a declaração de assistência de IA.
-- A ablação de B.1 foi executada depois de B.2. As falhas observadas em B.1 orientaram a formulação de C.1 e C.2. C.3 reúne os blocos de C.1 e C.2 sobre B.1, na ordem projeção e ranking. Uma única ordem foi testada. Manter seu caráter exploratório explícito e acrescentar repetições e avaliação clínica independente quando existirem.
-- Reavaliar título, resumo, resultados e limitações em conjunto. Conferir referências, formato, paginação e requisitos vigentes antes de submeter.
+- A ablação de B.1 foi executada depois de B.2. As falhas observadas em B.1 orientaram a formulação de C.1 e C.2. C.3 reúne os blocos de C.1 e C.2 sobre B.1, na ordem projeção e ranking. Uma única ordem foi testada. Preservar o caráter exploratório dessa análise.
+- Conferir referências, formato, paginação e requisitos vigentes antes de submeter.
