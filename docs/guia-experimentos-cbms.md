@@ -8,6 +8,12 @@ Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). 
 
 ## O que os resultados sustentam
 
+### Variação entre gerações com o banco fixo
+
+A [análise de três rodadas](variabilidade-geracoes.md) manteve o D.1 congelado e acrescentou 9.482 chamadas. Nas 3.333 respondíveis, 467 alternaram entre acerto e erro. Destas, 384 sempre executaram. Entre as 1.408 irrespondíveis, a decisão de recusar variou em 175. Os intervalos por família são condicionais às respostas coletadas. O desvio padrão entre as três rodadas mede a dispersão observada. Para reproduzir a [Tabela X](../experiments/2026-12-20-variability/README.md), execute `python3 -m research.variability_tables`.
+
+O contraste pareado deu ganho médio de 5,69 p.p. em MIMIC-IV (intervalo de 95% por família de 3,30 a 8,26). Em eICU e MIMIC-III a diferença foi zero na avaliação principal e 3,05 e 6,07 p.p., respectivamente, na análise que preserva a caixa dos literais. A Tabela IX permanece restrita à primeira rodada.
+
 ### Robustez do SQL congelado
 
 A [extensão RSQ-1](robustez-semantica.md) compara os 2.169 acertos clínicos do D.1 à referência no controle e em 24 cópias SQLite. Dos 2.147 pares com igualdade integral inicial, 703 divergiram em ao menos uma intervenção. Sem modificar a caixa dos rótulos houve 287 casos. Descontando ainda pares que só diferiram por vazio versus nulo ou proximidade numérica escalar, restaram 126. Os dois últimos recortes são análises posteriores. O teste inclui as sondagens temporais de 19/12, portanto as contagens não são aditivas.
@@ -212,7 +218,7 @@ Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. En
 
 1. **Preservar a avaliação externa.** As etapas [A a C.3](resultados-transferencia.md) e [D.1 e controle simples](resultados-d1-transferencia.md) foram congeladas separadamente. Reportar o contraste com normalização original como principal e identificar sempre as análises modificadas.
 2. **Delimitar a evidência semântica.** Reportar o que mudou na referência e na previsão sob intervenções controladas, sem transformar divergências em erros clínicos. A revisão independente será um estudo futuro.
-3. **Quantificar variação.** Se viável, priorizar três gerações independentes do par focal, mantendo a dependência por pergunta e família. O único banco do EHRSQL 2024 impede inferência entre hospitais.
+3. **Preservar a análise de variação.** As três rodadas clínicas de D.1 usam uma geração compartilhada com C.3 em cada rodada. Para nova coleta, registre outro protocolo e verifique os IDs privados. Um único banco do EHRSQL 2024 impede inferência entre hospitais.
 4. **Controlar proveniência.** Versionar código e prompts antes de rodar e preservar o ambiente. Hoje o manifesto registra hashes parciais da geração. A não registrou a versão do orquestrador. B registra um hash de versão anterior. O pacote atual preserva o estado da auditoria. Não há commit histórico recuperado, versão datada imutável do modelo, semente ou temperatura explicitamente fixada. O identificador registrado é `gpt-6-luna`, SDK 3.74.1. As tabelas e a reavaliação das previsões são a referência verificável.
 5. **Definir comparadores e escopo.** Comparar com trabalhos que usem a mesma partição, evidência, avaliador e política de abstenção. Uma comparação com leaderboard em outra condição requer uma rodada compatível. Discutir a possibilidade de exposição anterior do modelo a benchmarks públicos e a ausência de validação clínica prospectiva.
 6. **Ética e dados.** Documentar a origem e as licenças, a autorização para transmissão ao provedor, as restrições de redistribuição, o uso de IA e a decisão institucional aplicável sobre ética e consentimento. A disponibilidade pública dos dados por si só não estabelece dispensa. Preservar previsões e scripts exploratórios em acesso restrito. Revisar qualquer material antes da divulgação.

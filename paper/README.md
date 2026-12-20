@@ -18,7 +18,8 @@ python3 -m research.external_d1_tables
 python3 -m research.d1_recheck_tables
 python3 -m research.semantic_tables
 python3 -m research.robust_tables
-.venv/bin/python -m pytest -q tests/test_robustness.py
+python3 -m research.variability_tables
+.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
 ```
 
@@ -36,6 +37,8 @@ A primeira compilação pode baixar os arquivos da distribuição TeX. O PDF é 
 A [revisão clínica CR-1](../experiments/2026-12-20-clinical-review/protocol.md) é trabalho futuro. O artigo não apresenta pareceres humanos. Os 11 contraexemplos da seleção de 66 casos correspondem à sondagem inicial, anterior à ampliação do teste.
 
 A Tabela VIII descreve somente a [auditoria semântica inicial](../experiments/2026-12-19-semantic/README.md). Consulte os [casos](../experiments/2026-12-19-semantic/cases.csv), os [rótulos](../experiments/2026-12-19-semantic/review.tsv), os [testes](../tests/test_semantic.py) e a [versão arquivada](history/2026-12-19-semantic.tex). Os denominadores de FN e FP excluem resultados sem previsão binária.
+
+A Tabela X e o resumo de variabilidade usam as [métricas de três rodadas](../experiments/2026-12-20-variability/metrics.csv), os [desvios entre rodadas](../experiments/2026-12-20-variability/variation.csv), a [estabilidade por pergunta](../experiments/2026-12-20-variability/stability.csv) e os [intervalos por família](../experiments/2026-12-20-variability/intervals.csv). R1 mantém os resultados das Tabelas V e VII. As novas rodadas não entram na revisão semântica ou nos testes contrafactuais. Veja o [protocolo de reprodução](../experiments/2026-12-20-variability/README.md).
 
 A Tabela IX descreve a [extensão com oito cenários](../experiments/2026-12-20-robustness/README.md). Cada cenário usa [scenarios.csv](../experiments/2026-12-20-robustness/scenarios.csv). As uniões usam [summary.csv](../experiments/2026-12-20-robustness/summary.csv) e [sensitivity.csv](../experiments/2026-12-20-robustness/sensitivity.csv). A seleção anterior está contida na nova execução. Não somar os dois estudos nem alterar a EX.
 

@@ -1,5 +1,6 @@
 % Solaris master mirrored in paper/main.tex. Self-contained for the Solaris sandbox.
 % Exploratory study 2026-12-19. Tables I--IV use experiments/2026-12-19-c3. Table V uses experiments/2026-12-19-d1. Table VI uses experiments/2026-12-19-transfer. Table VII uses experiments/2026-12-19-d1-transfer.
+% Repeated generations: experiments/2026-12-20-variability.
 % Frozen SQL stress tests: experiments/2026-12-20-robustness.
 % Semantic audit: experiments/2026-12-19-semantic.
 % Replay and field analysis: experiments/2026-12-19-d1-recheck.
@@ -24,11 +25,11 @@
 \title{Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention}
 % Replace the draft marker with the confirmed IEEE author and affiliation blocks.
 \author{\IEEEauthorblockN{Working draft for IEEE CBMS 2027}
-\IEEEauthorblockA{Exploratory study \textperiodcentered\ 19 December 2026}}
+\IEEEauthorblockA{Exploratory study \textperiodcentered\ 20 December 2026}}
 \maketitle
 
 \begin{abstract}
-A clinical query can return a plausible zero when a filter differs in case from a stored label. We studied eight single-generation text-to-SQL configurations on 6,275 questions across 34 SQLite databases. Adding lexical retrieval and output, projection and ranking instructions to the full schema improved execution accuracy by 12.87 percentage points on eICU and 14.52 on MIMIC-III in the original EHRSQL tests. On 931 answerable EHRSQL 2024 validation items, checking literal spellings locally increased accuracy from 71.75\% to 77.55\%. A simpler case-insensitive control matched this result. On eICU and MIMIC-III, local validation changed 196 literals in 184 queries. The evaluator lowercased both versions into identical SQL, leaving accuracy unchanged. Preserving case at checked sites reduced baseline accuracy and yielded gains of 2.74 and 6.18 percentage points for validation. Across the three schemas, 32 of 349 positive Boolean references with binary predictions received a negative answer. Across eight database perturbations, 703 of 2,147 initially matching clinical query pairs diverged. Excluding changes in capitalization left 287 such pairs. Execution agreement on one instance can conceal differences in query behavior.
+A filter that differs in case from a stored label can return a plausible zero. We compared eight text-to-SQL configurations on 6,275 questions across 34 SQLite databases. Retrieval and output guidance improved execution accuracy by 12.87 percentage points on eICU and 14.52 on MIMIC-III. In the first paired run, local spelling validation raised accuracy on 931 answerable MIMIC-IV questions from 71.75\% to 77.55\%, matching a case-insensitive control. On eICU and MIMIC-III the evaluator erased all 196 initial spelling edits. Preserving case at checked sites yielded gains of 2.74 and 6.18 points. Across three generations per clinical question, the sample standard deviation of accuracy ranged from 0.39 to 0.68 points by schema. Yet 467 of 3,333 answerable questions (14.01\%) switched match status. Under eight database perturbations, 703 of 2,147 initially matching query pairs diverged. Excluding capitalization left 287 such pairs. Aggregate accuracy can conceal disagreement across generations and database instances.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -36,11 +37,11 @@ electronic health records, text-to-SQL, value linking, selective prediction, cli
 \end{IEEEkeywords}
 
 \section{Introduction}
-Consider counting patients admitted through an emergency department last month. Counting joined events can inflate the answer. Even a query counting distinct patients can return zero if its filter differs in case from a stored label. If the schema omits the route of admission, the question may be unanswerable.
+How many patients arrived through an emergency department last month? Counting events can inflate the answer. A misspelled admission route can yield zero, while a missing route column can make the question unanswerable.
 
-EHRSQL collected requests from hospital staff and represented clinical questions across two schemas~\cite{ehrsql}. The 2024 task also evaluates whether a system should attempt an answer~\cite{shared}. A missed observation and an unavailable fact require different interpretations.
+EHRSQL draws on hospital staff requests~\cite{ehrsql}. Its 2024 task also tests when to abstain~\cite{shared}. Missing observations and unavailable facts require different interpretations.
 
-We examine how retrieval, planning, projection and ties affect one generator across schemas. We then isolate local spelling validation and test whether matching SQL results persist when database contents change. Development errors informed later configurations. We froze the first seven before external inference.
+We study retrieval, planning, projection and ties across schemas, then isolate spelling validation and test agreement across generations and database changes. Development errors informed later designs. We froze the first seven before transfer.
 
 \section{Background and Related Work}
 \subsection{From schema linking to value linking}
@@ -85,37 +86,37 @@ The agent receives a question, definitions of all user tables, views and indexes
 System instructions within a configuration are fixed across databases. We withhold dataset IDs, worked examples, BIRD evidence, gold SQL and labels. A separate audit executes references before generation and checks EHRSQL 2024 against published answers.
 
 \subsection{Schema and value retrieval}
-A uses the full schema. B adds lexical retrieval from non-primary-key text columns, excluding likely identifiers, free text and vocabularies above 4,096 values. It filters long or sensitive-looking strings. The linker normalizes case and accents and matches phrases of up to 12 tokens, longest first. Column mentions can trigger retrieval of short vocabularies. Up to eight columns with ten spellings each augment the prompt. Without matches the input equals A.
+A uses the full schema. B adds text values, excluding primary keys, likely identifiers, free text and vocabularies over 4,096 values. It filters long or sensitive-looking strings, normalizes accents and case, and matches phrases of up to 12 tokens, longest first. Column mentions can retrieve short vocabularies. We add up to ten spellings for each of eight columns. Without matches the prompt equals A.
 
 \subsection{Output instructions and planning}
 B.1 retains B's output format and asks the model to identify entities, row granularity, grouping, aggregation, filters and ranking, avoid join duplication and select only requested outputs. Yes/no questions default to a SQLite Boolean. B.2 emits a plan with these decisions before SQL in the same response. Both fields must be populated or both null. This contrast includes formatting and validation.
 
 \subsection{Projection and ranking}
-C.1 extends B.1 with instructions for the outer \texttt{SELECT}. A labeled breakdown needs group labels. A date or score used only for computation should remain internal. C.2 independently adds ranking to B.1. A fixed row count favors an ordered limit. Otherwise the prompt favors the first $k$ distinct score levels including ties, subject to explicit instructions. C.3 adds both blocks to B.1, projection first.
+C.1 adds projection guidance to B.1. Labeled groups need labels, but intermediate scores stay internal. C.2 adds ranking to B.1. By default it favors an ordered limit for a fixed row count and the first $k$ distinct score levels with ties for ranked groups. C.3 combines both additions, projection first.
 
 \subsection{Local spelling validation (D.1)}
-D.1 uses C.3 unchanged. SQLGlot 30.41.0 identifies direct column-to-string equalities with a local table source. We skip explicit collations. A parameterized lookup compares text in that column using SQLite \texttt{NOCASE} (ASCII) and retains up to two binary-distinct spellings. Only a unique match can replace the quoted literal. This leaves joins, time windows and null decisions intact. We allow 16 distinct lookups per question, literals of up to 512 characters and a two-second SQLite budget. Parse or lookup failure preserves the original SQL. No result returns to the generator.
+D.1 validates C.3 outputs. SQLGlot 30.41.0 locates direct column-to-string equalities with local table sources, skipping explicit collations. Parameterized SQLite \texttt{NOCASE} lookups (ASCII) return at most two binary-distinct spellings. Only a unique match can replace the literal. We allow 16 lookups, 512 characters per literal and two seconds per question. Failures preserve the SQL. Nothing returns to the generator.
 
 \section{Experimental Design}
 \subsection{Benchmarks and units of analysis}
-We use Spider 1.0 development (1,034 questions, 20 databases), BIRD Mini-Dev SQLite (October 2026 revision, 500 questions, 11 databases), and EHRSQL 2024 validation v1.1.2 (1,163 questions, one database). The clinical development task uses a SQLite adaptation of the MIMIC-IV Clinical Database Demo v2.2~\cite{demo,mimic,physionet}. We supply the task reference time of 23:59 on December 31, 2100. The clinical split contains 931 questions with reference SQL and 232 labeled unanswerable. The first seven configurations yielded 18,879 decisions (Tables~\ref{tab:ex}--IV). We repeated C.3 once on all 2,697 questions, saving both the original output (C.3r) and its validated form (D.1). The two scores share one generation per question.
+We use Spider 1.0 development (1,034 questions, 20 databases), BIRD Mini-Dev SQLite (October 2026 revision, 500 questions, 11 databases), and EHRSQL 2024 validation v1.1.2 (1,163 questions, one database). The clinical development task uses a SQLite adaptation of the MIMIC-IV Clinical Database Demo v2.2~\cite{demo,mimic,physionet}. We supply the task reference time of 23:59 on December 31, 2100. The clinical split contains 931 questions with reference SQL and 232 labeled unanswerable. The first seven configurations yielded 18,879 decisions (Tables~\ref{tab:ex}--IV). For the initial D.1 comparison we repeated C.3 on all 2,697 questions, saving both the original output (C.3r) and its validated form (D.1). The two scores share one generation per question.
 
 \subsection{Ablation design}
 A, B and B.2 preceded B.1, a retrospective control for emitting a plan. B.1 errors motivated C.1, C.2 and C.3, each compared with the same saved B.1 predictions after input and retrieval checks.
 
-The four conditions form an exploratory $2\times2$ design. We measured the change in the benefit of ranking guidance when projection guidance was present. For execution accuracy in percent, the interaction in percentage points is
+For execution accuracy in percent, the exploratory $2\times2$ interaction in percentage points is
 \[
  (\mathrm{C.3}-\mathrm{C.1})-(\mathrm{C.2}-\mathrm{B.1}).
 \]
 We computed contrasts before rounding. Before the repeat, we specified D.1 minus C.3r on answerable EHRSQL questions as our primary contrast. We resampled 134 annotated question-template families with replacement, retaining all paired outcomes within a family. We report the percentile interval from 10,000 replicates of the question-weighted difference (seed 20261219).
 
 \subsection{Generation and local execution}
-We used \texttt{gpt-6-luna} via OpenAI Python SDK 3.74.1 with one structured generation per question, allowing transport retries. We set neither temperature nor seed explicitly. Development used 16 workers for A and 32 for each other configuration. External runs used 16 per variant in parallel.
+We used \texttt{gpt-6-luna} via OpenAI Python SDK 3.74.1 with one structured generation per question, allowing transport retries. We set neither temperature nor seed explicitly. Initial runs used 16 workers per variant, except for B through C.3r in development (32).
 
-We used read-only SQLite 3.50.4 with Python 3.14.6. Statement and output limits applied. Timeouts (30 s in development, 60 s externally) counted as errors. Reference failures halted scoring.
+We used read-only SQLite 3.50.4 and Python 3.14.6. Timeouts (30 s in development, 60 s externally) counted as errors. Reference failures halted scoring.
 
 \subsection{Outcome measures}
-Let $N_a$ denote the number of answerable questions and $C_q$ the number with a matching execution result. Execution accuracy is $\ex=100C_q/N_a$. An abstention on an answerable question remains in the denominator. We use the Spider result comparator on the original database, with order sensitivity determined by the reference query. For BIRD we compare sets of result tuples. For EHRSQL 2024 we apply the organizers' postprocessing and cross-check the scores against the published answers. These conventions differ across datasets, so we report each separately. Agreement on one instance does not establish semantic equivalence across database contents~\cite{suite}.
+Execution accuracy $\ex$ is $100C_q/N_a$, with $C_q$ matching results among $N_a$ answerable questions, including refusals in $N_a$. Spider uses reference-dependent order sensitivity, BIRD compares sets of tuples and EHRSQL 2024 uses official postprocessing and published answers. We report datasets separately. Single-instance agreement cannot establish semantic equivalence~\cite{suite}.
 
 For EHRSQL, let $C_u$ count correct abstentions, $M$ missed answerable questions, and $N$ all questions. With $E=N-C_q-C_u-M$ penalized errors, the reliability score~\cite{shared} is
 \begin{equation}
@@ -129,21 +130,24 @@ We ran A through C.3 unchanged on both original EHRSQL test splits~\cite{ehrsql,
 
 The adapter sets December 31, 2105, 23:59 as the task clock. We use the authors' SQL normalization and compare sorted tuple strings for the first 100 rows. Execution F1 divides twice the number of matches by the sum of answerable items and attempted queries. For C.3 minus A we bootstrap paired EX differences as above, separately by schema and grouping by \texttt{q\_tag}. We stratify by exact tag overlap with answerable MIMIC-IV validation templates after Unicode, case and whitespace normalization. Different wording can express the same intent.
 
-After observing C.3, we specified an external comparison of D.1 and a \texttt{COLLATE NOCASE} control on the same 3,578 outputs. No new inference was required. Identical SQL within a question shared one score. A sensitivity analysis retained ASCII case in checked prediction literals, keeping references fixed and reverting to standard scoring if a round trip failed. We later reapplied D.1, grouped edits by field and reran distinct statements for each edited question without cached scores.
+We compared D.1 and a \texttt{COLLATE NOCASE} control on the same 3,578 C.3 outputs, sharing scores for identical SQL within questions. A sensitivity analysis preserved ASCII case in checked prediction literals, reverting to standard scoring on failed round trips. We later replayed distinct statements for each edited question without cached scores.
 
 \subsection{Semantic audit and counterfactual tests}
-We checked all 3,333 clinical SQL references. Four of 3,168 initially executable predictions failed on replay, all prior mismatches. For outer Boolean predicates with binary scalar results, we compared polarity. A false negative required a reference of one and a numeric prediction of zero. We inspected every polarity error and a hash sample of 12 non-Boolean temporal errors per schema.
+For R1 we checked all 3,333 clinical SQL references. Four of 3,168 initially executable predictions failed on replay, all prior mismatches. For outer Boolean predicates with binary scalar results, we compared polarity. A false negative required a reference of one and a numeric prediction of zero. We inspected every polarity error and a hash sample of 12 non-Boolean temporal errors per schema.
 
-Following the principle of testing multiple instances~\cite{suite}, we held both queries and the clock fixed. An initial probe shifted timestamps back 30 or 365 days for all Boolean matches and 12 sampled non-Boolean temporal matches per schema. We extended both shifts to all 2,169 clinical D.1 matches and added six interventions. Each used a fresh SQLite copy. We shifted timestamps back one day, uppercased selected labels or set nullable measurements to null on keys divisible by three. For ICU observations, we separately tied same-day times within stays and items, duplicated rows with keys divisible by five or copied first observations to the next stay of the same person.
+Following multi-instance evaluation~\cite{suite}, we fixed SQL and clock. We shifted timestamps back 30 or 365 days for all Boolean matches and 12 sampled temporal matches per schema. We extended both shifts to all 2,169 D.1 matches and tested six further changes on fresh copies. We shifted dates back one day, uppercased labels, removed nullable measurements (keys divisible by three), tied same-day observations by stay and item, duplicated observations (keys divisible by five) or copied first observations to the next stay of the same person.
 
 We required initial agreement under the scorer and across complete multisets of serialized rows. A counterexample required disagreement on both comparisons, confirmed on replay. We counted each question once across interventions.
 
+\subsection{Repeated clinical generations}
+We kept the original D.1 pairs (R1, using C.3r in development and C.3 externally). We collected two further responses per clinical question (R2, R3) in two independently shuffled queues of 48 workers each. Scoring used four workers, then eight after 963 decisions. We verified distinct provider response IDs and paired C.3 and D.1 within each generation. We measured sample standard deviation across three EX scores and counted questions whose match status varied. For mean paired gains we resampled families 10,000 times (seed 20261220), keeping all three generations together within each question.
+
 \section{Results}
 \subsection{Execution accuracy across domains}
-Clinical development results refer to MIMIC-IV. Retrieval gained 74 net matches over A, and output instructions gained another 55. Requiring a plan lost 12 relative to B.1 (Table~\ref{tab:ex}).
+On MIMIC-IV, retrieval added 74 matches, output instructions added 55 and emitting a plan lost 12 (Table~\ref{tab:ex}).
 
 \begin{table}[t]
-\caption{Correct executions and accuracy (\%) on answerable questions. Bold indicates the column maximum among the initial seven configurations.}
+\caption{Matches and EX (\%) on answerable questions. Column maxima in bold.}
 \label{tab:ex}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -165,7 +169,7 @@ C.3 & 799 (77.27) & 219 (43.80) & \textbf{657} (70.57)\\
 \end{table}
 
 \begin{table}[t]
-\caption{Paired changes on answerable questions. Gains (G) and losses (L) count changed decisions. Deltas are percentage points.}
+\caption{Gains, losses and EX change in points on answerable items.}
 \label{tab:paired}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -193,7 +197,6 @@ C.1 corrected 94 answerable EHRSQL cases and lost 34 relative to B.1, a net incr
 
 Among 35 period-based measurements, C.1 answered 25 correctly versus three for B.1. Of 76 B.1 errors recoverable by projecting a measure, C.1 produced a matching result for 56.
 
-\subsection{Where retrieval changed the input}
 B gained 95 and lost 21 matches on 446 answerable clinical items with candidates. On 485 without candidates, unchanged prompts yielded 26 changes in each direction.
 
 \subsection{Clinical reliability and lost answers}
@@ -222,12 +225,12 @@ C.3 & 657 & 262 & 12 & 202 & 30 & 81.60 & 73.86 & $-177.21$\\
 \end{tabular*}
 \end{table}
 
-On the 232 unanswerable questions, B.2 corrected 15 inappropriate attempts by B.1 and lost four correct abstentions. It correctly declined 212 questions (91.38\%) versus 201 (86.64\%) for B.1. It also missed 22 answerable questions versus 11 for B.1 (Table~\ref{tab:reliability}).
+B.2 gained 15 correct refusals and lost four versus B.1, but doubled missed answers to 22 (Table~\ref{tab:reliability}).
 
-C.3 led the initial seven on $\rs(10)$ at $-177.21$ (Table~\ref{tab:reliability}).
+C.3 led the initial seven on $\rs(10)$ at $-177.21$.
 
 \begin{table}[t]
-\caption{EHRSQL by reference ranking. Of 167 dense-ranking questions, Used counts predictions using dense ranking, Matched counts correct results among those predictions and Total counts all correct results. Other counts correct results on the other 764 questions.}
+\caption{On 167 dense-ranking questions, Used counts predictions using dense ranking, Matched their hits and Total all hits. The last column counts hits on remaining items.}
 \label{tab:ranking}
 \centering\footnotesize
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -257,7 +260,7 @@ C.2 used dense ranking in all 167 cases (Table~\ref{tab:ranking}). Only 35 match
 Keeping only the first output column retrospectively recovered 58 of 95 mismatches without loss. This probe exploits a known reference convention.
 
 \subsection{Interaction of projection and ranking}
-C.3 answered 657 of 931 clinical questions correctly, gaining 137 and losing 46 relative to B.1. Adding ranking guidance gained four net answers without projection guidance and 31 with it. The additive expectation was $626+570-566=630$ correct answers. The observed interaction was therefore $+27$ answers ($+2.90$ percentage points).
+Ranking gained four net clinical answers without projection guidance and 31 with it. The additive expectation was $626+570-566=630$ correct answers. The interaction was $+27$ answers ($+2.90$ percentage points).
 
 Against C.1, C.3 gained 44 matches and lost one on dense rankings but lost 12 net elsewhere. Of the 257 clinical questions missed by both C.1 and C.2, C.3 answered 51 correctly. It lost 20 of the 522 both answered correctly.
 
@@ -285,7 +288,6 @@ The repeat already matched 11 more clinical answers than C.3 before validation. 
 
 Both conditions declined 202 of 232 unanswerable questions, missed nine answerable questions and attempted 81.86\% of clinical questions. $\rs(10)$ increased from $-169.39$ to $-118.31$ entirely through improved execution. As a post hoc control, we appended \texttt{COLLATE NOCASE} at the same comparison sites in the original queries, without requiring uniqueness. All 895 reexecuted queries had the same outcome category as D.1. Only three comparisons had ambiguous spellings, all in BIRD. We found no incremental accuracy benefit from the uniqueness check.
 
-\subsection{Generation cost and replay}
 Shared C.3r/D.1 generation cost an estimated US\$1.0870 at fixed token rates. Local validation took 11.65 ms at the clinical 95th percentile and 86.17 ms on BIRD.
 
 \subsection{Transfer to eICU and MIMIC-III}
@@ -316,7 +318,7 @@ Among the seven prompts, C.3 led on EX and execution F1 in both tests (Table~\re
 
 For eICU, the C.3 advantage over A was 16.85 points on 819 items with a matching development template and 4.42 on the remaining 385. On MIMIC-III it was 17.81 points on 848 matched items and 6.57 on the remaining 350. The two groups may differ in difficulty.
 
-B.2 correctly declined 53 more unanswerable questions than C.3 in each test, but missed 124 versus 68 answerable items on eICU and 26 versus 13 on MIMIC-III. Comparing all rows changed two outcomes on eICU and three on MIMIC-III across variants. Removing one eICU reference returning only null values left all hit counts unchanged. The 25,046 external generations cost an estimated US\$10.99.
+B.2 correctly declined 53 more unanswerable questions than C.3 in each test, but missed 124 versus 68 answerable items on eICU and 26 versus 13 on MIMIC-III. Comparing all rows changed two outcomes on eICU and three on MIMIC-III across variants. Removing one eICU reference returning only null values left all hit counts unchanged. The initial 25,046 external generations cost an estimated US\$10.99.
 
 \subsection{External spelling validation}
 \begin{table}[t]
@@ -391,6 +393,29 @@ Without uppercase & 103 & 93 & 91 & 287\\
 
 We excluded 22 MIMIC-IV matches that required scorer normalization. All 17,176 eligible comparisons completed. Of 2,147 remaining matches, 703 (32.74\%) diverged in at least one copy (Table~\ref{tab:robust}). Only the reference output changed in 399 of 543 uppercase disagreements. Among 350 original Boolean matches, 82 yielded opposite answers on at least one copy. In post hoc analyses, excluding capitalization left 287 discrepancies (13.37\%). Further discounting empty versus null results and scalar differences within $10^{-6}$ left 126 (5.87\%). The cross-stay intervention changed outputs for only six questions.
 
+\subsection{Variation across generations}
+\begin{table}[t]
+\caption{D.1 execution accuracy (\%) by generation. SD in percentage points. Switches count answerable questions with both a match and a nonmatch across the three generations.}
+\label{tab:runs}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Schema & R1 & R2 & R3 & Mean & SD & Switches\\
+\midrule
+% BEGIN VARIABILITY
+MIMIC-IV & 77.55 & 76.58 & 77.23 & 77.12 & 0.49 & 116\\
+eICU & 58.89 & 59.30 & 57.97 & 58.72 & 0.68 & 176\\
+MIMIC-III & 61.60 & 62.19 & 61.44 & 61.74 & 0.39 & 175\\
+% END VARIABILITY
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The 9,482 new calls cost an estimated US\$3.60. Across all three runs, D.1 gained 5.69 points on average on MIMIC-IV (95\% family interval 3.30 to 8.26). External gains were zero under standard scoring. Preserving case yielded mean gains of 3.05 points on eICU (1.81 to 4.48) and 6.07 points on MIMIC-III (3.93 to 8.70). The MIMIC-IV gain ranged from 5.59 to 5.80 points across runs.
+
+Of 467 questions that switched match status (Table~\ref{tab:runs}), 384 produced executable queries in all three runs. Between R2 and R3 alone, 311 answerable questions switched, including 30 with execution errors. Across three runs, 175 of 1,408 unanswerable items received both a refusal and an attempt.
+
 \section{Discussion}
 
 \subsection{What remains after output instructions?}
@@ -408,14 +433,14 @@ The post hoc probe motivating D.1 recovered 63 clinical matches and lost two on 
 Of 75 failures in the clinical dense-ranking subset, 50 involved a time window relative to another event. Spelling alone recovered 22 of these 50. In BIRD, 15 of 26 missed answers involved numbers present in the withheld evidence and reference SQL but absent from the question. These exploratory checks used the same development data. They do not alter the reported scores.
 
 \subsection{Threats to validity}
-An AI assistant reviewed the SQL. Independent clinical review remains future work. Synthetic changes can break the assumptions of the reference itself. For example, a case-sensitive reference can lose a match while a case-insensitive prediction retains it. An ordered limit can return no rows where a minimum returns one null. Neither discrepancy establishes clinical harm. Agreement across eight copies cannot establish equivalence or measure adaptation after regeneration.
+An AI assistant reviewed the SQL. Independent clinical review remains future work. A case-sensitive reference can lose a match that a prediction retains. An ordered limit can return no rows where a minimum returns one null. Such discrepancies alone cannot identify clinical harm. Eight copies cannot establish equivalence or assess adaptation after regeneration.
 
-Only C.3 was repeated in development. Template resampling does not capture model variability, hypothesis selection or institutional differences. Model revisions and pretraining exposure are unknown.
+Three runs give a limited view of variability. Distinct response IDs cannot guarantee statistical independence. Family intervals condition on these runs and exclude uncertainty from model revisions, design choices and hospital differences. Training exposure is unknown.
 
 We assume a known database, SQLite and a complete schema. Shared templates and shuffled values limit transfer claims. Load affects timeouts. Even crediting all failed A executions on answerable items (20 on eICU, 46 on MIMIC-III) leaves C.3 ahead by 135 and 128 matches, respectively.
 
 \subsection{Ethics and data handling}
-We used public shuffled eICU and MIMIC-III releases and the deidentified MIMIC-IV demo~\cite{demo}. The provider received questions, schemas and, when applicable, clocks and candidate values. Results stayed local. Validation can access columns omitted by the profiler. Filters cannot guarantee privacy. Predictions and plans require restricted handling. No clinical decisions were made or patient care applications evaluated.
+We used public shuffled eICU and MIMIC-III releases and the deidentified MIMIC-IV demo~\cite{demo}. For all runs the provider received questions, schemas and, when applicable, clocks and candidate values. Results stayed local. Validation can access columns omitted by the profiler. Filters cannot guarantee privacy. Predictions and plans require restricted handling. We made no clinical decisions or assessments of patient care.
 % Confirm institutional determination, consent basis and redistribution terms with authors.
 \emph{Draft status.} The institutional ethics determination and applicable consent requirements remain to be documented before submission.
 
@@ -423,7 +448,7 @@ We used public shuffled eICU and MIMIC-III releases and the deidentified MIMIC-I
 The agent, scripts and per-question labels at \url{https://github.com/MaiconKevyn/general-health-agent} support offline table reconstruction. SQL replay additionally requires benchmark databases and predictions, both excluded from the repository.
 
 \section{Conclusion}
-Retrieval and output guidance improved execution across three EHRSQL schemas. Gains were smaller outside shared templates. Explicit planning yielded the most correct abstentions. Evaluator normalization masked spelling corrections, while changes to stored data exposed divergent SQL behavior even among initially matching answers.
+Retrieval and output guidance improved execution across three EHRSQL schemas. Gains were smaller outside shared templates. Planning yielded the most correct abstentions. Small changes in aggregate accuracy masked frequent switches on individual questions. Evaluator normalization masked spelling corrections, while changes to stored data exposed divergent SQL behavior even among initially matching answers.
 
 \section*{Disclosure of AI Assistance}
 OpenAI Codex assisted with software development, analysis of benchmark outputs, and drafting the manuscript.

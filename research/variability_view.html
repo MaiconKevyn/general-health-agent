@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Três gerações clínicas · EHRSQL</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1080px;margin:auto;background:#f6f5ef;color:#193941;font:16px/1.48 system-ui,sans-serif;padding:26px}
+header{border-top:5px solid #147068;padding-top:21px}
+small{color:#136d62;font-weight:750;letter-spacing:.14em}
+h1{font:600 clamp(30px,4vw,43px)/1.13 Georgia,serif;margin:17px 0 8px}
+h2{font-size:21px;line-height:1.3;margin:0 0 13px}
+p{max-width:90ch;margin:8px 0}
+nav,.cols,.legend,.line,.ticks{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{margin:22px 0}
+label{font-weight:650}
+select{margin-left:5px;max-width:100%;padding:8px;border-radius:5px;border:1px solid #799b98;color:inherit;background:white;font:inherit}
+section{padding:24px;border:1px solid #d9dedb;border-radius:12px;background:white;margin:14px 0}
+.cols{background:#103942;color:white;padding:22px;border-radius:12px}
+.cols div{flex:1;min-width:165px}
+strong{font:600 30px Georgia;display:block;color:#adf1dd;margin-top:5px}
+.legend,.line,footer,.ticks{font-size:14px}
+.line{display:grid;grid-template-columns:42px 1fr 76px;gap:8px;margin:14px 0;align-items:center;font-variant-numeric:tabular-nums}
+.line strong{font:bold 16px system-ui;color:inherit;text-align:right}
+.track{background:#edf1ef;display:flex;height:21px;border-radius:4px;overflow:hidden}
+.ticks{justify-content:space-between;margin:0 84px 0 50px;color:#526a6e}
+.legend span:before{display:inline-block;content:'';background:var(--dot);width:11px;height:11px;border-radius:2px;margin-right:6px}
+#band{height:32px;margin:15px 0}
+footer{color:#415a5a}
+@media(max-width:660px){body{padding:15px}section{padding:15px}select{display:block;margin:5px 0 0}.cols div{min-width:140px}label{min-width:0}.legend{gap:10px}.line{grid-template-columns:26px 1fr 63px}.ticks{margin:0 71px 0 34px}}
+</style>
+<header><small>EHRSQL · VARIABILIDADE DE D.1</small>
+<h1>O agente acerta as mesmas perguntas?</h1>
+<p>Três gerações por pergunta, com o mesmo modelo e as mesmas instruções. A primeira é a rodada original. As outras duas são novas.</p></header>
+<nav><label>Esquema <select id="db"><option value="mimic_iv">MIMIC-IV</option><option value="eicu">eICU</option><option value="mimic_iii">MIMIC-III</option></select></label>
+<label>Avaliação <select id="mode"><option value="primary">Principal</option><option value="preserved">Preservar caixa</option></select></label>
+<label>Medida <select id="subset"><option value="answerable">Acurácia de execução</option><option value="unanswerable">Recusas corretas</option></select></label></nav>
+<main aria-live="polite">
+<div class="cols"><div>Média de D.1<strong id="avg"></strong></div><div>Desvio padrão<strong id="sd"></strong></div><div>Acerto variável<strong id="variable"></strong></div></div>
+<section><h2>Desempenho por rodada</h2>
+<div class="legend"><span style="--dot:#7e95ae">C.3 original da rodada</span><span style="--dot:#14756b">D.1 após validação</span></div>
+<div id="bars"></div><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+<p id="comparison"></p></section>
+<section><h2>Frequência de acertos de D.1 por pergunta</h2><div id="band" class="track"></div>
+<div id="details" class="legend"></div><p id="switch"></p></section>
+</main>
+<footer>O desvio padrão descreve as três rodadas. O intervalo por família usa 10.000 reamostragens com as três respostas de cada pergunta mantidas juntas. A avaliação com caixa preservada altera o processamento das consultas externas. Mantivemos a configuração de D.1.</footer>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), fmt=n=>(+n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}), num=n=>(+n).toLocaleString('pt-BR');
+function update(){
+ const db=$('db').value, ans=$('subset').value==='answerable', allowed=ans&&db!=='mimic_iv';
+ $('mode').disabled=!allowed;
+ if(!allowed)$('mode').value='primary';
+ const mode=$('mode').value;
+ const rows=k=>data[k].filter(r=>r.dataset===db&&r.mode===mode);
+ const stat=rows('variation').find(r=>r.measure===(ans?'d1_ex':'decline'));
+ const dist=rows('stability').find(r=>r.variant==='d1'&&r.subset===$('subset').value);
+ $('avg').textContent=fmt(stat.mean)+'%';$('sd').textContent=fmt(stat.sd)+' p.p.';
+ $('variable').textContent=num(dist.unstable)+' / '+num(dist.n);
+ const bar=(n,c)=>'<div style="background:'+c+';width:'+n+'%"></div>';
+ const label=n=>fmt(n)+'%';
+ $('bars').innerHTML=[1,2,3].map(i=>{
+  const pair=rows('metrics').filter(r=>+r.rep===i);
+  const [a,b]=['c3','d1'].map(v=>pair.find(r=>r.variant===v)[ans?'ex_pct':'recall_abstention_pct']);
+  return '<div class="line"><b>R'+i+'</b><div><div class="track">'+bar(a,'#7e95ae')+'</div><div class="track" style="margin-top:4px">'+bar(b,'#14756b')+'</div></div><strong>'+label(a)+'<br>'+label(b)+'</strong></div>';
+ }).join('');
+ const t=rows('intervals')[0];
+ $('comparison').textContent=ans?'Ganho médio de D.1 sobre C.3 de '+fmt(t.gain)+' p.p. O intervalo de 95% por família vai de '+fmt(t.gain_lo)+' a '+fmt(t.gain_hi)+' p.p.':'D.1 mantém a decisão de recusar ou tentar responder de C.3.';
+ const colors=['#84482e','#d48345','#eac35b','#14756b'];
+ $('band').innerHTML=colors.map((c,k)=>bar(100*dist['success_'+k]/dist.n,c)).join('');
+ $('details').innerHTML=colors.map((c,k)=>'<span style="--dot:'+c+'">'+k+'/3 · '+num(dist['success_'+k])+' perguntas</span>').join('');
+ const change=data.switches.find(r=>r.dataset===db&&r.subset===$('subset').value&&r.first==='2'&&r.last==='3');
+ $('switch').textContent=fmt(dist.unstable_pct)+'% alternaram entre acerto e erro nas três rodadas.'+(mode==='primary'?' De R2 para R3, '+change.improved+' passaram a acertar e '+change.worsened+' passaram a errar.':'');
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=update);update();
+</script>
+</html>

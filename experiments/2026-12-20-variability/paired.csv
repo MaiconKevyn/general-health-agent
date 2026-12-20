@@ -1,0 +1,16 @@
+dataset,mode,rep,gained,lost,delta_pp,changed,local_failure,case_fallback
+mimic_iv,primary,1,55,1,5.8002,92,0,0
+mimic_iv,primary,2,54,2,5.5854,90,1,0
+mimic_iv,primary,3,56,3,5.6928,94,0,0
+eicu,primary,1,0,0,0.0,64,3,27
+eicu,primary,2,0,0,0.0,70,0,23
+eicu,primary,3,0,0,0.0,64,0,28
+eicu,preserved,1,33,0,2.7409,64,3,27
+eicu,preserved,2,42,1,3.4053,70,0,23
+eicu,preserved,3,36,0,2.99,64,0,28
+mimic_iii,primary,1,0,0,0.0,120,0,39
+mimic_iii,primary,2,0,0,0.0,115,0,38
+mimic_iii,primary,3,0,0,0.0,122,0,35
+mimic_iii,preserved,1,74,0,6.177,120,0,39
+mimic_iii,preserved,2,71,0,5.9265,115,0,38
+mimic_iii,preserved,3,73,0,6.0935,122,0,35
