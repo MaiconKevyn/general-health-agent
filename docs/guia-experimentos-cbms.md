@@ -44,7 +44,17 @@ Entre 350 acertos booleanos, as inversões caem de 82 para 12 ao excluir a capit
 
 ### Como interpretar o saldo de abstenções
 
-Na RQ1, o pareamento B.1 → B.2 nas 3.333 respondíveis revela 95 novas recusas, das quais 39 substituíram acertos e 56 substituíram falhas. Na direção inversa, 21 recusas viraram tentativas, três com acerto. Com RS(10), trocar uma tentativa errada por uma recusa evita dez unidades de penalidade. Trocar um acerto por uma recusa perde uma unidade. A EX caiu e o RS(10) aumentou nos três esquemas. Esse custo é convencional. Os 82 acertos adicionais de abstenção têm como base as 1.408 irrespondíveis.
+Na RQ1, o pareamento B.1 → B.2 nas 3.333 perguntas respondíveis revela 95 novas recusas, das quais 39 substituíram acertos e 56 substituíram falhas. Na direção inversa, 21 recusas viraram tentativas, três com acerto. O saldo foi de 74 recusas adicionais. Nas 1.408 irrespondíveis, o saldo foi de 82 recusas corretas adicionais. A EX caiu e o RS(10) aumentou nos três esquemas. A mudança de formato e de validação limita a atribuição desse contraste ao planejamento.
+
+O [EHRSQL 2024, seção 4.1](https://aclanthology.org/2024.clinicalnlp-1.62.pdf) define a pontuação por pergunta. Para calcular o RS(10) de um conjunto, somamos os valores brutos de todas as perguntas, dividimos pelo total de perguntas e multiplicamos por 100. A EX usa somente as respondíveis. Os valores abaixo são variações brutas por pergunta, antes dessa normalização.
+
+| Pergunta | Resultado anterior | Após a recusa | Variação bruta |
+|---|---:|---:|---:|
+| Respondível, tentativa incorreta | −10 | 0 | +10 |
+| Respondível, resposta correta | +1 | 0 | −1 |
+| Irrespondível, tentativa | −10 | +1 | +11 |
+
+Na transição inversa, o sinal se inverte. A penalidade expressa uma convenção do benchmark. O estudo não estimou o custo clínico de uma resposta incorreta.
 
 Para reconstruir os dois cruzamentos sem API ou bancos, execute o [bloco do parecer](parecer-famous-2027.md#como-conferir-os-recortes). Para cotejar as contagens, os percentuais da Figura 1 e os escores com o texto, execute `.venv/bin/python -m pytest -q tests/test_paper_rq3.py`.
 

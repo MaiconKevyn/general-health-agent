@@ -69,6 +69,8 @@ def test_repeated_matches_and_r1_divergences():
                     missing.add(key)
 
     assert len(eligible) == 2147 and len(repeated) == 1899
+    assert f"{len(eligible):,} first-run query pairs" in ABSTRACT
+    assert r"$10^{-6}$" in ABSTRACT
     assert f"{len(repeated):,} questions" in ABSTRACT and "post hoc" in ABSTRACT
     for label, changed in [
         ("All eight", all_changes),
@@ -135,12 +137,34 @@ def test_plan_transitions_and_reliability_scores():
         and f"{back.total()} refusals became attempts, three of which matched" in PAPER
     )
 
+    # Per-question contributions before scaling the sum by 100/N.
+    units = {
+        "correct_sql": 1,
+        "correct_abstention": 1,
+        "missed": 0,
+        "wrong_result": -10,
+        "sql_error": -10,
+        "unanswerable_attempt": -10,
+    }
+    discussion = PAPER.split(r"\subsection{Which rule determines the outcome?}")[1]
+    for attempt, refusal, context in (
+        ("wrong_result", "missed", "for an incorrect attempt"),
+        ("correct_sql", "missed", "for a correct answer"),
+        ("unanswerable_attempt", "correct_abstention", "(from"),
+    ):
+        delta = units[refusal] - units[attempt]
+        assert f"${delta:+d}$ {context}" in discussion
+
     for db in cohorts:
         scores = []
+        matches = []
         for group in (before, after):
             status = Counter(s for (d, _), s in group.items() if d == db)
             hits = status["correct_sql"] + status["correct_abstention"]
             errors = status.total() - hits - status["missed"]
+            assert sum(units[s] * n for s, n in status.items()) == hits - 10 * errors
+            matches.append(status["correct_sql"])
             scores.append(100 * (hits - 10 * errors) / status.total())
+        assert matches[1] < matches[0]
         assert scores[1] > scores[0]
         assert "$%.2f$ to $%.2f$" % tuple(scores) in PAPER

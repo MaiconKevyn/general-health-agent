@@ -54,7 +54,7 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 | B | A com busca local de valores categóricos |
 | B.1 | B com instruções sobre o resultado esperado |
 | B.2 | B com plano estruturado e SQL na mesma geração |
-| C.1 | B.1 com interpretação das colunas de saída |
+| C.1 | B.1 com instruções para inferir pela pergunta quais colunas exibir e quais usar apenas no cálculo |
 | C.2 | B.1 com interpretação de rankings e empates |
 | C.3 | B.1 com as orientações de C.1 e C.2 |
 | D.1 | Mesma geração de C.3 com validação local da grafia de literais |
@@ -68,6 +68,8 @@ O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.te
 **Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. Vale incluir ambos os grupos na auditoria.
 
 O cruzamento é retrospectivo. O acerto se refere ao resultado avaliado e admite textos SQL diferentes. Só as consultas da primeira rodada foram testadas nos registros modificados. A divergência não determina qual consulta está clinicamente correta. [Critérios e exemplos](docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) · [Contagens originais](docs/parecer-famous-2027.md#como-conferir-os-recortes) · [Verificações adicionais](docs/parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) · [Manuscrito e pendências](paper/README.md).
+
+**O efeito do planejamento depende da métrica.** Nos três esquemas clínicos, B.2 teve menor acurácia de execução que B.1 e maior RS(10). Entre as 3.333 perguntas respondíveis houve 74 recusas a mais. Entre as 1.408 irrespondíveis houve 82 recusas corretas a mais. A comparação também envolve mudanças no formato da resposta e na validação. [Como calcular o efeito de cada recusa](docs/guia-experimentos-cbms.md#como-interpretar-o-saldo-de-abstenções).
 
 **Coleta encerrada com a [replicação em cinco conjuntos](docs/resultado-segundo-modelo.md).** Em 6.275 perguntas, o GPT-5.4 mini com D.1 obteve EX de 76,11% no Spider, 37,80% no BIRD, 55,85% em MIMIC-IV, 47,26% no eICU e 52,67% em MIMIC-III. O GPT-6 Luna teve maior EX nos cinco conjuntos na comparação de uma rodada por modelo. O ganho de D.1 sobre o SQL bruto em MIMIC-IV foi de 2,58 p.p. no mini e 5,69 p.p. na média de três rodadas do Luna. Nos dois testes externos o ganho foi zero pelo avaliador original. Os dois modelos são do mesmo provedor. [Protocolo e reprodução](experiments/2026-12-20-mini/README.md).
 
