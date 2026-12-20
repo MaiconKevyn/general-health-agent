@@ -43,6 +43,18 @@ python -m healthbench.d1 ask \
 
 Examine o SQL gerado (`raw_sql`), as verificações locais (`grounding`), a consulta final (`sql`), o estado (`status`) e as linhas (`rows`). Para usar outro banco, troque o caminho e a pergunta. Para avaliar em lote, veja o [exemplo com nove perguntas](AGENTS.md#testar-o-fluxo-c3-e-d1-em-nove-perguntas) e o [protocolo completo](experiments/2026-12-19-d1/README.md).
 
+### Fazer uma pergunta localmente com o Ollama
+
+O [cliente local](healthbench/ollama.py) usa o Ollama em `127.0.0.1:11434`. Dispensa chave e mantém os geradores do agente. Com o Ollama iniciado e o ambiente de D.1 ativo, baixe o modelo uma vez. O exemplo usa um SQLite preparado pelo projeto.
+
+```bash
+ollama pull qwen2.5-coder:14b-instruct-q4_K_M
+python -m healthbench.ollama data/raw/spider_data/database/concert_singer/concert_singer.sqlite \
+  "Quantos cantores são da França?" --variant d1
+```
+
+A variante padrão é D.1. Para comparar, use `--variant a` ou `--variant c3`. O modelo padrão é Qwen2.5-Coder 14B Instruct. A opção `--model` aceita outro modelo local com saída estruturada. O [piloto SIHRD9 com Ollama](experiments/2026-12-20-qwen14/README.md) tem um adaptador separado para DuckDB. Para conferir os totais sem banco ou modelo, execute `python3 -m research.qwen_tables`.
+
 ### Contribuir
 
 Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, revise a documentação e mantenha o [artigo no Solaris e no repositório](paper/README.md) sincronizado. Faça commit e push para `main` por padrão e confira o SHA remoto. O repositório público contém código, protocolos e resultados derivados. Bancos, credenciais, previsões, planos e relatórios detalhados ficam exclusivamente no ambiente local.

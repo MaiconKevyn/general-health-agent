@@ -28,6 +28,12 @@ O [estudo SIHRD9 v3.2](../experiments/2026-12-20-sihrd9/README.md) avaliou uma g
 
 O conjunto contém apenas perguntas respondíveis de desenvolvimento. Não misture estes totais com as 6.275 perguntas do manuscrito, que investiga estabilidade em SQLite sob outro protocolo. O experimento em português não repetiu as gerações do generalista nem aplicou as intervenções da RQ3.
 
+## Piloto com Qwen2.5-Coder 14B no Mac
+
+O [piloto do Ollama](../experiments/2026-12-20-qwen14/README.md) usa 20 perguntas de desenvolvimento do SIHRD9, cinco por nível. Compara a adaptação do zero-shot de Fonseca et al., um controle de formato JSON e as variantes A, C.3 e D.1 do agente. O formato JSON foi acrescentado como controle local. A validação D.1 reutiliza a resposta de C.3. O histórico SQLite e os pesos do modelo do estudo principal permanecem intactos.
+
+Cada pergunta vale cinco pontos percentuais no total e vinte pontos dentro de seu nível. Reportar ganhos e perdas por pergunta, distinguir a aceitação da igualdade de projeção e manter o protocolo local separado das tabelas do CBMS. A quantização e o banco diferem dos originais da UFMG. `python3 -m research.qwen_tables` reconstrói as tabelas do piloto sem reexecutar os SQLs.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.
