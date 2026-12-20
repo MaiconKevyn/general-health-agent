@@ -218,6 +218,8 @@ B.2 custou cerca de 34,34% a mais que B segundo os coeficientes históricos de [
 
 ## 4. O que falta para o paper
 
+A [proposta de replicação com um segundo modelo](segundo-modelo-cbms.md) estima o custo pelas rodadas existentes e delimita a última análise de sensibilidade. Nenhuma medição adicional foi incorporada ao artigo.
+
 Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. Encerrar as variações de prompt, preservar os resultados externos sem reajuste e revisar o significado dos ganhos e perdas. A contribuição principal proposta é o efeito da validação de valores na mesma geração e seus limites.
 
 1. **Preservar a avaliação externa.** As etapas [A a C.3](resultados-transferencia.md) e [D.1 e controle simples](resultados-d1-transferencia.md) foram congeladas separadamente. Reportar o contraste com normalização original como principal e identificar sempre as análises modificadas.

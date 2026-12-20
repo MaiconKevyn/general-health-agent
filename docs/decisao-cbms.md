@@ -35,6 +35,8 @@ Das 55 correções clínicas, 52 envolvem duas colunas de títulos de diagnósti
 
 ## Decisão editorial
 
+A [última avaliação proposta](segundo-modelo-cbms.md) troca somente o gerador em uma rodada clínica completa. Encerrar a coleta após a auditoria dessa rodada, independentemente da direção do efeito. Se inviável, concluir com a evidência atual e explicitar a limitação de modelo único.
+
 Manter no texto principal o controle A, a melhor configuração anterior pertinente e o par C.3r/D.1. Condensar a ablação B.1/B.2 e o desenho fatorial em uma tabela ou parágrafo. Preservar os resultados completos no material de reprodução. Preferir o termo “mesmo agente em esquemas SQLite distintos” a uma alegação ampla sobre qualquer banco ou aprendizagem autônoma de regras clínicas. Incluir efeitos negativos, cobertura de dicionários, limites de caixa ASCII, timeouts e o custo de acesso a colunas fora do perfil inicial.
 
 Manter a meta de artigo regular com escopo metodológico. A avaliação externa e o teste de robustez usam benchmarks. A falta de validação clínica limita as conclusões. Ainda faltam confirmações de autoria, licença, ética e consentimento. O manuscrito continua um rascunho.

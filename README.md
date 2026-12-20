@@ -62,6 +62,8 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 ## Estudo para o CBMS
 
+[Proposta de avaliação com um segundo modelo e critério de encerramento](docs/segundo-modelo-cbms.md). Os resultados publicados abaixo usam o modelo de referência.
+
 Na [avaliação de três gerações clínicas](docs/variabilidade-geracoes.md), a EX média de D.1 foi de **77,12% em MIMIC-IV, 58,72% em eICU e 61,74% em MIMIC-III**. Os desvios padrão foram 0,49, 0,68 e 0,39 p.p., respectivamente. Ainda assim, 467 de 3.333 perguntas respondíveis alternaram entre acerto e erro. O ganho médio sobre C.3 foi de 5,69 p.p. em MIMIC-IV e zero nos dois testes externos sob o avaliador principal. Consulte o [protocolo e os dados derivados](experiments/2026-12-20-variability/README.md). Para explorar os resultados sem API, gere o painel com `python3 -m research.variability_report --out runs/variabilidade.html`.
 
 No [teste de robustez semântica](docs/robustez-semantica.md), **703 de 2.147 pares de SQL (32,74%)** que retornavam as mesmas linhas divergiram em pelo menos uma de oito cópias modificadas por esquema. Sem a intervenção de capitalização, foram 287 (13,37%). Uma divergência não determina qual consulta está clinicamente correta. Consulte o [protocolo e a reprodução sem API](experiments/2026-12-20-robustness/README.md) ou gere o painel interativo com `python3 -m research.robust_report --out runs/robustez.html`.
