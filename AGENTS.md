@@ -92,16 +92,17 @@ Confira `summary.json` e `cases.csv` de cada pasta e `report.html` local. Para r
 
 ## Artigo do CBMS em toda mudança
 
-Sempre revise o manuscrito completo e mantenha as duas cópias atualizadas na mesma tarefa. O original de edição fica no Solaris. Consulte [paper/README.md](paper/README.md). Compare antes de editar e depois de salvar.
+Sempre revise o manuscrito completo e mantenha as duas cópias atualizadas na mesma tarefa. O original de edição fica no Solaris. Consulte [paper/README.md](paper/README.md). Antes de editar, compare `main.tex` e `references.bib` nos dois locais com a última versão do Git.
 
 ```bash
-solaris="/Users/maiconkevyn/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention"
+solaris="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention"
 diff -u paper/main.tex "$solaris/main.tex"
 diff -u paper/references.bib "$solaris/references.bib"
 ```
 
 - Reconcilie diferenças preservando edições manuais. Atualize resumo, métodos, tabelas, discussão, limitações, ética e conclusão conforme o impacto. Mudanças operacionais podem afetar a reprodução. Se nada no texto precisar mudar, registre a revisão e a justificativa na entrega. Sem acesso ao Solaris, atualize o repositório e informe a pendência de sincronização.
-- Mantenha `main.tex` e `references.bib` juntos nas duas cópias. Atualize a prévia autocontida com `python3 paper/build.py --refresh` após mudar as referências ou a ordem de citação e sincronize o resultado. Preserve o formato IEEE, confira a paginação e citações, preserve versões usadas nos estudos e execute os testes do manuscrito indicados em `paper/README.md`. Com Tectonic disponível, valide também a compilação.
+- Após editar qualquer um dos dois arquivos, sincronize o par entre `paper/` e `$solaris/`. Mantenha `main.tex` e `references.bib` na mesma pasta em ambos os locais e confira os dois com `cmp`. O Solaris e o Overleaf usam `\bibliography{references}` com o estilo `IEEEtran`. Edite as referências somente em `references.bib`. Não incorpore o conteúdo do `.bbl` em `main.tex`.
+- Preserve o formato IEEE, confira a paginação e citações, preserve versões usadas nos estudos e execute os testes do manuscrito indicados em `paper/README.md`. Com Tectonic disponível, valide também a compilação.
 
 ```bash
 python3 paper/build.py --out runs/paper-build

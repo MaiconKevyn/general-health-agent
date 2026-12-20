@@ -22,7 +22,7 @@ O [manuscrito em inglês](main.tex) segue o [modelo IEEE SPS v1.1 de 02/11/2026]
 
 O bloco `filecontents*` incorpora [a classe v1.1](https://github.com/Tallented-Code-bot/CS302-project/blob/d55e89a36d6df90cf9f1412e15414dfc6595dc79/src/ieeeconf.cls) sem modificações, com licença LPPL 1.3c conforme a página do modelo. O Solaris compila o texto em uma pasta isolada. O próprio LaTeX extrai `ieeeconf.cls` nessa pasta. Edite título, autoria e afiliações abaixo de `\documentclass[10pt,singleanonymous]{ieeeconf}`. Importe o ZIP em um projeto vazio para evitar conflitos com outras versões de `ieeeconf.cls`.
 
- O arquivo [references.bib](references.bib) é a fonte da bibliografia. As três figuras e as seis tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão atual tem seis páginas e 24 referências. O [parecer científico](../docs/revisao-cientifica-cbms.md) documenta a revisão anterior.
+O arquivo [references.bib](references.bib) é a fonte da bibliografia. As três figuras e as seis tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão atual tem seis páginas e 24 referências. O [parecer científico](../docs/revisao-cientifica-cbms.md) documenta a revisão anterior.
 
 A seção *Code and reproducibility* aponta para o [repositório público](https://github.com/MaiconKevyn/general-health-agent). A reconstrução das tabelas usa os desfechos derivados. Para executar as consultas novamente, siga as instruções de acesso aos bancos e às previsões de cada estudo. A cada mudança, siga o [procedimento de revisão do artigo](../AGENTS.md#artigo-do-cbms-em-toda-mudança).
 
@@ -75,9 +75,9 @@ python3 -m research.mini_tables
 
 ## Como compilar e usar no Overleaf
 
-Mantenha `main.tex` e `references.bib` na mesma pasta. Com ambos presentes, o manuscrito usa BibTeX e o estilo IEEEtran. Para a prévia isolada do Solaris, o LaTeX usa a bibliografia gerada entre `BEGIN SOLARIS BBL` e `END SOLARIS BBL`. Edite as referências somente no `.bib`. Ao mudar entradas ou a ordem de citação, reconcilie as fontes, execute `python3 paper/build.py --refresh` na raiz do repositório e sincronize a cópia resultante com o Solaris. O script atualiza apenas o bloco gerado no repositório. Confira os dois arquivos depois.
+Mantenha `main.tex` e `references.bib` na mesma pasta no Solaris, no repositório e no Overleaf. O Solaris 0.4.70 ou posterior leva os dois arquivos para a pasta de compilação. O manuscrito usa `\bibliography{references}` com o estilo `IEEEtran`. Edite as referências somente em `references.bib` e sincronize os dois arquivos após cada alteração.
 
-Com Tectonic no PATH, [o script](build.py) confere a compilação com BibTeX, verifica a prévia embutida e cria `runs/paper-build/main.pdf` e `runs/paper-build/overleaf.zip`. Sem `--refresh`, uma prévia desatualizada interrompe a compilação do projeto.
+Com Tectonic no PATH, [o script](build.py) verifica a compilação com BibTeX e a ordem das citações. Ele gera `runs/paper-build/main.pdf` e `runs/paper-build/overleaf.zip` sem reescrever os arquivos de origem. O `.bbl` gerado fica apenas na pasta temporária.
 
 ```bash
 python3 paper/build.py --out runs/paper-build

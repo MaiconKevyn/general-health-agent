@@ -4,30 +4,37 @@ import csv
 import re
 from pathlib import Path
 
-from paper.build import BEGIN, END, embed
+import pytest
+
+from paper.build import check_references
 
 ROOT = Path(__file__).resolve().parents[1]
 TEX = (ROOT / "paper/main.tex").read_text()
 BIB = (ROOT / "paper/references.bib").read_text()
 
 
-def test_external_database_and_solaris_match_all_citations():
-    main, preview = TEX.split(BEGIN)
-    preview, _ = preview.split(END)
-    assert r"\bibliographystyle{IEEEtran}" in main
-    assert r"\bibliography{references}" in main
-    assert r"\IfFileExists{references.bib}" in main
-    assert r"\bstctlcite{ieeecontrol}" in main
-    assert embed(TEX, preview) == TEX
+def test_external_bibtex_is_the_only_source_for_all_citations():
+    assert r"\bibliographystyle{IEEEtran}" in TEX
+    assert TEX.count(r"\bibliography{references}") == 1
+    assert r"\bstctlcite{ieeecontrol}" in TEX
+    assert r"\begin{thebibliography}" not in TEX
+    assert r"\bibitem" not in TEX
+    assert not re.search(r"\\begin\{filecontents\*?\}.*\{references\.bib\}", TEX)
     keys = re.findall(r"^@(?!IEEEtranBSTCTL)\w+\{([^,]+),", BIB, re.M)
     assert len(keys) == len(set(keys))
-    cited = re.findall(r"\\cite\{([^}]+)\}", main)
-    order = list(dict.fromkeys(key for group in cited for key in group.split(",")))
-    assert set(keys) == set(order)
-    assert re.findall(r"\\bibitem\{([^}]+)\}", preview) == order
+    cited = re.findall(r"\\cite\{([^}]+)\}", TEX)
+    assert set(keys) == {key for group in cited for key in group.split(",")}
     for entry in re.split(r"^@(?:misc|inproceedings|article)\{", BIB, flags=re.M)[1:]:
         assert all(f"{k} = " in entry for k in ("title", "author", "year"))
         assert "doi = {10." in entry or "url = {https://" in entry
+
+
+def test_generated_bibliography_follows_first_citation_order():
+    aux = r"\citation{ieeecontrol}\citation{a,b}\citation{a}"
+    assert check_references(aux, r"\bibitem{a}\bibitem{b}") == 2
+    for invalid in ("", r"\bibitem{a}", r"\bibitem{b}\bibitem{a}"):
+        with pytest.raises(ValueError, match="citation order"):
+            check_references(aux, invalid)
 
 
 def test_planning_contrast_uses_direct_control():
