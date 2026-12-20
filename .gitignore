@@ -16,3 +16,10 @@ runs/
 *.log
 *.sqlite-*
 *.db-*
+# Material restrito de revisão clínica e devoluções dos avaliadores
+PRIVATE-*.json
+final-*.json
+progress-*.json
+R[123].html
+R[123].zip
+avaliacao.html

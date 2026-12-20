@@ -10,6 +10,8 @@ Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). 
 
 ### Revisão semântica de D.1
 
+O [protocolo CR-1](../experiments/2026-12-20-clinical-review/protocol.md) define uma leitura independente dos 66 casos selecionados, com interpretação antes do SQL e concordância antes da adjudicação. Consulte os [comandos de geração e análise](../experiments/2026-12-20-clinical-review/README.md). Os materiais reais e a chave ficam em `runs/`. O artigo registra a preparação, sem atribuir pareceres a avaliadores.
+
 A [revisão técnica](revisao-semantica.md) cobre os 4.741 itens clínicos, com leitura detalhada das 40 inversões booleanas, de 36 erros temporais não booleanos, de 11 contraexemplos e de 15 ganhos. A discrepância principal em 23 dos 32 falsos negativos envolveu a fonte do evento ou o filtro de valor. Ver [protocolo, denominadores e reprodução](../experiments/2026-12-19-semantic/README.md). O artigo separa essas observações exploratórias da comparação congelada de EX.
 
 ### Transferência externa

@@ -67,4 +67,6 @@ Em 22 acertos de MIMIC-IV as linhas brutas diferiram, mas coincidiam após a nor
 
 ## Prioridade para o artigo
 
+O [protocolo de revisão cega CR-1](../experiments/2026-12-20-clinical-review/protocol.md) operacionaliza a etapa de 66 casos. Os acertos estáveis adicionais sugeridos abaixo ficam para uma amostra futura separada. A revisão humana permanece pendente.
+
 Preservar D.1 congelado. A próxima verificação de maior valor é uma segunda leitura independente por alguém com experiência clínica e SQL. Apresentar pergunta e consultas em ordem aleatória, ocultar a variante e o escore, permitir “ambas plausíveis”, “nenhuma” e “indeterminado”, medir concordância antes de deliberar. Começar pelos 40 erros de polaridade, pelos 11 contraexemplos e pelos 15 ganhos. Incluir respostas estáveis sem contraexemplo para avaliar o viés de seleção. Em estudos futuros, testar separadamente a seleção da fonte do evento, a definição do intervalo e a distinção entre dado ausente e negativa em perguntas ainda não inspecionadas.

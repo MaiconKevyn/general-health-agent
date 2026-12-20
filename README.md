@@ -60,6 +60,8 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 ## Estudo para o CBMS
 
+A [revisão clínica independente CR-1](experiments/2026-12-20-clinical-review/README.md) está preparada para dois avaliadores. Os formulários cobrem 40 erros de polaridade, 11 contraexemplos e 15 ganhos. A etapa clínica ainda não produziu resultados. Há um treino fictício que funciona sem bancos ou API.
+
 A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução da Tabela VIII](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
 
 A [reaplicação de D.1 sem chamadas ao modelo](docs/reaplicacao-d1.md) confirmou o empate com C.3 sob o avaliador original. A [reexecução das 184 consultas alteradas](experiments/2026-12-19-d1-recheck/README.md) confirmou os 107 ganhos na sensibilidade com grafia preservada. Antes da correção, 46 dessas consultas retornavam apenas valores nulos, 34 não retornavam linhas e 27 retornavam zero.

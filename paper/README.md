@@ -31,6 +31,8 @@ A primeira compilação pode baixar os arquivos da distribuição TeX. O PDF é 
 
 ## De onde vêm os números
 
+A discussão em *Threats to validity* descreve a [revisão clínica planejada](../experiments/2026-12-20-clinical-review/protocol.md). A composição dos 66 casos vem de `cases.csv` e é verificada por `tests/test_clinical_review.py`. Não há resultados humanos no manuscrito. Atualizar o texto após a coleta e a adjudicação, distinguindo concordância inicial e classe final.
+
 A Tabela VIII e a seção sobre negativos incorretos usam a [auditoria semântica](../experiments/2026-12-19-semantic/README.md). [Casos](../experiments/2026-12-19-semantic/cases.csv), [rótulos](../experiments/2026-12-19-semantic/review.tsv) e [testes](../tests/test_semantic.py) sustentam a [versão arquivada](history/2026-12-19-semantic.tex). Os denominadores de FN e FP excluem respostas sem previsão binária. Os diagnósticos retrospectivos e cenários sintéticos não atualizam a EX. A [interpretação](../docs/revisao-semantica.md) explica os limites da revisão por IA e a etapa clínica pendente.
 
 A Tabela VII mantém as contagens da primeira rodada de D.1. Os ganhos e perdas foram verificados na [repetição](../experiments/2026-12-19-d1-recheck/reproduced/paired.csv). A [análise dos campos e resultados anteriores à correção](../experiments/2026-12-19-d1-recheck/fields.csv) e as [reexecuções das consultas editadas](../experiments/2026-12-19-d1-recheck/edits.csv) fundamentam a interpretação. A [versão anterior à repetição](history/2026-12-19-d1-transfer.tex) preserva a análise original.
