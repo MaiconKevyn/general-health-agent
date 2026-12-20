@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEX = (ROOT / "paper/main.tex").read_text()
+ARCHIVE = (ROOT / "paper/history/2026-12-20-layout-excerpts.tex").read_text()
 DATASETS = dict(
     spider="Spider",
     bird="BIRD",
@@ -21,8 +22,8 @@ def rows(study, name="metrics"):
         return list(csv.DictReader(f))
 
 
-def table(label):
-    source = TEX.split(r"\label{tab:" + label + "}")[1].split(r"\end{table}")[0]
+def table(label, manuscript=TEX):
+    source = manuscript.split(r"\label{tab:" + label + "}")[1].split(r"\end{table}")[0]
     plain = re.sub(r"\\textbf\{([^}]+)\}", r"\1", source)
     return [
         [c.strip() for c in line[:-2].split("&")]
@@ -36,7 +37,13 @@ def test_archive_and_scope():
     assert hashlib.sha256(original.read_bytes()).hexdigest() == (
         "4d0d3033907bda9299ee674d0377953db5a0c49e3f5572cfe0ccf8a86ebb8984"
     )
-    assert TEX.count(r"\begin{table}") == 6
+    assert hashlib.sha256(ARCHIVE.encode()).hexdigest() == (
+        "5d1e0d7b321bc2cd13ffcca15787a8913b3433c7769080591695cf63bbbf71e9"
+    )
+    assert TEX.count(r"\begin{table}") == 3
+    assert re.findall(r"\\label\{tab:(\w+)\}", TEX) == ["data", "robust", "ex"]
+    assert "Changing models." not in TEX
+    assert "D.1 validates the C.3 response locally" in TEX
     for i in (1, 2, 3):
         assert rf"\textbf{{RQ{i}.}}" in TEX
         assert TEX.count(rf"\subsection{{RQ{i}.") == 2
@@ -64,7 +71,9 @@ def test_splits_and_clinical_decisions():
             decisions = [
                 r[k] for r in (luna, mini) for k in ("correct_abstention", "missed")
             ]
-            assert [label, f"{n - a:,}", f"{a:,}", *decisions] in table("semantic")
+            assert [label, f"{n - a:,}", f"{a:,}", *decisions] in table(
+                "semantic", ARCHIVE
+            )
     assert table("data")[-1] == ["Total", "", *(f"{v:,}" for v in totals)]
 
 
@@ -84,17 +93,18 @@ def test_design_and_initial_ablation():
         "C.3": "VAOR",
         "D.1": "VAORS",
     }
-    assert table("design")[1:] == [
+    assert table("design", ARCHIVE)[1:] == [
         [label, *(r"\on" if k in enabled else "" for k in "VAPORS")]
         for label, enabled in components.items()
     ]
     expected = []
-    for label in list(components)[:-1]:
+    names = ["Schema", "Values", "Output", "Plan", "Projection", "Ranking", "Combined"]
+    for label, name in zip(list(components)[:-1], names, strict=True):
         v = label.lower().replace(".", "")
         values = [
             scores[db, v] for db in ("spider", "bird", "ehrsql", "eicu", "mimic_iii")
         ]
-        expected.append([label, *(f"{x:.2f}" for x in values)])
+        expected.append([f"{label} {name}", *(f"{x:.2f}" for x in values)])
     assert table("ex")[2:] == expected
     for r in rows("19-c3", "factorial"):
         if r["answerable"] == "1":

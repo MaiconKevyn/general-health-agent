@@ -62,11 +62,23 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 [Resultados de A](docs/resultado-baseline.md) · [Comparação entre A e B](docs/resultado-baseline-b.md) · [Resultados de B.2](docs/resultado-baseline-b2.md) · [Ablação de B.1](docs/resultado-baseline-b1.md) · [Diagnóstico de B.1 e reprodução dos testes retrospectivos](docs/diagnostico-baseline-b1/README.md) · [Resultados de C.1](docs/resultado-baseline-c1.md) · [Resultados de C.2](docs/resultado-baseline-c2.md) · [Resultados de C.3](docs/resultado-baseline-c3.md) · [Diagnóstico dos erros de C.3](docs/diagnostico-baseline-c3/README.md) · Relatório interativo das sete versões (`runs/baseline-c3/report.html`)
 
+## Correspondência de componentes SQL (CM)
+
+O [avaliador opcional](healthbench/cm.py) calcula a média estrutural de um lote já gerado. Requer os SQLs de referência. Funciona fora do agente e não altera a geração, as recusas ou a pontuação de execução. Para preparar o avaliador uma vez e medir um lote local concluído de desenvolvimento, use o ambiente de D.1 e rode
+
+```bash
+python -m pip install sqlparse==0.6.1
+python -m healthbench.cm --prepare
+python -m healthbench.cm --source runs/baseline-d1
+```
+
+[Protocolo, resultados e sensibilidade do CM](experiments/2026-12-20-cm/README.md). Em MIMIC-IV, validar a grafia elevou a EX de 71,75% para 77,55% com Luna em R1. O CM permaneceu em 37,18%. Não use CM para aprovar uma consulta ou concluir equivalência semântica.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
 
-**[Layout e resultados congelados](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-layout/paper).** O [PDF atual](paper/README.md#como-compilar-e-usar-no-overleaf) segue o modelo em duas colunas, sem numeração lateral de linhas. As seis páginas incluem as 24 referências. A seção 5.5 aponta para [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8), que inclui os scripts dos intervalos da RQ3. A seção 5.4 descreve os dados enviados à API da OpenAI, os limites dos filtros e a execução local de SQL. Falta preencher autoria, afiliações e contatos. O [guia do manuscrito](paper/README.md#versão-científica-congelada) explica como recuperar os fontes e conferir a versão antes do envio.
+**[Versão anterior com seis tabelas](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-layout/paper).** A revisão atual mantém três tabelas com as partições, a estabilidade sob intervenções e as ablações. A Figura 3 mostra a replicação do efeito de D.1. A comparação absoluta de modelos permanece nos artefatos. O [PDF atual](paper/README.md#como-compilar-e-usar-no-overleaf) segue o modelo em duas colunas, sem numeração lateral de linhas. As seis páginas incluem as 24 referências. A seção 5.5 aponta para [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8), que inclui os scripts dos intervalos da RQ3. A seção 5.4 descreve os dados enviados à API da OpenAI, os limites dos filtros e a execução local de SQL. Falta preencher autoria, afiliações e contatos. O [guia do manuscrito](paper/README.md#versão-científica-congelada) explica como recuperar os fontes e conferir a versão antes do envio.
 
 **Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. A [análise pós-hoc da RQ3](experiments/2026-12-20-rq3/README.md) estima uma diferença de 4,31 pontos percentuais (intervalo de 95% de 0,45 a 8,49) e um intervalo de 73,20% a 88,04% para a fração omitida. Vale incluir ambos os grupos na auditoria. A alocação sob orçamento fixo fica para outro estudo.
 

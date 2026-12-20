@@ -105,10 +105,22 @@ def test_bad_edits_and_charged_tokens():
             validate(dict(row, **change), row)
 
 
+ARCHIVE = (
+    Path(__file__).resolve().parents[1] / "paper/history/2026-12-20-layout-excerpts.tex"
+).read_text()
+
+
 def test_public_receipt_and_manuscript():
     verify()
     paper = (Path(__file__).resolve().parents[1] / "paper/main.tex").read_text()
     assert MODEL in paper
+    with (STUDY / "intervals.csv").open() as f:
+        iv = next(row for row in csv.DictReader(f) if row["dataset"] == "mimic_iv")
+    effect = "by {:.2f} points ({:.2f} to {:.2f})".format(
+        *(float(iv[k]) for k in ("mini", "mini_lo", "mini_hi"))
+    )
+    assert effect in paper
+    assert "Mini vs." not in paper
     with (STUDY / "metrics.csv").open() as stream:
         metrics = {
             (r["dataset"], r["variant"]): r
@@ -133,7 +145,7 @@ def test_public_receipt_and_manuscript():
         )
         higher = 1 if float(values[1]) > float(values[3]) else 3
         values[higher] = rf"\textbf{{{values[higher]}}}"
-        assert " & ".join(values) in paper
+        assert " & ".join(values) in ARCHIVE
 
 
 def test_clinical_losses_and_ambiguous_cases():
@@ -155,13 +167,13 @@ def test_clinical_losses_and_ambiguous_cases():
     paper = (Path(__file__).resolve().parents[1] / "paper/main.tex").read_text()
     assert (
         f"{count('wrong_result')} were executable mismatches, {count('missed')} refusals and {count('sql_error')} SQL failures"
-        in paper
+        in ARCHIVE
     )
     refusals = [
         sum(int(r["n"]) for r in rows if r[m] == "correct_abstention")
         for m in ("luna_d1", "mini_d1")
     ]
-    assert f"from {refusals[0]:,} to {refusals[1]:,} of 1,408" in paper
+    assert f"from {refusals[0]:,} to {refusals[1]:,} of 1,408" in ARCHIVE
     with (STUDY / "outcomes.csv").open() as stream:
         items = list(csv.DictReader(stream))
     extra = [

@@ -87,7 +87,21 @@ def test_published_semantic_results():
             f"{title} & {t['tp'] + t['fn']} & {t['tn'] + t['fp']} & {t['fn']} & {t['fp']} & {t['tp'] + t['tn']} & {witnesses}"
             + r"\\"
         )
-    for path in ["paper/main.tex", "paper/history/2026-12-19-semantic.tex"]:
+    paper = (ROOT / "paper/main.tex").read_text()
+    totals = Counter(map(outcome, data))
+    assert (
+        f"{totals['fn']} false negatives among {totals['tp'] + totals['fn']} positives"
+        in paper
+    )
+    assert (
+        totals["fp"] == 8
+        and f"eight false positives among {totals['tn'] + totals['fp']} negatives"
+        in paper
+    )
+    for path in [
+        "paper/history/2026-12-20-layout-excerpts.tex",
+        "paper/history/2026-12-19-semantic.tex",
+    ]:
         audit = (
             (ROOT / path)
             .read_text()
