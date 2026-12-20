@@ -65,7 +65,7 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
 
-**[Versão científica congelada](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper).** O artigo tem seis páginas, incluindo 24 referências. Autoria e declaração ética continuam pendentes. O [guia do manuscrito](paper/README.md#versão-científica-congelada) explica como recuperar os fontes e conferir a versão antes do envio.
+**[Versão científica congelada](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper).** O [layout de revisão](paper/README.md#formato-e-histórico) tem linhas numeradas e seis páginas, incluindo 24 referências. Autoria e declaração ética continuam pendentes. O [guia do manuscrito](paper/README.md#versão-científica-congelada) explica como recuperar os fontes e conferir a versão antes do envio.
 
 **Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. Vale incluir ambos os grupos na auditoria.
 
@@ -83,7 +83,7 @@ No [teste de robustez semântica](docs/robustez-semantica.md), **703 de 2.147 pa
 
 A [revisão clínica independente CR-1](experiments/2026-12-20-clinical-review/README.md) fica como **trabalho futuro**. Preservamos o protocolo para 40 erros de polaridade, 11 contraexemplos iniciais e 15 ganhos. Não houve coleta de pareceres clínicos.
 
-A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução do painel inferior da Tabela IV](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
+A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução do painel inferior da Tabela 4](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
 
 A [reaplicação de D.1 sem chamadas ao modelo](docs/reaplicacao-d1.md) confirmou o empate com C.3 sob o avaliador original. A [reexecução das 184 consultas alteradas](experiments/2026-12-19-d1-recheck/README.md) confirmou os 107 ganhos na sensibilidade com grafia preservada. Antes da correção, 46 dessas consultas retornavam apenas valores nulos, 34 não retornavam linhas e 27 retornavam zero.
 

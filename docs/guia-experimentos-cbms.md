@@ -2,7 +2,7 @@
 
 [Estudo de D.1](../experiments/2026-12-19-d1/README.md) · [Resultados D.1](resultado-baseline-d1.md) · [Critérios de parada](decisao-cbms.md) · [Estudo de C.3](../experiments/2026-12-19-c3/README.md) · [Sete variantes](resultado-baseline-c3.md) · [Estudo de C.2](../experiments/2026-12-19-c2/README.md) · [Seis variantes](resultado-baseline-c2.md) · [Estudo de C.1](../experiments/2026-12-19-c1/README.md) · [Cinco variantes](resultado-baseline-c1.md) · [Reprodução da ablação](../experiments/2026-12-19-b1/README.md) · [Comparação das quatro variantes](resultado-baseline-b1.md) · [Plano inicial](arquitetura-e-benchmarks.md) · [Resultados A](resultado-baseline.md) · [B](resultado-baseline-b.md) · [B.2](resultado-baseline-b2.md)
 
-O [manuscrito congelado](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper) preserva os resultados dos estudos. A abertura do resumo explicita que o acerto se repete por pergunta, mesmo quando o texto SQL varia. Apenas o par da primeira rodada foi testado nos registros modificados. O [guia do manuscrito](../paper/README.md#versão-científica-congelada) identifica a versão, vincula as tabelas aos experimentos e registra as pendências de autoria e ética.
+A numeração das tabelas segue o [layout de revisão em duas colunas](../paper/README.md#formato-e-histórico). O [manuscrito congelado](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper) preserva os resultados dos estudos. A abertura do resumo explicita que o acerto se repete por pergunta, mesmo quando o texto SQL varia. Apenas o par da primeira rodada foi testado nos registros modificados. O [guia do manuscrito](../paper/README.md#versão-científica-congelada) identifica a versão, vincula as tabelas aos experimentos e registra as pendências de autoria e ética.
 
 O [parecer simulado da FAMOUS](parecer-famous-2027.md) revisa as três perguntas e documenta dois cruzamentos exploratórios posteriores, sobre os acertos repetidos e as mudanças de recusa. O manuscrito revisado incorporou ambos os recortes como análises posteriores aos estudos. O [parecer anterior](revisao-cientifica-cbms.md) distingue o efeito do avaliador, das mudanças nos dados e das novas gerações. A [bibliografia](../paper/references.bib) acompanha o manuscrito no Solaris e no ZIP para Overleaf. Esta revisão usa medições existentes.
 
@@ -16,9 +16,9 @@ O manuscrito [*What Execution Accuracy Hides in Clinical Text-to-SQL*](../paper/
 
 | Pergunta | Comparação | Limite da conclusão |
 |---|---|---|
-| RQ1. O que muda ao recuperar valores, orientar a resposta e exigir um plano? | Tabelas I, II e V. A e B isolam a inclusão dos valores. B.1 e B.2 comparam duas formas de responder. B.1, C.1, C.2 e C.3 formam o fatorial de projeção e ranking. | Exigir o plano também muda o formato de saída. Cada prompt usa uma geração distinta. Apenas o subconjunto de projeção e ranking é fatorial. |
-| RQ2. Quais ganhos se repetem em outros esquemas e com outro modelo? | Tabelas IV–VI e Figura 3. A e C.3 no eICU e MIMIC-III, com recorte por sobreposição de templates. C.3 e D.1 compartilham a resposta em cada rodada. | O mini repete o contraste final e o controle simples. A comparação absoluta usa Luna R1. A diferença dos ganhos usa a média das três rodadas clínicas do Luna. |
-| RQ3. Que falhas a EX pode ocultar? | Tabelas III–IV e Figuras 1–3. Repetir a geração com o banco fixo, trocar a normalização com as previsões fixas e intervir nos dados com as consultas fixas. | A preservação de caixa é uma sensibilidade. As intervenções usam só R1. Uma divergência não identifica qual SQL atende à intenção clínica. |
+| RQ1. O que muda ao recuperar valores, orientar a resposta e exigir um plano? | Tabelas 1, 2 e 5. A e B isolam a inclusão dos valores. B.1 e B.2 comparam duas formas de responder. B.1, C.1, C.2 e C.3 formam o fatorial de projeção e ranking. | Exigir o plano também muda o formato de saída. Cada prompt usa uma geração distinta. Apenas o subconjunto de projeção e ranking é fatorial. |
+| RQ2. Quais ganhos se repetem em outros esquemas e com outro modelo? | Tabelas 4–6 e Figura 3. A e C.3 no eICU e MIMIC-III, com recorte por sobreposição de templates. C.3 e D.1 compartilham a resposta em cada rodada. | O mini repete o contraste final e o controle simples. A comparação absoluta usa Luna R1. A diferença dos ganhos usa a média das três rodadas clínicas do Luna. |
+| RQ3. Que falhas a EX pode ocultar? | Tabelas 3–4 e Figuras 1–3. Repetir a geração com o banco fixo, trocar a normalização com as previsões fixas e intervir nos dados com as consultas fixas. | A preservação de caixa é uma sensibilidade. As intervenções usam só R1. Uma divergência não identifica qual SQL atende à intenção clínica. |
 
 Os [dados e testes por tabela](../paper/README.md) permitem conferir o artigo sem gerar novas respostas. A [versão anterior](../paper/history/2026-12-20-mini.tex) conserva a numeração usada nos relatórios históricos. O título novo não altera o diretório de edição no Solaris.
 
@@ -92,9 +92,9 @@ PY
 
 ### Variação entre gerações com o banco fixo
 
-A [análise de três rodadas](variabilidade-geracoes.md) manteve o D.1 congelado e acrescentou 9.482 chamadas. Nas 3.333 respondíveis, 467 alternaram entre acerto e erro. Destas, 384 sempre executaram. Entre as 1.408 irrespondíveis, a decisão de recusar variou em 175. Os intervalos por família são condicionais às respostas coletadas. O desvio padrão entre as três rodadas mede a dispersão observada. Para conferir o painel superior da [Tabela III](../experiments/2026-12-20-variability/README.md), execute `python3 -m research.variability_tables`.
+A [análise de três rodadas](variabilidade-geracoes.md) manteve o D.1 congelado e acrescentou 9.482 chamadas. Nas 3.333 respondíveis, 467 alternaram entre acerto e erro. Destas, 384 sempre executaram. Entre as 1.408 irrespondíveis, a decisão de recusar variou em 175. Os intervalos por família são condicionais às respostas coletadas. O desvio padrão entre as três rodadas mede a dispersão observada. Para conferir o painel superior da [Tabela 3](../experiments/2026-12-20-variability/README.md), execute `python3 -m research.variability_tables`.
 
-O contraste pareado deu ganho médio de 5,69 p.p. em MIMIC-IV (intervalo de 95% por família de 3,30 a 8,26). Em eICU e MIMIC-III a diferença foi zero na avaliação principal e 3,05 e 6,07 p.p., respectivamente, na análise que preserva a caixa dos literais. O painel inferior da Tabela III permanece restrito à primeira rodada.
+O contraste pareado deu ganho médio de 5,69 p.p. em MIMIC-IV (intervalo de 95% por família de 3,30 a 8,26). Em eICU e MIMIC-III a diferença foi zero na avaliação principal e 3,05 e 6,07 p.p., respectivamente, na análise que preserva a caixa dos literais. O painel inferior da Tabela 3 permanece restrito à primeira rodada.
 
 ### Robustez do SQL congelado
 
@@ -296,7 +296,7 @@ B.2 custou cerca de 34,34% a mais que B segundo os coeficientes históricos de [
 
 ## 4. O que falta para o paper
 
-A [replicação com o GPT-5.4 mini](resultado-segundo-modelo.md) encerra a coleta. O [protocolo](../experiments/2026-12-20-mini/README.md) cobre cinco partições, 6.275 perguntas e uma nova geração por pergunta. Para verificar a Tabela VI, use `python3 -m research.mini_tables`. A [proposta inicial](segundo-modelo-cbms.md) estimava custos para apenas três partições. A troca de modelo não foi avaliada nos testes contrafactuais ou nas ablações A a C.2.
+A [replicação com o GPT-5.4 mini](resultado-segundo-modelo.md) encerra a coleta. O [protocolo](../experiments/2026-12-20-mini/README.md) cobre cinco partições, 6.275 perguntas e uma nova geração por pergunta. Para verificar a Tabela 6, use `python3 -m research.mini_tables`. A [proposta inicial](segundo-modelo-cbms.md) estimava custos para apenas três partições. A troca de modelo não foi avaliada nos testes contrafactuais ou nas ablações A a C.2.
 
 Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. Encerrar as variações de prompt, preservar os resultados externos sem reajuste e revisar o significado dos ganhos e perdas. A contribuição principal proposta é o efeito da validação de valores na mesma geração e seus limites.
 

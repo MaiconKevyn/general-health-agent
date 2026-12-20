@@ -102,7 +102,7 @@ def test_repeated_matches_and_r1_divergences():
     coverage = rf"{missed} of the {len(strict)} divergences ({100 * missed / len(strict):.2f}\%)"
     assert (
         coverage in ABSTRACT
-        and coverage in PAPER.split(r"\section{Failure Analysis")[1]
+        and coverage in PAPER.split(r"\section{Failure analysis and discussion}")[1]
     )
     for group in (remaining, repeated):
         n = len(group & strict)
