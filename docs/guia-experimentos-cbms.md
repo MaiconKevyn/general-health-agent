@@ -4,7 +4,7 @@
 
 O [rascunho em inglês](../paper/main.tex) acompanha o desenvolvimento do agente. O [guia do manuscrito](../paper/README.md) vincula cada tabela aos experimentos e registra as pendências de autoria, ética e validação.
 
-O [parecer científico](revisao-cientifica-cbms.md) distingue o efeito do avaliador, das mudanças nos dados e das novas gerações. A [bibliografia](../paper/references.bib) acompanha o manuscrito no Solaris e no ZIP para Overleaf. Esta revisão usa medições existentes.
+O [parecer simulado da FAMOUS](parecer-famous-2027.md) revisa as três perguntas e documenta dois cruzamentos exploratórios posteriores, sobre os acertos repetidos e as mudanças de recusa. Esses recortes não integram os resultados do manuscrito avaliado. O [parecer anterior](revisao-cientifica-cbms.md) distingue o efeito do avaliador, das mudanças nos dados e das novas gerações. A [bibliografia](../paper/references.bib) acompanha o manuscrito no Solaris e no ZIP para Overleaf. Esta revisão usa medições existentes.
 
 Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de desenvolvimento](../experiments/2026-12-19-d1/metrics.csv) e de [transferência](../experiments/2026-12-19-transfer/metrics.csv). Em MIMIC-IV, eICU e MIMIC-III, as diferenças em `correct_abstention` somam +82 entre 1.408 irrespondíveis. Em `missed`, somam +74 entre 3.333 respondíveis. São diferenças de contagem com denominadores distintos. A troca também modifica o contrato de saída e a validação. O [teste do contraste](../tests/test_paper_project.py) protege a comparação ao atualizar o texto.
 

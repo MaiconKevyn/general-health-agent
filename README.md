@@ -2,7 +2,7 @@
 
 O General Health Agent transforma perguntas em SQL, executa a consulta localmente em um banco SQLite e devolve as linhas ou se abstém. O objetivo é testar quanto um agente consegue aprender sobre um esquema em tempo de execução sem instruções específicas de um hospital. A avaliação cobre Spider, BIRD Mini-Dev e três esquemas do EHRSQL. O projeto é experimental e não foi validado para atendimento clínico.
 
-[Instruções do projeto](AGENTS.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex) · [Parecer científico](docs/revisao-cientifica-cbms.md)
+[Instruções do projeto](AGENTS.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex) · [Parecer FAMOUS](docs/parecer-famous-2027.md)
 
 ## Início rápido
 

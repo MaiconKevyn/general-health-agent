@@ -4,6 +4,8 @@ O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`
 
 A seção *Code and reproducibility* aponta para o [repositório público](https://github.com/MaiconKevyn/general-health-agent). A reconstrução das tabelas usa os desfechos derivados. Para executar as consultas novamente, siga as instruções de acesso aos bancos e às previsões de cada estudo. A cada mudança, siga o [procedimento de revisão do artigo](../AGENTS.md#artigo-do-cbms-em-toda-mudança).
 
+O [parecer crítico da FAMOUS](../docs/parecer-famous-2027.md) avalia o texto de `ecb4146` e prioriza as mudanças antes da submissão. Os recortes exploratórios apresentados no parecer estão separados dos resultados do artigo.
+
 ## O que a revisão para a FAMOUS avalia
 
 [*What Execution Accuracy Hides in Clinical Text-to-SQL*](main.tex) segue o [tema A da trilha](https://sites.google.com/unicz.it/famous-ieeecbms2027/), dedicado a falhas, resultados negativos e replicação. As [três perguntas](../docs/guia-experimentos-cbms.md#perguntas-da-famous-2027) organizam retrospectivamente os mesmos resultados. *Failure Analysis and Discussion* separa observações de hipóteses e propõe práticas de avaliação. O artigo continua em rascunho.
