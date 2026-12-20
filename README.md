@@ -90,6 +90,19 @@ python -m healthbench.cm --source runs/baseline-d1
 
 Na [avaliação separada de transferência para DuckDB](experiments/2026-12-20-sihrd9/README.md), usamos uma geração do GPT-6 Luna por pergunta. D.1-DuckDB teve 246 de 400 resultados SQL aceitos (61,50%). Ao permitir duas funções internas de séries, foram 252 (63,00%). O CM foi de 40,43%. A validação de grafia não alterou as previsões. O adaptador experimental opera sobre um banco local autorizado e preserva o D.1 original em SQLite.
 
+### Descoberta automática E.1–E.5
+
+As [variantes de descoberta](experiments/2026-12-20-discovery/README.md) acrescentam ao contexto de D.1 estatísticas de colunas (E.1), chaves e relações candidatas (E.2), busca aproximada de valores (E.3), cobertura e ordem temporal (E.4) ou as quatro evidências em conjunto (E.5). A validação local de grafia é a mesma. Para conferir as 2.000 respostas do GPT-6 Luna a partir dos resultados pareados, execute `python3 -m research.discovery_tables`.
+
+No SIHRD9, E.1 obteve 267/400 (66,75%) contra 252/400 (63,00%) de D.1 com séries. Houve 32 ganhos e 17 perdas. Nenhuma das cinco comparações foi significativa a 5% após ajuste de Holm. D.1 permanece congelado.
+
+Para fazer uma pergunta em SQLite, escolha `e1`, `e2`, `e3`, `e4` ou `e5`. O comando faz uma chamada paga com a pergunta, o esquema e as evidências. Use somente um banco autorizado. Para incluir valores literais na recuperação, repita `--public-table` para cada catálogo público autorizado. Sem essa opção, E.3 transmite uma lista vazia de novos candidatos.
+
+```bash
+db=data/raw/spider_data/database/concert_singer/concert_singer.sqlite
+python -m healthbench.discover "$db" "Quantos cantores são da França?" --variant e5 --public-table singer
+```
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

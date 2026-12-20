@@ -28,6 +28,12 @@ O [estudo SIHRD9 v3.2](../experiments/2026-12-20-sihrd9/README.md) avaliou uma g
 
 O conjunto contém apenas perguntas respondíveis de desenvolvimento. Não misture estes totais com as 6.275 perguntas do manuscrito, que investiga estabilidade em SQLite sob outro protocolo. O experimento em português não repetiu as gerações do generalista nem aplicou as intervenções da RQ3.
 
+### Descoberta de evidências em tempo de execução
+
+O [estudo E.1–E.5](../experiments/2026-12-20-discovery/README.md) acrescentou perfil das colunas, relações candidatas, busca de valores, informação temporal ou a união dos quatro blocos. Cada variante recebeu as mesmas 400 perguntas e uma geração nova do GPT-6 Luna por pergunta. O adaptador autoriza tabelas e catálogos. A descoberta usa tipos, nomes, chaves e distribuições observadas, sem exemplos do especialista, regras por campo, respostas de referência ou metadados da avaliação.
+
+E.1 atingiu 267/400 resultados aceitos e 263 exatos. D.1 histórico com séries atingiu 252 e 250. Os 32 ganhos e 17 regressões de E.1 produziram p = 0,222 com ajuste de Holm para os cinco contrastes. E.5 teve o maior CM (43,10%) e 255 aceites. Os resultados justificam replicar E.1 em novos esquemas antes de qualquer troca do controle congelado. A montagem dos contextos em 31 outros bancos foi verificada sem medir EX. Execute `python3 -m research.discovery_tables` para reconstruir os contrastes do SIHRD9.
+
 ## Piloto com Qwen2.5-Coder 14B no Mac
 
 O [piloto do Ollama](../experiments/2026-12-20-qwen14/README.md) usa 20 perguntas de desenvolvimento do SIHRD9, cinco por nível. Compara a adaptação do zero-shot de Fonseca et al., um controle de formato JSON e as variantes A, C.3 e D.1 do agente. O formato JSON foi acrescentado como controle local. A validação D.1 reutiliza a resposta de C.3. O histórico SQLite e os pesos do modelo do estudo principal permanecem intactos.
