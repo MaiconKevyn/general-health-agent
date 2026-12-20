@@ -61,6 +61,7 @@ python3 -m research.d1_recheck_tables
 python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
+python3 -m research.mini_tables
 ```
 
 ### Testar o fluxo C.3 e D.1 em nove perguntas

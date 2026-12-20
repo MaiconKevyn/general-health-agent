@@ -20,7 +20,8 @@ python3 -m research.d1_recheck_tables
 python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
-.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py
+python3 -m research.mini_tables
+.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_mini.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
 ```
 
@@ -39,6 +40,8 @@ cmp paper/references.bib "$solaris/references.bib"
 A primeira compilação pode baixar os arquivos da distribuição TeX. PDF e ZIP ficam fora do Git. Para importar no Overleaf, envie o ZIP como projeto, mantenha `main.tex` na raiz e use XeLaTeX com BibTeX. Confira visualmente a paginação e as citações.
 
 ## De onde vêm os números
+
+A Tabela XI compara o GPT-5.4 mini com a primeira rodada do Luna nas cinco partições. Ver [resultados](../docs/resultado-segundo-modelo.md), [EX e abstenção](../experiments/2026-12-20-mini/metrics.csv), [pares](../experiments/2026-12-20-mini/paired.csv), [transições](../experiments/2026-12-20-mini/transitions.csv) e [uso](../experiments/2026-12-20-mini/usage.csv). Os [intervalos clínicos](../experiments/2026-12-20-mini/intervals.csv) usam a média por pergunta das três rodadas do Luna. As Tabelas I a X continuam descrevendo somente o Luna. A [versão anterior](https://github.com/MaiconKevyn/general-health-agent/blob/8a2f303c602d5904279208d2592e4b58c6ef7a4a/paper/main.tex) preserva a revisão prévia.
 
 A [revisão clínica CR-1](../experiments/2026-12-20-clinical-review/protocol.md) é trabalho futuro. O artigo não apresenta pareceres humanos. Os 11 contraexemplos da seleção de 66 casos correspondem à sondagem inicial, anterior à ampliação do teste.
 

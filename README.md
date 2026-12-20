@@ -16,6 +16,7 @@ python3 -m research.external_d1_tables
 python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
+python3 -m research.mini_tables
 ```
 
 ### Testar o agente sem consumir créditos
@@ -62,7 +63,9 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 ## Estudo para o CBMS
 
-[Proposta de avaliação com um segundo modelo e critério de encerramento](docs/segundo-modelo-cbms.md). Os resultados publicados abaixo usam o modelo de referência.
+**Coleta encerrada com a [replicação em cinco conjuntos](docs/resultado-segundo-modelo.md).** Em 6.275 perguntas, o GPT-5.4 mini com D.1 obteve EX de 76,11% no Spider, 37,80% no BIRD, 55,85% em MIMIC-IV, 47,26% no eICU e 52,67% em MIMIC-III. O GPT-6 Luna teve maior EX nos cinco conjuntos na comparação de uma rodada por modelo. O ganho de D.1 sobre o SQL bruto em MIMIC-IV foi de 2,58 p.p. no mini e 5,69 p.p. na média de três rodadas do Luna. Nos dois testes externos o ganho foi zero pelo avaliador original. Os dois modelos são do mesmo provedor. [Protocolo e reprodução](experiments/2026-12-20-mini/README.md).
+
+### Estudos com o GPT-6 Luna
 
 Na [avaliação de três gerações clínicas](docs/variabilidade-geracoes.md), a EX média de D.1 foi de **77,12% em MIMIC-IV, 58,72% em eICU e 61,74% em MIMIC-III**. Os desvios padrão foram 0,49, 0,68 e 0,39 p.p., respectivamente. Ainda assim, 467 de 3.333 perguntas respondíveis alternaram entre acerto e erro. O ganho médio sobre C.3 foi de 5,69 p.p. em MIMIC-IV e zero nos dois testes externos sob o avaliador principal. Consulte o [protocolo e os dados derivados](experiments/2026-12-20-variability/README.md). Para explorar os resultados sem API, gere o painel com `python3 -m research.variability_report --out runs/variabilidade.html`.
 
@@ -292,6 +295,6 @@ Por padrão, `runs/baseline/` guarda os seguintes arquivos.
 
 Os resultados distinguem `correct_sql`, `wrong_result`, `sql_error`, `correct_abstention`, `missed`, `unanswerable_attempt` e `invalid`. Uma consulta que devolve o mesmo resultado do gabarito em uma instância ainda pode expressar outra intenção.
 
-Os custos são estimativas com a [tabela de preços da API](https://developers.openai.com/api/docs/pricing) para GPT-6 Luna Standard e os tokens reportados, incluindo cache. Modelos ou condições desconhecidas ficam sem estimativa. A latência é a duração da chamada ao modelo sob concorrência, sem a execução local do SQL.
+Nas rodadas originais, os custos são estimativas com a [tabela de preços da API](https://developers.openai.com/api/docs/pricing) para GPT-6 Luna Standard e os tokens reportados, incluindo cache. A [replicação com o mini](experiments/2026-12-20-mini/README.md) tem cálculo separado por modelo. Modelos ou condições desconhecidas ficam sem estimativa. A latência é a duração da chamada ao modelo sob concorrência, sem a execução local do SQL.
 
 Os downloads e as previsões detalhadas ficam fora do Git. O [EHRSQL](https://sites.google.com/view/ehrsql-2024) usa o [MIMIC-IV Demo 2.2](https://physionet.org/content/mimic-iv-demo/2.2/). Observe os termos de uso e atribuição de cada fonte. A preparação e as revisões fixadas estão em [prepare.py](healthbench/prepare.py).

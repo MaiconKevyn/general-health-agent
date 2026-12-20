@@ -35,7 +35,7 @@ Das 55 correções clínicas, 52 envolvem duas colunas de títulos de diagnósti
 
 ## Decisão editorial
 
-A [última avaliação proposta](segundo-modelo-cbms.md) troca somente o gerador em uma rodada clínica completa. Encerrar a coleta após a auditoria dessa rodada, independentemente da direção do efeito. Se inviável, concluir com a evidência atual e explicitar a limitação de modelo único.
+A [última replicação](resultado-segundo-modelo.md) cobre os cinco conjuntos com um segundo modelo do mesmo provedor. Encerramos a coleta. O estudo continua limitado por uma única rodada do mini, pelos padrões de inferência de cada modelo e pela família EHRSQL compartilhada. O próximo trabalho é editorial. Um estudo com outro provedor, por exemplo Gemini no Google Cloud, requer verificar equivalência do contrato de saída e autorização para o novo fluxo de dados.
 
 Manter no texto principal o controle A, a melhor configuração anterior pertinente e o par C.3r/D.1. Condensar a ablação B.1/B.2 e o desenho fatorial em uma tabela ou parágrafo. Preservar os resultados completos no material de reprodução. Preferir o termo “mesmo agente em esquemas SQLite distintos” a uma alegação ampla sobre qualquer banco ou aprendizagem autônoma de regras clínicas. Incluir efeitos negativos, cobertura de dicionários, limites de caixa ASCII, timeouts e o custo de acesso a colunas fora do perfil inicial.
 

@@ -1,5 +1,7 @@
 # Parecer científico para o CBMS 2027
 
+**Parecer anterior à replicação.** A recomendação de avaliar outro gerador foi atendida no [último estudo](resultado-segundo-modelo.md). As observações abaixo descrevem a versão original de dez tabelas.
+
 20 de dezembro de 2026 · Revisão técnica assistida por IA, sem parecer de revisores do evento ou de especialistas clínicos.
 
 [Manuscrito](../paper/main.tex) · [BibTeX](../paper/references.bib) · [Como compilar](../paper/README.md) · [Versão anterior](../paper/history/2026-12-20-variability.tex) · [Guia dos experimentos](guia-experimentos-cbms.md)

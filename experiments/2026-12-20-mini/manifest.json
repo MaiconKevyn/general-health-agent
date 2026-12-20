@@ -1,0 +1,13 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "outcomes": "aaaf5ca6466101336524282db0b79249175ef3d8e459571d22d0df503419fa06",
+  "predictions": "079728a9b32a51ba3ea2b2141331696ef889ea7fac57249e366c76e13ab91497",
+  "preflight": "79443c8ba2ab58f54152fd94460cd2bf5f736837fe7034c86d9fbf632e6aebfc",
+  "responses": 6275,
+  "scores": "30efa58a120a17967b6d48692c8f280cbcf6d41543532674beaeb00acbf194e5",
+  "scoring": {
+    "config": "1da500dbb60402431795678596da780f93242e844fa52454766e6bd0a7fce84e",
+    "script": "a74a394fcd1510a8aecd97f6250df15f68d2e87178d2707b18179754b9720e3d",
+    "workers": 8
+  }
+}

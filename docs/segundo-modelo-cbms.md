@@ -1,5 +1,7 @@
 # Segundo modelo clínico e encerramento do estudo
 
+**Histórico de planejamento.** A decisão posterior incluiu Spider e BIRD. Ver [protocolo final](../experiments/2026-12-20-mini/protocol.md) e [resultados medidos](resultado-segundo-modelo.md). Os valores abaixo continuam sendo as projeções clínicas originais.
+
 Proposta de 20/12/2026, após a revisão científica. **Sem geração nova.** Os valores do Luna são históricos. Os do segundo modelo são estimativas. Esta proposta antecede o registro de execução, que deverá incluir o commit e os hashes dos arquivos efetivamente usados.
 
 ## Decisão
