@@ -19,16 +19,20 @@ def rows(study, name="outcomes"):
 
 def test_repeated_matches_and_r1_divergences():
     runs = defaultdict(dict)
+    effective_ids = defaultdict(set)
     for row in rows("20-variability"):
         key = row["dataset"], row["ordinal"]
         assert row["rep"] not in runs[key]
         runs[key][row["rep"]] = row["d1"]
+        effective_ids[key].add(row["effective_id"])
 
     cases, pairs = group_cases((STUDY / "pairs.csv").read_bytes())
     matches = {k for k, run in runs.items() if run["1"] == "correct_sql"}
     assert matches == {(c["dataset"], c["ordinal"]) for c in cases.values()}
     assert len(matches) == len(cases) == 2169
     repeated = set()
+    identical = set()
+    missing = set()
     eligible = set()
     boolean = set()
     all_changes, no_upper, strict = set(), set(), set()
@@ -41,6 +45,10 @@ def test_repeated_matches_and_r1_divergences():
         assert set(run) == {"1", "2", "3"}
         if set(run.values()) == {"correct_sql"}:
             repeated.add(key)
+            ids = effective_ids[case["dataset"], case["ordinal"]]
+            assert ids.isdisjoint({"", "0"})
+            if len(ids) == 1:
+                identical.add(key)
         if "boolean_hit" in case["strata"].split():
             boolean.add(key)
         for scenario, result in pairs[key].items():
@@ -57,6 +65,8 @@ def test_repeated_matches_and_r1_divergences():
                 binary_no_upper.add(key)
             if result["detail"] not in {"empty_null", "numeric_close"}:
                 strict.add(key)
+                if scenario == "missing":
+                    missing.add(key)
 
     assert len(eligible) == 2147 and len(repeated) == 1899
     assert f"{len(repeated):,} questions" in ABSTRACT and "post hoc" in ABSTRACT
@@ -86,7 +96,19 @@ def test_repeated_matches_and_r1_divergences():
         f"{len(remaining & all_changes)}, {len(remaining & no_upper)} and {len(remaining & strict)}"
         in PAPER
     )
-    assert f"{len(strict & repeated)} of the {len(strict)} divergences" in PAPER
+    missed = len(strict & repeated)
+    coverage = rf"{missed} of the {len(strict)} divergences ({100 * missed / len(strict):.2f}\%)"
+    assert (
+        coverage in ABSTRACT
+        and coverage in PAPER.split(r"\section{Failure Analysis")[1]
+    )
+    for group in (remaining, repeated):
+        n = len(group & strict)
+        assert rf"{n}/{len(group):,}, {100 * n / len(group):.2f}\%" in PAPER
+    share = 100 * len(repeated) / len(eligible)
+    assert rf"{len(repeated):,}/{len(eligible):,} ({share:.2f}\%)" in PAPER
+    assert f"{len(identical)} of the {len(repeated):,} repeated matches" in PAPER
+    assert f"{len(missing & repeated)} of those {missed} divergences" in PAPER
 
 
 def test_plan_transitions_and_reliability_scores():

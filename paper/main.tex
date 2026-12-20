@@ -24,11 +24,11 @@
 \title{What Execution Accuracy Hides\\in Clinical Text-to-SQL}
 % Replace with confirmed author names, affiliations and contact details.
 \author{\IEEEauthorblockN{Working draft for IEEE CBMS 2027}
-\IEEEauthorblockA{FAMOUS special track \textperiodcentered\ 20 December 2026}}
+\IEEEauthorblockA{FAMOUS special track \textperiodcentered\ Authors and affiliations pending}}
 \maketitle
 
 \begin{abstract}
-Does matching a reference answer repeatedly mean that a generated query will still agree with the reference when records change? In a study of 6,275 questions on 34 SQLite databases, we examined three electronic health record schemas in depth. We ran GPT-6 Luna three times per clinical question, varied scoring normalization and tested fixed first-round query pairs under eight database interventions per schema. Of 3,333 answerable questions, 467 switched match status despite run-to-run standard deviations below one percentage point in execution accuracy. We then examined 1,899 questions with matches in all three runs and equal complete results for the first-round pair. In this post hoc analysis, 591 pairs (31.12\%) diverged under at least one intervention. Excluding capitalization changes left 252 (13.27\%). Further discounting empty versus null results and small numerical differences left 102 (5.37\%). Separately, spelling validation improved MIMIC-IV accuracy with two models, while lowercasing by the external scorer erased its effect on eICU and MIMIC-III. We recommend checking repeated matches against changed records and documenting which query changed its answer. Divergence alone cannot establish clinical error.
+When a system matches a reference answer in three runs, how often does its first query disagree with the reference after records change? We counted matching answers even when the SQL text varied. Our study covered 6,275 questions on 34 SQLite databases. Across three electronic health record schemas, we ran GPT-6 Luna three times per question and tested fixed first-run query pairs under eight interventions. Of 3,333 answerable questions, 467 switched match status despite run-to-run standard deviations below one percentage point in execution accuracy. Our post hoc analysis identified 1,899 questions with three matches and equal complete results for the first-run pair. Of these, 591 pairs (31.12\%) diverged under at least one intervention. Excluding capitalization changes left 252 (13.27\%). Further discounting empty versus null results and small numerical differences left 102 (5.37\%). An audit limited to questions with a later nonmatch would miss 102 of the 126 divergences (80.95\%) among eligible first-run pairs under this filter. Spelling validation improved MIMIC-IV accuracy with two models, while lowercasing by the external scorer erased its effect on eICU and MIMIC-III. We recommend auditing both repeated matches and later failures. Divergence alone cannot establish clinical error.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -36,7 +36,7 @@ electronic health records, text-to-SQL, failure analysis, reproducibility, abste
 \end{IEEEkeywords}
 
 \section{Introduction}
-Suppose we ask for the highest temperature recorded during a hospital stay. One query selects the first row after sorting temperatures in descending order. Another computes the maximum. Both can return the same value every time we ask. If the stay has no matching observations, the first query returns no rows and the second returns one row containing a null. Whether those outputs are interchangeable depends on how the receiving system handles missing data.
+Consider two temperature readings, 36.7 at 08:00 and 37.2 at 09:00. A query for the latest record and another for the latest non-null measurement both return 37.2. Now set the second reading to null without deleting its timestamp. The first query returns null and the second returns 36.7. This synthetic example shows how a missing measurement can expose two interpretations of ``latest'' that repeated tests on the original records would miss.
 
 Execution accuracy (EX) measures agreement with reference results on a particular database under a particular scoring rule. Repeating generation tests whether the model can recover a matching answer. Changing the records tests whether the same queries still agree. We link these tests by question across three electronic health record (EHR) schemas (Fig.~\ref{fig:repeat}).
 
@@ -171,7 +171,7 @@ Clinical intervals are descriptive 95\% bootstrap percentiles from 10,000 draws.
 \subsection{RQ3. What repeated matches conceal}
 Luna D.1 matched 2,169 of 3,333 answerable clinical questions in R1. We excluded 22 MIMIC-IV matches that depended on normalization. All 17,176 comparisons of the remaining 2,147 pairs completed (Table~\ref{tab:robust}).
 
-\emph{Repeated success.} Among 1,899 eligible questions matched in all three runs, 591 R1 pairs diverged on modified records (Fig.~\ref{fig:repeat}). Excluding capitalization left 252. Even the stricter filter retained 102 divergences, including 39/638 on MIMIC-IV, 30/614 on eICU and 33/647 on MIMIC-III. For the other 248 eligible questions the corresponding counts were 112, 35 and 24. The two groups can differ in difficulty and template composition.
+\emph{Repeated success.} Among 1,899 eligible questions matched in all three runs, 591 R1 pairs diverged on modified records (Fig.~\ref{fig:repeat}). Excluding capitalization left 252. Even the stricter filter retained 102 divergences, including 39/638 on MIMIC-IV, 30/614 on eICU and 33/647 on MIMIC-III. For the other 248 eligible questions the corresponding counts were 112, 35 and 24. After scorer processing, only 80 of the 1,899 repeated matches had identical SQL text across runs. Even alias changes count as text differences.
 
 \emph{Sensitivity to intervention.} Across all 2,147 pairs the same counts were 703 (32.74\%), 287 (13.37\%) and 126 (5.87\%). Only the reference changed in 399 of 543 capitalization disagreements. Of 350 Boolean matches, 82 produced opposite answers in at least one scenario, falling to 12 without capitalization. The next-stay intervention changed only six answers, limiting what its zero divergences establish.
 
@@ -364,9 +364,9 @@ MIMIC-III & 61.60 & 52.67 & 52.67 & 82 & 189\\
 
 \section{Failure Analysis and Discussion}
 \subsection{Why audit questions that repeatedly match?}
-An audit restricted to unstable predictions would miss 102 of the 126 divergences remaining under our strictest filter. Repeated matches dominate the eligible pool, so this count does not imply greater individual risk. It shows why an audit should include apparently dependable answers. We recommend recording the result on each side before and after an intervention.
+Under the strictest filter, divergence was more frequent among questions with a later nonmatch (24/248, 9.68\%) than among repeated matches (102/1,899, 5.37\%). Yet repeated matches accounted for 1,899/2,147 (88.45\%) of eligible pairs. Auditing only questions with a later nonmatch would miss 102 of the 126 divergences (80.95\%). We recommend sampling both groups. Differences in difficulty and template composition preclude a causal interpretation.
 
-The temperature example illustrates a recurring pattern. In 211 of the 222 pairs with an empty versus null discrepancy, the reference used ordering with a limit and the prediction used a minimum or maximum. Since these constructs can occur in subqueries, the association alone cannot explain each case. Evaluators should specify how to interpret missing data before testing.
+Setting measurements to null exposed 33 of those 102 divergences. The opening example illustrates one possible mechanism. A null versus a recorded value survives the strict filter. Sorting an empty set and taking the first row yields no rows, while computing the maximum yields a null. We discounted this difference. In 211 of 222 pairs with an empty versus null discrepancy, the reference used ordering with a limit and the prediction used a minimum or maximum. These constructs can occur in subqueries, so the association alone cannot explain each case.
 
 \subsection{Which rule determines the outcome?}
 Consider a stored label \texttt{aspirin} and a prediction filtering for \texttt{Aspirin}. Correcting the literal can matter under binary equality. Lowercasing the entire query before execution makes both versions identical. Preserving case lowered the raw comparator's score, leaving D.1 unchanged. The positive sensitivity contrast cannot establish a benefit in deployment.
@@ -384,15 +384,15 @@ We used the deidentified MIMIC-IV demo and two external benchmarks with shuffled
 \emph{Draft status.} The institutional ethics determination and applicable consent requirements remain to be documented before submission.
 
 \subsection{Code and reproducibility}
-Commit \texttt{a575eee} contains the study protocols, derived outcomes and code for the post hoc analyses in \path{docs/parecer-famous-2027.md}. Readers can verify the tables offline. Replaying SQL requires separate databases and private predictions. Code is available at \url{https://github.com/MaiconKevyn/general-health-agent}.
+Commit \texttt{6ab7d8b} contains protocols, derived outcomes and scripts for the post hoc analyses in the two \path{docs/parecer-famous-*.md} files. Readers can verify tables offline. Replaying SQL requires separate databases and private predictions. Code is available at \url{https://github.com/MaiconKevyn/general-health-agent}.
 
 \section{Conclusion}
-Among 1,899 questions matched three times, 102 first-run pairs still diverged under our strictest sensitivity analysis. Spelling gains depended on the scorer, and the preferred planning strategy depended on the cost of an incorrect attempt. Repeating generation, inspecting the scorer and changing the records address different failure modes. We recommend sampling repeated successes for review, documenting which side changes and publishing refusal transitions so that the costs of answering and abstaining remain visible.
+An audit limited to questions with a later nonmatch would detect only 24 of 126 divergences under our strictest filter. Include repeated successes in the sample and record which query changes its answer. Spelling gains depended on the scorer, and the preferred planning strategy depended on the cost of an incorrect attempt. Reporting scoring rules and refusal transitions makes these dependencies visible.
 
 \section*{Acknowledgment}
 OpenAI Codex assisted with implementation, analysis and SQL review and with drafting and revising all sections, including the TikZ figures and tables.
 
-\IEEEtriggeratref{5}
+\IEEEtriggeratref{4}
 \ifprojectbib
 \bibliographystyle{IEEEtran}
 \bibliography{references}

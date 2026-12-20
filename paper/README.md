@@ -6,7 +6,9 @@ A seção *Code and reproducibility* aponta para o [repositório público](https
 
 O [parecer crítico da FAMOUS](../docs/parecer-famous-2027.md) avalia o texto de `ecb4146` e prioriza as mudanças antes da submissão. A revisão atual incorpora os dois cruzamentos exploratórios sem modificar os resultados congelados. O [commit a575eee](https://github.com/MaiconKevyn/general-health-agent/tree/a575eee783b72a4c5eaf8fb4491db917d85188f2) fixa os dados e o procedimento que antecedem a revisão. A [versão avaliada](https://github.com/MaiconKevyn/general-health-agent/tree/ecb4146ca762624c853179fa0cf6510823254060/paper) preserva o texto e a bibliografia anteriores.
 
-O [segundo parecer simulado](../docs/parecer-famous-rq3.md) examina a versão `147866b`. A recomendação científica é favorável por pequena margem. O PDF aguarda autoria e declaração ética definitivas. Os diagnósticos adicionais sobre texto SQL, famílias e intervenções permanecem no parecer.
+O [segundo parecer simulado](../docs/parecer-famous-rq3.md) examina a [versão 147866b](https://github.com/MaiconKevyn/general-health-agent/tree/147866b6df1ed90c08c950b4fc6bf15a879a5df6/paper). A revisão final distingue acerto repetido de SQL idêntico no resumo e na seção IV-A. A seção V-A compara frequência dentro de cada grupo com a cobertura da auditoria e retoma o [exemplo sintético da introdução](../docs/guia-experimentos-cbms.md#exemplos-sintéticos-em-sqlite). O [commit 6ab7d8b](https://github.com/MaiconKevyn/general-health-agent/tree/6ab7d8b8ed89b703319a9f1cc47728f7ac547c48) reúne os dois pareceres com o código para verificar as análises retrospectivas. A distribuição detalhada por texto SQL, família e intervenção fica no segundo parecer.
+
+**Pendências para submissão.** Preencher autoria, afiliações e contatos e concluir a declaração ética com os autores. Recompilar após esses preenchimentos e conferir o limite de seis páginas, incluindo referências.
 
 ## O que a revisão para a FAMOUS avalia
 

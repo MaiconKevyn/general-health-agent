@@ -31,14 +31,16 @@ A Figura 1 cruza [desfechos das três rodadas](../experiments/2026-12-20-variabi
 | População entre os elegíveis | N | Qualquer cenário | Sem alteração de caixa | Filtro mais restritivo |
 |---|---:|---:|---:|---:|
 | Acerto em R1, R2 e R3 | 1.899 | 591 (31,12%) | 252 (13,27%) | 102 (5,37%) |
-| Acerto em R1 e erro em R2 ou R3 | 248 | 112 | 35 | 24 |
-| Todos os elegíveis de R1 | 2.147 | 703 | 287 | 126 |
+| Acerto em R1 e falha em R2 ou R3 | 248 | 112 | 35 | 24 (9,68%) |
+| Todos os elegíveis de R1 | 2.147 | 703 | 287 | 126 (5,87%) |
 
 Cada coluna restringe o conjunto de divergências, mantendo o denominador da linha. A última também desconta diferenças limitadas a vazio versus nulo e a diferenças numéricas escalares de até 10⁻⁶. Cada pergunta conta no máximo uma vez por coluna. Só o par de SQL de R1 foi testado nos oito cenários. Critérios de sensibilidade e cruzamento são posteriores à inspeção dos dados. Os grupos podem diferir em dificuldade. Não somar os cenários, subtrair divergências da EX nem interpretar as proporções como risco assistencial.
 
 Entre 350 acertos booleanos, as inversões caem de 82 para 12 ao excluir a capitalização. O total de 13 em `sensitivity.csv` inclui uma saída escalar fora do subconjunto booleano. Entre previsões binárias em R1 houve 32 discordâncias sobre 349 referências positivas e oito sobre 41 negativas. A classificação das causas é técnica, assistida por IA.
 
-O [segundo parecer sobre a RQ3](parecer-famous-rq3.md) compara o rendimento da auditoria em cada grupo com a cobertura do total de divergências. Traz [código de verificação](parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) para distinguir acertos repetidos de SQL efetivo idêntico e verificar a concentração por família e cenário. Esses recortes são posteriores ao manuscrito `147866b`.
+**Frequência e cobertura.** No filtro mais restritivo, 24/248 (9,68%) das perguntas com falha posterior divergiram, ante 102/1.899 (5,37%) das que acertaram três vezes. Como os acertos repetidos formam 1.899/2.147 (88,45%) dos pares elegíveis, inspecionar apenas as falhas posteriores deixaria de fora 102/126 (80,95%) das divergências. Os dados apoiam incluir os dois grupos sem definir uma fração ótima de amostragem.
+
+**Texto e resultado.** Só 80 das 1.899 perguntas com três acertos repetiram o mesmo texto SQL após o processamento do avaliador. Até diferenças de alias mudam o identificador de texto. O cenário de medições ausentes revelou 33 das 102 divergências entre acertos repetidos. Uma pergunta pode divergir em vários cenários. A distribuição por família e o [código do segundo parecer](parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) permitem conferir os recortes. As proporções são descritivas. Perguntas que compartilham moldes podem ser dependentes, e os intervalos para diferenças de EX não se aplicam a elas.
 
 ### Como interpretar o saldo de abstenções
 
@@ -48,13 +50,22 @@ Para reconstruir os dois cruzamentos sem API ou bancos, execute o [bloco do pare
 
 ### Exemplos sintéticos em SQLite
 
-O primeiro par ilustra a diferença entre nenhuma linha e uma linha nula. O segundo mostra como converter o SQL para minúsculas antes de executar pode ocultar uma correção local. Os exemplos são didáticos e não fazem parte dos benchmarks.
+O primeiro exemplo reproduz a introdução do artigo. Ao anular a segunda temperatura e preservar o horário, o último registro tem valor nulo e a última medição disponível vale 36,7. A diferença permanece no filtro mais restritivo. É um mecanismo possível, sem atribuição de causa aos 33 casos. O segundo exemplo mostra a diferença descartada entre nenhuma linha e uma linha nula. O terceiro mostra como converter SQL para minúsculas pode ocultar uma correção local. Os três exemplos usam apenas dados sintéticos em memória.
 
 ```bash
 python3 - <<'PY'
 import sqlite3
 
 db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE reading (id INTEGER PRIMARY KEY, observed_at TEXT, temperature REAL)")
+db.execute("INSERT INTO reading VALUES (2, '08:00', 36.7), (3, '09:00', 37.2)")
+latest = "SELECT temperature FROM reading ORDER BY observed_at DESC LIMIT 1"
+observed = "SELECT temperature FROM reading WHERE temperature IS NOT NULL ORDER BY observed_at DESC LIMIT 1"
+assert db.execute(latest).fetchall() == db.execute(observed).fetchall() == [(37.2,)]
+db.execute("UPDATE reading SET temperature = NULL WHERE id % 3 = 0")
+assert db.execute(latest).fetchall() == [(None,)]
+assert db.execute(observed).fetchall() == [(36.7,)]
+
 db.execute("CREATE TABLE observation (temperature REAL, label TEXT)")
 assert db.execute("SELECT temperature FROM observation ORDER BY temperature DESC LIMIT 1").fetchall() == []
 assert db.execute("SELECT MAX(temperature) FROM observation").fetchall() == [(None,)]
