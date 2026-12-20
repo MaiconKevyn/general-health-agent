@@ -94,17 +94,18 @@ Confira `summary.json` e `cases.csv` de cada pasta e `report.html` local. Para r
 Sempre revise o manuscrito completo e mantenha as duas cópias atualizadas na mesma tarefa. O original de edição fica no Solaris. Consulte [paper/README.md](paper/README.md). Compare antes de editar e depois de salvar.
 
 ```bash
-solaris="/Users/maiconkevyn/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention.tex"
-diff -u paper/main.tex "$solaris"
+solaris="/Users/maiconkevyn/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention"
+diff -u paper/main.tex "$solaris/main.tex"
+diff -u paper/references.bib "$solaris/references.bib"
 ```
 
 - Reconcilie diferenças preservando edições manuais. Atualize resumo, métodos, tabelas, discussão, limitações, ética e conclusão conforme o impacto. Mudanças operacionais podem afetar a reprodução. Se nada no texto precisar mudar, registre a revisão e a justificativa na entrega. Sem acesso ao Solaris, atualize o repositório e informe a pendência de sincronização.
-- Mantenha o LaTeX autocontido no formato IEEE, confira a paginação e citações, preserve versões usadas nos estudos e execute os testes do manuscrito indicados em `paper/README.md`. Com Tectonic disponível, valide também a compilação.
+- Mantenha `main.tex` e `references.bib` juntos nas duas cópias. Atualize a prévia autocontida com `python3 paper/build.py --refresh` após mudar as referências ou a ordem de citação e sincronize o resultado. Preserve o formato IEEE, confira a paginação e citações, preserve versões usadas nos estudos e execute os testes do manuscrito indicados em `paper/README.md`. Com Tectonic disponível, valide também a compilação.
 
 ```bash
-mkdir -p runs/paper-build
-tectonic --untrusted --outdir runs/paper-build paper/main.tex
-cmp paper/main.tex "$solaris"
+python3 paper/build.py --out runs/paper-build
+cmp paper/main.tex "$solaris/main.tex"
+cmp paper/references.bib "$solaris/references.bib"
 ```
 
 ## Commit e push obrigatórios

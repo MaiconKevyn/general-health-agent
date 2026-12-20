@@ -2,7 +2,7 @@
 
 O General Health Agent transforma perguntas em SQL, executa a consulta localmente em um banco SQLite e devolve as linhas ou se abstém. O objetivo é testar quanto um agente consegue aprender sobre um esquema em tempo de execução sem instruções específicas de um hospital. A avaliação cobre Spider, BIRD Mini-Dev e três esquemas do EHRSQL. O projeto é experimental e não foi validado para atendimento clínico.
 
-[Instruções do projeto](AGENTS.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex)
+[Instruções do projeto](AGENTS.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex) · [Parecer científico](docs/revisao-cientifica-cbms.md)
 
 ## Início rápido
 
@@ -86,7 +86,7 @@ Em 2.697 novas gerações, o D.1 mudou 106 consultas, com 66 ganhos e uma perda.
 
 Na série anterior de sete variantes, C.3 acertou 657/931 respondíveis (70,57%), 31 a mais que C.1 e 91 a mais que B.1. Acertou 202/232 recusas. B.2 liderou nas recusas (212/232), A no Spider (814/1.034) e B no BIRD (236/500). Estas são comparações exploratórias de uma execução por condição.
 
-[Manuscrito LaTeX](paper/main.tex) · [Edição no Solaris, fontes e verificação das tabelas](paper/README.md)
+[Manuscrito LaTeX](paper/main.tex) · [Referências BibTeX](paper/references.bib) · [Solaris, Overleaf e verificação das tabelas](paper/README.md)
 
 Comece pelo [guia de arquitetura, resultados e limites](docs/guia-experimentos-cbms.md) e pelo [protocolo de reprodução](experiments/2026-12-19-d1/README.md). O [plano inicial](docs/arquitetura-e-benchmarks.md) também descreve etapas futuras. Os caminhos em `runs/` referem-se a arquivos gerados localmente.
 

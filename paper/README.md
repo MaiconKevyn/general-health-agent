@@ -1,6 +1,6 @@
 # Manuscrito para o IEEE CBMS
 
-O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. A figura em TikZ, as tabelas e a bibliografia ficam dentro do mesmo arquivo. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão com D.1, a transferência externa e a revisão semântica ocupa seis páginas e foi organizada para o formato regular.
+O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. O arquivo [references.bib](references.bib) é a fonte da bibliografia. A figura e as tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão com a [revisão científica](../docs/revisao-cientifica-cbms.md) e as 20 referências ocupa seis páginas e foi organizada para o formato regular.
 
 A seção *Code and reproducibility* aponta para o [repositório público](https://github.com/MaiconKevyn/general-health-agent). A reconstrução das tabelas usa os desfechos derivados. Para executar as consultas novamente, siga as instruções de acesso aos bancos e às previsões de cada estudo. A cada mudança, siga o [procedimento de revisão do artigo](../AGENTS.md#artigo-do-cbms-em-toda-mudança).
 
@@ -9,8 +9,9 @@ A seção *Code and reproducibility* aponta para o [repositório público](https
 A cópia de edição fica no Solaris. A cópia no repositório serve para revisão e reprodução. Não há sincronização automática. Antes de editar, confira eventuais alterações no Solaris e no repositório. Em caso de diferença, reconcilie as versões antes de continuar. Preserve as edições manuais e confira o texto novamente depois de salvar.
 
 ```bash
-solaris="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention.tex"
-diff -u paper/main.tex "$solaris"
+solaris="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention"
+diff -u paper/main.tex "$solaris/main.tex"
+diff -u paper/references.bib "$solaris/references.bib"
 python3 -m research.tables --study experiments/2026-12-19-c3
 python3 -m research.d1_tables
 python3 -m research.transfer_tables
@@ -19,18 +20,23 @@ python3 -m research.d1_recheck_tables
 python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
-.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py
+.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
 ```
 
-A prévia do Solaris usa Tectonic. Para compilar em um ambiente com Tectonic disponível no PATH, execute na raiz do projeto.
+## Como compilar e usar no Overleaf
+
+Mantenha `main.tex` e `references.bib` na mesma pasta. Com ambos presentes, o manuscrito usa BibTeX e o estilo IEEEtran. Para a prévia isolada do Solaris, o LaTeX usa a bibliografia gerada entre `BEGIN SOLARIS BBL` e `END SOLARIS BBL`. Edite as referências somente no `.bib`. Ao mudar entradas ou a ordem de citação, reconcilie as fontes, execute `python3 paper/build.py --refresh` na raiz do repositório e sincronize a cópia resultante com o Solaris. O script atualiza apenas o bloco gerado no repositório. Confira os dois arquivos depois.
+
+Com Tectonic no PATH, [o script](build.py) confere a compilação com BibTeX, verifica a prévia embutida e cria `runs/paper-build/main.pdf` e `runs/paper-build/overleaf.zip`. Sem `--refresh`, uma prévia desatualizada interrompe a compilação do projeto.
 
 ```bash
-mkdir -p runs/paper-build
-tectonic --untrusted --outdir runs/paper-build paper/main.tex
+python3 paper/build.py --out runs/paper-build
+cmp paper/main.tex "$solaris/main.tex"
+cmp paper/references.bib "$solaris/references.bib"
 ```
 
-A primeira compilação pode baixar os arquivos da distribuição TeX. O PDF é um produto derivado e fica fora do Git. Confira visualmente a paginação e as citações.
+A primeira compilação pode baixar os arquivos da distribuição TeX. PDF e ZIP ficam fora do Git. Para importar no Overleaf, envie o ZIP como projeto, mantenha `main.tex` na raiz e use XeLaTeX com BibTeX. Confira visualmente a paginação e as citações.
 
 ## De onde vêm os números
 
@@ -66,7 +72,7 @@ A seção de transferência e a Tabela VI usam as [métricas externas](../experi
 | Discussão, erros residuais de C.3 | [Grupos](../docs/diagnostico-baseline-c3/grupos.csv), [recortes](../docs/diagnostico-baseline-c3/recortes.csv), [testes locais](../docs/diagnostico-baseline-c3/intervencoes.csv) e [revisão](../docs/diagnostico-baseline-c3/revisao.md). As sondagens são posteriores à geração. |
 | Versões, reexecução e divergência de timeout | [Primeiro estudo](../experiments/2026-12-19/README.md), [ablação de planejamento](../experiments/2026-12-19-b1/README.md), [protocolo de C.1](../experiments/2026-12-19-c1/README.md), [estudo de ranking](../experiments/2026-12-19-c2/README.md) e [manifesto com sete variantes](../experiments/2026-12-19-c3/manifest.json) |
 
-Os [testes do manuscrito](../tests/test_manuscript.py), os [testes de D.1](../tests/test_d1.py) e os [testes externos de D.1](../tests/test_external_d1.py) verificam os sete blocos de tabela e as chaves das citações. As frases, os recortes exploratórios e a fidelidade das referências precisam de revisão humana. Ao incorporar novas rodadas, atualize também os testes, a origem de cada resultado e as seções que citam números. Mantenha a distinção entre resultados medidos e planos futuros.
+Os [testes do manuscrito](../tests/test_manuscript.py), os [testes de D.1](../tests/test_d1.py) e os [testes externos de D.1](../tests/test_external_d1.py) cobrem as sete primeiras tabelas. Para as demais, execute também os testes de semântica, robustez e variabilidade acima. Os [testes do projeto](../tests/test_paper_project.py) verificam as citações e o contraste direto B.2 menos B.1. As frases, os recortes exploratórios e a fidelidade das referências precisam de revisão humana. Ao incorporar novas rodadas, atualize também os testes, a origem de cada resultado e as seções que citam números. Mantenha a distinção entre resultados medidos e planos futuros.
 
 A [versão anterior ao diagnóstico](history/2026-12-19-c3.tex) preserva o manuscrito do estudo congelado. Para validar os hashes históricos de C.3 com a versão atual do artigo, use o comando a seguir na raiz.
 
