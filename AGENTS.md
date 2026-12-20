@@ -59,6 +59,7 @@ python3 -m research.transfer_tables
 python3 -m research.external_d1_tables
 python3 -m research.d1_recheck_tables
 python3 -m research.semantic_tables
+python3 -m research.robust_tables
 ```
 
 ### Testar o fluxo C.3 e D.1 em nove perguntas

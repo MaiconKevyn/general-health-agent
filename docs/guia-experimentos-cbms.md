@@ -8,9 +8,15 @@ Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). 
 
 ## O que os resultados sustentam
 
+### Robustez do SQL congelado
+
+A [extensão RSQ-1](robustez-semantica.md) compara os 2.169 acertos clínicos do D.1 à referência no controle e em 24 cópias SQLite. Dos 2.147 pares com igualdade integral inicial, 703 divergiram em ao menos uma intervenção. Sem modificar a caixa dos rótulos houve 287 casos. Descontando ainda pares que só diferiram por vazio versus nulo ou proximidade numérica escalar, restaram 126. Os dois últimos recortes são análises posteriores. O teste inclui as sondagens temporais de 19/12, portanto as contagens não são aditivas.
+
+Use `python3 -m research.robust_tables` na raiz para reconstruir as tabelas. A [documentação do experimento](../experiments/2026-12-20-robustness/README.md) separa o procedimento offline da reprodução com bancos e saídas restritas. Os construtores das cópias conhecem os esquemas dos benchmarks e ficam fora do agente.
+
 ### Revisão semântica de D.1
 
-O [protocolo CR-1](../experiments/2026-12-20-clinical-review/protocol.md) define uma leitura independente dos 66 casos selecionados, com interpretação antes do SQL e concordância antes da adjudicação. Consulte os [comandos de geração e análise](../experiments/2026-12-20-clinical-review/README.md). Os materiais reais e a chave ficam em `runs/`. O artigo registra a preparação, sem atribuir pareceres a avaliadores.
+O [protocolo CR-1](../experiments/2026-12-20-clinical-review/protocol.md) fica para trabalho futuro. Seus 66 casos permanecem os da seleção original. A avaliação automatizada de robustez é uma análise separada. Não houve avaliação humana.
 
 A [revisão técnica](revisao-semantica.md) cobre os 4.741 itens clínicos, com leitura detalhada das 40 inversões booleanas, de 36 erros temporais não booleanos, de 11 contraexemplos e de 15 ganhos. A discrepância principal em 23 dos 32 falsos negativos envolveu a fonte do evento ou o filtro de valor. Ver [protocolo, denominadores e reprodução](../experiments/2026-12-19-semantic/README.md). O artigo separa essas observações exploratórias da comparação congelada de EX.
 
@@ -205,7 +211,7 @@ B.2 custou cerca de 34,34% a mais que B segundo os coeficientes históricos de [
 Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. Encerrar as variações de prompt, preservar os resultados externos sem reajuste e revisar o significado dos ganhos e perdas. A contribuição principal proposta é o efeito da validação de valores na mesma geração e seus limites.
 
 1. **Preservar a avaliação externa.** As etapas [A a C.3](resultados-transferencia.md) e [D.1 e controle simples](resultados-d1-transferencia.md) foram congeladas separadamente. Reportar o contraste com normalização original como principal e identificar sempre as análises modificadas.
-2. **Obter revisão clínica independente.** Usar a auditoria técnica como ponto de partida. Ocultar variante e escore, incluir também acertos sem contraexemplo e registrar discordâncias antes da adjudicação.
+2. **Delimitar a evidência semântica.** Reportar o que mudou na referência e na previsão sob intervenções controladas, sem transformar divergências em erros clínicos. A revisão independente será um estudo futuro.
 3. **Quantificar variação.** Se viável, priorizar três gerações independentes do par focal, mantendo a dependência por pergunta e família. O único banco do EHRSQL 2024 impede inferência entre hospitais.
 4. **Controlar proveniência.** Versionar código e prompts antes de rodar e preservar o ambiente. Hoje o manifesto registra hashes parciais da geração. A não registrou a versão do orquestrador. B registra um hash de versão anterior. O pacote atual preserva o estado da auditoria. Não há commit histórico recuperado, versão datada imutável do modelo, semente ou temperatura explicitamente fixada. O identificador registrado é `gpt-6-luna`, SDK 3.74.1. As tabelas e a reavaliação das previsões são a referência verificável.
 5. **Definir comparadores e escopo.** Comparar com trabalhos que usem a mesma partição, evidência, avaliador e política de abstenção. Uma comparação com leaderboard em outra condição requer uma rodada compatível. Discutir a possibilidade de exposição anterior do modelo a benchmarks públicos e a ausência de validação clínica prospectiva.

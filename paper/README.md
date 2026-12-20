@@ -17,6 +17,8 @@ python3 -m research.transfer_tables
 python3 -m research.external_d1_tables
 python3 -m research.d1_recheck_tables
 python3 -m research.semantic_tables
+python3 -m research.robust_tables
+.venv/bin/python -m pytest -q tests/test_robustness.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
 ```
 
@@ -31,9 +33,11 @@ A primeira compilação pode baixar os arquivos da distribuição TeX. O PDF é 
 
 ## De onde vêm os números
 
-A discussão em *Threats to validity* descreve a [revisão clínica planejada](../experiments/2026-12-20-clinical-review/protocol.md). A composição dos 66 casos vem de `cases.csv` e é verificada por `tests/test_clinical_review.py`. Não há resultados humanos no manuscrito. Atualizar o texto após a coleta e a adjudicação, distinguindo concordância inicial e classe final.
+A [revisão clínica CR-1](../experiments/2026-12-20-clinical-review/protocol.md) é trabalho futuro. O artigo não apresenta pareceres humanos. Os 11 contraexemplos da seleção de 66 casos correspondem à sondagem inicial, anterior à ampliação do teste.
 
-A Tabela VIII e a seção sobre negativos incorretos usam a [auditoria semântica](../experiments/2026-12-19-semantic/README.md). [Casos](../experiments/2026-12-19-semantic/cases.csv), [rótulos](../experiments/2026-12-19-semantic/review.tsv) e [testes](../tests/test_semantic.py) sustentam a [versão arquivada](history/2026-12-19-semantic.tex). Os denominadores de FN e FP excluem respostas sem previsão binária. Os diagnósticos retrospectivos e cenários sintéticos não atualizam a EX. A [interpretação](../docs/revisao-semantica.md) explica os limites da revisão por IA e a etapa clínica pendente.
+A Tabela VIII descreve somente a [auditoria semântica inicial](../experiments/2026-12-19-semantic/README.md). Consulte os [casos](../experiments/2026-12-19-semantic/cases.csv), os [rótulos](../experiments/2026-12-19-semantic/review.tsv), os [testes](../tests/test_semantic.py) e a [versão arquivada](history/2026-12-19-semantic.tex). Os denominadores de FN e FP excluem resultados sem previsão binária.
+
+A Tabela IX descreve a [extensão com oito cenários](../experiments/2026-12-20-robustness/README.md). Cada cenário usa [scenarios.csv](../experiments/2026-12-20-robustness/scenarios.csv). As uniões usam [summary.csv](../experiments/2026-12-20-robustness/summary.csv) e [sensitivity.csv](../experiments/2026-12-20-robustness/sensitivity.csv). A seleção anterior está contida na nova execução. Não somar os dois estudos nem alterar a EX.
 
 A Tabela VII mantém as contagens da primeira rodada de D.1. Os ganhos e perdas foram verificados na [repetição](../experiments/2026-12-19-d1-recheck/reproduced/paired.csv). A [análise dos campos e resultados anteriores à correção](../experiments/2026-12-19-d1-recheck/fields.csv) e as [reexecuções das consultas editadas](../experiments/2026-12-19-d1-recheck/edits.csv) fundamentam a interpretação. A [versão anterior à repetição](history/2026-12-19-d1-transfer.tex) preserva a análise original.
 
@@ -81,7 +85,7 @@ sed 's|  docs/decisao-cbms.md$|  docs/history/2026-12-19-d1-decisao-cbms.md|' ex
 
 ## Próximas revisões
 
-- Seguir os [critérios de parada e avaliação externa](../docs/decisao-cbms.md). A transferência de A a D.1 e o controle simples estão no rascunho. A adjudicação clínica independente continua em aberto.
+- Seguir os [critérios de parada e avaliação externa](../docs/decisao-cbms.md). Manter a adjudicação clínica independente como trabalho futuro.
 
 - Confirmar autoria, ordem, afiliações e contatos. Substituir o marcador de rascunho apenas com dados confirmados.
 - Documentar a decisão institucional aplicável sobre ética e consentimento, os termos de uso dos dados e o envio de contexto ao provedor. Revisar a declaração de assistência de IA.

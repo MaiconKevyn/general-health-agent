@@ -1,6 +1,8 @@
 # Revisão clínica independente · CR-1
 
-**Preparada, sem pareceres humanos.** [Protocolo da coordenação](protocol.md) · [Instruções para o avaliador](avaliador.md) · [Auditoria técnica de origem](../../docs/revisao-semantica.md)
+**Trabalho futuro, sem pareceres humanos.** A coleta foi adiada. Os cadernos e a amostra original ficam preservados. A [avaliação computacional de robustez](../2026-12-20-robustness/README.md) não altera este protocolo nem substitui a avaliação clínica.
+
+[Protocolo da coordenação](protocol.md) · [Instruções para o avaliador](avaliador.md) · [Auditoria técnica de origem](../../docs/revisao-semantica.md)
 
 ## Distribuição restrita
 

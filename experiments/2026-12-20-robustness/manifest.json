@@ -1,0 +1,27 @@
+{
+  "files": {
+    "environment.txt": "cc0a52b895967a35896f9242f3cdf5aa24c0818c91930f01645b9af25533408d",
+    "execution.md": "1d32f81eddda8fca11a90f533d24a24fa3001b63211b7887fd90b3d0053b2867",
+    "execution.sha256": "780690c7a0a820311ed39426978f6acf51537c92a9a1c4ab15e41ea354c038f6",
+    "features.csv": "1b721938b79d7cc42f5784bcb406f579be7c5668809dce21fb74d9519d254b19",
+    "inputs.sha256": "23ac65ef1b195b0e2c53aa7d00339c19373fdf0680610019e5eec9ae7e3418cf",
+    "interventions.csv": "3e09a324f1891ec86b6bd11f919838ce8a780692a02c367aa33c7c7cdcec4824",
+    "overlap.csv": "7ad6c553ebd3927f0be02b02550d92c3c15c6fda970c69563412df6f79524b3d",
+    "pairs.csv": "e6ecbb89e9c901a01dc84f4a9020cbbabaa13413533cb5bfbe0aa04faf04921c",
+    "protocol.md": "78c2cd3288a1963df2a8c1dd454d84704cc3c09d6a8196675199cf21697b4e18",
+    "scenarios.csv": "5626600c42db20ce32b544b42c512a05db3bfabd750e11adc5040401497131c8",
+    "sensitivity.csv": "c8a625bd0a38f0cff8435aaf4f27c28840bdbfcbb470e8e6f874b3a32057b8cc",
+    "sensitivity.md": "4b5c3165e04d79fab13bdd0521bae54460a82d774bbbd6d0a53a820e372f3ef3",
+    "summary.csv": "78609f33f13bfb26aeacc60b72d723c94fda9bb8cbc7a38add1011ca985055e1"
+  },
+  "scripts": {
+    "robust_freeze.py": "3a15ad69bdd25d0188eb8d01198c1499c595e8a78df97ce49ffbd2934e83d2b4",
+    "robust_instances.py": "1cdcd08dad770115858451cc13e8bed2603f7bd1b1c31ca85c73d70f282e4079",
+    "robust_prepare.py": "f0e6edad9b362efbdf58500750e95bff58f18e987f8cc1658305f19e5171715c",
+    "robust_report.py": "17182e4cb13cec2ad273bd3cb68a9038cc1c727f91b31ba6bd691dbe8de5d41f",
+    "robust_run.py": "28537222e0fdf0058a533de039ed1bce601cf5240eb07b5829b628c5bb1dc6eb",
+    "robust_tables.py": "9b5af9bd516ab06f4d1c71e20709cd76f4a91d74a1e01b7c967101b857b79767"
+  },
+  "source": "dfc533c2c67c063aa5efe2d919ba08bf8706793d07396f80ff91d02801c27437",
+  "workers": 10
+}

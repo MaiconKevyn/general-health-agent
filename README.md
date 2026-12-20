@@ -14,6 +14,7 @@ Com Python 3.12+ na raiz do repositório, reconstrua as tabelas de desenvolvimen
 python3 -m research.d1_tables
 python3 -m research.external_d1_tables
 python3 -m research.semantic_tables
+python3 -m research.robust_tables
 ```
 
 ### Testar o agente sem consumir créditos
@@ -60,7 +61,9 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 ## Estudo para o CBMS
 
-A [revisão clínica independente CR-1](experiments/2026-12-20-clinical-review/README.md) está preparada para dois avaliadores. Os formulários cobrem 40 erros de polaridade, 11 contraexemplos e 15 ganhos. A etapa clínica ainda não produziu resultados. Há um treino fictício que funciona sem bancos ou API.
+No [teste de robustez semântica](docs/robustez-semantica.md), **703 de 2.147 pares de SQL (32,74%)** que retornavam as mesmas linhas divergiram em pelo menos uma de oito cópias modificadas por esquema. Sem a intervenção de capitalização, foram 287 (13,37%). Uma divergência não determina qual consulta está clinicamente correta. Consulte o [protocolo e a reprodução sem API](experiments/2026-12-20-robustness/README.md) ou gere o painel interativo com `python3 -m research.robust_report --out runs/robustez.html`.
+
+A [revisão clínica independente CR-1](experiments/2026-12-20-clinical-review/README.md) fica como **trabalho futuro**. Preservamos o protocolo para 40 erros de polaridade, 11 contraexemplos iniciais e 15 ganhos. Não houve coleta de pareceres clínicos.
 
 A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução da Tabela VIII](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
 

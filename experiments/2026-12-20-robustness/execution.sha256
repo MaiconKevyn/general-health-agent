@@ -1,0 +1,3 @@
+23ac65ef1b195b0e2c53aa7d00339c19373fdf0680610019e5eec9ae7e3418cf  experiments/2026-12-20-robustness/inputs.sha256
+1d32f81eddda8fca11a90f533d24a24fa3001b63211b7887fd90b3d0053b2867  experiments/2026-12-20-robustness/execution.md
+28537222e0fdf0058a533de039ed1bce601cf5240eb07b5829b628c5bb1dc6eb  research/robust_run.py
