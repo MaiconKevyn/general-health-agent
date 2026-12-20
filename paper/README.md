@@ -1,10 +1,10 @@
 # Manuscrito para a FAMOUS no IEEE CBMS 2027
 
-O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. O arquivo [references.bib](references.bib) é a fonte da bibliografia. As duas figuras e as seis tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão atual tem seis páginas e 20 referências. O [parecer científico](../docs/revisao-cientifica-cbms.md) documenta a revisão anterior.
+O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. O arquivo [references.bib](references.bib) é a fonte da bibliografia. As três figuras e as seis tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão atual tem seis páginas e 24 referências. O [parecer científico](../docs/revisao-cientifica-cbms.md) documenta a revisão anterior.
 
 A seção *Code and reproducibility* aponta para o [repositório público](https://github.com/MaiconKevyn/general-health-agent). A reconstrução das tabelas usa os desfechos derivados. Para executar as consultas novamente, siga as instruções de acesso aos bancos e às previsões de cada estudo. A cada mudança, siga o [procedimento de revisão do artigo](../AGENTS.md#artigo-do-cbms-em-toda-mudança).
 
-O [parecer crítico da FAMOUS](../docs/parecer-famous-2027.md) avalia o texto de `ecb4146` e prioriza as mudanças antes da submissão. Os recortes exploratórios apresentados no parecer estão separados dos resultados do artigo.
+O [parecer crítico da FAMOUS](../docs/parecer-famous-2027.md) avalia o texto de `ecb4146` e prioriza as mudanças antes da submissão. A revisão atual incorpora os dois cruzamentos exploratórios sem modificar os resultados congelados. O [commit a575eee](https://github.com/MaiconKevyn/general-health-agent/tree/a575eee783b72a4c5eaf8fb4491db917d85188f2) fixa os dados e o procedimento que antecedem a revisão. A [versão avaliada](https://github.com/MaiconKevyn/general-health-agent/tree/ecb4146ca762624c853179fa0cf6510823254060/paper) preserva o texto e a bibliografia anteriores.
 
 ## O que a revisão para a FAMOUS avalia
 
@@ -14,14 +14,17 @@ O [parecer crítico da FAMOUS](../docs/parecer-famous-2027.md) avalia o texto de
 |---|---|
 | I · Partições | [Inventário](../experiments/2026-12-20-mini/metrics.csv) e [divisão externa](../experiments/2026-12-19-transfer/protocol.md). EX usa todas as respondíveis, inclusive as recusadas. |
 | II · Configurações | [Geração e recuperação](../healthbench/), [planejamento](../healthbench/planning.py), [combinação](../healthbench/combined.py) e [validação](../healthbench/grounding.py). B.2 é um ramo separado. |
-| III · Ablações | [C.3 inicial](../experiments/2026-12-19-c3/metrics.csv), [fatorial](../experiments/2026-12-19-c3/factorial.csv) e [transferência](../experiments/2026-12-19-transfer/metrics.csv). Percentuais arredondados a partir das contagens. |
-| IV · Modelos | [Métricas](../experiments/2026-12-20-mini/metrics.csv), [pares](../experiments/2026-12-20-mini/paired.csv) e [perdas](../experiments/2026-12-20-mini/transitions.csv). Os ganhos e perdas da tabela comparam Mini D.1 com Luna D.1 R1. No desenvolvimento, o controle da validação é C.3r, uma nova geração. |
-| V · Abstenção e polaridade | [Recusas e perdas de resposta](../experiments/2026-12-20-mini/metrics.csv) e [previsões binárias](../experiments/2026-12-19-semantic/boolean.csv). Só o painel superior compara os modelos. |
-| VI · Estabilidade e intervenções | [Rodadas](../experiments/2026-12-20-variability/variation.csv), [trocas](../experiments/2026-12-20-variability/stability.csv), [cenários](../experiments/2026-12-20-robustness/scenarios.csv) e [sensibilidade](../experiments/2026-12-20-robustness/sensitivity.csv). A parte inferior usa 2.147 pares de R1 com igualdade integral inicial. Os cenários se sobrepõem. |
-| Figura 1 · Ganhos e perdas | [Trocas de R2 para R3](../experiments/2026-12-20-variability/switches.csv) só nas respondíveis com Luna D.1. |
-| Figura 2 · Efeito de D.1 | Intervalos por família para [Luna, três rodadas](../experiments/2026-12-20-variability/intervals.csv) e [Mini, uma rodada](../experiments/2026-12-20-mini/intervals.csv). O intervalo da diferença entre modelos vem da reamostragem conjunta do segundo arquivo. |
+| III · Estabilidade e intervenções | [Rodadas](../experiments/2026-12-20-variability/variation.csv), [trocas](../experiments/2026-12-20-variability/stability.csv), [cenários](../experiments/2026-12-20-robustness/scenarios.csv) e [sensibilidade](../experiments/2026-12-20-robustness/sensitivity.csv). A parte inferior usa 2.147 pares de R1 com igualdade integral inicial. Os cenários se sobrepõem. |
+| IV · Abstenção e polaridade | [Recusas e perdas de resposta](../experiments/2026-12-20-mini/metrics.csv) e [previsões binárias](../experiments/2026-12-19-semantic/boolean.csv). Só o painel superior compara os modelos. |
+| V · Ablações | [C.3 inicial](../experiments/2026-12-19-c3/metrics.csv), [fatorial](../experiments/2026-12-19-c3/factorial.csv) e [transferência](../experiments/2026-12-19-transfer/metrics.csv). Percentuais arredondados a partir das contagens. |
+| VI · Modelos | [Métricas](../experiments/2026-12-20-mini/metrics.csv), [pares](../experiments/2026-12-20-mini/paired.csv) e [perdas](../experiments/2026-12-20-mini/transitions.csv). Os ganhos e perdas da tabela comparam Mini D.1 com Luna D.1 R1. No desenvolvimento, o controle da validação é C.3r, uma nova geração. |
+| Figura 1 · Acertos repetidos | [Cruzamento posterior](../docs/parecer-famous-2027.md#como-conferir-os-recortes) dos [desfechos por rodada](../experiments/2026-12-20-variability/outcomes.csv) com os [pares do primeiro SQL](../experiments/2026-12-20-robustness/pairs.csv). As três barras usam o mesmo denominador de 1.899 perguntas. |
+| Figura 2 · Ganhos e perdas | [Trocas de R2 para R3](../experiments/2026-12-20-variability/switches.csv) só nas respondíveis com Luna D.1. |
+| Figura 3 · Efeito de D.1 | Intervalos por família para [Luna, três rodadas](../experiments/2026-12-20-variability/intervals.csv) e [Mini, uma rodada](../experiments/2026-12-20-mini/intervals.csv). O intervalo da diferença entre modelos vem da reamostragem conjunta do segundo arquivo. |
 
-Os [testes da revisão](../tests/test_famous.py) conferem o desenho, as partições, os números reorganizados e as figuras. Os testes de Mini, semântica, variabilidade e robustez continuam conferindo os painéis correspondentes no texto atual. Os testes das tabelas substituídas em `test_manuscript.py`, `test_d1.py` e `test_external_d1.py` conferem o manuscrito arquivado. A revisão manteve os protocolos, os resultados, a bibliografia e o nome do diretório do Solaris.
+Os [testes da revisão](../tests/test_famous.py) conferem o desenho, as partições, os números reorganizados e as figuras. Os testes de Mini, semântica, variabilidade e robustez continuam conferindo os painéis correspondentes no texto atual. Os testes das tabelas substituídas em `test_manuscript.py`, `test_d1.py` e `test_external_d1.py` conferem o manuscrito arquivado. Os [testes adicionais](../tests/test_paper_rq3.py) conferem o cruzamento de acertos e intervenções, as inversões booleanas e as transições de recusa entre B.1 e B.2 com RS(10). O [guia](../docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) traz as populações, os critérios e dois exemplos sintéticos reproduzíveis.
+
+A RQ3 abre os resultados. O resumo e a Figura 1 destacam os acertos repetidos. As referências novas incluem [SpotIt](https://proceedings.iclr.cc/paper_files/paper/2026/hash/70e692da44c19710386648694e2b899b-Abstract-Conference.html), [SCARE](https://proceedings.mlr.press/v297/lee26b.html), [SQLStructEval](https://aclanthology.org/2026.findings-aacl.122/) e a [auditoria de anotações](https://arxiv.org/abs/2601.08778). Os resultados dessa auditoria sobre Spider 2.0-Snow não foram extrapolados para Spider 1.0.
 
 ## Como manter o texto sincronizado
 
@@ -40,7 +43,7 @@ python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
 python3 -m research.mini_tables
-.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_famous.py tests/test_mini.py
+.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_famous.py tests/test_paper_rq3.py tests/test_mini.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
 ```
 

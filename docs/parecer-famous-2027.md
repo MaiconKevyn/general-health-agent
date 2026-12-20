@@ -2,7 +2,7 @@
 
 **What Execution Accuracy Hides in Clinical Text-to-SQL** · [Versão avaliada, ecb4146](https://github.com/MaiconKevyn/general-health-agent/blob/ecb4146ca762624c853179fa0cf6510823254060/paper/main.tex) · 20 de dezembro de 2026
 
-Revisão técnica assistida por IA, sem vínculo com o comitê e sem adjudicação clínica. O parecer examina a versão de seis páginas, seis tabelas e duas figuras. As verificações exploratórias abaixo usam apenas desfechos derivados. Permanecem fora do manuscrito e dos protocolos congelados.
+Revisão técnica assistida por IA, sem vínculo com o comitê e sem adjudicação clínica. O parecer examina a versão de seis páginas, seis tabelas e duas figuras. As verificações exploratórias abaixo usam apenas desfechos derivados. Essas análises ficaram fora dos protocolos congelados. A [revisão posterior](../paper/main.tex) incorporou os cruzamentos como análises exploratórias. O parecer abaixo se refere exclusivamente à versão avaliada em `ecb4146`.
 
 ## Recomendação ao comitê
 
@@ -100,7 +100,7 @@ A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) prev�
 
 ## Como conferir os recortes
 
-Execute na raiz do repositório com Python 3.12 ou superior. Os verificadores validam os artefatos anteriores. O bloco cruza apenas identificadores internos e estados categóricos. Não precisa de API, bases ou previsões. Não altera as métricas. A análise surgiu durante o parecer, depois de conhecidos os resultados. Se for incluída no artigo, rotulá-la como exploratória.
+Execute na raiz do repositório com Python 3.12 ou superior. Os verificadores validam os artefatos anteriores. O bloco cruza apenas identificadores internos e estados categóricos. Não precisa de API, bases ou previsões. Não altera as métricas. A análise surgiu durante o parecer, depois de conhecidos os resultados. O artigo revisado identifica essa análise como exploratória.
 
 ```bash
 python3 -m research.tables --study experiments/2026-12-19-c3 &&

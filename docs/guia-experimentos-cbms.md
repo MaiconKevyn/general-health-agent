@@ -4,7 +4,7 @@
 
 O [rascunho em inglês](../paper/main.tex) acompanha o desenvolvimento do agente. O [guia do manuscrito](../paper/README.md) vincula cada tabela aos experimentos e registra as pendências de autoria, ética e validação.
 
-O [parecer simulado da FAMOUS](parecer-famous-2027.md) revisa as três perguntas e documenta dois cruzamentos exploratórios posteriores, sobre os acertos repetidos e as mudanças de recusa. Esses recortes não integram os resultados do manuscrito avaliado. O [parecer anterior](revisao-cientifica-cbms.md) distingue o efeito do avaliador, das mudanças nos dados e das novas gerações. A [bibliografia](../paper/references.bib) acompanha o manuscrito no Solaris e no ZIP para Overleaf. Esta revisão usa medições existentes.
+O [parecer simulado da FAMOUS](parecer-famous-2027.md) revisa as três perguntas e documenta dois cruzamentos exploratórios posteriores, sobre os acertos repetidos e as mudanças de recusa. O manuscrito revisado incorporou ambos os recortes como análises posteriores aos estudos. O [parecer anterior](revisao-cientifica-cbms.md) distingue o efeito do avaliador, das mudanças nos dados e das novas gerações. A [bibliografia](../paper/references.bib) acompanha o manuscrito no Solaris e no ZIP para Overleaf. Esta revisão usa medições existentes.
 
 Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de desenvolvimento](../experiments/2026-12-19-d1/metrics.csv) e de [transferência](../experiments/2026-12-19-transfer/metrics.csv). Em MIMIC-IV, eICU e MIMIC-III, as diferenças em `correct_abstention` somam +82 entre 1.408 irrespondíveis. Em `missed`, somam +74 entre 3.333 respondíveis. São diferenças de contagem com denominadores distintos. A troca também modifica o contrato de saída e a validação. O [teste do contraste](../tests/test_paper_project.py) protege a comparação ao atualizar o texto.
 
@@ -16,19 +16,62 @@ O manuscrito [*What Execution Accuracy Hides in Clinical Text-to-SQL*](../paper/
 
 | Pergunta | Comparação | Limite da conclusão |
 |---|---|---|
-| RQ1. O que muda ao recuperar valores, orientar a resposta e exigir um plano? | Tabelas I–III. A e B isolam a inclusão dos valores. B.1 e B.2 comparam duas formas de responder. B.1, C.1, C.2 e C.3 formam o fatorial de projeção e ranking. | Exigir o plano também muda o formato de saída. Cada prompt usa uma geração distinta. Apenas o subconjunto de projeção e ranking é fatorial. |
-| RQ2. Quais ganhos se repetem em outros esquemas e com outro modelo? | Tabelas III–V e Figura 2. A e C.3 no eICU e MIMIC-III, com recorte por sobreposição de templates. C.3 e D.1 compartilham a resposta em cada rodada. | O mini repete o contraste final e o controle simples. A comparação absoluta usa Luna R1. A diferença dos ganhos usa a média das três rodadas clínicas do Luna. |
-| RQ3. Que falhas a EX pode ocultar? | Tabelas V–VI e Figuras 1–2. Repetir a geração com o banco fixo, trocar a normalização com as previsões fixas e intervir nos dados com as consultas fixas. | A preservação de caixa é uma sensibilidade. As intervenções usam só R1. Uma divergência não identifica qual SQL atende à intenção clínica. |
+| RQ1. O que muda ao recuperar valores, orientar a resposta e exigir um plano? | Tabelas I, II e V. A e B isolam a inclusão dos valores. B.1 e B.2 comparam duas formas de responder. B.1, C.1, C.2 e C.3 formam o fatorial de projeção e ranking. | Exigir o plano também muda o formato de saída. Cada prompt usa uma geração distinta. Apenas o subconjunto de projeção e ranking é fatorial. |
+| RQ2. Quais ganhos se repetem em outros esquemas e com outro modelo? | Tabelas IV–VI e Figura 3. A e C.3 no eICU e MIMIC-III, com recorte por sobreposição de templates. C.3 e D.1 compartilham a resposta em cada rodada. | O mini repete o contraste final e o controle simples. A comparação absoluta usa Luna R1. A diferença dos ganhos usa a média das três rodadas clínicas do Luna. |
+| RQ3. Que falhas a EX pode ocultar? | Tabelas III–IV e Figuras 1–3. Repetir a geração com o banco fixo, trocar a normalização com as previsões fixas e intervir nos dados com as consultas fixas. | A preservação de caixa é uma sensibilidade. As intervenções usam só R1. Uma divergência não identifica qual SQL atende à intenção clínica. |
 
 Os [dados e testes por tabela](../paper/README.md) permitem conferir o artigo sem gerar novas respostas. A [versão anterior](../paper/history/2026-12-20-mini.tex) conserva a numeração usada nos relatórios históricos. O título novo não altera o diretório de edição no Solaris.
 
 ## O que os resultados sustentam
 
+### Quando acertos repetidos divergem
+
+A Figura 1 cruza [desfechos das três rodadas](../experiments/2026-12-20-variability/outcomes.csv) e [casos da auditoria](../experiments/2026-12-19-semantic/cases.csv) por esquema e ordinal. O campo `case` identifica os [pares testados](../experiments/2026-12-20-robustness/pairs.csv). Em R1, 2.169 de 3.333 perguntas respondíveis tiveram acerto pelo avaliador. A exclusão de 22 acertos de MIMIC-IV sem igualdade integral de resultados deixa 2.147 pares elegíveis. Desses, 1.899 também acertaram em R2 e R3. O SQL pode variar entre rodadas.
+
+| População entre os elegíveis | N | Qualquer cenário | Sem alteração de caixa | Filtro mais restritivo |
+|---|---:|---:|---:|---:|
+| Acerto em R1, R2 e R3 | 1.899 | 591 (31,12%) | 252 (13,27%) | 102 (5,37%) |
+| Acerto em R1 e erro em R2 ou R3 | 248 | 112 | 35 | 24 |
+| Todos os elegíveis de R1 | 2.147 | 703 | 287 | 126 |
+
+Cada coluna restringe o conjunto de divergências, mantendo o denominador da linha. A última também desconta diferenças limitadas a vazio versus nulo e a diferenças numéricas escalares de até 10⁻⁶. Cada pergunta conta no máximo uma vez por coluna. Só o par de SQL de R1 foi testado nos oito cenários. Critérios de sensibilidade e cruzamento são posteriores à inspeção dos dados. Os grupos podem diferir em dificuldade. Não somar os cenários, subtrair divergências da EX nem interpretar as proporções como risco assistencial.
+
+Entre 350 acertos booleanos, as inversões caem de 82 para 12 ao excluir a capitalização. O total de 13 em `sensitivity.csv` inclui uma saída escalar fora do subconjunto booleano. Entre previsões binárias em R1 houve 32 discordâncias sobre 349 referências positivas e oito sobre 41 negativas. A classificação das causas é técnica, assistida por IA.
+
+### Como interpretar o saldo de abstenções
+
+Na RQ1, o pareamento B.1 → B.2 nas 3.333 respondíveis revela 95 novas recusas, das quais 39 substituíram acertos e 56 substituíram falhas. Na direção inversa, 21 recusas viraram tentativas, três com acerto. Com RS(10), trocar uma tentativa errada por uma recusa evita dez unidades de penalidade. Trocar um acerto por uma recusa perde uma unidade. A EX caiu e o RS(10) aumentou nos três esquemas. Esse custo é convencional. Os 82 acertos adicionais de abstenção têm como base as 1.408 irrespondíveis.
+
+Para reconstruir os dois cruzamentos sem API ou bancos, execute o [bloco do parecer](parecer-famous-2027.md#como-conferir-os-recortes). Para cotejar as contagens, os percentuais da Figura 1 e os escores com o texto, execute `.venv/bin/python -m pytest -q tests/test_paper_rq3.py`.
+
+### Exemplos sintéticos em SQLite
+
+O primeiro par ilustra a diferença entre nenhuma linha e uma linha nula. O segundo mostra como converter o SQL para minúsculas antes de executar pode ocultar uma correção local. Os exemplos são didáticos e não fazem parte dos benchmarks.
+
+```bash
+python3 - <<'PY'
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE observation (temperature REAL, label TEXT)")
+assert db.execute("SELECT temperature FROM observation ORDER BY temperature DESC LIMIT 1").fetchall() == []
+assert db.execute("SELECT MAX(temperature) FROM observation").fetchall() == [(None,)]
+db.execute("INSERT INTO observation VALUES (37.0, 'aspirin')")
+raw = "SELECT COUNT(*) FROM observation WHERE label = 'Aspirin'"
+edited = raw.replace("'Aspirin'", "'aspirin'")
+assert db.execute(raw).fetchone() == (0,)
+assert db.execute(edited).fetchone() == (1,)
+assert raw.lower() == edited.lower()
+assert db.execute(raw.lower()).fetchone() == db.execute(edited.lower()).fetchone() == (1,)
+db.close()
+PY
+```
+
 ### Variação entre gerações com o banco fixo
 
-A [análise de três rodadas](variabilidade-geracoes.md) manteve o D.1 congelado e acrescentou 9.482 chamadas. Nas 3.333 respondíveis, 467 alternaram entre acerto e erro. Destas, 384 sempre executaram. Entre as 1.408 irrespondíveis, a decisão de recusar variou em 175. Os intervalos por família são condicionais às respostas coletadas. O desvio padrão entre as três rodadas mede a dispersão observada. Para conferir o painel superior da [Tabela VI](../experiments/2026-12-20-variability/README.md), execute `python3 -m research.variability_tables`.
+A [análise de três rodadas](variabilidade-geracoes.md) manteve o D.1 congelado e acrescentou 9.482 chamadas. Nas 3.333 respondíveis, 467 alternaram entre acerto e erro. Destas, 384 sempre executaram. Entre as 1.408 irrespondíveis, a decisão de recusar variou em 175. Os intervalos por família são condicionais às respostas coletadas. O desvio padrão entre as três rodadas mede a dispersão observada. Para conferir o painel superior da [Tabela III](../experiments/2026-12-20-variability/README.md), execute `python3 -m research.variability_tables`.
 
-O contraste pareado deu ganho médio de 5,69 p.p. em MIMIC-IV (intervalo de 95% por família de 3,30 a 8,26). Em eICU e MIMIC-III a diferença foi zero na avaliação principal e 3,05 e 6,07 p.p., respectivamente, na análise que preserva a caixa dos literais. O painel inferior da Tabela VI permanece restrito à primeira rodada.
+O contraste pareado deu ganho médio de 5,69 p.p. em MIMIC-IV (intervalo de 95% por família de 3,30 a 8,26). Em eICU e MIMIC-III a diferença foi zero na avaliação principal e 3,05 e 6,07 p.p., respectivamente, na análise que preserva a caixa dos literais. O painel inferior da Tabela III permanece restrito à primeira rodada.
 
 ### Robustez do SQL congelado
 
@@ -230,7 +273,7 @@ B.2 custou cerca de 34,34% a mais que B segundo os coeficientes históricos de [
 
 ## 4. O que falta para o paper
 
-A [replicação com o GPT-5.4 mini](resultado-segundo-modelo.md) encerra a coleta. O [protocolo](../experiments/2026-12-20-mini/README.md) cobre cinco partições, 6.275 perguntas e uma nova geração por pergunta. Para verificar a Tabela IV, use `python3 -m research.mini_tables`. A [proposta inicial](segundo-modelo-cbms.md) estimava custos para apenas três partições. A troca de modelo não foi avaliada nos testes contrafactuais ou nas ablações A a C.2.
+A [replicação com o GPT-5.4 mini](resultado-segundo-modelo.md) encerra a coleta. O [protocolo](../experiments/2026-12-20-mini/README.md) cobre cinco partições, 6.275 perguntas e uma nova geração por pergunta. Para verificar a Tabela VI, use `python3 -m research.mini_tables`. A [proposta inicial](segundo-modelo-cbms.md) estimava custos para apenas três partições. A troca de modelo não foi avaliada nos testes contrafactuais ou nas ablações A a C.2.
 
 Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. Encerrar as variações de prompt, preservar os resultados externos sem reajuste e revisar o significado dos ganhos e perdas. A contribuição principal proposta é o efeito da validação de valores na mesma geração e seus limites.
 

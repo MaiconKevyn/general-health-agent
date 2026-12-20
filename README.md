@@ -63,7 +63,9 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 ## Estudo para o CBMS
 
-O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) foi organizado para o [tema A da FAMOUS no IEEE CBMS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). As três perguntas tratam das ablações, da transferência entre esquemas e modelos e da confiabilidade por pergunta. A [documentação do manuscrito](paper/README.md) relaciona seis tabelas e duas figuras aos dados congelados. A [versão anterior](paper/history/2026-12-20-mini.tex) preserva as onze tabelas originais. A reorganização usa as mesmas gerações e os mesmos avaliadores.
+O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
+
+**Entre 1.899 perguntas elegíveis com acertos nas três rodadas clínicas do Luna D.1, 102 (5,37%) ainda apresentaram divergência no recorte mais restritivo.** O cruzamento é retrospectivo. Apenas as consultas da primeira rodada foram testadas nas cópias modificadas. As divergências não identificam qual consulta está clinicamente correta. [Critérios e exemplos](docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) · [Código de reprodução](docs/parecer-famous-2027.md#como-conferir-os-recortes) · [Seis tabelas e três figuras](paper/README.md).
 
 **Coleta encerrada com a [replicação em cinco conjuntos](docs/resultado-segundo-modelo.md).** Em 6.275 perguntas, o GPT-5.4 mini com D.1 obteve EX de 76,11% no Spider, 37,80% no BIRD, 55,85% em MIMIC-IV, 47,26% no eICU e 52,67% em MIMIC-III. O GPT-6 Luna teve maior EX nos cinco conjuntos na comparação de uma rodada por modelo. O ganho de D.1 sobre o SQL bruto em MIMIC-IV foi de 2,58 p.p. no mini e 5,69 p.p. na média de três rodadas do Luna. Nos dois testes externos o ganho foi zero pelo avaliador original. Os dois modelos são do mesmo provedor. [Protocolo e reprodução](experiments/2026-12-20-mini/README.md).
 
@@ -75,7 +77,7 @@ No [teste de robustez semântica](docs/robustez-semantica.md), **703 de 2.147 pa
 
 A [revisão clínica independente CR-1](experiments/2026-12-20-clinical-review/README.md) fica como **trabalho futuro**. Preservamos o protocolo para 40 erros de polaridade, 11 contraexemplos iniciais e 15 ganhos. Não houve coleta de pareceres clínicos.
 
-A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução da Tabela VIII](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
+A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução do painel inferior da Tabela IV](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
 
 A [reaplicação de D.1 sem chamadas ao modelo](docs/reaplicacao-d1.md) confirmou o empate com C.3 sob o avaliador original. A [reexecução das 184 consultas alteradas](experiments/2026-12-19-d1-recheck/README.md) confirmou os 107 ganhos na sensibilidade com grafia preservada. Antes da correção, 46 dessas consultas retornavam apenas valores nulos, 34 não retornavam linhas e 27 retornavam zero.
 
