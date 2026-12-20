@@ -4,6 +4,8 @@
 
 A tag [`cbms-2027-famous-scientific-freeze`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper) preserva o texto, a bibliografia e os resultados usados no artigo. Em relação à [versão 6451bfe](https://github.com/MaiconKevyn/general-health-agent/tree/6451bfe67086d8bde2cd107404352929eb7680cc/paper), a única alteração no manuscrito foi a primeira frase do resumo. Ela distingue a concordância repetida com a referência da repetição da mesma consulta SQL.
 
+A versão atual preserva os resultados da tag. Na etapa A, a Figura 1 separa os denominadores, a Figura 2 contrasta ganhos e perdas e a Figura 3 distingue os modelos por círculos e quadrados. As Tabelas 2 a 6 agrupam configurações, painéis e comparações. Na etapa B, o resumo, o método e a discussão incorporam [intervalos pós-hoc e frações por esquema](../experiments/2026-12-20-rq3/README.md) calculados com os mesmos desfechos. A tag continua apontando para o texto anterior. A comparação de políticas de auditoria fica fora desta versão.
+
 Para recuperar o layout anterior ao modelo SPS, execute na raiz do repositório. Para obter o layout atual com linhas numeradas, use [a compilação abaixo](#como-compilar-e-usar-no-overleaf). O ZIP contém `main.tex` e `references.bib` na raiz.
 
 ```bash
@@ -44,7 +46,7 @@ A revisão de escrita científica sobre a [versão bafb90d](https://github.com/M
 | 4 · Abstenção e polaridade | [Recusas e perdas de resposta](../experiments/2026-12-20-mini/metrics.csv) e [previsões binárias](../experiments/2026-12-19-semantic/boolean.csv). Só o painel superior compara os modelos. |
 | 5 · Ablações | [C.3 inicial](../experiments/2026-12-19-c3/metrics.csv), [fatorial](../experiments/2026-12-19-c3/factorial.csv) e [transferência](../experiments/2026-12-19-transfer/metrics.csv). Percentuais arredondados a partir das contagens. |
 | 6 · Modelos | [Métricas](../experiments/2026-12-20-mini/metrics.csv), [pares](../experiments/2026-12-20-mini/paired.csv) e [perdas](../experiments/2026-12-20-mini/transitions.csv). Os ganhos e perdas da tabela comparam Mini D.1 com Luna D.1 R1. No desenvolvimento, o controle da validação é C.3r, uma nova geração. |
-| Figura 1 · Acertos repetidos | [Cruzamento posterior](../docs/parecer-famous-2027.md#como-conferir-os-recortes) dos [desfechos por rodada](../experiments/2026-12-20-variability/outcomes.csv) com os [pares do primeiro SQL](../experiments/2026-12-20-robustness/pairs.csv). As três barras usam o mesmo denominador de 1.899 perguntas. |
+| Figura 1 · Acertos repetidos | [Cruzamento posterior](../docs/parecer-famous-2027.md#como-conferir-os-recortes) dos [desfechos por rodada](../experiments/2026-12-20-variability/outcomes.csv) com os [pares do primeiro SQL](../experiments/2026-12-20-robustness/pairs.csv). A usa 1.899 perguntas com três acertos. B divide as 126 divergências estritas em 102 acertos repetidos e 24 falhas posteriores. Ver [contagens](../experiments/2026-12-20-rq3/counts.csv) e [intervalos](../experiments/2026-12-20-rq3/intervals.csv). |
 | Figura 2 · Ganhos e perdas | [Trocas de R2 para R3](../experiments/2026-12-20-variability/switches.csv) só nas respondíveis com Luna D.1. |
 | Figura 3 · Efeito de D.1 | Intervalos por família para [Luna, três rodadas](../experiments/2026-12-20-variability/intervals.csv) e [Mini, uma rodada](../experiments/2026-12-20-mini/intervals.csv). O intervalo da diferença entre modelos vem da reamostragem conjunta do segundo arquivo. |
 
@@ -68,8 +70,9 @@ python3 -m research.d1_recheck_tables
 python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
+python3 -m research.rq3_tables
 python3 -m research.mini_tables
-.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_famous.py tests/test_paper_rq3.py tests/test_mini.py
+.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_famous.py tests/test_paper_rq3.py tests/test_rq3_tables.py tests/test_mini.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
 ```
 

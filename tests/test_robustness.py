@@ -194,6 +194,7 @@ def test_published_denominators_and_table():
     assert [
         tuple(int(n.strip().replace(",", "")) for n in line.rstrip("\\").split("&")[1:])
         for line in table
+        if line != r"\midrule"
     ] == list(zip(*matrix, strict=True))
     assert "Independent clinical review remains future work" in paper
     assert "Clinical adjudication is pending" not in paper

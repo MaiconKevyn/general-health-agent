@@ -1,0 +1,5 @@
+metric,estimate,low,high
+repeated_pct,5.3712,3.6292,7.3071
+later_pct,9.6774,5.6229,14.1472
+later_minus_repeated_pp,4.3062,0.4516,8.4861
+missed_pct,80.9524,73.2013,88.0448

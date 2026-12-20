@@ -131,6 +131,8 @@ def test_public_receipt_and_manuscript():
             ]
             + [r["gained"], r["lost"]]
         )
+        higher = 1 if float(values[1]) > float(values[3]) else 3
+        values[higher] = rf"\textbf{{{values[higher]}}}"
         assert " & ".join(values) in paper
 
 

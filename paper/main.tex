@@ -569,7 +569,7 @@
 \maketitle
 
 \begin{abstract}
-Repeated agreement with a reference answer does not guarantee that a generated SQL query will continue to match that reference when clinical records change. We studied 6,275 questions across 34 SQLite databases. On three electronic health record schemas, we ran GPT-6 Luna three times per question. The standard deviation of execution accuracy across runs was below one percentage point in each schema, yet 467 of 3,333 answerable questions switched match status. For 2,147 first-run query pairs with identical results on the original records, we tested agreement under eight database interventions. A post hoc analysis identified 1,899 questions that matched in all three runs, regardless of SQL text. Among these, 591 pairs (31.12\%) diverged under at least one intervention. Excluding capitalization changes left 252 (13.27\%). Discounting differences limited to empty versus null results or scalar differences of at most $10^{-6}$ left 102 (5.37\%). Auditing only questions with a later nonmatch would have missed 102 of the 126 divergences (80.95\%) among all eligible pairs under this filter. Spelling validation improved execution accuracy on MIMIC-IV with two models, but scorer normalization erased its effect on eICU and MIMIC-III. We recommend auditing repeated matches alongside unstable predictions. Divergence alone cannot establish clinical error.
+Repeated agreement with a reference answer does not guarantee that a generated SQL query will continue to match that reference when clinical records change. We studied 6,275 questions across 34 SQLite databases. On three electronic health record schemas, we ran GPT-6 Luna three times per question. The standard deviation of execution accuracy across runs was below one percentage point in each schema, yet 467 of 3,333 answerable questions switched match status. For 2,147 first-run query pairs with identical results on the original records, we tested agreement under eight database interventions. A post hoc analysis identified 1,899 questions that matched in all three runs, regardless of SQL text. Among these, 591 pairs (31.12\%) diverged under at least one intervention. Excluding capitalization changes left 252 (13.27\%). Discounting differences limited to empty versus null results or scalar differences of at most $10^{-6}$ left 102 (5.37\%). Auditing only questions with a later nonmatch would have missed 102 of the 126 divergences (80.95\%) under this filter (95\% family bootstrap interval, 73.20--88.04\%). Spelling validation improved execution accuracy on MIMIC-IV with two models, but scorer normalization erased its effect on eICU and MIMIC-III. We recommend auditing repeated matches alongside unstable predictions. Divergence alone cannot establish clinical error.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -583,22 +583,28 @@ Execution accuracy (EX) measures agreement with reference results on a particula
 
 \begin{figure}[!b]
 \centering
-\begin{tikzpicture}[x=0.096cm,y=0.53cm,font=\footnotesize]
-\node[anchor=west] at (-29,2.94) {Interventions};
-\node[anchor=east] at (46,2.94) {Pairs};
-\node[anchor=east] at (61,2.94) {Share};
+\begin{tikzpicture}[x=0.085cm,y=0.435cm,font=\footnotesize,inner sep=1pt]
+\node[anchor=west] at (0,3.25) {\textbf{A. Divergences among 1,899 repeated matches}};
 \foreach \scenario/\y/\n/\pct in {
 All eight/2/591/31.12,
 No uppercasing/1/252/13.27,
 Stricter filter/0/102/5.37}{
-  \node[anchor=west] at (-29,\y) {\scenario};
-  \fill[black!68] (0,\y-0.26) rectangle (\pct,\y+0.26);
-  \node[anchor=east] at (46,\y) {\n};
-  \node[anchor=east] at (61,\y) {\pct\%};
+  \node[anchor=west] at (0,\y) {\scenario};
+  \fill[black!78] (28,\y-0.28) rectangle ({28+1.42*\pct},\y+0.28);
+  \node[anchor=east] at (82,\y) {\n};
+  \node[anchor=east] at (100,\y) {\pct\%};
 }
-\draw (0,-0.43) -- (0,2.43);
+\draw (28,-0.42) -- (28,2.42);
+\draw[black!40] (0,-0.73) -- (100,-0.73);
+\node[anchor=west] at (0,-1.55) {\textbf{B. All 126 divergences under the stricter filter}};
+\fill[black!78] (0,-3.20) rectangle (80.95,-2.2);
+\filldraw[fill=black!12,draw=black!78] (80.95,-3.20) rectangle (100,-2.2);
+\node[white] at (40.475,-2.7) {\textbf{102}};
+\node at (90.475,-2.7) {\textbf{24}};
+\node[anchor=west] at (0,-3.97) {Repeated match (80.95\%)};
+\node[anchor=east] at (100,-3.97) {Later nonmatch (19.05\%)};
 \end{tikzpicture}
-\caption{First-run pairs that diverged among 1,899 eligible questions matched in all three runs. Each row narrows the preceding one. The last row also discounts empty versus null results and scalar differences up to $10^{-6}$. This analysis was post hoc.}
+\caption{Post hoc audit of first-run pairs. A narrows the interventions, then discounts empty versus null results and scalar differences up to $10^{-6}$. B shows which divergences an audit restricted to later nonmatches would miss (dark) or detect (light).}
 \label{fig:repeat}
 \end{figure}
 
@@ -661,12 +667,14 @@ ID & Values & Answer & Plan & Projection & Ranking & Spelling\\
 \midrule
 A   & & & & & & \\
 B   & \on & & & & & \\
+\midrule
 B.1 & \on & \on & & & & \\
 B.2 & \on & \on & \on & & & \\
 \midrule
 C.1 & \on & \on & & \on & & \\
 C.2 & \on & \on & & & \on & \\
 C.3 & \on & \on & & \on & \on & \\
+\midrule
 D.1 & \on & \on & & \on & \on & \on\\
 \bottomrule
 \end{tabular*}
@@ -696,14 +704,14 @@ We ran GPT-5.4 mini (Mini) once per question on all five splits with the same re
 
 We fixed the clock and both R1 queries throughout. Eligibility required a scorer match and equal complete multisets of serialized rows on the original database. A divergence required disagreement under both comparisons, confirmed on replay. We counted each question once across interventions.
 
-\emph{Post hoc intersection.} We joined eligible pairs to generation outcomes by schema and question ordinal. A repeated match required scorer agreement in all three runs, regardless of SQL text. We pooled counts across schemas and retained schema-specific denominators. We tested only R1 queries on modified records. We then excluded capitalization and, in a stricter analysis, discounted differences limited to no rows versus null results or scalar values within $10^{-6}$. The sensitivity criteria followed inspection of discrepancies. We linked the two studies after seeing both sets of results.
+\emph{Post hoc intersection.} After inspecting both studies, we joined eligible pairs to runs by schema and question ordinal. Repeated matches required scorer agreement in all three runs regardless of SQL text. Only R1 queries faced interventions. We pooled counts and retained schema denominators. After inspecting discrepancies, we excluded capitalization and then discounted differences limited to no rows versus null or scalar values within $10^{-6}$.
 
 \emph{Polarity.} We counted false negatives (reference one, prediction zero) and false positives (the reverse) for outer Boolean predicates with binary results. An AI assistant compared the question and both queries for every polarity error and 12 hash-sampled temporal errors per schema, assigning a primary mechanism when several were plausible. These labels are technical hypotheses.
 
 \subsection{Implementation and uncertainty}
 We used \texttt{gpt-6-luna} and \texttt{gpt-5.4-mini-2026-03-17} via OpenAI Python SDK 3.74.1 with structured output, transport retries and unspecified sampling parameters. Concurrency varied. Read-only SQLite 3.50.4 ran under Python 3.14.6. Timeouts counted as errors after 30 seconds in development or 60 seconds on transfer. Reference failures halted scoring.
 
-Clinical intervals are descriptive 95\% bootstrap percentiles from 10,000 draws. Within each schema we resampled template families with replacement (134, 165 and 167 families, respectively), retaining paired responses and all relevant runs within each family. Estimates weight questions equally. Seeds were 20261219 for first-run contrasts, 20261220 for repeated runs and 20261221 for the second model. These intervals condition on the collected generations.
+Descriptive 95\% intervals use percentiles from 10,000 bootstrap draws of template families with replacement within schemas (134, 165 and 167 families). We weighted questions equally and kept runs and paired responses together. Seeds were 20261219 for R1 contrasts, 20261220 for repeated runs and 20261221 for Mini. For the post hoc audit (seed 20261222), we resampled eligible families (125, 146 and 144), reweighted to the original eligible schema sizes and computed both rates, their difference and the missed share jointly. Intervals condition on observed generations.
 
 \section{Results}
 \subsection{RQ3. What repeated matches conceal}
@@ -714,12 +722,13 @@ Luna D.1 matched 2,169 of 3,333 answerable clinical questions in R1. We excluded
 \emph{Sensitivity to intervention.} Across all 2,147 pairs the same counts were 703 (32.74\%), 287 (13.37\%) and 126 (5.87\%). Only the reference changed in 399 of 543 capitalization disagreements. Of 350 Boolean matches, 82 produced opposite answers in at least one scenario, falling to 12 without capitalization. The next-stay intervention changed only six answers, limiting what its zero divergences establish.
 
 \begin{table}[t]
-\caption{Two tests of Luna D.1 stability. Top, EX (\%), SD in points and count of answerable questions switching match status over three runs. Bottom, fixed R1 query pairs diverging per intervention. The final two rows count distinct pairs.}
+\caption{Luna D.1 stability. A reports EX (\%), SD in points and counts of answerable questions switching match status across the three runs. B counts divergent R1 pairs among initial matches with identical complete results. The last two rows count distinct pairs across interventions.}
 \label{tab:robust}
 \centering\footnotesize
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
+\multicolumn{7}{@{}l}{\textbf{A. Generation stability}}\\
 Schema & R1 & R2 & R3 & Mean & SD & Switches\\
 \midrule
 % BEGIN VARIABILITY
@@ -732,6 +741,7 @@ MIMIC-III & 61.60 & 62.19 & 61.44 & 61.74 & 0.39 & 175\\
 \par\smallskip
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
+\multicolumn{5}{@{}l}{\textbf{B. Database interventions}}\\
 Intervention & MIMIC-IV & eICU & MIMIC-III & Total\\
 \midrule
 % BEGIN ROBUSTNESS
@@ -744,6 +754,7 @@ Missing values & 21 & 2 & 21 & 44\\
 Tied times & 14 & 23 & 13 & 50\\
 Duplicate rows & 4 & 4 & 5 & 13\\
 Next stay & 0 & 0 & 0 & 0\\
+\midrule
 Any scenario & 249 & 256 & 198 & 703\\
 Without uppercase & 103 & 93 & 91 & 287\\
 % END ROBUSTNESS
@@ -751,23 +762,23 @@ Without uppercase & 103 & 93 & 91 & 287\\
 \end{tabular*}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!b]
 \centering
-\begin{tikzpicture}[x=0.032cm,y=0.5cm,font=\footnotesize]
-\node[anchor=east] at (-80,3.05) {Schema};
+\begin{tikzpicture}[x=0.034cm,y=0.54cm,font=\footnotesize]
+\node[anchor=east] at (-86,3.05) {Schema};
 \node at (-37,3.05) {Lost};
 \node at (35,3.05) {Gained};
 \node at (82,3.05) {Net};
 \foreach \labelname/\lost/\won/\net/\y in
   {MIMIC-IV/38/44/+6/2,eICU/65/49/-16/1,MIMIC-III/62/53/-9/0}{
-  \node[anchor=east] at (-80,\y) {\labelname};
-  \fill[black!70] (-\lost,\y-0.30) rectangle (0,\y+0.30);
-  \filldraw[fill=black!12,draw=black!70,thin] (0,\y-0.30) rectangle (\won,\y+0.30);
+  \node[anchor=east] at (-86,\y) {\labelname};
+  \fill[black!82] (-\lost,\y-0.30) rectangle (0,\y+0.30);
+  \filldraw[fill=black!12,draw=black!82,semithick] (0,\y-0.30) rectangle (\won,\y+0.30);
   \node[anchor=east] at (-\lost,\y) {\lost};
   \node[anchor=west] at (\won,\y) {\won};
   \node at (82,\y) {$\net$};
 }
-\draw (0,-0.48) -- (0,2.50);
+\draw[semithick] (0,-0.48) -- (0,2.50);
 \end{tikzpicture}
 \caption{Repeated generation with Luna D.1. Each bar counts answerable questions that lost or gained a match from R2 to R3. Net change cancels opposing transitions.}
 \label{fig:switch}
@@ -778,11 +789,12 @@ Without uppercase & 103 & 93 & 91 & 287\\
 \emph{Polarity and refusal.} Only 390 of 417 Boolean references had binary predictions (Table~\ref{tab:semantic}). We observed 32 false negatives among 349 positives and eight false positives among 41 negatives. The other 27 cases comprised 20 refusals, five execution failures and two null results. The review linked 13 false negatives primarily to event source, ten to values, eight to time filters and one to ordering. Time anchors or calendar windows predominated in nine of 36 sampled temporal errors.
 
 \begin{table}[t]
-\caption{Clinical D.1 decisions. Top, correct refusals (CR) and missed answers (M) by model. Bottom, Luna R1 binary predictions by reference polarity, false negatives and positives, matches and matches diverging under the initial two date shifts.}
+\caption{Clinical D.1 decisions. CR denotes correct refusals and M missed answers. Panel B counts false negatives and positives, matches and matches diverging under the two initial date shifts.}
 \label{tab:semantic}
 \centering\footnotesize
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
+\multicolumn{7}{@{}l}{\textbf{A. Refusals by model}}\\
 & \multicolumn{2}{c}{Questions} & \multicolumn{2}{c}{Luna R1} & \multicolumn{2}{c}{Mini}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
 Schema & U & A & CR & M & CR & M\\
@@ -791,6 +803,7 @@ MIMIC-IV & 232 & 931 & 202 & 9 & 167 & 80\\
 eICU & 588 & 1,204 & 439 & 68 & 234 & 13\\
 MIMIC-III & 588 & 1,198 & 452 & 13 & 291 & 28\\
 \midrule
+\multicolumn{7}{@{}l}{\textbf{B. Binary results by reference polarity (Luna R1)}}\\
 Schema & Pos. & Neg. & FN & FP & Hits & Diverged\\
 \midrule
 % BEGIN SEMANTIC
@@ -804,15 +817,16 @@ MIMIC-III & 128 & 11 & 9 & 0 & 130 & 2\\
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=0.48cm,y=0.62cm,font=\footnotesize]
+\begin{tikzpicture}[x=0.51cm,y=0.68cm,font=\footnotesize]
 \foreach \tick in {0,2,4,6,8}{
-  \draw[black!25] (\tick,0.55) -- (\tick,5.42);
+  \draw[black!22] (\tick,0.55) -- (\tick,5.42);
   \node at (\tick,0.12) {\tick};
 }
 \draw[black!40] (-6.4,4.5) -- (9.2,4.5);
 \draw[black!40] (-6.4,2.5) -- (9.2,2.5);
-\fill (0,6) circle (2pt) node[right=2pt] {Luna};
-\draw[fill=white,thick] (4.0,6) circle (2pt) node[right=2pt] {Mini};
+\fill (0,6) circle (2.35pt) node[right=3pt] {Luna};
+\draw[fill=white,thick] (4,6) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[anchor=west] at (4.19,6) {Mini};
 \foreach \site/\ruletext/\y/\a/\b/\c/\d/\e/\f in {
 MIMIC-IV/Primary/5/3.30/5.69/8.26/1.07/2.58/4.33,
 eICU/Primary/4/0.00/0.00/0.00/0.00/0.00/0.00,
@@ -821,20 +835,22 @@ eICU/Preserved/2/1.81/3.05/4.48/2.16/3.65/5.28,
 MIMIC-III/Preserved/1/3.93/6.07/8.70/1.95/3.76/6.00}{
   \node[anchor=west] at (-6.65,\y) {\site};
   \node[anchor=east] at (-0.34,\y) {\ruletext};
-  \draw[thick] (\a,\y+0.16) -- (\c,\y+0.16);
-  \fill (\b,\y+0.16) circle (2pt);
-  \draw[thick] (\d,\y-0.16) -- (\f,\y-0.16);
-  \draw[fill=white,thick] (\e,\y-0.16) circle (2pt);
+  \ifdim\c pt>0pt
+    \draw[|-|,thick] (\a,\y+0.17) -- (\c,\y+0.17);
+    \draw[|-|,thick] (\d,\y-0.17) -- (\f,\y-0.17);
+  \fi
+  \fill (\b,\y+0.17) circle (2.35pt);
+  \draw[fill=white,thick] (\e,\y-0.17) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
 }
 \node at (4,-0.51) {EX gain (percentage points)};
 \end{tikzpicture}
-\caption{Gain from spelling validation on the same generation. Dots show the Luna three-run mean and the single Mini run. Lines show descriptive 95\% family intervals. Preserved keeps case at eligible sites in predicted SQL. Both primary external contrasts are zero by construction.}
+\caption{Gain from spelling validation on the same generation. Markers show the Luna three-run mean and the single Mini run. Lines show descriptive 95\% family intervals. Preserved keeps case at eligible sites in predicted SQL. Both primary external contrasts are zero by construction.}
 \label{fig:effects}
 \end{figure}
 
 \emph{Scoring normalization.} Lowercasing erased all 196 spelling edits in 184 Luna R1 external queries. Preserving case reduced raw C.3 matches by 33 on eICU and 74 on MIMIC-III while D.1 totals stayed fixed. Replay confirmed 33 and 74 gains with no losses. On eICU, 12 involved lab names. On MIMIC-III, 44 of 74 involved \texttt{d\_items.label}. Before validation, 46 returned only nulls, 34 returned no rows and 27 returned a scalar zero.
 
-With case preserved, the mean Luna gain reached 3.05 points on eICU (1.81 to 4.48) and 6.07 points on MIMIC-III (3.93 to 8.70). Mini gained 3.65 and 3.76 points under the same sensitivity analysis. These gains compare D.1 with C.3 under the same case-preserving rule.
+With case preserved, Luna gained 3.05 points on average on eICU (1.81 to 4.48) and 6.07 points on MIMIC-III (3.93 to 8.70). Mini gained 3.65 and 3.76 points, respectively. Both comparisons used the same rule for D.1 and C.3.
 
 \subsection{RQ1. Answer specification and the cost of planning}
 \begin{table}[t]
@@ -849,8 +865,10 @@ ID & Spider & BIRD & MIMIC-IV & eICU & MIMIC-III\\
 \midrule
 A & \textbf{78.72} & 44.00 & 46.94 & 46.01 & 47.08\\
 B & 77.76 & \textbf{47.20} & 54.89 & 44.85 & 48.41\\
+\midrule
 B.1 & 77.47 & 45.00 & 60.79 & 50.00 & 53.67\\
 B.2 & 77.47 & 45.40 & 59.51 & 46.84 & 51.92\\
+\midrule
 C.1 & 77.56 & 44.40 & 67.24 & 56.98 & 60.85\\
 C.2 & 77.27 & 45.60 & 61.22 & 52.99 & 56.59\\
 C.3 & 77.27 & 43.80 & \textbf{70.57} & \textbf{58.89} & \textbf{61.60}\\
@@ -878,33 +896,36 @@ On eICU, EX rose by 4.42 points on 385 questions without a shared template versu
 Across three Luna runs the mean MIMIC-IV gain was 5.69 points (3.30 to 8.26). Mini gained 27 matches and lost three, improving by 2.58 points (1.07 to 4.33). Its gain was 3.11 points smaller than the Luna mean (Mini minus Luna interval $-4.65$ to $-1.72$). All 27 MIMIC-IV recoveries with Mini involved diagnosis or procedure titles, as did 52 of 55 Luna R1 gains. On both external tests the primary gain was zero for both models (Fig.~\ref{fig:effects}).
 
 \begin{table}[t]
-\caption{Primary EX (\%) by model. Gains and losses compare Mini D.1 with Luna D.1 R1 on paired questions. Luna R1 uses a fresh C.3 generation on development splits.}
+\caption{Primary EX (\%) by model. Bold marks higher D.1 EX. Gains and losses compare Mini D.1 with Luna D.1 R1 on paired questions. Luna R1 uses a fresh C.3 generation on development splits.}
 \label{tab:mini}
 \centering\footnotesize
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-& Luna & \multicolumn{2}{c}{Mini} & \multicolumn{2}{c}{Mini vs.\ Luna}\\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
+& \multicolumn{1}{c}{Luna} & \multicolumn{2}{c}{Mini} & \multicolumn{2}{c}{Mini vs.\ Luna}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(l){5-6}
 Dataset & D.1 & C.3 & D.1 & Gains & Losses\\
 \midrule
-Spider & 77.95 & 75.82 & 76.11 & 39 & 58\\
-BIRD & 47.80 & 36.00 & 37.80 & 53 & 103\\
-MIMIC-IV & 77.55 & 53.28 & 55.85 & 29 & 231\\
-eICU & 58.89 & 47.26 & 47.26 & 63 & 203\\
-MIMIC-III & 61.60 & 52.67 & 52.67 & 82 & 189\\
+Spider & \textbf{77.95} & 75.82 & 76.11 & 39 & 58\\
+BIRD & \textbf{47.80} & 36.00 & 37.80 & 53 & 103\\
+\midrule
+MIMIC-IV & \textbf{77.55} & 53.28 & 55.85 & 29 & 231\\
+eICU & \textbf{58.89} & 47.26 & 47.26 & 63 & 203\\
+MIMIC-III & \textbf{61.60} & 52.67 & 52.67 & 82 & 189\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\emph{Simple control.} On Luna development data we compared D.1 with case-insensitive equality. All 895 reexecuted queries had the same outcome category under both methods. On the external tests the control initially matched three additional answers after C.3 execution failures. These differences disappeared on targeted replay. A full replay left one extra control match on MIMIC-III. We retained the initial scores. For Mini, the control tied D.1 on clinical EX and recovered three more BIRD matches where multiple spellings prevented an edit. We found no clinical accuracy advantage for the uniqueness check.
+\emph{Simple control.} Case-insensitive equality and D.1 yielded identical outcome categories on all 895 reexecuted Luna development queries. On transfer, the control initially recovered three additional C.3 failures. Targeted replay erased these differences. Full replay left one extra control match on MIMIC-III. We retained initial scores. For Mini, the control tied D.1 on clinical EX and recovered three more BIRD matches where multiple spellings blocked edits. Uniqueness showed no clinical EX advantage.
 
 \emph{Changing models.} Mini matched fewer answers on every split (Table~\ref{tab:mini}). Among clinical questions, it gained 174 matches and lost 623 relative to Luna R1. Of these losses, 519 were executable mismatches, 61 refusals and 43 SQL failures. Correct refusals fell from 1,093 to 692 of 1,408 unanswerable items. On eICU, Mini missed fewer answers (13 versus 68) while correctly refusing only 234 of 588 unanswerable questions compared with 439 for Luna. Estimated token costs across the five splits were US\$6.07 for Mini and US\$2.85 for Luna R1. The two additional clinical Luna runs cost an estimated US\$3.60.
 
 \section{Failure analysis and discussion}
 \subsection{Why audit questions that repeatedly match?}
-Under the strictest filter, divergence was more frequent among questions with a later nonmatch (24/248, 9.68\%) than among repeated matches (102/1,899, 5.37\%). Yet repeated matches accounted for 1,899/2,147 (88.45\%) of eligible pairs. Auditing only questions with a later nonmatch would miss 102 of the 126 divergences (80.95\%). We recommend sampling both groups. Differences in difficulty and template composition preclude a causal interpretation.
+Questions with a later nonmatch diverged more often (24/248, 9.68\%, 95\% interval 5.62--14.15\%) than repeated matches (102/1,899, 5.37\%, 3.63--7.31\%) under the strictest filter. The gap of 4.31 points (0.45 to 8.49) may reflect difficulty or template mix.
 
-Setting measurements to null exposed 33 of those 102 divergences. In the opening example, null versus a recorded value survives the strict filter. We discounted empty versus null results, as when taking the first row of an empty set versus computing its maximum. In 211 of 222 such pairs, the reference used ordering with a limit and the prediction used a minimum or maximum. These constructs can also occur in subqueries, so the association cannot explain each case.
+Repeated matches comprised 1,899/2,147 (88.45\%) of eligible pairs. Auditing only later nonmatches would miss 102 of the 126 divergences (80.95\%), with a 95\% interval of 73.20--88.04\%. The share was 39/45 (86.67\%) on MIMIC-IV, 30/38 (78.95\%) on eICU and 33/43 (76.74\%) on MIMIC-III. The higher yield per query in one group and the larger number of divergences in the other motivate sampling both. The optimal allocation remains open.
+
+Setting measurements to null exposed 33 of those 102 divergences. Null versus a recorded value, as in our example, survives the filter. We discounted no rows versus null. In 211 of 222 such pairs, the reference used ordering with a limit and the prediction a minimum or maximum. These constructs may occur in subqueries, so the association cannot explain every case.
 
 \subsection{Which rule determines the outcome?}
 Consider a stored label \texttt{aspirin} and a prediction filtering for \texttt{Aspirin}. Correcting the literal can matter under binary equality. Lowercasing the entire query before execution makes both versions identical. Preserving case lowered the raw comparator's score, leaving D.1 unchanged. The positive sensitivity contrast cannot establish a benefit in deployment.
@@ -912,7 +933,7 @@ Consider a stored label \texttt{aspirin} and a prediction filtering for \texttt{
 Under $\rs(10)$, replacing an attempt with a refusal changes the raw score on an answerable question by $+10$ for an incorrect attempt or $-1$ for a correct answer. On an unanswerable question the change is $+11$ (from $-10$ to $+1$). These weights require separate clinical justification. Report transitions in both directions alongside EX.
 
 \subsection{Limitations}
-Development errors informed the prompts. Most conditions have one generation per item, and we tested a single instruction order. Format and validation changed with explicit planning. Shared templates, shuffled records, a supplied clock and a known SQLite schema limit transfer claims to the tested tasks. Both models share a provider. Distinct IDs do not guarantee independence. Family intervals omit design selection and provider drift. Training exposure is unknown. Costs use historical token rates.
+Development errors informed the prompts. Most conditions have one generation per item, and we tested a single instruction order. Format and validation changed with explicit planning. Shared templates, shuffled records, a supplied clock and a known SQLite schema limit transfer claims to the tested tasks. Both models share a provider. Distinct IDs do not guarantee independence. Family intervals omit design selection, dependence across schemas and provider drift. Training exposure is unknown. Costs use historical token rates.
 
 Selection by initial agreement excludes first-run errors. Our joint analysis cannot estimate risk on all questions. Modified records can violate assumptions of either query, and exposure differs by intervention. These tests cannot establish semantic equivalence, predict clinical harm or assess regeneration on changed records. Independent clinical review remains future work.
 
@@ -922,16 +943,16 @@ We used the deidentified MIMIC-IV demo and two external benchmarks with shuffled
 \emph{Draft status.} The institutional ethics determination and applicable consent requirements remain to be documented before submission.
 
 \subsection{Code and reproducibility}
-Commit \texttt{6ab7d8b} contains protocols, derived outcomes and scripts for the post hoc analyses in the two \path{docs/parecer-famous-*.md} files. Readers can verify tables offline. Replaying SQL requires separate databases and private predictions. Code is available at \url{https://github.com/MaiconKevyn/general-health-agent}.
+Our repository includes protocols and derived outcomes from commit \texttt{6ab7d8b}~(\url{https://github.com/MaiconKevyn/general-health-agent}). The new module \path{research.rq3_tables} reconstructs the post hoc intervals offline. SQL replay requires databases and private predictions.
 
 \section{Conclusion}
-Repeated matches can conceal disagreements when clinical records change. Auditing only questions with a later nonmatch would have detected 24 of 126 divergences under our strictest filter. Normalization masked spelling gains. Explicit planning scored lower on EX but higher on $\rs(10)$ across all three clinical schemas. To uncover limitations hidden by aggregate accuracy, we recommend sampling repeated matches, recording which query changes its result and reporting scoring rules and refusal transitions.
+Repeated matches can conceal disagreements when records change. Auditing only later nonmatches would have detected 24 of 126 divergences under our strictest filter. We recommend sampling repeated matches too and tracking which query changes its result. Normalization masked spelling gains. Explicit planning lowered EX but raised $\rs(10)$ on all three EHR schemas. Evaluations should report scoring rules and refusal transitions.
 
 \begin{acknowledgments}
 OpenAI Codex assisted with implementation, analysis and SQL review and with drafting and revising all sections, including the TikZ figures and tables.
 \end{acknowledgments}
 
-\IEEEtriggeratref{5}
+\IEEEtriggeratref{3}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

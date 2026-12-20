@@ -16,6 +16,7 @@ python3 -m research.external_d1_tables
 python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
+python3 -m research.rq3_tables
 python3 -m research.mini_tables
 ```
 
@@ -67,7 +68,7 @@ O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.te
 
 **[Versão científica congelada](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper).** O [layout de revisão](paper/README.md#formato-e-histórico) tem linhas numeradas e seis páginas, incluindo 24 referências. Autoria e declaração ética continuam pendentes. O [guia do manuscrito](paper/README.md#versão-científica-congelada) explica como recuperar os fontes e conferir a versão antes do envio.
 
-**Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. Vale incluir ambos os grupos na auditoria.
+**Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. A [análise pós-hoc da RQ3](experiments/2026-12-20-rq3/README.md) estima uma diferença de 4,31 pontos percentuais (intervalo de 95% de 0,45 a 8,49) e um intervalo de 73,20% a 88,04% para a fração omitida. Vale incluir ambos os grupos na auditoria. A alocação sob orçamento fixo fica para outro estudo.
 
 O cruzamento é retrospectivo. O acerto se refere ao resultado avaliado e admite textos SQL diferentes. Só as consultas da primeira rodada foram testadas nos registros modificados. A divergência não determina qual consulta está clinicamente correta. [Critérios e exemplos](docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) · [Contagens originais](docs/parecer-famous-2027.md#como-conferir-os-recortes) · [Verificações adicionais](docs/parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) · [Manuscrito e pendências](paper/README.md).
 
