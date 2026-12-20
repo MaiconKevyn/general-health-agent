@@ -2,9 +2,11 @@
 
 ## Versão científica congelada
 
-A tag [`cbms-2027-famous-final`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-final/paper) preserva os fontes da versão final de seis páginas, incluindo as 24 referências. A única mudança no manuscrito desde [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8) está na seção 5.5, que agora aponta para esse commit. Ele contém os protocolos, os desfechos derivados e os scripts de reprodução, inclusive [`research.rq3_tables`](../research/rq3_tables.py). O comando `python3 -m research.rq3_tables` reconstrói os intervalos pós-hoc sem API. Reexecutar o SQL exige os bancos e as previsões privadas.
+A tag [`cbms-2027-famous-final`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-final/paper) preserva a versão de seis páginas anterior à revisão da seção 5.4, com as 24 referências. O texto dessa tag difere do manuscrito de [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8) apenas pela inclusão do identificador do commit na seção 5.5. Esse commit contém os protocolos, os desfechos derivados e os scripts de reprodução, inclusive [`research.rq3_tables`](../research/rq3_tables.py). O comando `python3 -m research.rq3_tables` reconstrói os intervalos pós-hoc sem API. Reexecutar o SQL exige os bancos e as previsões privadas.
 
-Para recuperar o ZIP dos fontes finais e comparar a cópia local, execute na raiz do repositório. O ZIP contém `main.tex` e `references.bib`. Para gerar o PDF, siga [as instruções de compilação](#como-compilar-e-usar-no-overleaf).
+Na [versão atual](main.tex), a seção 5.4 (*Data handling and API use*) descreve os dados, o contexto enviado à API da OpenAI, os limites dos filtros e o processamento local. Removemos a nota provisória dessa seção. O PDF mantém seis páginas, seis tabelas, três figuras e 24 referências. Os resultados e a bibliografia permanecem idênticos aos da tag.
+
+Para obter o **PDF e o ZIP atuais**, siga as [instruções de compilação](#como-compilar-e-usar-no-overleaf). Para recuperar os fontes históricos e compará-los com a versão de trabalho, execute na raiz do repositório.
 
 ```bash
 tag=cbms-2027-famous-final
@@ -14,7 +16,7 @@ git archive --format=zip --output="runs/$tag.zip" "$tag:paper" main.tex referenc
 git diff "$tag" -- paper/main.tex paper/references.bib
 ```
 
-**Pendências para submissão.** Preencher a autoria, as afiliações e os contatos. Concluir a declaração ética com os autores. Registrar esses preenchimentos em um novo commit, preservando a tag. Revisar o diff e recompilar para confirmar as seis páginas com os dados definitivos.
+**Autoria.** Preencher nomes, afiliações e contatos com os dados confirmados. Preservar a tag histórica e recompilar para conferir as seis páginas após a alteração.
 
 ## Formato e histórico
 
@@ -165,6 +167,6 @@ A [versão anterior à aplicação externa do D.1](history/2026-12-19-transfer.t
 
 - Seguir os [critérios de parada e avaliação externa](../docs/decisao-cbms.md). Manter a adjudicação clínica independente como trabalho futuro.
 - Confirmar autoria, ordem, afiliações e contatos. Substituir o marcador de rascunho apenas com dados confirmados.
-- Documentar a decisão institucional aplicável sobre ética e consentimento, os termos de uso dos dados e o envio de contexto ao provedor. Revisar a declaração de assistência de IA.
+- Conferir os termos de uso dos dados, o envio de contexto ao provedor e a declaração de assistência de IA. A seção 5.4 descreve o procedimento técnico. A [chamada do CBMS](https://2027.cbms-conference.org/call-for-papers) também pede que os autores expliquem o enquadramento ético do estudo. A retirada da nota provisória não resolve esse requisito.
 - A ablação de B.1 foi executada depois de B.2. As falhas observadas em B.1 orientaram a formulação de C.1 e C.2. C.3 reúne os blocos de C.1 e C.2 sobre B.1, na ordem projeção e ranking. Uma única ordem foi testada. Preservar o caráter exploratório dessa análise.
 - Conferir referências, formato, paginação e requisitos vigentes antes de submeter.

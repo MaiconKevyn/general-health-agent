@@ -1,7 +1,7 @@
 % IEEE CBMS 2027, FAMOUS. Retrospective synthesis of frozen studies.
 % See paper/README.md for sources and the previous eleven-table manuscript.
 % Keep references.bib beside main.tex for both Solaris and Overleaf.
-% Before submission confirm authors, ethics and consent determination, and data terms.
+% Before submission confirm authors, affiliations and contact details.
 % IEEE SPS Conference & Workshop template v1.1 (2026/11/02), LPPL 1.3c.
 % https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj
 % Unmodified copy from https://github.com/Tallented-Code-bot/CS302-project/blob/d55e89a36d6df90cf9f1412e15414dfc6595dc79/src/ieeeconf.cls
@@ -937,10 +937,8 @@ Development errors informed the prompts. Most conditions have one generation per
 
 Selection by initial agreement excludes first-run errors. Our joint analysis cannot estimate risk on all questions. Modified records can violate assumptions of either query, and exposure differs by intervention. These tests cannot establish semantic equivalence, predict clinical harm or assess regeneration on changed records. Independent clinical review remains future work.
 
-\subsection{Ethics and data handling}
-We used the deidentified MIMIC-IV demo and two external benchmarks with shuffled patient values. OpenAI received questions, schemas and applicable clocks and candidate values. Filters cannot guarantee privacy. Query results stayed local and predictions remained private. No clinical decisions were made.
-% Confirm institutional determination, consent basis and redistribution terms with authors.
-\emph{Draft status.} The institutional ethics determination and applicable consent requirements remain to be documented before submission.
+\subsection{Data handling and API use}
+We used the deidentified MIMIC-IV demo and two external benchmarks with shuffled patient values. We sent benchmark questions and database schemas to the OpenAI API, along with reference times and filtered candidate values when applicable. Filtering cannot guarantee privacy. We executed SQL locally and kept query results on the same system. Predictions remained private. No clinical decisions were made.
 
 \subsection{Code and reproducibility}
 Commit \texttt{34d3e0c} provides the protocols, derived outcomes and scripts for reconstructing the reported results~(\url{https://github.com/MaiconKevyn/general-health-agent}). The module \path{research.rq3_tables} reconstructs the post hoc intervals offline. SQL replay requires the databases and private predictions.

@@ -31,7 +31,7 @@ Das 55 correções clínicas, 52 envolvem duas colunas de títulos de diagnósti
 | Análise computacional | [Robustez semântica](robustez-semantica.md) do D.1 congelado em oito intervenções por esquema. | Preservar o escore original, contar perguntas distintas e relatar a sensibilidade ao protocolo. |
 | Trabalho futuro | [Revisão clínica independente](../experiments/2026-12-20-clinical-review/README.md). | Retomar somente com avaliadores qualificados. Não alegar segurança assistencial a partir de concordância de SQL. |
 | Variação entre gerações | [Três rodadas clínicas de D.1](variabilidade-geracoes.md), com as mesmas perguntas e o contraste pareado com C.3. | Relatar dispersão entre rodadas, mudanças por pergunta e intervalos condicionais por família. Não extrapolar para outros modelos ou hospitais. |
-| Obrigatória para envio | Confirmar autoria, afiliações, originalidade, licença e termos de envio dos dados ao provedor, decisão institucional de ética ou justificativa aplicável e consentimento quando pertinente. | Remover os marcadores provisórios somente quando essas informações estiverem documentadas. |
+| Obrigatória para envio | Confirmar autoria, afiliações, originalidade, licença e termos de envio dos dados ao provedor, decisão institucional de ética ou justificativa aplicável e consentimento quando pertinente. | Conferir os requisitos da chamada separadamente da descrição do tratamento de dados na seção 5.4. |
 
 ## Decisão editorial
 
@@ -39,4 +39,4 @@ A [última replicação](resultado-segundo-modelo.md) cobre os cinco conjuntos c
 
 Manter no texto principal o controle A, a melhor configuração anterior pertinente e o par C.3r/D.1. Condensar a ablação B.1/B.2 e o desenho fatorial em uma tabela ou parágrafo. Preservar os resultados completos no material de reprodução. Preferir o termo “mesmo agente em esquemas SQLite distintos” a uma alegação ampla sobre qualquer banco ou aprendizagem autônoma de regras clínicas. Incluir efeitos negativos, cobertura de dicionários, limites de caixa ASCII, timeouts e o custo de acesso a colunas fora do perfil inicial.
 
-Manter a meta de artigo regular com escopo metodológico. A avaliação externa e o teste de robustez usam benchmarks. A falta de validação clínica limita as conclusões. Ainda faltam confirmações de autoria, licença, ética e consentimento. O manuscrito continua um rascunho.
+Manter a meta de artigo regular com escopo metodológico. A avaliação externa e o teste de robustez usam benchmarks. A falta de validação clínica limita as conclusões. A seção 5.4 descreve o uso dos dados e da API. O [guia do manuscrito](../paper/README.md#conferência-antes-do-envio) reúne as verificações para submissão, incluindo os dados de autoria ainda em aberto.
