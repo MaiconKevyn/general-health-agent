@@ -103,6 +103,17 @@ db=data/raw/spider_data/database/concert_singer/concert_singer.sqlite
 python -m healthbench.discover "$db" "Quantos cantores são da França?" --variant e5 --public-table singer
 ```
 
+### Perfil condicional, ambiguidade e planejamento F.1–F.3
+
+As [variantes F](experiments/2026-12-20-inference/README.md) usam E.1 como base comum. F.1 acrescenta estatísticas condicionais, F.2 contrasta interpretações e pode sugerir esclarecimento, F.3 produz um plano de saída e o SQL em uma só chamada. O comando abaixo chama a API e exige banco autorizado. Os catálogos para literais são opcionais, indicados por `--public-table`. Os campos auxiliares de F.2 e F.3 ficam em `details`.
+
+```bash
+db=data/raw/spider_data/database/concert_singer/concert_singer.sqlite
+python -m healthbench.infer "$db" "Quantos cantores são da França?" --variant f3 --public-table singer
+```
+
+No SIHRD9, F.3 teve 268 resultados aceitos e 251 exatos, contra 267 e 263 de E.1. Nenhum dos seis contrastes de aceitação atingiu significância a 5% após Holm. Execute `python3 -m research.inference_tables` para conferir os pares, os custos e o recorte das 98 falhas anteriores sem API.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

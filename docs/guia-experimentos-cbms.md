@@ -34,6 +34,12 @@ O [estudo E.1–E.5](../experiments/2026-12-20-discovery/README.md) acrescentou 
 
 E.1 atingiu 267/400 resultados aceitos e 263 exatos. D.1 histórico com séries atingiu 252 e 250. Os 32 ganhos e 17 regressões de E.1 produziram p = 0,222 com ajuste de Holm para os cinco contrastes. E.5 teve o maior CM (43,10%) e 255 aceites. Os resultados justificam replicar E.1 em novos esquemas antes de qualquer troca do controle congelado. A montagem dos contextos em 31 outros bancos foi verificada sem medir EX. Execute `python3 -m research.discovery_tables` para reconstruir os contrastes do SIHRD9.
 
+### Estatísticas condicionais, ambiguidade e plano de saída
+
+O [protocolo de F.1–F.3](../experiments/2026-12-20-inference/README.md) avaliou 1.200 novas gerações do GPT-6 Luna, com os mesmos dados de desenvolvimento e controles históricos. A partir de E.1 foram testados perfis entre colunas (257/400), comparação de interpretações (254/400) e plano estruturado (268/400). O gerador não recebeu exemplos nem definições específicas do SIHRD9. Em F.2 uma pergunta de esclarecimento não provoca uma segunda chamada. F.3 altera tanto instruções quanto formato.
+
+F.3 ganhou 30 e perdeu 14 frente a D.1. Frente a E.1 ganhou 22 e perdeu 21. Com a mesma aridade da referência, E.1 liderou com 263 acertos contra 251 de F.3. Os seis contrastes de aceitação ficaram acima de 5% após Holm. A união dos acertos de F.1–F.3 cobriu 13 das 98 falhas comuns anteriores. Esse recorte selecionado por falha não mede transferência nem substitui a análise nas 400 perguntas. Verifique com `python3 -m research.inference_tables`. Os resultados seguem fora do protocolo congelado de estabilidade em SQLite.
+
 ## Piloto com Qwen2.5-Coder 14B no Mac
 
 O [piloto do Ollama](../experiments/2026-12-20-qwen14/README.md) usa 20 perguntas de desenvolvimento do SIHRD9, cinco por nível. Compara a adaptação do zero-shot de Fonseca et al., um controle de formato JSON e as variantes A, C.3 e D.1 do agente. O formato JSON foi acrescentado como controle local. A validação D.1 reutiliza a resposta de C.3. O histórico SQLite e os pesos do modelo do estudo principal permanecem intactos.

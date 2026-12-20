@@ -1,0 +1,60 @@
+{
+  "contexts": {
+    "f1": "ad7c1c717a6548bf66a0780c671cd953d373c8659916dbe2b145d44e9344906b",
+    "f2": "0b89e654359e89868bfc0205acd2b592b5912e671049eb7129cfed071e789f41",
+    "f3": "ae9728ee3e8b2118db89ff8896a98e7ec3f84afda3417bd7c5ff8c8a5fa93825"
+  },
+  "ids": 1200,
+  "predictions": {
+    "f1": "ba0e2fb9517ebb179cdb21213dea533dfe0de3696839b6926a8391fc28b013a9",
+    "f2": "e10338acfecd7d8b2a59c622f54fd76604654e0ae8a481356b63f98cd85a6c2a",
+    "f3": "2af50d5aef872091f41c1a5c2de864cd3333e3856b749b717f262277fd4d5865"
+  },
+  "protocol": {
+    "model": "gpt-6-luna",
+    "modules": {
+      "healthbench/agent.py": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+      "healthbench/combined.py": "6fdefb969ab45f51fa9e11bd84f1b4f8b96dbefd1d7b7a4c7234a85824fde655",
+      "healthbench/grounding.py": "bded1508dc94b6328df01d024337fd2bed985f9078ab66396f2e714b5a05d77b",
+      "healthbench/inference.py": "d6942bf883a5235d6ce8a41b574eebe339c7f764fce062af624c14e6d5ae54af",
+      "healthbench/linking/contrasts.py": "339335c4ecab824f17b6a64f8bc328ac5a853b5a58eba07d51a7eab0ca1db9fb",
+      "healthbench/linking/discovery.py": "7b7a6be2242a0b3e4ce1867f36a25a02d5d6018f752025dc68defbaba088f372",
+      "healthbench/linking/linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "healthbench/linking/profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce",
+      "healthbench/output.py": "0a76404508a0c694ea0c3df46f3d54605bae3b67fecfd979e21a104892bfd2b4",
+      "healthbench/projection.py": "7f9146a4c841744d84830e5c6fadd63573299bcc08ac08daae6f90631518f034",
+      "healthbench/ranking.py": "5a3a77903b02b8a5bd8464ad67a1990e1517b167b6d666d506104256f7a9f883",
+      "healthbench/sql_only.py": "8eaa732d4a543da56e31384f285a3728ad04f1e32d5eb839598fc575770e4693",
+      "research/discovery.py": "3361a82c5bf8ca4329f11de902d3393e844978b06950bd5be8bf2a2ffc090c16",
+      "research/discovery_score.py": "5f32da77c5d5232e8df15b4157149b4928064155c6e40877a31b95130538f4ed",
+      "research/inference.py": "a68011c82a047386fa30235907c1a2ad03c9b1a53e56416c962a7a45c9f4edf9",
+      "research/inference_score.py": "1d1dac3f8728e791f7dd94cc5cda6c424f6662f4d04e046766e6ade954194bed",
+      "research/sihrd9.py": "eba190c946e806294a70cf138541815e895194804cb7c0c5ff25140fc519b560",
+      "research/sihrd9_score.py": "3183c3458b1218fcec2b29c30eddeb805ec8d05cf6dd0ca67a99e0fdd24a646e"
+    },
+    "protocol": "7eb35d177ff4c9cadf97ae7dead49c6040b40e9829072d363fdf3af2bccf3cc1",
+    "seed": 202612203,
+    "variants": [
+      "f1",
+      "f2",
+      "f3"
+    ]
+  },
+  "scoring": {
+    "inputs": "a919d693e8dd98315d11451013594014943fc9045de5554ea2cb08d7dc435409",
+    "scorer": "3183c3458b1218fcec2b29c30eddeb805ec8d05cf6dd0ca67a99e0fdd24a646e",
+    "script": "1d1dac3f8728e791f7dd94cc5cda6c424f6662f4d04e046766e6ade954194bed"
+  },
+  "statuses": {
+    "BinderException": 6,
+    "CatalogException": 1,
+    "NotImplementedException": 1,
+    "OutOfMemoryException": 1,
+    "ParserException": 2,
+    "abstained": 6,
+    "exato": 753,
+    "mismatch": 402,
+    "superset": 26,
+    "timeout": 2
+  }
+}
