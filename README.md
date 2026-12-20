@@ -63,6 +63,8 @@ Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, r
 
 ## Estudo para o CBMS
 
+O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) foi organizado para o [tema A da FAMOUS no IEEE CBMS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). As três perguntas tratam das ablações, da transferência entre esquemas e modelos e da confiabilidade por pergunta. A [documentação do manuscrito](paper/README.md) relaciona seis tabelas e duas figuras aos dados congelados. A [versão anterior](paper/history/2026-12-20-mini.tex) preserva as onze tabelas originais. A reorganização usa as mesmas gerações e os mesmos avaliadores.
+
 **Coleta encerrada com a [replicação em cinco conjuntos](docs/resultado-segundo-modelo.md).** Em 6.275 perguntas, o GPT-5.4 mini com D.1 obteve EX de 76,11% no Spider, 37,80% no BIRD, 55,85% em MIMIC-IV, 47,26% no eICU e 52,67% em MIMIC-III. O GPT-6 Luna teve maior EX nos cinco conjuntos na comparação de uma rodada por modelo. O ganho de D.1 sobre o SQL bruto em MIMIC-IV foi de 2,58 p.p. no mini e 5,69 p.p. na média de três rodadas do Luna. Nos dois testes externos o ganho foi zero pelo avaliador original. Os dois modelos são do mesmo provedor. [Protocolo e reprodução](experiments/2026-12-20-mini/README.md).
 
 ### Estudos com o GPT-6 Luna

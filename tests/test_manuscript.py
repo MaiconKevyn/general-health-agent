@@ -1,4 +1,4 @@
-"""Compare IEEE tables I–IV and VI against the study, rounding counts only once."""
+"""Check the pre-FAMOUS tables I–IV and VI. See test_famous.py for the current layout."""
 
 import csv
 import re
@@ -6,7 +6,7 @@ import re
 from research.tables import COMBINED, COMBINED_STUDY, PROJECTION_STUDY, ROOT
 from research.transfer_tables import STUDY as TRANSFER, verify as verify_transfer
 
-PAPER = (ROOT / "paper/main.tex").read_text(encoding="utf-8")
+PAPER = (ROOT / "paper/history/2026-12-20-mini.tex").read_text(encoding="utf-8")
 
 
 def metrics(dataset):

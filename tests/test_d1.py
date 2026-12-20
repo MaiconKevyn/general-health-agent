@@ -109,13 +109,13 @@ def test_trace_requires_original_response(tmp_path):
         audit_pair(path, other)
 
 
-def test_manuscript_paired_validation_and_control():
+def test_archived_paired_validation_and_control():
     from research.d1_tables import STUDY, ROOT, SIZES, read_rows
 
     def rows(name):
         return read_rows((STUDY / (name + ".csv")).read_bytes())
 
-    paper = (ROOT / "paper/main.tex").read_text()
+    paper = (ROOT / "paper/history/2026-12-20-mini.tex").read_text()
     section = paper.split("% BEGIN VALIDATION\n")[1].split("% END VALIDATION")[0]
     scores = {(r["dataset"], r["variant"]): r for r in rows("metrics")}
     fields = rows("fields")

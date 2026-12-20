@@ -10,13 +10,25 @@ Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de de
 
 Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). Ele reúne os testes sem API, a execução do agente, a avaliação de nove perguntas, a sincronização do manuscrito e a verificação do commit remoto. Para publicação, use os protocolos completos indicados neste guia.
 
+## Perguntas da FAMOUS 2027
+
+O manuscrito [*What Execution Accuracy Hides in Clinical Text-to-SQL*](../paper/main.tex) segue o [tema A da FAMOUS](https://sites.google.com/unicz.it/famous-ieeecbms2027/). As perguntas organizam retrospectivamente os estudos. Os protocolos individuais registram quais contrastes e expectativas antecederam cada coleta.
+
+| Pergunta | Comparação | Limite da conclusão |
+|---|---|---|
+| RQ1. O que muda ao recuperar valores, orientar a resposta e exigir um plano? | Tabelas I–III. A e B isolam a inclusão dos valores. B.1 e B.2 comparam duas formas de responder. B.1, C.1, C.2 e C.3 formam o fatorial de projeção e ranking. | Exigir o plano também muda o formato de saída. Cada prompt usa uma geração distinta. Apenas o subconjunto de projeção e ranking é fatorial. |
+| RQ2. Quais ganhos se repetem em outros esquemas e com outro modelo? | Tabelas III–V e Figura 2. A e C.3 no eICU e MIMIC-III, com recorte por sobreposição de templates. C.3 e D.1 compartilham a resposta em cada rodada. | O mini repete o contraste final e o controle simples. A comparação absoluta usa Luna R1. A diferença dos ganhos usa a média das três rodadas clínicas do Luna. |
+| RQ3. Que falhas a EX pode ocultar? | Tabelas V–VI e Figuras 1–2. Repetir a geração com o banco fixo, trocar a normalização com as previsões fixas e intervir nos dados com as consultas fixas. | A preservação de caixa é uma sensibilidade. As intervenções usam só R1. Uma divergência não identifica qual SQL atende à intenção clínica. |
+
+Os [dados e testes por tabela](../paper/README.md) permitem conferir o artigo sem gerar novas respostas. A [versão anterior](../paper/history/2026-12-20-mini.tex) conserva a numeração usada nos relatórios históricos. O título novo não altera o diretório de edição no Solaris.
+
 ## O que os resultados sustentam
 
 ### Variação entre gerações com o banco fixo
 
-A [análise de três rodadas](variabilidade-geracoes.md) manteve o D.1 congelado e acrescentou 9.482 chamadas. Nas 3.333 respondíveis, 467 alternaram entre acerto e erro. Destas, 384 sempre executaram. Entre as 1.408 irrespondíveis, a decisão de recusar variou em 175. Os intervalos por família são condicionais às respostas coletadas. O desvio padrão entre as três rodadas mede a dispersão observada. Para reproduzir a [Tabela X](../experiments/2026-12-20-variability/README.md), execute `python3 -m research.variability_tables`.
+A [análise de três rodadas](variabilidade-geracoes.md) manteve o D.1 congelado e acrescentou 9.482 chamadas. Nas 3.333 respondíveis, 467 alternaram entre acerto e erro. Destas, 384 sempre executaram. Entre as 1.408 irrespondíveis, a decisão de recusar variou em 175. Os intervalos por família são condicionais às respostas coletadas. O desvio padrão entre as três rodadas mede a dispersão observada. Para conferir o painel superior da [Tabela VI](../experiments/2026-12-20-variability/README.md), execute `python3 -m research.variability_tables`.
 
-O contraste pareado deu ganho médio de 5,69 p.p. em MIMIC-IV (intervalo de 95% por família de 3,30 a 8,26). Em eICU e MIMIC-III a diferença foi zero na avaliação principal e 3,05 e 6,07 p.p., respectivamente, na análise que preserva a caixa dos literais. A Tabela IX permanece restrita à primeira rodada.
+O contraste pareado deu ganho médio de 5,69 p.p. em MIMIC-IV (intervalo de 95% por família de 3,30 a 8,26). Em eICU e MIMIC-III a diferença foi zero na avaliação principal e 3,05 e 6,07 p.p., respectivamente, na análise que preserva a caixa dos literais. O painel inferior da Tabela VI permanece restrito à primeira rodada.
 
 ### Robustez do SQL congelado
 
@@ -32,9 +44,9 @@ A [revisão técnica](revisao-semantica.md) cobre os 4.741 itens clínicos, com 
 
 ### Transferência externa
 
-A [repetição de D.1](reaplicacao-d1.md) verifica os 3.578 pares e acrescenta uma análise das colunas afetadas e das 184 consultas alteradas. O [diagnóstico](../research/d1_recheck.py) executa os SQLs efetivamente distintos de cada caso editado sem cache histórico. O comando `python3 -m research.d1_recheck_tables` confere os dois estudos e o resumo por campo usando apenas arquivos locais. Os [comandos de reprodução](../experiments/2026-12-19-d1-recheck/README.md) mantêm a repetição separada da Tabela VII original.
+A [repetição de D.1](reaplicacao-d1.md) verifica os 3.578 pares e acrescenta uma análise das colunas afetadas e das 184 consultas alteradas. O [diagnóstico](../research/d1_recheck.py) executa os SQLs efetivamente distintos de cada caso editado sem cache histórico. O comando `python3 -m research.d1_recheck_tables` confere os dois estudos e o resumo por campo usando apenas arquivos locais. Os [comandos de reprodução](../experiments/2026-12-19-d1-recheck/README.md) mantêm a repetição separada da primeira rodada de comparação externa.
 
-A [extensão pareada de D.1](resultados-d1-transferencia.md) usa [external_d1.py](../research/external_d1.py) para validar as previsões originais de C.3 e aplicar o controle simples sem nova inferência. Os dois métodos operam antes do pós-processamento do avaliador. A transformação para minúsculas apagou todas as 184 mudanças. Sob o comparador original, C.3 e D.1 coincidiram em 3.578 perguntas. Preservar a caixa nos pontos verificados produziu +2,74 e +6,18 pp em uma análise separada. Os [comandos de reprodução](../experiments/2026-12-19-d1-transfer/README.md) distinguem as métricas congeladas, a sensibilidade e os dois diagnósticos posteriores. Rode `python3 -m research.external_d1_tables` para conferir a Tabela VII sem chamar o modelo.
+A [extensão pareada de D.1](resultados-d1-transferencia.md) usa [external_d1.py](../research/external_d1.py) para validar as previsões originais de C.3 e aplicar o controle simples sem nova inferência. Os dois métodos operam antes do pós-processamento do avaliador. A transformação para minúsculas apagou todas as 184 mudanças. Sob o comparador original, C.3 e D.1 coincidiram em 3.578 perguntas. Preservar a caixa nos pontos verificados produziu +2,74 e +6,18 pp em uma análise separada. Os [comandos de reprodução](../experiments/2026-12-19-d1-transfer/README.md) distinguem as métricas congeladas, a sensibilidade e os dois diagnósticos posteriores. Rode `python3 -m research.external_d1_tables` para conferir o contraste externo da primeira rodada sem chamar o modelo.
 
 O [estudo de eICU e MIMIC-III](resultados-transferencia.md) testa as sete variantes em dois bancos SQLite preparados pelos autores do EHRSQL original. O protocolo foi registrado antes das gerações. O adaptador [transfer.py](../research/transfer.py) verifica as entradas, usa o relógio de 2105 e delega ao mesmo healthbench.run.generate. O [avaliador externo](../research/transfer_score.py) opera sobre os SQLs salvos, com o comparador de 2022. As famílias de perguntas são usadas apenas na análise. O [congelamento](../research/transfer_freeze.py) confere os hashes e IDs. A [reprodução das tabelas](../research/transfer_tables.py) dispensa a API.
 
@@ -218,7 +230,7 @@ B.2 custou cerca de 34,34% a mais que B segundo os coeficientes históricos de [
 
 ## 4. O que falta para o paper
 
-A [replicação com o GPT-5.4 mini](resultado-segundo-modelo.md) encerra a coleta. O [protocolo](../experiments/2026-12-20-mini/README.md) cobre cinco partições, 6.275 perguntas e uma nova geração por pergunta. Para verificar a Tabela XI, use `python3 -m research.mini_tables`. A [proposta inicial](segundo-modelo-cbms.md) estimava custos para apenas três partições. A troca de modelo não foi avaliada nos testes contrafactuais ou nas ablações A a C.2.
+A [replicação com o GPT-5.4 mini](resultado-segundo-modelo.md) encerra a coleta. O [protocolo](../experiments/2026-12-20-mini/README.md) cobre cinco partições, 6.275 perguntas e uma nova geração por pergunta. Para verificar a Tabela IV, use `python3 -m research.mini_tables`. A [proposta inicial](segundo-modelo-cbms.md) estimava custos para apenas três partições. A troca de modelo não foi avaliada nos testes contrafactuais ou nas ablações A a C.2.
 
 Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. Encerrar as variações de prompt, preservar os resultados externos sem reajuste e revisar o significado dos ganhos e perdas. A contribuição principal proposta é o efeito da validação de valores na mesma geração e seus limites.
 

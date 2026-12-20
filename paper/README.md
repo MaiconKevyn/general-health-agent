@@ -1,8 +1,25 @@
-# Manuscrito para o IEEE CBMS
+# Manuscrito para a FAMOUS no IEEE CBMS 2027
 
-O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. O arquivo [references.bib](references.bib) é a fonte da bibliografia. A figura e as tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão com a [revisão científica](../docs/revisao-cientifica-cbms.md) e as 20 referências ocupa seis páginas e foi organizada para o formato regular.
+O [manuscrito em inglês](main.tex) usa a classe `IEEEtran` em modo `conference`. O Solaris compila o texto em uma pasta isolada. O arquivo [references.bib](references.bib) é a fonte da bibliografia. As duas figuras e as seis tabelas permanecem em LaTeX. A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) pede PDF IEEE em duas colunas, revisão simples-cega com nomes e afiliações e discussão ética. O limite regular é de seis páginas, incluindo referências, com até duas adicionais pagas. A versão atual tem seis páginas e 20 referências. O [parecer científico](../docs/revisao-cientifica-cbms.md) documenta a revisão anterior.
 
 A seção *Code and reproducibility* aponta para o [repositório público](https://github.com/MaiconKevyn/general-health-agent). A reconstrução das tabelas usa os desfechos derivados. Para executar as consultas novamente, siga as instruções de acesso aos bancos e às previsões de cada estudo. A cada mudança, siga o [procedimento de revisão do artigo](../AGENTS.md#artigo-do-cbms-em-toda-mudança).
+
+## O que a revisão para a FAMOUS avalia
+
+[*What Execution Accuracy Hides in Clinical Text-to-SQL*](main.tex) segue o [tema A da trilha](https://sites.google.com/unicz.it/famous-ieeecbms2027/), dedicado a falhas, resultados negativos e replicação. As [três perguntas](../docs/guia-experimentos-cbms.md#perguntas-da-famous-2027) organizam retrospectivamente os mesmos resultados. *Failure Analysis and Discussion* separa observações de hipóteses e propõe práticas de avaliação. O artigo continua em rascunho.
+
+| Elemento atual | Evidência e interpretação |
+|---|---|
+| I · Partições | [Inventário](../experiments/2026-12-20-mini/metrics.csv) e [divisão externa](../experiments/2026-12-19-transfer/protocol.md). EX usa todas as respondíveis, inclusive as recusadas. |
+| II · Configurações | [Geração e recuperação](../healthbench/), [planejamento](../healthbench/planning.py), [combinação](../healthbench/combined.py) e [validação](../healthbench/grounding.py). B.2 é um ramo separado. |
+| III · Ablações | [C.3 inicial](../experiments/2026-12-19-c3/metrics.csv), [fatorial](../experiments/2026-12-19-c3/factorial.csv) e [transferência](../experiments/2026-12-19-transfer/metrics.csv). Percentuais arredondados a partir das contagens. |
+| IV · Modelos | [Métricas](../experiments/2026-12-20-mini/metrics.csv), [pares](../experiments/2026-12-20-mini/paired.csv) e [perdas](../experiments/2026-12-20-mini/transitions.csv). Os ganhos e perdas da tabela comparam Mini D.1 com Luna D.1 R1. No desenvolvimento, o controle da validação é C.3r, uma nova geração. |
+| V · Abstenção e polaridade | [Recusas e perdas de resposta](../experiments/2026-12-20-mini/metrics.csv) e [previsões binárias](../experiments/2026-12-19-semantic/boolean.csv). Só o painel superior compara os modelos. |
+| VI · Estabilidade e intervenções | [Rodadas](../experiments/2026-12-20-variability/variation.csv), [trocas](../experiments/2026-12-20-variability/stability.csv), [cenários](../experiments/2026-12-20-robustness/scenarios.csv) e [sensibilidade](../experiments/2026-12-20-robustness/sensitivity.csv). A parte inferior usa 2.147 pares de R1 com igualdade integral inicial. Os cenários se sobrepõem. |
+| Figura 1 · Ganhos e perdas | [Trocas de R2 para R3](../experiments/2026-12-20-variability/switches.csv) só nas respondíveis com Luna D.1. |
+| Figura 2 · Efeito de D.1 | Intervalos por família para [Luna, três rodadas](../experiments/2026-12-20-variability/intervals.csv) e [Mini, uma rodada](../experiments/2026-12-20-mini/intervals.csv). O intervalo da diferença entre modelos vem da reamostragem conjunta do segundo arquivo. |
+
+Os [testes da revisão](../tests/test_famous.py) conferem o desenho, as partições, os números reorganizados e as figuras. Os testes de Mini, semântica, variabilidade e robustez continuam conferindo os painéis correspondentes no texto atual. Os testes das tabelas substituídas em `test_manuscript.py`, `test_d1.py` e `test_external_d1.py` conferem o manuscrito arquivado. A revisão manteve os protocolos, os resultados, a bibliografia e o nome do diretório do Solaris.
 
 ## Como manter o texto sincronizado
 
@@ -21,7 +38,7 @@ python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
 python3 -m research.mini_tables
-.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_mini.py
+.venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_famous.py tests/test_mini.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
 ```
 
@@ -39,7 +56,9 @@ cmp paper/references.bib "$solaris/references.bib"
 
 A primeira compilação pode baixar os arquivos da distribuição TeX. PDF e ZIP ficam fora do Git. Para importar no Overleaf, envie o ZIP como projeto, mantenha `main.tex` na raiz e use XeLaTeX com BibTeX. Confira visualmente a paginação e as citações.
 
-## De onde vêm os números
+## Histórico das onze tabelas
+
+A numeração a seguir pertence à [versão anterior à FAMOUS](history/2026-12-20-mini.tex), preservada integralmente a partir de `bc20304`. Use esta seção ao consultar os relatórios originais.
 
 A Tabela XI compara o GPT-5.4 mini com a primeira rodada do Luna nas cinco partições. Ver [resultados](../docs/resultado-segundo-modelo.md), [EX e abstenção](../experiments/2026-12-20-mini/metrics.csv), [pares](../experiments/2026-12-20-mini/paired.csv), [transições](../experiments/2026-12-20-mini/transitions.csv) e [uso](../experiments/2026-12-20-mini/usage.csv). Os [intervalos clínicos](../experiments/2026-12-20-mini/intervals.csv) usam a média por pergunta das três rodadas do Luna. As Tabelas I a X continuam descrevendo somente o Luna. A [versão anterior](https://github.com/MaiconKevyn/general-health-agent/blob/8a2f303c602d5904279208d2592e4b58c6ef7a4a/paper/main.tex) preserva a revisão prévia.
 
@@ -89,10 +108,21 @@ O [manuscrito congelado com D.1](history/2026-12-19-d1.tex) preserva a versão d
 sed -e 's|  paper/main.tex$|  paper/history/2026-12-19-diagnostico-c3.tex|' -e 's|  tests/test_manuscript.py$|  paper/history/2026-12-19-c3-tests.py.txt|' docs/diagnostico-baseline-c3/SHA256SUMS | shasum -a 256 -c -
 ```
 
-A [versão anterior à aplicação externa do D.1](history/2026-12-19-transfer.tex) e a [versão com a Tabela VII](history/2026-12-19-d1-transfer.tex) foram preservadas. O texto de decisão de desenvolvimento e o teste antigo de C.3 foram recuperados do pacote original e verificados pelos hashes históricos. Para conferir também o material suplementar da rodada de desenvolvimento, execute na raiz.
+A [versão anterior à aplicação externa do D.1](history/2026-12-19-transfer.tex) e a [versão com a Tabela VII](history/2026-12-19-d1-transfer.tex) foram preservadas. O texto de decisão de desenvolvimento e o teste antigo de C.3 foram recuperados do pacote original e verificados pelos hashes históricos. Os dois manifestos de D.1 incluem hashes dos arquivos de teste anteriores à reorganização. O bloco abaixo usa o Git para ler somente aqueles dois arquivos históricos em uma pasta temporária. Verifica todos os demais arquivos nas cópias locais indicadas, sem alterar os manifestos nem o checkout.
 
 ```bash
-sed 's|  docs/decisao-cbms.md$|  docs/history/2026-12-19-d1-decisao-cbms.md|' experiments/2026-12-19-d1/supplements.sha256 | shasum -a 256 -c -
+(
+  set -e
+  anterior=$(mktemp -d)
+  git archive bc20304531e45cdf11458896d352fd49493baf07 tests/test_d1.py tests/test_external_d1.py | tar -x -C "$anterior"
+  for estudo in 2026-12-19-d1 2026-12-19-d1-transfer; do
+    sed -e "s|  tests/|  $anterior/tests/|" \
+        -e 's|  docs/decisao-cbms.md$|  docs/history/2026-12-19-d1-decisao-cbms.md|' \
+        "experiments/$estudo/supplements.sha256" | shasum -a 256 -c -
+  done
+  rm "$anterior/tests/test_d1.py" "$anterior/tests/test_external_d1.py"
+  rmdir "$anterior/tests" "$anterior"
+)
 ```
 
 ## Próximas revisões

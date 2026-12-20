@@ -79,8 +79,8 @@ def test_external_study_and_year_supplement():
     assert expected == {(r["dataset"], r["ordinal"]) for r in read("replay.csv")}
 
 
-def test_external_spelling_table():
-    paper = (ROOT / "paper/main.tex").read_text()
+def test_archived_external_spelling_table():
+    paper = (ROOT / "paper/history/2026-12-20-mini.tex").read_text()
     section = paper.split("% BEGIN EXTERNAL-VALUES\n")[1].split(
         "% END EXTERNAL-VALUES"
     )[0]
