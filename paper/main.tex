@@ -943,7 +943,7 @@ We used the deidentified MIMIC-IV demo and two external benchmarks with shuffled
 \emph{Draft status.} The institutional ethics determination and applicable consent requirements remain to be documented before submission.
 
 \subsection{Code and reproducibility}
-Our repository includes protocols and derived outcomes from commit \texttt{6ab7d8b}~(\url{https://github.com/MaiconKevyn/general-health-agent}). The new module \path{research.rq3_tables} reconstructs the post hoc intervals offline. SQL replay requires databases and private predictions.
+Commit \texttt{34d3e0c} provides the protocols, derived outcomes and scripts for reconstructing the reported results~(\url{https://github.com/MaiconKevyn/general-health-agent}). The module \path{research.rq3_tables} reconstructs the post hoc intervals offline. SQL replay requires the databases and private predictions.
 
 \section{Conclusion}
 Repeated matches can conceal disagreements when records change. Auditing only later nonmatches would have detected 24 of 126 divergences under our strictest filter. We recommend sampling repeated matches too and tracking which query changes its result. Normalization masked spelling gains. Explicit planning lowered EX but raised $\rs(10)$ on all three EHR schemas. Evaluations should report scoring rules and refusal transitions.

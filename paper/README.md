@@ -2,14 +2,12 @@
 
 ## Versão científica congelada
 
-A tag [`cbms-2027-famous-scientific-freeze`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper) preserva o texto, a bibliografia e os resultados usados no artigo. Em relação à [versão 6451bfe](https://github.com/MaiconKevyn/general-health-agent/tree/6451bfe67086d8bde2cd107404352929eb7680cc/paper), a única alteração no manuscrito foi a primeira frase do resumo. Ela distingue a concordância repetida com a referência da repetição da mesma consulta SQL.
+A tag [`cbms-2027-famous-final`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-final/paper) preserva os fontes da versão final de seis páginas, incluindo as 24 referências. A única mudança no manuscrito desde [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8) está na seção 5.5, que agora aponta para esse commit. Ele contém os protocolos, os desfechos derivados e os scripts de reprodução, inclusive [`research.rq3_tables`](../research/rq3_tables.py). O comando `python3 -m research.rq3_tables` reconstrói os intervalos pós-hoc sem API. Reexecutar o SQL exige os bancos e as previsões privadas.
 
-A versão atual preserva os resultados da tag. Na etapa A, a Figura 1 separa os denominadores, a Figura 2 contrasta ganhos e perdas e a Figura 3 distingue os modelos por círculos e quadrados. As Tabelas 2 a 6 agrupam configurações, painéis e comparações. Na etapa B, o resumo, o método e a discussão incorporam [intervalos pós-hoc e frações por esquema](../experiments/2026-12-20-rq3/README.md) calculados com os mesmos desfechos. A tag continua apontando para o texto anterior. A comparação de políticas de auditoria fica fora desta versão.
-
-Para recuperar o layout anterior ao modelo SPS, execute na raiz do repositório. Para obter o layout atual com linhas numeradas, use [a compilação abaixo](#como-compilar-e-usar-no-overleaf). O ZIP contém `main.tex` e `references.bib` na raiz.
+Para recuperar o ZIP dos fontes finais e comparar a cópia local, execute na raiz do repositório. O ZIP contém `main.tex` e `references.bib`. Para gerar o PDF, siga [as instruções de compilação](#como-compilar-e-usar-no-overleaf).
 
 ```bash
-tag=cbms-2027-famous-scientific-freeze
+tag=cbms-2027-famous-final
 git fetch origin tag "$tag"
 mkdir -p runs
 git archive --format=zip --output="runs/$tag.zip" "$tag:paper" main.tex references.bib
@@ -19,6 +17,10 @@ git diff "$tag" -- paper/main.tex paper/references.bib
 **Pendências para submissão.** Preencher a autoria, as afiliações e os contatos. Concluir a declaração ética com os autores. Registrar esses preenchimentos em um novo commit, preservando a tag. Revisar o diff e recompilar para confirmar as seis páginas com os dados definitivos.
 
 ## Formato e histórico
+
+A tag anterior [`cbms-2027-famous-scientific-freeze`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-scientific-freeze/paper) preserva o texto, a bibliografia e os resultados usados no artigo. Em relação à [versão 6451bfe](https://github.com/MaiconKevyn/general-health-agent/tree/6451bfe67086d8bde2cd107404352929eb7680cc/paper), a única alteração no manuscrito foi a primeira frase do resumo. Ela distingue a concordância repetida com a referência da repetição da mesma consulta SQL.
+
+A versão atual preserva os resultados da tag anterior. Na etapa A, a Figura 1 separa os denominadores, a Figura 2 contrasta ganhos e perdas e a Figura 3 distingue os modelos por círculos e quadrados. As Tabelas 2 a 6 agrupam configurações, painéis e comparações. Na etapa B, o resumo, o método e a discussão incorporam [intervalos pós-hoc e frações por esquema](../experiments/2026-12-20-rq3/README.md) calculados com os mesmos desfechos. A comparação de políticas de auditoria fica fora desta versão.
 
 O [manuscrito em inglês](main.tex) segue o [modelo IEEE SPS v1.1 de 02/11/2026](https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj) escolhido para esta versão. A classe `ieeeconf` usa `IEEEtran` internamente. O modo `10pt,singleanonymous` gera duas colunas em papel Letter com autoria visível e linhas numeradas. A [orientação de submissão do CBMS](https://2027.cbms-conference.org/copia-di-journal-special-issue) pede duas colunas IEEE e revisão simples-cega. A escolha específica do modelo SPS segue o exemplo fornecido.
 
