@@ -2,14 +2,20 @@
 
 ## Versão científica congelada
 
+**Referência para o layout.** A tag [`cbms-2027-famous-layout`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-layout/paper) preserva os dois fontes de [`6fe481a`](https://github.com/MaiconKevyn/general-health-agent/tree/6fe481a0c7d62e87fd00ef177be7e99402473a0b/paper). O PDF tem seis páginas Letter, duas colunas, fonte de 10 pt e margens sem números de linha. O texto e os resultados permanecem congelados. Os campos de autoria e afiliação continuam provisórios.
+
+Ao preencher a autoria, compare os fontes com essa tag e verifique novamente a paginação. Os nomes e as afiliações podem alterar a altura do cabeçalho. Mantenha as tags anteriores para reconstruir o histórico.
+
+### Histórico dos resultados
+
 A tag [`cbms-2027-famous-final`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-final/paper) preserva a versão de seis páginas anterior à revisão da seção 5.4, com as 24 referências. O texto dessa tag difere do manuscrito de [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8) apenas pela inclusão do identificador do commit na seção 5.5. Esse commit contém os protocolos, os desfechos derivados e os scripts de reprodução, inclusive [`research.rq3_tables`](../research/rq3_tables.py). O comando `python3 -m research.rq3_tables` reconstrói os intervalos pós-hoc sem API. Reexecutar o SQL exige os bancos e as previsões privadas.
 
 Na [versão atual](main.tex), a seção 5.4 (*Data handling and API use*) descreve os dados, o contexto enviado à API da OpenAI, os limites dos filtros e o processamento local. Removemos a nota provisória dessa seção. O PDF mantém seis páginas, seis tabelas, três figuras e 24 referências. Os resultados e a bibliografia permanecem idênticos aos da tag.
 
-Para obter o **PDF e o ZIP atuais**, siga as [instruções de compilação](#como-compilar-e-usar-no-overleaf). Para recuperar os fontes históricos e compará-los com a versão de trabalho, execute na raiz do repositório.
+Para obter o **PDF e o ZIP atuais**, siga as [instruções de compilação](#como-compilar-e-usar-no-overleaf). Para recuperar os fontes do layout congelado e compará-los com a versão de trabalho, execute na raiz do repositório. Antes do preenchimento da autoria, o último comando deve produzir uma comparação vazia.
 
 ```bash
-tag=cbms-2027-famous-final
+tag=cbms-2027-famous-layout
 git fetch origin tag "$tag"
 mkdir -p runs
 git archive --format=zip --output="runs/$tag.zip" "$tag:paper" main.tex references.bib
