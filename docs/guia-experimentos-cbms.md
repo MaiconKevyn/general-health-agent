@@ -38,6 +38,8 @@ Cada coluna restringe o conjunto de divergências, mantendo o denominador da lin
 
 Entre 350 acertos booleanos, as inversões caem de 82 para 12 ao excluir a capitalização. O total de 13 em `sensitivity.csv` inclui uma saída escalar fora do subconjunto booleano. Entre previsões binárias em R1 houve 32 discordâncias sobre 349 referências positivas e oito sobre 41 negativas. A classificação das causas é técnica, assistida por IA.
 
+O [segundo parecer sobre a RQ3](parecer-famous-rq3.md) compara o rendimento da auditoria em cada grupo com a cobertura do total de divergências. Traz [código de verificação](parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) para distinguir acertos repetidos de SQL efetivo idêntico e verificar a concentração por família e cenário. Esses recortes são posteriores ao manuscrito `147866b`.
+
 ### Como interpretar o saldo de abstenções
 
 Na RQ1, o pareamento B.1 → B.2 nas 3.333 respondíveis revela 95 novas recusas, das quais 39 substituíram acertos e 56 substituíram falhas. Na direção inversa, 21 recusas viraram tentativas, três com acerto. Com RS(10), trocar uma tentativa errada por uma recusa evita dez unidades de penalidade. Trocar um acerto por uma recusa perde uma unidade. A EX caiu e o RS(10) aumentou nos três esquemas. Esse custo é convencional. Os 82 acertos adicionais de abstenção têm como base as 1.408 irrespondíveis.

@@ -6,6 +6,8 @@ A seção *Code and reproducibility* aponta para o [repositório público](https
 
 O [parecer crítico da FAMOUS](../docs/parecer-famous-2027.md) avalia o texto de `ecb4146` e prioriza as mudanças antes da submissão. A revisão atual incorpora os dois cruzamentos exploratórios sem modificar os resultados congelados. O [commit a575eee](https://github.com/MaiconKevyn/general-health-agent/tree/a575eee783b72a4c5eaf8fb4491db917d85188f2) fixa os dados e o procedimento que antecedem a revisão. A [versão avaliada](https://github.com/MaiconKevyn/general-health-agent/tree/ecb4146ca762624c853179fa0cf6510823254060/paper) preserva o texto e a bibliografia anteriores.
 
+O [segundo parecer simulado](../docs/parecer-famous-rq3.md) examina a versão `147866b`. A recomendação científica é favorável por pequena margem. O PDF aguarda autoria e declaração ética definitivas. Os diagnósticos adicionais sobre texto SQL, famílias e intervenções permanecem no parecer.
+
 ## O que a revisão para a FAMOUS avalia
 
 [*What Execution Accuracy Hides in Clinical Text-to-SQL*](main.tex) segue o [tema A da trilha](https://sites.google.com/unicz.it/famous-ieeecbms2027/), dedicado a falhas, resultados negativos e replicação. As [três perguntas](../docs/guia-experimentos-cbms.md#perguntas-da-famous-2027) organizam retrospectivamente os mesmos resultados. *Failure Analysis and Discussion* separa observações de hipóteses e propõe práticas de avaliação. O artigo continua em rascunho.
