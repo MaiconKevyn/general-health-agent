@@ -94,6 +94,17 @@ Na [avaliação separada de transferência para DuckDB](experiments/2026-12-20-s
 
 Na [comparação local de 400 perguntas](experiments/2026-12-20-qwen400/README.md), o SIHRD9 aceitou 151 resultados do D.1 (37,75%) e 145 do zero-shot adaptado da UFMG (36,25%). O agente ganhou 28 pares e perdeu 22. A diferença de 1,50 ponto percentual foi inconclusiva (McNemar bilateral exato, p = 0,480). A validação de grafia manteve os 400 SQLs de C.3. Execute `python3 -m research.qwen400_tables` para conferir os resultados sem modelo ou banco.
 
+### G.1 · EXPLAIN e uma tentativa de autocorreção
+
+G.1 verifica o SQL de D.1 antes da execução. Se o compilador detectar um erro reparável, o agente solicita uma revisão ao mesmo modelo e confere o novo SQL. Uma revisão reprovada resulta em abstenção. O [estudo pareado com Qwen 14B](experiments/2026-12-20-g1/README.md) passou de 151 para 157 resultados aceitos em 400. Das 40 consultas recuperadas para execução, 34 ainda divergiram. Use `python3 -m research.g1_tables` para conferir os totais.
+
+Para experimentar com um SQLite autorizado, inicie o Ollama com o modelo indicado acima e use o ambiente de D.1. O comando faz uma ou duas chamadas locais. Verifique `initial_check`, `revised`, `final_check`, `status` e `rows`. Falhas que só aparecem durante a execução continuam sujeitas aos limites do executor.
+
+```bash
+python -m healthbench.g1 data/raw/spider_data/database/concert_singer/concert_singer.sqlite \
+  "Quantos cantores são da França?"
+```
+
 ### Descoberta automática E.1–E.5
 
 As [variantes de descoberta](experiments/2026-12-20-discovery/README.md) acrescentam ao contexto de D.1 estatísticas de colunas (E.1), chaves e relações candidatas (E.2), busca aproximada de valores (E.3), cobertura e ordem temporal (E.4) ou as quatro evidências em conjunto (E.5). A validação local de grafia é a mesma. Para conferir as 2.000 respostas do GPT-6 Luna a partir dos resultados pareados, execute `python3 -m research.discovery_tables`.
