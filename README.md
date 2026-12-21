@@ -161,6 +161,16 @@ db=data/raw/spider_data/database/concert_singer/concert_singer.sqlite
 python -m healthbench.semantic_ask "$db" "Em que ano aconteceu o primeiro concerto?" --variant h1
 ```
 
+### H.2 · Ativação condicional
+
+A [H.2](experiments/2026-12-21-h2/README.md) ativa o planejamento de H.1 ao detectar tanto uma pergunta temporal quanto campos de tempo concorrentes em uma mesma tabela. Nos outros casos, mantém o plano F.3 com as mesmas evidências, incluindo as definições da F.6 quando disponíveis. O seletor é local. Cada pergunta requer uma única geração. O comando abaixo usa a API paga e aceita o mesmo `--dictionary` opcional de H.1.
+
+```bash
+python -m healthbench.semantic_ask "$db" "How many concerts took place in 2014?" --variant h2
+```
+
+Nas seis amostras, o seletor ativou H.1 em 251 de 600 perguntas. No SIHRD9 o EX foi 87%, ante 82% de H.1 e 80% de F.6. Nas cinco amostras sem dicionário houve seis acertos a menos que F.3 em 414 respondíveis. A variante continua experimental. Execute `python3 -m research.h2_tables` para conferir ganhos, perdas, consumo e a simulação com respostas anteriores.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

@@ -80,6 +80,12 @@ O [estudo de H.1](../experiments/2026-12-21-h1/README.md) compara o planejamento
 
 No SIHRD9, H.1 recuperou seis das 11 perguntas que motivaram a hipótese. Entre as demais 89, teve dois ganhos e seis perdas frente a F.6. Cinco regressões ocorreram em perguntas nas quais o plano de H.1 não indicou papel temporal. Esse recorte é posterior à geração. Para testar se restringir a intervenção reduz perdas, seria necessário decidir a rota antes da geração com critérios independentes do resultado. Confira os contrastes com `python3 -m research.h1_tables`.
 
+## H.2 com ativação condicional antes da geração
+
+A [H.2](../experiments/2026-12-21-h2/README.md) implementa essa decisão em português e inglês. Seleciona H.1 em presença de sinal temporal na pergunta e duas ou mais colunas candidatas numa tabela plausível. Sem ativação, usa o mesmo prompt do controle. Os 600 resultados H.2 vêm de novas respostas do Luna. A [simulação separada](../experiments/2026-12-21-h2/replay.csv) aplica as mesmas decisões a respostas históricas.
+
+No SIHRD9, H.2 teve nove ganhos e duas perdas contra F.6. Os nove ganhos ocorreram entre as 37 ativações. A simulação e a coleta nova tiveram o mesmo EX de 87% nesse banco, com duas trocas em cada direção. Em MIMIC-IV, houve um ganho e sete perdas frente a F.3. Nenhum dos 12 contrastes principais atingiu 5% após Holm. A variação observada com prompts idênticos motiva repetir as gerações antes de atribuir diferenças ao seletor. O protocolo de desenvolvimento permanece separado do artigo congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.
