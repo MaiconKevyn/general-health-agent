@@ -94,6 +94,10 @@ Na [avaliação separada de transferência para DuckDB](experiments/2026-12-20-s
 
 Na [comparação local de 400 perguntas](experiments/2026-12-20-qwen400/README.md), o SIHRD9 aceitou 151 resultados do D.1 (37,75%) e 145 do zero-shot adaptado da UFMG (36,25%). O agente ganhou 28 pares e perdeu 22. A diferença de 1,50 ponto percentual foi inconclusiva (McNemar bilateral exato, p = 0,480). A validação de grafia manteve os 400 SQLs de C.3. Execute `python3 -m research.qwen400_tables` para conferir os resultados sem modelo ou banco.
 
+### Amostras de 100 para modelos abertos
+
+Durante o desenvolvimento, use as [seis amostras fixas](experiments/2026-12-21-samples/README.md) para comparar modelos e variantes nos mesmos casos. SIHRD9 e Spider têm 25 perguntas por nível. BIRD preserva as proporções de dificuldade e os três conjuntos EHRSQL preservam as proporções de respondíveis e irrespondíveis. A [comparação de E.1–E.5 e F.1–F.6 no SIHRD9](experiments/2026-12-21-qwen-ef/README.md) reaproveita os controles históricos. O benchmark integral fica para depois do congelamento das variantes.
+
 ### G.1 · EXPLAIN e uma tentativa de autocorreção
 
 G.1 verifica o SQL de D.1 antes da execução. Se o compilador detectar um erro reparável, o agente solicita uma revisão ao mesmo modelo e confere o novo SQL. Uma revisão reprovada resulta em abstenção. O [estudo pareado com Qwen 14B](experiments/2026-12-20-g1/README.md) passou de 151 para 157 resultados aceitos em 400. Das 40 consultas recuperadas para execução, 34 ainda divergiram. Use `python3 -m research.g1_tables` para conferir os totais.

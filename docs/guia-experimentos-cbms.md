@@ -58,6 +58,12 @@ A [rodada no SIHRD9](../experiments/2026-12-20-qwen400/README.md) gerou novament
 
 O agente teve seis aceites a mais em 400, com 28 ganhos e 22 perdas. A diferença caiu a dois no modo exato. O zero-shot teve CM maior e seis execuções a mais. Reportar os dois critérios de aceitação, as falhas e a incerteza. Este estudo exploratório de desenvolvimento usa DuckDB, outro modelo e outro avaliador. Mantê-lo separado do artigo sobre SQLite.
 
+## Amostras de desenvolvimento para modelos abertos
+
+A [seleção fixa](../experiments/2026-12-21-samples/README.md) contém 100 casos por conjunto, totalizando 600 dos 6.675 disponíveis quando se inclui o SIHRD9. Em SIHRD9, 50 perguntas vêm do prefixo da coleta inicial e outras 50 foram sorteadas até atingir 25 por nível. Os [contrastes E e F](../experiments/2026-12-21-qwen-ef/README.md) usam as mesmas posições para Qwen e Luna. Spider usa cotas iguais nos quatro níveis, BIRD preserva suas três proporções e EHRSQL separa EX de recusas. A auditoria não chama o modelo.
+
+Fixar as variantes antes de medir o conjunto completo. Relatar amostra, complemento e total separadamente, com os denominadores de cada métrica. As amostras de eICU e MIMIC-III passam a integrar o desenvolvimento das novas variantes. O estudo de transferência anterior permanece congelado e o artigo em SQLite mantém as partições originais.
+
 ## G.1 com validação antes da execução
 
 A [avaliação de G.1](../experiments/2026-12-20-g1/README.md) compara D.1 e autocorreção na mesma geração inicial. No SIHRD9, o Qwen2.5-Coder 14B acertou 151/400 antes e 157/400 depois, com seis ganhos e nenhuma perda. Houve 84 revisões adicionais e 45 abstenções finais, todas contadas como erro. Separar aumento de execução (40) de novos acertos (6). O diagnóstico posterior sobre a escolha da data usa referências e fica fora da pontuação.

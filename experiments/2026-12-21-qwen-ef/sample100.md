@@ -1,0 +1,5 @@
+# Ampliação para 100 perguntas
+
+Em 21/12/2026 às 12h02, durante a geração da pergunta 35 e antes de avaliar as novas respostas, definimos uma amostra comum de desenvolvimento com 25 perguntas por nível. O [primeiro recorte](sample.md) continua integralmente incluído. A extensão substitui a meta de 50 e acrescenta 12 fáceis, 12 médias, 13 difíceis e 13 muito difíceis. Sortear dentro de cada nível sem reposição entre as posições restantes do manifesto com o [procedimento fixo](../2026-12-21-samples/README.md). Não usar respostas ou métricas na seleção.
+
+Preservar a ordem das variantes de cada pergunta no protocolo inicial, as respostas já salvas e o modelo local. Avaliar as 1.100 combinações juntas, uma vez, incluindo falhas. Aplicar o mesmo recorte ao histórico de D.1 dos dois modelos e a E.1–E.5 e F.1–F.6 do Luna. Manter as duas famílias de testes do protocolo inicial. Uma pergunta vale um ponto percentual no total. A metade inicial por posição e a reutilização do conjunto para desenvolvimento limitam a generalização. O conjunto completo fica para a avaliação posterior ao congelamento das variantes.
