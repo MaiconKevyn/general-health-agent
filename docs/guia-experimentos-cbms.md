@@ -122,6 +122,12 @@ O [estudo do catálogo persistente](../experiments/2026-12-21-h10/README.md) rea
 
 H.10 teve 42 ganhos e 23 perdas frente a D.1 e recusou corretamente 68/86. No SIHRD9, passou de 51 para 64 aceites (63 exatos), abaixo dos 72 da H.7. Só o contraste com D.1 nesse conjunto passou pelo ajuste de Holm. Nos três EHRSQL, sem documentação externa, H.10 acertou 148/214, frente a 142/214 de D.1. A comparação não isola a contribuição da persistência. São resultados de desenvolvimento, separados das cinco partições do manuscrito. Confira os pares, custos e contrastes com `python3 -S -m research.h10_tables`.
 
+## H.11 sobre H.10
+
+O [estudo de consistência semântica](../experiments/2026-12-21-h11/README.md) reaproveita os 518 SQLs e as 82 abstenções da H.10, com uma nova revisão do Luna por pergunta. A revisão vê o contexto e a resposta inicial antes da validação de grafia. O avaliador fica separado. A H.11 alterou 74 consultas e introduziu 12 abstenções. EX caiu de 346 para 337 acertos em 514 respondíveis. As recusas corretas subiram de 68 para 74 em 86 irrespondíveis. Nenhum dos seis contrastes primários com H.10 atingiu 5% após Holm.
+
+No SIHRD9 houve sete ganhos e duas perdas. Nos três EHRSQL houve um ganho e 13 perdas. Uma inspeção posterior identificou dez perdas entre as 11 revisões que acrescentaram expressões ao SELECT externo. Esse achado orienta a próxima hipótese. A série continua separada da avaliação do manuscrito. Confira as tabelas públicas com `python3 -S -m research.h11_tables`.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

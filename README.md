@@ -231,6 +231,19 @@ O primeiro comando usa a API paga. Na preparação inicial, o modelo recebe esqu
 
 Nas seis amostras, H.10 acertou 346/514 frente a 327/514 da D.1, com 42 ganhos e 23 perdas. Só SIHRD9 apresentou diferença após o ajuste de Holm. A H.7 ainda supera a H.10 nesse banco por oito acertos.
 
+### H.11 · Revisão de consistência semântica
+
+A [H.11](experiments/2026-12-21-h11/README.md) revisa o SQL ou a abstenção de H.10 antes de validar a grafia e executar. Uma alteração precisa citar a pergunta ou uma definição autorizada. A resposta inclui o rascunho, a proposta do revisor e a decisão local. A verificação da citação não garante que o modelo interpretou a regra corretamente.
+
+```bash
+python -m healthbench.h11 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h11_tables
+```
+
+Use os mesmos cuidados de H.10 com dados autorizados e diretório privado. O primeiro comando faz duas chamadas pagas por pergunta, além da preparação do catálogo se necessário. A segunda chamada também envia o SQL inicial ou nulo. O verificador público não usa a API.
+
+Em 600 revisões novas dos rascunhos congelados de H.10, H.11 recuperou dez acertos e perdeu 19. As recusas corretas passaram de 68 para 74 em 86 irrespondíveis. H.10 continua à frente em EX agregado.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
