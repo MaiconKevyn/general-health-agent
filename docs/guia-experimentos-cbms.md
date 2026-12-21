@@ -128,6 +128,12 @@ O [estudo de consistência semântica](../experiments/2026-12-21-h11/README.md) 
 
 No SIHRD9 houve sete ganhos e duas perdas. Nos três EHRSQL houve um ganho e 13 perdas. Uma inspeção posterior identificou dez perdas entre as 11 revisões que acrescentaram expressões ao SELECT externo. Esse achado orienta a próxima hipótese. A série continua separada da avaliação do manuscrito. Confira as tabelas públicas com `python3 -S -m research.h11_tables`.
 
+## H.12 sobre H.10
+
+O [estudo da revisão seletiva](../experiments/2026-12-21-h12/README.md) manteve os rascunhos da H.10. Um seletor local acionou 297 revisões por sinais temporais e 123 por filtros complexos. A validação estrutural compara os blocos SELECT após remover WHERE, HAVING e QUALIFY. Consultas simples, abstenções e SQL não analisável foram preservados.
+
+A H.12 acertou 351/514, frente a 346 da H.10 e 337 da H.11. Todos os seis ganhos sobre H.10 dependeram da mesma definição documental no SIHRD9. Houve uma perda no BIRD. Nenhum contraste primário atingiu 5% após Holm. A análise posterior de H.11 orientou a H.12 nessas mesmas amostras de desenvolvimento. O ganho precisa de replicação em outros esquemas e permanece separado do manuscrito. Confira os 133 contrastes e as decisões com `python3 -S -m research.h12_tables`.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

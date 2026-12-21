@@ -244,6 +244,19 @@ Use os mesmos cuidados de H.10 com dados autorizados e diretório privado. O pri
 
 Em 600 revisões novas dos rascunhos congelados de H.10, H.11 recuperou dez acertos e perdeu 19. As recusas corretas passaram de 68 para 74 em 86 irrespondíveis. H.10 continua à frente em EX agregado.
 
+### H.12 · Revisão seletiva com preservação da projeção
+
+A [H.12](experiments/2026-12-21-h12/README.md) revisa rascunhos de H.10 com sinais temporais ou filtros complexos. Só aceita mudanças de predicados com citação verificável e estrutura preservada. A resposta registra o motivo da seleção, o SQL original, a revisão e a decisão. Abstenções seguem sem revisão.
+
+```bash
+python -m healthbench.h12 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h12_tables
+```
+
+Use os mesmos cuidados de H.10 com dados autorizados e diretório privado. O primeiro comando faz uma chamada paga de geração, outra se a revisão for ativada e, quando preciso, a preparação inicial do catálogo. A revisão recebe também o SQL inicial. O segundo comando reconstrói as tabelas públicas sem API.
+
+Nas seis amostras, 420 revisões alteraram 30 respostas. A H.12 atingiu 351/514, com seis ganhos no SIHRD9 e uma perda no BIRD frente à H.10. As 68 recusas corretas em 86 irrespondíveis ficaram iguais às da H.10.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
