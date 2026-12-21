@@ -1,0 +1,13 @@
+dataset,arm,n,wider,prior_losses_wider,recovered
+ehrsql,h2,80,26,17,0
+ehrsql,h4,80,4,17,16
+ehrsql,h5,80,5,17,15
+ehrsql,h6,80,4,17,16
+eicu,h2,67,17,9,0
+eicu,h4,67,1,9,7
+eicu,h5,67,0,9,9
+eicu,h6,67,1,9,7
+mimic_iii,h2,67,25,12,0
+mimic_iii,h4,67,1,12,12
+mimic_iii,h5,67,4,12,9
+mimic_iii,h6,67,2,12,11

@@ -94,6 +94,14 @@ Para medir o efeito da revisão, compare H.3 com o próprio rascunho H.2r. O lot
 
 No SIHRD9, foram 86 acertos antes e depois das 19 revisões. A comparação com os 87 acertos da H.2 histórica inclui a variação da primeira geração. Em BIRD, H.2 histórica, H.2r e H.3 tiveram 50, 43 e 44 acertos. Registre as três medições ao explicar regressões. Mantenha a H.3 como ablação de desenvolvimento separada do manuscrito congelado.
 
+## H.4–H.6 sobre a mesma base de D.1
+
+O [estudo H.4–H.6](../experiments/2026-12-21-h456/README.md) compara três intervenções independentes com os resultados históricos de D.1. As três recuperam candidatos categóricos com a política de D.1. Nos cinco conjuntos SQLite, F.3 e H.1–H.3 usavam apenas o perfil. No SIHRD9, F.6 e H.1–H.3 também recebiam documentação. Essas mudanças simultâneas limitam a interpretação dos contrastes secundários.
+
+H.4 repete a combinação de E.1 no SIHRD9. H.5 usa o seletor temporal de H.2 com o DDL e a pergunta, sem perfil nem dicionário. Compare separadamente ativações e rotas desligadas. H.6 verifica a quantidade de colunas declaradas contra o SELECT externo. A comparação posterior com a largura do gabarito é apenas diagnóstica e não influencia a resposta.
+
+Os [18 testes principais](../experiments/2026-12-21-h456/contrasts.csv) usam McNemar exato bilateral e correção de Holm. Leia ganhos e perdas por conjunto e confira recusas nas irrespondíveis. A soma de acertos serve apenas para conferência, pois o SIHRD9 admite colunas adicionais e os demais avaliadores têm suas próprias normalizações. O estudo é de desenvolvimento e permanece separado do artigo congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

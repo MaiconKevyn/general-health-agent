@@ -181,6 +181,20 @@ python -m healthbench.semantic_ask "$db" "How many concerts did each singer perf
 
 Em 600 perguntas, as 158 revisões produziram dois ganhos e uma regressão em EX frente aos próprios rascunhos. Nenhum dos dois ganhos alterou a junção. No SIHRD9, a primeira resposta e H.3 acertaram as mesmas 86 perguntas. A H.2 histórica acertou 87 e F.6 acertou 80. H.3 permanece uma ablação experimental. Confira as tabelas com `python3 -m research.h3_tables`.
 
+### H.4–H.6 · Três ablações independentes de D.1
+
+As [três variantes](experiments/2026-12-21-h456/README.md) preservam o prompt de C.3, a recuperação de valores de D.1 e a validação local da grafia. H.4 inclui o perfil estatístico de E.1. H.5 ativa o plano temporal quando a pergunta e o esquema indicam datas concorrentes. H.6 pede uma lista de colunas de resposta e verifica se a quantidade corresponde à projeção externa. Nenhuma das três usa dicionário externo ou uma segunda geração.
+
+Cada comando faz uma chamada paga e envia pergunta, esquema e candidatos categóricos filtrados quando encontrados. H.4 também envia estatísticas. Use apenas um SQLite autorizado para a recuperação de valores de D.1. Os filtros não garantem anonimização.
+
+```bash
+python -m healthbench.d1_variants "$db" "Which singers are from France?" --variant h4
+python -m healthbench.d1_variants "$db" "How many concerts took place in 2014?" --variant h5
+python -m healthbench.d1_variants "$db" "Which singer performed in the most concerts?" --variant h6
+```
+
+Confira `route`, `check`, `status` e `sql`. Em H.6, `matched` confirma apenas a quantidade de expressões. O verificador preserva consultas cuja largura não consegue inferir e se abstém quando detecta uma divergência. Use `python3 -m research.h456_tables` para reconstruir as comparações nas amostras sem chamar a API.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
