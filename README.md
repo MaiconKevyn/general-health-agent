@@ -257,6 +257,19 @@ Use os mesmos cuidados de H.10 com dados autorizados e diretório privado. O pri
 
 Nas seis amostras, 420 revisões alteraram 30 respostas. A H.12 atingiu 351/514, com seis ganhos no SIHRD9 e uma perda no BIRD frente à H.10. As 68 recusas corretas em 86 irrespondíveis ficaram iguais às da H.10.
 
+### H.13 · Revisão orientada por conflitos semânticos
+
+A [H.13](experiments/2026-12-21-h13/README.md) procura campos concorrentes na mesma tabela do predicado. A busca adicional usa o catálogo autorizado. Se houver alternativas, o Luna pode manter o rascunho ou selecionar uma troca com citação. O agente aplica a substituição localmente e conserva as proteções estruturais da H.12.
+
+```bash
+python -m healthbench.h13 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h13_tables
+```
+
+Use os mesmos cuidados de H.10 com dados autorizados e diretório privado. O primeiro comando faz uma chamada paga de geração, mais a preparação do catálogo quando necessária e uma revisão quando houver concorrência. A revisão envia também o SQL inicial, as alternativas e suas definições. O segundo comando reconstrói as tabelas públicas sem API.
+
+H.13 e H.12 alcançaram 351 acertos em 514 respondíveis e 68 recusas corretas em 86 irrespondíveis. A H.13 usou 109 revisões frente a 420 da H.12, com dois ganhos e duas perdas. As oito substituições aplicadas ocorreram no SIHRD9.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

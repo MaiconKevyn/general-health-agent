@@ -134,6 +134,12 @@ O [estudo da revisão seletiva](../experiments/2026-12-21-h12/README.md) manteve
 
 A H.12 acertou 351/514, frente a 346 da H.10 e 337 da H.11. Todos os seis ganhos sobre H.10 dependeram da mesma definição documental no SIHRD9. Houve uma perda no BIRD. Nenhum contraste primário atingiu 5% após Holm. A análise posterior de H.11 orientou a H.12 nessas mesmas amostras de desenvolvimento. O ganho precisa de replicação em outros esquemas e permanece separado do manuscrito. Confira os 133 contrastes e as decisões com `python3 -S -m research.h12_tables`.
 
+## H.13 sobre H.12
+
+O [estudo de conflitos entre campos](../experiments/2026-12-21-h13/README.md) usa os mesmos rascunhos iniciais de H.12. O detector inspeciona predicados e busca alternativas no catálogo. O Luna escolhe entre manter o rascunho ou substituir um campo com citação e verificação local. A H.13 recebeu 109 revisões novas e aplicou oito trocas. H.12 e H.13 acertaram 351/514, com dois ganhos e duas perdas da H.13. O custo estimado da revisão caiu 78,9% e o das duas etapas juntas caiu 26,8%.
+
+Os cinco ganhos sobre o rascunho H.10 vieram do SIHRD9. A H.13 não mudou nenhum SQL nos três EHRSQL. Não houve revisão no eICU. A igualdade agregada não prova equivalência nem ganho de transferência. Mantemos a rodada de desenvolvimento separada do artigo. Confira os 139 contrastes com `python3 -S -m research.h13_tables`.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.
