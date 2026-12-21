@@ -98,6 +98,8 @@ Na [comparação local de 400 perguntas](experiments/2026-12-20-qwen400/README.m
 
 Durante o desenvolvimento, use as [seis amostras fixas](experiments/2026-12-21-samples/README.md) para comparar modelos e variantes nos mesmos casos. SIHRD9 e Spider têm 25 perguntas por nível. BIRD preserva as proporções de dificuldade e os três conjuntos EHRSQL preservam as proporções de respondíveis e irrespondíveis. A [comparação de E.1–E.5 e F.1–F.6 no SIHRD9](experiments/2026-12-21-qwen-ef/README.md) reaproveita os controles históricos. O benchmark integral fica para depois do congelamento das variantes.
 
+Nas [100 perguntas do SIHRD9](experiments/2026-12-21-qwen-ef/README.md), D.1 e E.4 empataram com 35 acertos no Qwen2.5-Coder 14B. F.6 passou de 24 para 29 acertos frente a F.3 no Qwen e de 60 para 80 no Luna. F.5 teve 13 perdas líquidas frente a D.1 no Qwen. Para conferir a matriz sem banco ou API, execute `python3 -m research.qwen_ef_tables`.
+
 No [recorte inicial de 50 perguntas do SIHRD9](experiments/2026-12-21-qwen-ef-50/README.md), E.4 teve o maior EX do Qwen 14B (16/50, dois ganhos e uma perda frente a D.1). F.6 chegou a 11/50 no Qwen e 37/50 no Luna. As 50 perguntas também integram a amostra de 100.
 
 O [protocolo de modelos abertos na Hugging Face](experiments/2026-12-21-hf-samples/README.md) prepara as seis amostras, verifica o tamanho de cada prompt e salva o progresso por modelo, revisão, conjunto, variante e pergunta. O preparo das 6.700 entradas do Qwen 14B é local. A geração real exige autorização de dados e orçamento.

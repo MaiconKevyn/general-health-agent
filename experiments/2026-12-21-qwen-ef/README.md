@@ -1,6 +1,36 @@
 # Qwen e Luna no SIHRD9 com 100 perguntas
 
-A rodada local prevê 1.100 gerações do Qwen2.5-Coder 14B em 11 variantes. A análise pareada será publicada após concluir e verificar a avaliação.
+**Nenhuma das 11 variantes superou o EX de D.1 com o Qwen2.5-Coder 14B.** D.1 e E.4 acertaram 35 das 100 perguntas. E.4 recuperou cinco acertos e perdeu outros cinco. Com o GPT-6 Luna, F.6 teve o maior EX, com 80 acertos diante de 51 de D.1. As colunas de ganhos e perdas comparam cada variante a D.1 do próprio modelo nas mesmas perguntas.
+
+| Variante | EX Qwen | CM Qwen | Exatos Qwen | Ganhos/perdas Qwen | EX Luna | CM Luna | Exatos Luna | Ganhos/perdas Luna |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| D.1 · Controle | 35% | 45,99% | 31 | — | 51% | 38,50% | 51 | — |
+| E.1 · Perfil | 34% | 46,60% | 33 | 5/6 | 55% | 38,84% | 55 | 10/6 |
+| E.2 · Relações | 33% | 45,99% | 31 | 3/5 | 54% | 42,31% | 53 | 7/4 |
+| E.3 · Valores | 34% | 45,65% | 31 | 2/3 | 51% | 39,50% | 51 | 6/6 |
+| E.4 · Tempo | 35% | 45,43% | 33 | 5/5 | 56% | 39,88% | 55 | 8/3 |
+| E.5 · Combinação | 34% | 46,77% | 33 | 6/7 | 52% | 41,01% | 51 | 6/5 |
+| F.1 · Contrastes | 32% | 46,39% | 31 | 5/8 | 54% | 39,68% | 53 | 8/5 |
+| F.2 · Ambiguidade | 31% | 41,99% | 31 | 7/11 | 52% | 39,53% | 52 | 4/3 |
+| F.3 · Plano | 24% | 43,40% | 24 | 5/16 | 60% | 44,90% | 53 | 12/3 |
+| F.4 · Junções | 28% | 43,03% | 27 | 5/12 | 59% | 44,43% | 51 | 12/4 |
+| F.5 · Representações | 22% | 43,95% | 22 | 3/16 | 63% | 44,95% | 58 | 15/3 |
+| F.6 · Dicionário | 29% | 43,35% | 29 | 7/13 | 80% | 46,12% | 72 | 31/2 |
+
+## O que mudou por pergunta
+
+- **Planejamento e documentação.** No Qwen, F.3 perdeu 11 pontos percentuais frente a D.1. Ao acrescentar o dicionário ao plano, F.6 ganhou sete perguntas e perdeu duas frente a F.3 (+5 pontos, p ajustado = 0,539). No Luna, ganhou 21 e perdeu uma (+20 pontos). A diferença entre os efeitos é descritiva. O estudo não isolou o efeito da quantização nem testou formalmente a interação entre modelo e variante.
+- **Dificuldade.** Em F.6, o Qwen acertou 18, 8, 3 e 0 perguntas em ordem crescente de dificuldade. O Luna acertou 22, 20, 19 e 19. Cada grupo tem 25 casos. Os dois modelos acertaram 27 perguntas em comum. Só o Qwen acertou duas, só o Luna acertou 53 e ambos erraram 18.
+- **Resultado negativo.** F.5 caiu de 35 para 22 acertos no Qwen, com três ganhos e 16 perdas. Foi o único contraste do Qwen com p ajustado abaixo de 0,05 (McNemar bilateral exato com Holm, p = 0,0487). A seleção de desenvolvimento e a dependência entre perguntas tornam essa análise exploratória.
+- **Métrica.** E.5 teve o maior CM do Qwen (46,77%), mas acertou 34 perguntas. D.1 e E.4 empataram em EX, com 31 e 33 resultados exatos, respectivamente. A similaridade dos componentes não determina se a resposta está correta.
+
+## Custo, execução e integridade
+
+As 1.100 respostas locais registraram 5.111.780 tokens de entrada e 174.250 de saída. A soma das latências foi de 7h34min55s, com mediana de 24,55 s por chamada. E.4 consumiu 1.356,7 s nas 100 chamadas e F.6 consumiu 3.624,0 s. O maior prompt registrou 6.340 tokens de uma janela de 8.192. Não houve cobrança de API nesta rodada. Energia e equipamento não foram contabilizados. Os resultados do Luna foram reaproveitados. A pontuação final levou aproximadamente 3min37s no relógio local.
+
+O avaliador aceitou 336 respostas (325 exatas e 11 com colunas adicionais). Outras 544 executaram e divergiram. Houve 16 abstenções, todas em F.2, e 204 falhas. Entre as falhas houve 180 erros de resolução de nomes ou tipos do DuckDB, um limite de tempo e seis truncamentos no limite de 1.536 tokens. O validador de grafia não modificou nenhum SQL. A pontuação reutilizou 359 execuções idênticas dentro da mesma pergunta. Essas contagens cobrem as 11 condições e não representam perguntas independentes.
+
+O processo foi retomado após a resposta 1.072 a partir dos arquivos salvos. Foram verificadas 1.100 combinações distintas de pergunta e variante. Na nova pontuação do [prefixo de 50 perguntas](../2026-12-21-qwen-ef-50/README.md), uma consulta de E.2 antes interrompida por tempo terminou com resultado divergente. O EX e o CM do prefixo não mudaram. Os dois recortes compartilham essas 550 previsões.
 
 ## Como interpretar
 
@@ -14,12 +44,12 @@ A auditoria conferiu as 400 referências. Uma pergunta do recorte coincide com u
 
 ## Conferir sem modelo, banco ou dados privados
 
-Após o fechamento da coleta, na raiz, execute `python3 -m research.qwen_ef_tables`. O verificador cruza os desfechos novos com os estudos históricos e reconstrói os quatro CSVs abaixo. A verificação não executa o SQL.
+Na raiz, execute `python3 -m research.qwen_ef_tables`. O verificador cruza os [desfechos novos](outcomes.csv) com os estudos históricos e reconstrói os quatro CSVs abaixo. A verificação não executa o SQL.
 
-- Matriz pareada em `matrix.csv` com EX, CM, acertos exatos, variação sobre D.1 do mesmo modelo e acertos comuns e exclusivos por nível.
-- Métricas em `metrics.csv` com contagens, cobertura, abstenções, erros e transições relativas a D.1.
-- Contrastes em `contrasts.csv` com McNemar bilateral exato e ajuste de Holm em duas famílias exploratórias. Uma reúne 11 comparações do Qwen com D.1 e a outra reúne três comparações com F.3. Dependências entre perguntas e a escolha do recorte limitam a interpretação.
-- Uso em `usage.csv` com tempos, tokens, falhas de formato, truncamentos e reaproveitamento de SQL idêntico executado com sucesso na mesma pergunta. Os hashes em `receipt.json` identificam os registros locais.
+- Matriz pareada em [matrix.csv](matrix.csv) com EX, CM, acertos exatos, variação sobre D.1 do mesmo modelo e acertos comuns e exclusivos por nível.
+- Métricas em [metrics.csv](metrics.csv) com contagens, cobertura, abstenções, erros e transições relativas a D.1.
+- Contrastes em [contrasts.csv](contrasts.csv) com McNemar bilateral exato e ajuste de Holm em duas famílias exploratórias. Uma reúne 11 comparações do Qwen com D.1 e a outra reúne três comparações com F.3. Dependências entre perguntas e a escolha do recorte limitam a interpretação.
+- Uso em [usage.csv](usage.csv) com tempos, tokens, falhas de formato, truncamentos e reaproveitamento de SQL idêntico executado com sucesso na mesma pergunta. Os hashes em [receipt.json](receipt.json) identificam os registros locais.
 
 ## Medir novamente em ambiente autorizado
 
