@@ -74,6 +74,12 @@ A [avaliação de G.1](../experiments/2026-12-20-g1/README.md) compara D.1 e aut
 
 O protocolo de uma chamada do manuscrito permanece congelado. G.1 admite uma segunda chamada e usa DuckDB nesta avaliação. O módulo `research.g1_tables` confere os resultados sem acessar perguntas, banco ou modelo.
 
+## H.1 com resolução temporal
+
+O [estudo de H.1](../experiments/2026-12-21-h1/README.md) compara o planejamento temporal a um controle com as mesmas evidências. No SIHRD9 há documentação prévia e o controle é F.6. Na ausência de dicionário em Spider, BIRD, MIMIC-IV, eICU e MIMIC-III, o controle é F.3. A intervenção altera o prompt, o plano e a verificação local, mantendo uma geração por condição. Não há substituição determinística de datas. Leia EX e CM sobre as respondíveis e as recusas corretas em separado. As amostras servem ao desenvolvimento e ficam fora das análises congeladas da FAMOUS.
+
+No SIHRD9, H.1 recuperou seis das 11 perguntas que motivaram a hipótese. Entre as demais 89, teve dois ganhos e seis perdas frente a F.6. Cinco regressões ocorreram em perguntas nas quais o plano de H.1 não indicou papel temporal. Esse recorte é posterior à geração. Para testar se restringir a intervenção reduz perdas, seria necessário decidir a rota antes da geração com critérios independentes do resultado. Confira os contrastes com `python3 -m research.h1_tables`.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

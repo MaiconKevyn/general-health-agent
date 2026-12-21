@@ -1,4 +1,4 @@
-"""Ask F.4–F.6 about an authorized SQLite database. Only named public catalogs supply literals."""
+"""Ask F.4–F.6 or H.1 about an authorized SQLite database. Only named public catalogs supply literals."""
 
 import argparse
 from contextlib import closing
@@ -9,7 +9,7 @@ from pathlib import Path
 from dotenv import dotenv_values
 from openai import OpenAI
 
-from . import grounding
+from . import grounding, temporal
 from .inference import predict
 from .linking.semantics import VARIANTS, evidence, relationships, representations
 from .linking.documentation import Dictionary
@@ -33,7 +33,7 @@ def ask(
     reference_time=None,
     dictionary=None,
 ):
-    if variant not in VARIANTS:
+    if variant not in (*VARIANTS, "h1"):
         raise ValueError("Unknown inference variant")
     public = set(public)
     with closing(connect(db)) as conn:
@@ -58,16 +58,19 @@ def ask(
             categories=[x for x in categories if x.table in public]
         )
         base = ContextBuilder(ValueLinker(approved)).build(question)
-    context = evidence(
-        variant, question, profile.evidence("e1", question, base), blocks, docs
-    )
-    pred = predict(
+    context = profile.evidence("e1", question, base)
+    if variant != "h1" or docs is not None:
+        context = evidence(
+            "f6" if variant == "h1" else variant, question, context, blocks, docs
+        )
+    planner = temporal.predict if variant == "h1" else predict
+    pred = planner(
         client,
         model,
         schema(db),
         question,
         context,
-        variant="f3",
+        **({} if variant == "h1" else {"variant": "f3"}),
         reference_time=reference_time,
     )
     if pred.get("invalid"):
@@ -82,6 +85,7 @@ def ask(
         grounding=result["grounding"],
         status="executed" if sql else "abstained",
         rows=execute(db, sql) if sql else [],
+        **({"time_check": pred["time_check"]} if variant == "h1" else {}),
     )
 
 
@@ -89,7 +93,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("db", type=Path)
     parser.add_argument("question")
-    parser.add_argument("--variant", choices=VARIANTS, required=True)
+    parser.add_argument("--variant", choices=(*VARIANTS, "h1"), required=True)
     parser.add_argument("--public-table", action="append", default=[])
     parser.add_argument("--model", default="gpt-6-luna")
     parser.add_argument("--reference-time")
@@ -100,7 +104,7 @@ def main():
     )
     args = parser.parse_args()
     dictionary = None
-    if args.variant == "f6":
+    if args.variant == "f6" or (args.variant == "h1" and args.dictionary):
         if not args.dictionary:
             parser.error("--dictionary is required for F.6")
         text = args.dictionary.read_text()

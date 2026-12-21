@@ -150,6 +150,17 @@ python -m healthbench.semantic_ask "$db" "Quantos cantores estão cadastrados?" 
 python -m healthbench.semantic_ask "$db" "Quantos cantores estão cadastrados?" --variant f6 --dictionary "$dictionary"
 ```
 
+### H.1 · Resolução temporal
+
+A [ablação H.1 com GPT-6 Luna](experiments/2026-12-21-h1/README.md) compara as mesmas 100 perguntas de cada um dos seis conjuntos. No SIHRD9 o EX passou de 80% com F.6 para 82% com H.1, com oito ganhos e seis perdas. Nos outros cinco conjuntos, sem dicionários aprovados, o controle é F.3. Confira a análise pareada sem API com `python3 -m research.h1_tables`.
+
+H.1 prioriza o evento explícito, a convenção documentada da medida e por fim a interpretação sustentada pelo esquema. Uma verificação local confere a presença dos nomes temporais no SQL e pode levar à abstenção. A variante é opcional. O comando abaixo consome créditos e envia a pergunta, o esquema e o perfil ao provedor. Para acrescentar definições autorizadas, use `--dictionary "$dictionary"`.
+
+```bash
+db=data/raw/spider_data/database/concert_singer/concert_singer.sqlite
+python -m healthbench.semantic_ask "$db" "Em que ano aconteceu o primeiro concerto?" --variant h1
+```
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

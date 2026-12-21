@@ -1,0 +1,16 @@
+# H.1 · Resolução temporal antes da geração
+
+Protocolo de desenvolvimento sobre `9713e7d936e2d4c2315ed79e119e1959f27d149e`. Registrar antes da coleta os hashes dos módulos, deste protocolo, dos contextos e das [amostras fixas](../2026-12-21-samples/samples.json). Ambiente D.1, Python 3.14.6, DuckDB 1.5.5, SQLGlot 30.41.0, PyYAML 6.0.3 e sqlparse 0.6.1. Usar as partições, os bancos e as auditorias dos [seis recortes](../2026-12-21-samples/README.md), com 100 perguntas cada. No SIHRD9 conferir o SHA-256 do banco, as entradas v3.2, a auditoria contra o snapshot e os recibos de F.6.
+
+## Contrastes e hipótese
+
+Esperamos que planejar o evento temporal, dando precedência a restrições explícitas e depois à convenção documentada da medida, recupere erros de período sem produzir mais perdas do que ganhos. A hipótese nasceu da inspeção de 11 falhas compartilhadas no SIHRD9, incluindo sete com divergência temporal. Examinar esse subconjunto e a pergunta de entrada explícita como diagnósticos pós-seleção. Medir perdas também nas demais perguntas. Estes dados de desenvolvimento não constituem confirmação independente.
+
+- SIHRD9. Uma geração H.1 por pergunta contra o histórico F.6 com o mesmo esquema, perfil e definições filtradas. Usar [o dicionário e o avaliador anteriores](../2026-12-21-semantics/protocol.md), com a mesma política de séries, tempo, memória e leitura. Aceitação v3.2 como EX operacional e modo exato separado. A comparação inclui variação entre coletas.
+- Spider, BIRD Mini-Dev, EHRSQL 2024, eICU e MIMIC-III. Não há dicionários aprovados. Comparar H.1 sem documentação a F.3, o mesmo planejador de F.6 sem o bloco documental. Uma geração nova por condição e pergunta, com a mesma entrada de E.1, sem tabelas públicas, e o relógio original quando aplicável. Preservar os avaliadores SQLite das amostras. Não atribuir resultados a F.6 nesses cinco conjuntos.
+
+## Intervenção e análise
+
+GPT-6 Luna padrão, Chat Completions, store=false, configurações de geração padrão. 1.100 novas respostas, até 24 chamadas concorrentes, semente 20261221 para intercalar a coleta, uma resposta por condição, sem reparo. Retomar falhas de transporte a partir dos arquivos individuais. Não enviar identificadores, referências, rótulos, previsões ou métricas. Aplicar a mesma validação de grafia local. A única intervenção é H.1, com uma instrução e campos estruturados adicionais para a escolha temporal, seguidos de verificação local de presença dos nomes de colunas na árvore SQL. Abster em ambiguidade declarada, plano incoerente, documentação alegada sem definições ou coluna planejada ausente. Análise sintática inconclusiva preserva os limites normais de execução. A verificação não certifica o papel de cada coluna.
+
+Por conjunto, comparar EX nas respondíveis, incluindo erros e abstenções no denominador. Informar ganhos e perdas por pergunta, McNemar bilateral exato e ajuste de Holm para seis comparações exploratórias a 5%. Relatar CM-DAVINT v1, falhas, cobertura, abstenções e tentativas nas irrespondíveis, latência, tokens e custo estimado pela tarifa histórica. Aceitação não comprova equivalência semântica. Não interpretar o total combinado como um contraste único de F.6. Manter perguntas, SQL, planos e posições originais em runs/.
