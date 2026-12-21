@@ -208,6 +208,16 @@ python -m healthbench.dictionaries "$db" "Which singers are from France?" --vari
 
 Defina `catalog` com o caminho para o JSON do banco. O CLI prepara o índice a cada execução. Em Python, reutilize a função devolvida por `healthbench.dictionaries.prepare` para as perguntas do mesmo banco. Os comandos geram custo e enviam esquema, pergunta e metadados recuperados à API, inclusive candidatos categóricos quando encontrados. Use somente fontes autorizadas. Os filtros não garantem anonimização e as definições inferidas podem estar erradas. Para conferir os resultados sem API, execute `python3 -S -m research.h78_tables`.
 
+### H.9 · Verificação de hipóteses antes da geração
+
+A [H.9](experiments/2026-12-21-h9/README.md) usa duas chamadas ao mesmo modelo. A primeira escolhe até quatro verificações sobre chaves, dependências, correspondência de junções ou ordem de eventos. O agente valida os identificadores e aplica consultas agregadas predefinidas localmente. A segunda chamada recebe as observações qualitativas e produz SQL com o caminho da D.1. Sem evidência, o pedido de SQL é o da D.1.
+
+```bash
+python -m healthbench.h9 "$db" "How many different singers performed at each stadium?"
+```
+
+Use somente um SQLite autorizado para inspeção e recuperação de valores. As duas chamadas têm custo e enviam a pergunta e o esquema. A segunda pode enviar o relógio, candidatos categóricos de D.1 e observações das sondas. Os filtros não garantem anonimização. Confira `checks`, `invalid_plan`, `status`, `sql` e `rows`. Uma amostra sem duplicatas não prova unicidade, e a ordem entre eventos não define a convenção de um indicador. Confira os resultados sem API com `python3 -S -m research.h9_tables`.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

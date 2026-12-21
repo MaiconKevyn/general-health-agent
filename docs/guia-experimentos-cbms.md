@@ -110,6 +110,12 @@ O [experimento de dicionários](../experiments/2026-12-21-h78/README.md) mantém
 
 A comparação pareada encontrou 22 ganhos e uma perda de H.7 frente a D.1 no SIHRD9. H.8 empatou com D.1 nas 514 respondíveis, com 23 ganhos e 23 perdas. Confira EX, modo exato, CM, recusas e custos com `python3 -S -m research.h78_tables`. O estudo usa amostras de desenvolvimento e o adaptador DuckDB do SIHRD9. Preserve os resultados do manuscrito congelado nas cinco partições SQLite.
 
+## H.9 sobre D.1
+
+O [teste de hipóteses por pergunta](../experiments/2026-12-21-h9/README.md) usou o Luna para escolher até quatro sondagens locais e, em outra chamada, gerar o SQL a partir do contexto de D.1 e de observações qualitativas. O controle é a D.1 histórica, com os mesmos avaliadores. A segunda chamada repete o pedido de D.1 nas 272 perguntas sem observação. Nas outras 328, os achados descrevem amostras e não certificam regras de negócio.
+
+H.9 teve 20 ganhos e 16 perdas nas 514 respondíveis. Nas 86 irrespondíveis, as recusas corretas passaram de 67 para 65. Os contrastes por conjunto foram inconclusivos após Holm. Confira os 600 pares e o consumo por etapa com `python3 -S -m research.h9_tables`. Mantenha esta análise de duas chamadas separada das ablações de geração única do manuscrito congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.
