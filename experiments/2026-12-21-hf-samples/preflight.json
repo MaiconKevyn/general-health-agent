@@ -1,0 +1,55 @@
+{
+  "datasets": {
+    "bird": {
+      "calls": 1100,
+      "input_tokens": 3044310,
+      "manifest_sha256": "7a1cd4a4fd15f967144a4959911b2c00f65ba10aa1dd74086e6a9c49c2f8e0ea",
+      "max_input": 9319,
+      "over_8192_with_reserve": 21
+    },
+    "ehrsql": {
+      "calls": 1100,
+      "input_tokens": 4612937,
+      "manifest_sha256": "5a628a2f90320483b9e4137c6242647cb8a873318325e7a32b92c32830e673f0",
+      "max_input": 6318,
+      "over_8192_with_reserve": 0
+    },
+    "eicu": {
+      "calls": 1100,
+      "input_tokens": 3109378,
+      "manifest_sha256": "a4dff949158f15cdc741e8114d78a23598771eb5df127372d7412a091a163b98",
+      "max_input": 4199,
+      "over_8192_with_reserve": 0
+    },
+    "mimic_iii": {
+      "calls": 1100,
+      "input_tokens": 4932823,
+      "manifest_sha256": "d3280309e0b89522517d40da2663449dd8e24f060bf8dec03dca44234b4c660e",
+      "max_input": 6858,
+      "over_8192_with_reserve": 100
+    },
+    "sihrd9": {
+      "calls": 1200,
+      "input_tokens": 5300710,
+      "manifest_sha256": "1d5272f0b14a8f2182d268b7b64d49b2ade63be40f968b3ad1ba68b463380793",
+      "max_input": 6340,
+      "over_8192_with_reserve": 0
+    },
+    "spider": {
+      "calls": 1100,
+      "input_tokens": 1524035,
+      "manifest_sha256": "7c275475fb2139738140759b9c506b0b0edafa4d560b9aff7ab4b0ece65ccd16",
+      "max_input": 3322,
+      "over_8192_with_reserve": 0
+    }
+  },
+  "inputs_sha256": "f03febd9e104cc178130d43d764f2011c1a7f959597eb2342038de73f8506b5e",
+  "matrix": "d1-ef",
+  "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "revision": "aedcc2d42b622764e023cf882b6652e646b95671",
+  "selection_sha256": "e7780526cbe4dbde3019b7a29681e9ffe6d5565e3680c6772db3dc9270096c12",
+  "tokenizer": {
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4"
+  }
+}

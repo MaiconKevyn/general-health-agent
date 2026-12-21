@@ -100,6 +100,8 @@ Durante o desenvolvimento, use as [seis amostras fixas](experiments/2026-12-21-s
 
 No [recorte inicial de 50 perguntas do SIHRD9](experiments/2026-12-21-qwen-ef-50/README.md), E.4 teve o maior EX do Qwen 14B (16/50, dois ganhos e uma perda frente a D.1). F.6 chegou a 11/50 no Qwen e 37/50 no Luna. As 50 perguntas também integram a amostra de 100.
 
+O [protocolo de modelos abertos na Hugging Face](experiments/2026-12-21-hf-samples/README.md) prepara as seis amostras, verifica o tamanho de cada prompt e salva o progresso por modelo, revisão, conjunto, variante e pergunta. O preparo das 6.700 entradas do Qwen 14B é local. A geração real exige autorização de dados e orçamento.
+
 ### G.1 · EXPLAIN e uma tentativa de autocorreção
 
 G.1 verifica o SQL de D.1 antes da execução. Se o compilador detectar um erro reparável, o agente solicita uma revisão ao mesmo modelo e confere o novo SQL. Uma revisão reprovada resulta em abstenção. O [estudo pareado com Qwen 14B](experiments/2026-12-20-g1/README.md) passou de 151 para 157 resultados aceitos em 400. Das 40 consultas recuperadas para execução, 34 ainda divergiram. Use `python3 -m research.g1_tables` para conferir os totais.

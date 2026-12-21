@@ -66,6 +66,8 @@ Fixar as variantes antes de medir o conjunto completo. Relatar amostra, compleme
 
 A [matriz das primeiras 50 perguntas](../experiments/2026-12-21-qwen-ef-50/README.md) usa 13 fáceis, 13 médias, 12 difíceis e 12 muito difíceis. Ao acrescentar documentação ao plano de F.3, F.6 ganhou quatro perguntas e perdeu duas no Qwen. No Luna foram 14 ganhos e nenhuma perda. Nenhum contraste planejado do Qwen atingiu 5% após Holm. Os casos são parte da amostra de 100. Não somar os denominadores nem tratar os resultados como replicações independentes.
 
+A [matriz de modelos abertos](../experiments/2026-12-21-hf-samples/README.md) inclui os seis conjuntos e reserva F.6 para o SIHRD9. A janela passa para 12.288 em BF16 para preservar perguntas e evidências. Registre o tamanho da janela e a revisão do modelo. A velocidade do piloto sintético e a auditoria das entradas não medem EX ou CM. O estudo anterior com Ollama e o manuscrito congelado permanecem separados.
+
 ## G.1 com validação antes da execução
 
 A [avaliação de G.1](../experiments/2026-12-20-g1/README.md) compara D.1 e autocorreção na mesma geração inicial. No SIHRD9, o Qwen2.5-Coder 14B acertou 151/400 antes e 157/400 depois, com seis ganhos e nenhuma perda. Houve 84 revisões adicionais e 45 abstenções finais, todas contadas como erro. Separar aumento de execução (40) de novos acertos (6). O diagnóstico posterior sobre a escolha da data usa referências e fica fora da pontuação.
