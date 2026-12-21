@@ -86,6 +86,14 @@ A [H.2](../experiments/2026-12-21-h2/README.md) implementa essa decisão em port
 
 No SIHRD9, H.2 teve nove ganhos e duas perdas contra F.6. Os nove ganhos ocorreram entre as 37 ativações. A simulação e a coleta nova tiveram o mesmo EX de 87% nesse banco, com duas trocas em cada direção. Em MIMIC-IV, houve um ganho e sete perdas frente a F.3. Nenhum dos 12 contrastes principais atingiu 5% após Holm. A variação observada com prompts idênticos motiva repetir as gerações antes de atribuir diferenças ao seletor. O protocolo de desenvolvimento permanece separado do artigo congelado.
 
+## H.3 e a cobertura das junções propostas
+
+A [H.3](../experiments/2026-12-21-h3/README.md) mede a cobertura depois de gerar o SQL. Uma sonda agrupa as linhas pelas chaves de cada lado da junção e conta perdas e multiplicações. As sondagens são locais, limitadas e independentes por par de tabelas. Um filtro legítimo pode excluir chaves. Outros filtros ou junções podem mudar a população da consulta. Por isso a falta de correspondência é um alerta e precisa ser interpretada à luz da pergunta.
+
+Para medir o efeito da revisão, compare H.3 com o próprio rascunho H.2r. O lote teve 293 acertos antes da revisão e 294 depois, em 514 respondíveis. As 158 chamadas extras custaram cerca de US$ 0,12 pelas tarifas históricas. As duas recuperações ajustaram projeção e formato de duração. Uma consulta correta virou abstenção. Nenhum dos seis contrastes pareados indicou ganho significativo após Holm. O teste não separa o conteúdo do alerta do efeito de uma segunda geração.
+
+No SIHRD9, foram 86 acertos antes e depois das 19 revisões. A comparação com os 87 acertos da H.2 histórica inclui a variação da primeira geração. Em BIRD, H.2 histórica, H.2r e H.3 tiveram 50, 43 e 44 acertos. Registre as três medições ao explicar regressões. Mantenha a H.3 como ablação de desenvolvimento separada do manuscrito congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

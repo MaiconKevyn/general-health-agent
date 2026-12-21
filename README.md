@@ -171,6 +171,16 @@ python -m healthbench.semantic_ask "$db" "How many concerts took place in 2014?"
 
 Nas seis amostras, o seletor ativou H.1 em 251 de 600 perguntas. No SIHRD9 o EX foi 87%, ante 82% de H.1 e 80% de F.6. Nas cinco amostras sem dicionário houve seis acertos a menos que F.3 em 414 respondíveis. A variante continua experimental. Execute `python3 -m research.h2_tables` para conferir ganhos, perdas, consumo e a simulação com respostas anteriores.
 
+### H.3 · Cobertura dos relacionamentos
+
+A [H.3](experiments/2026-12-21-h3/README.md) usa H.2 como primeira resposta. Examina localmente até quatro junções por igualdade, com os filtros que consegue isolar. Se detectar chaves sem correspondência ou risco de distorcer uma agregação, solicita uma revisão ao mesmo modelo. O comando usa a API paga uma ou duas vezes. A segunda chamada inclui o SQL gerado e alertas qualitativos. As contagens ficam locais. Veja `coverage` e `reviewed` na saída.
+
+```bash
+python -m healthbench.semantic_ask "$db" "How many concerts did each singer perform in?" --variant h3
+```
+
+Em 600 perguntas, as 158 revisões produziram dois ganhos e uma regressão em EX frente aos próprios rascunhos. Nenhum dos dois ganhos alterou a junção. No SIHRD9, a primeira resposta e H.3 acertaram as mesmas 86 perguntas. A H.2 histórica acertou 87 e F.6 acertou 80. H.3 permanece uma ablação experimental. Confira as tabelas com `python3 -m research.h3_tables`.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

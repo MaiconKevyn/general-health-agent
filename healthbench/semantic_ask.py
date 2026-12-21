@@ -1,4 +1,4 @@
-"""Ask F.4–F.6 or H.1–H.2 about an authorized SQLite database. Only named public catalogs supply literals."""
+"""Ask F.4–F.6 or H.1–H.3 about an authorized SQLite database. Only named public catalogs supply literals."""
 
 import argparse
 from contextlib import closing
@@ -11,6 +11,7 @@ from openai import OpenAI
 
 from . import conditional, grounding, temporal
 from .inference import predict
+from .linking import coverage
 from .linking.semantics import VARIANTS, evidence, relationships, representations
 from .linking.documentation import Dictionary
 from .database import connect, execute, schema
@@ -33,7 +34,7 @@ def ask(
     reference_time=None,
     dictionary=None,
 ):
-    if variant not in (*VARIANTS, "h1", "h2"):
+    if variant not in (*VARIANTS, "h1", "h2", "h3"):
         raise ValueError("Unknown inference variant")
     public = set(public)
     with closing(connect(db)) as conn:
@@ -63,22 +64,44 @@ def ask(
         context = evidence(
             variant if variant in VARIANTS else "f6", question, context, blocks, docs
         )
-    planner = {"h1": temporal.predict, "h2": conditional.predict}.get(variant, predict)
+    planner = {
+        "h1": temporal.predict,
+        "h2": conditional.predict,
+        "h3": conditional.predict,
+    }.get(variant, predict)
+    ddl = schema(db)
     pred = planner(
         client,
         model,
-        schema(db),
+        ddl,
         question,
         context,
         **({"variant": "f3"} if variant in VARIANTS else {}),
         reference_time=reference_time,
     )
+    metadata = {}
+    if variant == "h3" and not pred.get("invalid"):
+        original = grounding.apply(db, pred)
+        report = coverage.inspect(
+            original.get("sql"),
+            ddl,
+            lambda sql, timeout: execute(db, sql, timeout),
+            public=public,
+        )
+        job = dict(
+            ddl=ddl, question=question, evidence=context, reference_time=reference_time
+        )
+        candidate = coverage.revise(client, model, job, pred, report)
+        metadata = dict(coverage=report, reviewed=candidate is not pred)
+        if not candidate.get("invalid"):
+            pred = candidate
     if pred.get("invalid"):
         raise ValueError("Invalid model output")
     result = grounding.apply(db, pred)
     sql = result["sql"]
     return dict(
         variant=variant,
+        **metadata,
         sql=sql,
         details=result["details"],
         raw_sql=result["raw_sql"],
@@ -93,7 +116,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("db", type=Path)
     parser.add_argument("question")
-    parser.add_argument("--variant", choices=(*VARIANTS, "h1", "h2"), required=True)
+    parser.add_argument(
+        "--variant", choices=(*VARIANTS, "h1", "h2", "h3"), required=True
+    )
     parser.add_argument("--public-table", action="append", default=[])
     parser.add_argument("--model", default="gpt-6-luna")
     parser.add_argument("--reference-time")
@@ -104,7 +129,7 @@ def main():
     )
     args = parser.parse_args()
     dictionary = None
-    if args.variant == "f6" or (args.variant in ("h1", "h2") and args.dictionary):
+    if args.variant == "f6" or (args.variant in ("h1", "h2", "h3") and args.dictionary):
         if not args.dictionary:
             parser.error("--dictionary is required for F.6")
         text = args.dictionary.read_text()
