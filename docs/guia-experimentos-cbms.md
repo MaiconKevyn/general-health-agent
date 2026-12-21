@@ -102,6 +102,12 @@ H.4 repete a combinação de E.1 no SIHRD9. H.5 usa o seletor temporal de H.2 co
 
 Os [18 testes principais](../experiments/2026-12-21-h456/contrasts.csv) usam McNemar exato bilateral e correção de Holm. Leia ganhos e perdas por conjunto e confira recusas nas irrespondíveis. A soma de acertos serve apenas para conferência, pois o SIHRD9 admite colunas adicionais e os demais avaliadores têm suas próprias normalizações. O estudo é de desenvolvimento e permanece separado do artigo congelado.
 
+## H.7 e H.8 sobre D.1
+
+O [experimento de dicionários](../experiments/2026-12-21-h78/README.md) mantém a geração e a validação de D.1. H.7 acrescenta metadados externos. Separe a documentação local do SIHRD9, as descrições do BIRD, os nomes normalizados do Spider e as repetições de D.1 nos três EHRSQL. H.8 acrescenta hipóteses produzidas pelo Luna apenas com o esquema e estatísticas agregadas. Conte a preparação uma vez por banco e registre a cobertura por pergunta.
+
+A comparação pareada encontrou 22 ganhos e uma perda de H.7 frente a D.1 no SIHRD9. H.8 empatou com D.1 nas 514 respondíveis, com 23 ganhos e 23 perdas. Confira EX, modo exato, CM, recusas e custos com `python3 -S -m research.h78_tables`. O estudo usa amostras de desenvolvimento e o adaptador DuckDB do SIHRD9. Preserve os resultados do manuscrito congelado nas cinco partições SQLite.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

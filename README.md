@@ -195,6 +195,17 @@ python -m healthbench.d1_variants "$db" "Which singer performed in the most conc
 
 Confira `route`, `check`, `status` e `sql`. Em H.6, `matched` confirma apenas a quantidade de expressões. O verificador preserva consultas cuja largura não consegue inferir e se abstém quando detecta uma divergência. Use `python3 -m research.h456_tables` para reconstruir as comparações nas amostras sem chamar a API.
 
+### H.7 e H.8 · Dicionários sobre D.1
+
+O [estudo dos dicionários](experiments/2026-12-21-h78/README.md) mantém os candidatos de D.1 e a validação local. H.7 recupera definições de um JSON autorizado no formato `{"tables":{"tickets":{"columns":{"opened":"Data de abertura"}}}}`. H.8 usa o Luna para descrever até 40 campos por chamada de preparação com o esquema e estatísticas agregadas. A fase de perguntas usa uma chamada por variante. Sem definições relevantes, ambas repetem D.1. Confira `definitions` na saída.
+
+```bash
+python -m healthbench.dictionaries "$db" "Which singers are from France?" --variant h7 --dictionary "$catalog"
+python -m healthbench.dictionaries "$db" "Which singers are from France?" --variant h8
+```
+
+Defina `catalog` com o caminho para o JSON do banco. O CLI prepara o índice a cada execução. Em Python, reutilize a função devolvida por `healthbench.dictionaries.prepare` para as perguntas do mesmo banco. Os comandos geram custo e enviam esquema, pergunta e metadados recuperados à API, inclusive candidatos categóricos quando encontrados. Use somente fontes autorizadas. Os filtros não garantem anonimização e as definições inferidas podem estar erradas. Para conferir os resultados sem API, execute `python3 -S -m research.h78_tables`.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
