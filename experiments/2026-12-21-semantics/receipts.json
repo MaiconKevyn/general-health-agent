@@ -1,0 +1,64 @@
+{
+  "contexts": {
+    "f4": "4ba2a6fcba5cb5e0892f0646ff7bfc712cecd7e63cc09b92ce3a53c6125f6daf",
+    "f5": "ce4321ad074ef38efbe82899f1405a5e2a44ca6287a6eda796e2101dd754d115",
+    "f6": "5f2f503584adbbcb093a8daf8f601596c94fa79d82402972edfc6edb3e4703e0"
+  },
+  "ids": 1200,
+  "predictions": {
+    "f4": "ce53b7a85c3cb42baf96bd0fde5c87aaad38c5a6fbb1d440bce96c5d524687e1",
+    "f5": "e78cfbf0112ba6b48fe45af5278a0949baf75478abb010e76d745ea252ee5dab",
+    "f6": "1665c80d6232b8d5ad49dfbac26bed86f8756553871ff4df9b7073b6094b640e"
+  },
+  "protocol": {
+    "document": "f67c740f3384606c98f15e2965af68682f8218e3387e644642eb9a76ca9ec662",
+    "model": "gpt-6-luna",
+    "modules": {
+      "healthbench/agent.py": "37ab47e3750939e3f260670102302e5a7734f5599902cd50622cdd9db3f4e95c",
+      "healthbench/combined.py": "6fdefb969ab45f51fa9e11bd84f1b4f8b96dbefd1d7b7a4c7234a85824fde655",
+      "healthbench/grounding.py": "bded1508dc94b6328df01d024337fd2bed985f9078ab66396f2e714b5a05d77b",
+      "healthbench/inference.py": "d6942bf883a5235d6ce8a41b574eebe339c7f764fce062af624c14e6d5ae54af",
+      "healthbench/linking/contrasts.py": "339335c4ecab824f17b6a64f8bc328ac5a853b5a58eba07d51a7eab0ca1db9fb",
+      "healthbench/linking/discovery.py": "7b7a6be2242a0b3e4ce1867f36a25a02d5d6018f752025dc68defbaba088f372",
+      "healthbench/linking/documentation.py": "6b56076818c5c67bbbcea831c279c0633cbe212b7351a35397f5b3520c00d95f",
+      "healthbench/linking/linker.py": "8788df7589abc7fd9f13a6a7cb91bc2d40edc00554e36394d53c9674bcb2c6d2",
+      "healthbench/linking/profiler.py": "316b86830ae5041a81105536c45f83d461528dcb3bde8276fa6c60f1336e53ce",
+      "healthbench/linking/semantics.py": "0c32ece190e5756ec1823e1280e129015d1c82b40b03987697f894daf300a8d1",
+      "healthbench/output.py": "0a76404508a0c694ea0c3df46f3d54605bae3b67fecfd979e21a104892bfd2b4",
+      "healthbench/projection.py": "7f9146a4c841744d84830e5c6fadd63573299bcc08ac08daae6f90631518f034",
+      "healthbench/ranking.py": "5a3a77903b02b8a5bd8464ad67a1990e1517b167b6d666d506104256f7a9f883",
+      "healthbench/sql_only.py": "8eaa732d4a543da56e31384f285a3728ad04f1e32d5eb839598fc575770e4693",
+      "research/discovery.py": "3361a82c5bf8ca4329f11de902d3393e844978b06950bd5be8bf2a2ffc090c16",
+      "research/discovery_score.py": "5f32da77c5d5232e8df15b4157149b4928064155c6e40877a31b95130538f4ed",
+      "research/inference.py": "a68011c82a047386fa30235907c1a2ad03c9b1a53e56416c962a7a45c9f4edf9",
+      "research/inference_freeze.py": "2f5e584df82889eae9fb5ec9b6c087cc0d0bdc24ba5cb3d0a8783e97276ed181",
+      "research/inference_score.py": "1d1dac3f8728e791f7dd94cc5cda6c424f6662f4d04e046766e6ade954194bed",
+      "research/inference_tables.py": "83d97dce9ce420d54106f34c4d36b3db6eb7bd8c512fbfce1f17e072b1f53726",
+      "research/semantics.py": "5d198b46a056532a5a950bfc43e6b990b6ecee917c8a55db1644d4be0c5e553a",
+      "research/semantics_score.py": "05bda3ffad4271b8c1a46071bfa6fcf7d0e650cd86e9e19e856424912bb73f90",
+      "research/sihrd9.py": "eba190c946e806294a70cf138541815e895194804cb7c0c5ff25140fc519b560",
+      "research/sihrd9_score.py": "3183c3458b1218fcec2b29c30eddeb805ec8d05cf6dd0ca67a99e0fdd24a646e"
+    },
+    "protocol": "ba47fd79efa297e6d7d50357e7384abaf064cbe65e6fe976cc9ce8593c7eddda",
+    "seed": 202612216,
+    "variants": [
+      "f4",
+      "f5",
+      "f6"
+    ]
+  },
+  "scoring": {
+    "inputs": "cfb9c1c352083cb0a811897be86307e01adbe05fd3f3cc8d18ec90106eb34365",
+    "scorer": "3183c3458b1218fcec2b29c30eddeb805ec8d05cf6dd0ca67a99e0fdd24a646e",
+    "script": "05bda3ffad4271b8c1a46071bfa6fcf7d0e650cd86e9e19e856424912bb73f90"
+  },
+  "statuses": {
+    "BinderException": 3,
+    "NotImplementedException": 3,
+    "ParserException": 2,
+    "abstained": 9,
+    "exato": 808,
+    "mismatch": 312,
+    "superset": 63
+  }
+}

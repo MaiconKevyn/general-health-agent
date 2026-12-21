@@ -118,6 +118,19 @@ python -m healthbench.infer "$db" "Quantos cantores são da França?" --variant 
 
 No SIHRD9, F.3 teve 268 resultados aceitos e 251 exatos, contra 267 e 263 de E.1. Nenhum dos seis contrastes de aceitação atingiu significância a 5% após Holm. Execute `python3 -m research.inference_tables` para conferir os pares, os custos e o recorte das 98 falhas anteriores sem API.
 
+### Junções, representações e documentação F.4–F.6
+
+As [três variantes sobre F.3](experiments/2026-12-21-semantics/README.md) acrescentam uma fonte de evidência por vez. Nas 400 perguntas do SIHRD9, F.4 verificou junções (265 aceitos), F.5 analisou marcadores, escalas e possíveis unidades (277) e F.6 recuperou definições de um dicionário externo (329, sendo 303 exatos). F.6 ganhou 75 perguntas e perdeu 14 frente a F.3. O resultado depende de documentação preexistente do sistema avaliado. O código do agente não fixa tabelas, códigos ou regras desse banco.
+
+Use `python3 -m research.semantics_tables` para conferir os nove contrastes sem API. Os comandos abaixo fazem chamadas pagas em SQLite autorizado. F.6 exige descrições confiáveis em JSON ou YAML (com PyYAML), no formato descrito no estudo. Esquema, pergunta e evidências são enviados ao provedor.
+
+```bash
+db=data/raw/spider_data/database/concert_singer/concert_singer.sqlite
+python -m healthbench.semantic_ask "$db" "Quantos cantores estão cadastrados?" --variant f4
+python -m healthbench.semantic_ask "$db" "Quantos cantores estão cadastrados?" --variant f5
+python -m healthbench.semantic_ask "$db" "Quantos cantores estão cadastrados?" --variant f6 --dictionary "$dictionary"
+```
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

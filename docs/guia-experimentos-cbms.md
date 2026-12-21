@@ -40,6 +40,12 @@ O [protocolo de F.1–F.3](../experiments/2026-12-20-inference/README.md) avalio
 
 F.3 ganhou 30 e perdeu 14 frente a D.1. Frente a E.1 ganhou 22 e perdeu 21. Com a mesma aridade da referência, E.1 liderou com 263 acertos contra 251 de F.3. Os seis contrastes de aceitação ficaram acima de 5% após Holm. A união dos acertos de F.1–F.3 cobriu 13 das 98 falhas comuns anteriores. Esse recorte selecionado por falha não mede transferência nem substitui a análise nas 400 perguntas. Verifique com `python3 -m research.inference_tables`. Os resultados seguem fora do protocolo congelado de estabilidade em SQLite.
 
+### Evidências para o plano de F.3
+
+O [estudo de F.4–F.6](../experiments/2026-12-21-semantics/README.md) separou os efeitos de três fontes de contexto no SIHRD9, com 400 perguntas por variante e uma geração GPT-6 Luna por pergunta. F.4 (junções) obteve 265 aceites, F.5 (representações numéricas e marcadores) 277 e F.6 (dicionário) 329. A verificação local `python3 -m research.semantics_tables` reconstrói os nove testes pareados contra D.1, E.1 e F.3. Após Holm, F.6 superou os três controles e F.5 superou D.1 a 5%. No modo exato, os totais foram 244, 261 e 303.
+
+F.6 recuperou 41 das 85 falhas persistentes após F.1–F.3. Os três braços cobriram 50 delas em conjunto. A recuperação documental usa nomes e descrições existentes no esquema autorizado. O dicionário foi escrito para o sistema de origem e sua independência do desenvolvimento do benchmark é incerta. O resultado mede o uso de documentação externa. A implementação foi exercitada em outros esquemas, mas a acurácia de transferência ainda precisa ser medida. O manuscrito congelado trata da estabilidade em SQLite e permanece separado desta avaliação em DuckDB.
+
 ## Piloto com Qwen2.5-Coder 14B no Mac
 
 O [piloto do Ollama](../experiments/2026-12-20-qwen14/README.md) usa 20 perguntas de desenvolvimento do SIHRD9, cinco por nível. Compara a adaptação do zero-shot de Fonseca et al., um controle de formato JSON e as variantes A, C.3 e D.1 do agente. O formato JSON foi acrescentado como controle local. A validação D.1 reutiliza a resposta de C.3. O histórico SQLite e os pesos do modelo do estudo principal permanecem intactos.
