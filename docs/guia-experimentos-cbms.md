@@ -116,6 +116,12 @@ O [teste de hipóteses por pergunta](../experiments/2026-12-21-h9/README.md) uso
 
 H.9 teve 20 ganhos e 16 perdas nas 514 respondíveis. Nas 86 irrespondíveis, as recusas corretas passaram de 67 para 65. Os contrastes por conjunto foram inconclusivos após Holm. Confira os 600 pares e o consumo por etapa com `python3 -S -m research.h9_tables`. Mantenha esta análise de duas chamadas separada das ablações de geração única do manuscrito congelado.
 
+## H.10 sobre D.1
+
+O [estudo do catálogo persistente](../experiments/2026-12-21-h10/README.md) reaproveita os perfis de E.1 e as hipóteses congeladas de H.8. Onde há documentação de H.7, ela tem precedência para o mesmo campo. Cada nova pergunta gerou uma chamada ao Luna. O protocolo não recebeu confirmações de usuários. Os 34 catálogos privados e a recuperação em 581 das 600 perguntas foram conferidos antes da coleta.
+
+H.10 teve 42 ganhos e 23 perdas frente a D.1 e recusou corretamente 68/86. No SIHRD9, passou de 51 para 64 aceites (63 exatos), abaixo dos 72 da H.7. Só o contraste com D.1 nesse conjunto passou pelo ajuste de Holm. Nos três EHRSQL, sem documentação externa, H.10 acertou 148/214, frente a 142/214 de D.1. A comparação não isola a contribuição da persistência. São resultados de desenvolvimento, separados das cinco partições do manuscrito. Confira os pares, custos e contrastes com `python3 -S -m research.h10_tables`.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

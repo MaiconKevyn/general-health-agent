@@ -218,6 +218,19 @@ python -m healthbench.h9 "$db" "How many different singers performed at each sta
 
 Use somente um SQLite autorizado para inspeção e recuperação de valores. As duas chamadas têm custo e enviam a pergunta e o esquema. A segunda pode enviar o relógio, candidatos categóricos de D.1 e observações das sondas. Os filtros não garantem anonimização. Confira `checks`, `invalid_plan`, `status`, `sql` e `rows`. Uma amostra sem duplicatas não prova unicidade, e a ordem entre eventos não define a convenção de um indicador. Confira os resultados sem API com `python3 -S -m research.h9_tables`.
 
+### H.10 · Catálogo semântico persistente
+
+A [H.10](experiments/2026-12-21-h10/README.md) estende a D.1 com até 12 definições por pergunta. O catálogo privado separa os tipos declarados, padrões observados, definições documentadas e hipóteses do modelo. A resposta mostra a procedência das entradas recuperadas. Use uma cópia SQLite estática autorizada e uma pasta privada confiável.
+
+```bash
+python -m healthbench.h10 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h10_tables
+```
+
+O primeiro comando usa a API paga. Na preparação inicial, o modelo recebe esquema e perfis agregados em blocos de até 40 campos. Cada pergunta envia o contexto de D.1 e as entradas recuperadas. A opção `--dictionary` aceita o JSON autorizado de H.7. A função Python `prepare` aceita também `confirmed`, um mapa de campo qualificado para significado válido só naquela sessão. O segundo comando confere as tabelas sem API.
+
+Nas seis amostras, H.10 acertou 346/514 frente a 327/514 da D.1, com 42 ganhos e 23 perdas. Só SIHRD9 apresentou diferença após o ajuste de Holm. A H.7 ainda supera a H.10 nesse banco por oito acertos.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

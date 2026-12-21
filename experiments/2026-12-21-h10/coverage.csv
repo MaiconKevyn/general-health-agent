@@ -1,0 +1,13 @@
+dataset,active,total,n,gains,losses
+sihrd9,1,100,100,15,2
+sihrd9,0,0,0,0,0
+spider,1,98,98,2,1
+spider,0,2,2,0,0
+bird,1,100,100,6,7
+bird,0,0,0,0,0
+ehrsql,1,94,76,6,5
+ehrsql,0,6,4,0,0
+eicu,1,94,67,6,4
+eicu,0,6,0,0,0
+mimic_iii,1,95,65,7,4
+mimic_iii,0,5,2,0,0
