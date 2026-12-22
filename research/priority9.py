@@ -1,6 +1,7 @@
 """P9.1. Fresh v2 collection with a shared journal and a token budget."""
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import ExitStack
 from decimal import Decimal
@@ -98,6 +99,73 @@ def approve_one(log, expected):
     )
 
 
+def approve_timeouts(log, expected, retries):
+    """Authorize the pending timeout and a bounded number of further timeouts."""
+    runner = digest(Path(__file__))
+    grant = log.get("recovery", "1", log.identity)
+    if grant:
+        if (grant["checkpoint"], grant["runner"], grant["limit"]) != (
+            expected,
+            runner,
+            retries,
+        ):
+            raise ValueError("Changed timeout grant")
+        return
+    if retries not in (1, 2, 3) or checkpoint(log) != expected:
+        raise ValueError("Changed checkpoint or invalid grant")
+    first = log.get("recovery", "0", log.identity)
+    if not first or log.count("recovery") != 1 or not log.get("call", first["stage"]):
+        raise ValueError("Expected the first recovery to be complete")
+    pending = [
+        r[0]
+        for r in log.db.execute(
+            """SELECT i.key FROM events i WHERE i.kind='intent' AND NOT EXISTS
+           (SELECT 1 FROM events c WHERE c.kind='call' AND c.key=i.key)"""
+        )
+    ]
+    if len(pending) != 1 or log.count("attempt") != log.count("call") + 2:
+        raise ValueError("Expected one new unresolved timeout")
+    log.put(
+        "recovery",
+        "1",
+        log.identity,
+        dict(
+            checkpoint=expected,
+            runner=runner,
+            stage=pending[0],
+            reserve=str(UNCERTAIN),
+            authorized_at=time.time(),
+            limit=retries,
+        ),
+    )
+
+
+class ProviderTimeout(Exception):
+    """Only an SDK timeout from the live provider can consume a retry."""
+
+
+class TimeoutNetwork(parallel_r1.Network):
+    def create(self, **request):
+        from openai import APITimeoutError
+
+        self.active += 1
+        self.peak = max(self.peak, self.active)
+        started = time.monotonic()
+        self.gate.release()
+        try:
+            return self.client.chat.completions.create(**request)
+        except APITimeoutError as exc:
+            raise ProviderTimeout("Provider request timed out") from exc
+        except BaseException:
+            self.stop.set()
+            raise
+        finally:
+            elapsed = time.monotonic() - started
+            self.gate.acquire()
+            self.active -= 1
+            self.seconds += elapsed
+
+
 class Meter(parallel_r1.ParallelTransport):
     """All accounting happens under the scheduler gate, including on resume."""
 
@@ -107,17 +175,24 @@ class Meter(parallel_r1.ParallelTransport):
         self.ready = threading.Condition(gate)
         self.pending = Decimal(0)
         self.spent = Decimal(0)
-        recovery = log.get("recovery", "0", log.identity)
-        self.target = recovery["stage"] if recovery else None
-        self.at_risk = UNCERTAIN if recovery else Decimal(0)
-        if recovery:
+        n = log.count("recovery")
+        records = [log.get("recovery", str(i), log.identity) for i in range(n)]
+        self.allowed = 1 + records[1]["limit"] if n >= 2 else n
+        self.at_risk = UNCERTAIN * n
+        self.targets = set()
+        if n > self.allowed or self.allowed > 4:
+            raise RuntimeError("Retry limit exceeded")
+        for stage, count in Counter(r["stage"] for r in records).items():
             attempts = log.db.execute(
                 "SELECT count(*) FROM events WHERE kind='attempt' AND payload=?",
-                (store.encode(self.target),),
+                (store.encode(stage),),
             ).fetchone()[0]
-            if attempts != 1 + int(log.get("call", self.target) is not None):
+            confirmed = log.get("call", stage) is not None
+            if attempts != count + int(confirmed):
                 raise RuntimeError("Uncertain retry. No additional resend authorized.")
-        if self.attempts != log.count("call") + int(bool(recovery)):
+            if not confirmed:
+                self.targets.add(stage)
+        if self.attempts != log.count("call") + n:
             raise RuntimeError("Uncertain delivery. Inspect before resuming.")
         if network:
             for (key,) in log.db.execute("SELECT key FROM events WHERE kind='call'"):
@@ -127,38 +202,65 @@ class Meter(parallel_r1.ParallelTransport):
         if self.provider is None or self.log.get("call", stage) is not None:
             return super().complete(stage, request)
         hold = reserve(request)
-        while self.spent + self.pending + hold + self.at_risk > CAP:
-            if self.stop.is_set() or not self.pending:
-                self.stop.set()
-                raise store.CallLimit("Token budget exhausted")
-            self.ready.wait()
-        # The journal verifies the serialized request before writing a new attempt.
-        if self.log.get("intent", stage, [self.log.identity, request]):
-            if stage != self.target:
-                raise RuntimeError("Uncertain delivery outside authorization")
-            self.target = None
-            self.retry = True
-        else:
-            self.retry = False
-        self.pending += hold
         try:
-            record = super().complete(stage, request)
-            actual = cost(record)
-            self.spent += actual
-            if actual > hold:
-                raise ValueError("Reservation exceeded")
-            return record
+            while True:
+                while self.spent + self.pending + hold + self.at_risk > CAP:
+                    if self.stop.is_set() or not self.pending:
+                        raise store.CallLimit("Token budget exhausted")
+                    self.ready.wait()
+                self.retry = bool(
+                    self.log.get("intent", stage, [self.log.identity, request])
+                )
+                if self.retry:
+                    if stage not in self.targets:
+                        raise RuntimeError("Uncertain delivery outside authorization")
+                    self.targets.remove(stage)
+                self.pending += hold
+                try:
+                    record = super().complete(stage, request)
+                except ProviderTimeout:
+                    # The gate has been reacquired. Record one shared, durable
+                    # retry slot before rechecking the budget for the same request.
+                    n = self.log.count("recovery")
+                    if (
+                        self.stop.is_set()
+                        or n >= self.allowed
+                        or self.attempts >= self.limit
+                    ):
+                        raise
+                    self.log.put(
+                        "recovery",
+                        str(n),
+                        self.log.identity,
+                        dict(
+                            stage=stage,
+                            reserve=str(UNCERTAIN),
+                            timeout_at=time.time(),
+                            grant="1",
+                        ),
+                    )
+                    self.at_risk += UNCERTAIN
+                    self.targets.add(stage)
+                    print("Timeout recovery", n, "of", self.allowed - 1, flush=True)
+                    continue
+                finally:
+                    self.pending -= hold
+                    self.ready.notify_all()
+                actual = cost(record)
+                self.spent += actual
+                if actual > hold:
+                    raise ValueError("Reservation exceeded")
+                return record
         except BaseException:
             self.stop.set()
-            raise
-        finally:
-            self.pending -= hold
             self.ready.notify_all()
+            raise
 
 
 def collect(log, client, inputs, hashes, args):
     gate, stop = threading.Lock(), threading.Event()
-    net = parallel_r1.Network(client, gate, stop) if client else None
+    network = TimeoutNetwork if log.count("recovery") >= 2 else parallel_r1.Network
+    net = network(client, gate, stop) if client else None
     transport = Meter(log, net, gate, stop)
     cfg = log.config
     versions = Paper2.versions()
@@ -282,7 +384,10 @@ def collect(log, client, inputs, hashes, args):
 def main():
     parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
     parser.add_argument("--resume-checkpoint")
+    parser.add_argument("--timeout-retries", type=int, choices=(1, 2, 3))
     opts, rest = parser.parse_known_args(sys.argv[1:])
+    if opts.timeout_retries and not opts.resume_checkpoint:
+        parser.error("--timeout-retries requires --resume-checkpoint")
     args = arguments(["generate", *rest, "--variants", *ARMS], Paper2)
     if (
         args.retry_uncertain
@@ -309,7 +414,9 @@ def main():
             raise ValueError("Recovery requires the existing Luna journal")
         cfg["p9"]["runner"] = ORIGINAL
     with store.journal(args.out, cfg) as log:
-        if opts.resume_checkpoint:
+        if opts.timeout_retries:
+            approve_timeouts(log, opts.resume_checkpoint, opts.timeout_retries)
+        elif opts.resume_checkpoint:
             approve_one(log, opts.resume_checkpoint)
         if not log.get("complete", "generation", log.identity):
             log.put("start", str(log.count("start")), log.identity, time.time())

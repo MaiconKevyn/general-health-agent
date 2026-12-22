@@ -78,6 +78,8 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 
 **Retomada operacional.** A primeira execução parou com 31.605 previsões salvas e uma única entrega incerta após 23.228 tentativas. Após autorização específica, o executor [repetiu esse pedido uma vez](../experiments/ablation/v2/luna-full/README.md#retomada-após-timeout) e recebeu a resposta. O diário preserva os registros anteriores, o evento de recuperação e a segunda tentativa. A reserva para a cobrança desconhecida da primeira tentativa é US$ 0,625 dentro do teto de US$ 21. Manter o tempo de pausa separado e reportar a diferença entre tentativas e respostas. Os contrastes e a população permanecem os mesmos.
 
+**Segunda retomada.** A API interrompeu outra etapa após 37.750 previsões. A [autorização adicional](../experiments/ablation/v2/luna-full/README.md#segunda-retomada) abrange três reenvios no lote, incluindo o pedido pendente. Só um timeout da API autoriza uso dos demais. Preservar o teto de US$ 21, reservar US$ 0,625 por entrega incerta repetida e manter uma única resposta por etapa. Os contrastes, os dados, a ordem por pergunta, o modelo e os critérios de avaliação permanecem inalterados.
+
 ### 22 de dezembro de 2026 · RQ3 e RQ5 · Posicionamento após a revisão da literatura
 
 **Decisão editorial.** Após o início da P9.1, revisamos o [manuscrito](../paper/generalization/main.tex) à luz da [literatura](revisao-literatura-paper-2.md) e dos [pares de desenvolvimento](../experiments/ablation/v2/luna-sample/questions.csv). Não usamos resultados parciais da coleta. Permanecem fixos os braços, a ordem dos contrastes, os desfechos e o orçamento. Custo incremental de inferência de US$ 0.

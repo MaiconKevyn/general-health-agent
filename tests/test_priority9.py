@@ -198,3 +198,123 @@ def test_parallel_recovery_keeps_history_and_seals(tmp_path):
         assert set(original) <= set(log.db.execute("select * from events"))
         log.check_seal("generation")
         assert log.get("complete", "generation")["uncertain_reserve"] == "0.625"
+
+
+@pytest.mark.parametrize("outcome", ["ok", "exhausted", "other", "budget"])
+def test_grant_counts_existing_and_future_timeouts(tmp_path, monkeypatch, outcome):
+    from openai import APITimeoutError
+
+    cfg, _, _ = fixture(tmp_path)
+    gate = threading.Lock()
+    client = Mock()
+    create = client.chat.completions.create
+    req = dict(
+        response_format={
+            "json_schema": {"name": "test", "schema": {"properties": {"sql": {}}}}
+        }
+    )
+    with store.journal(tmp_path / "real", cfg) as log, gate:
+
+        def make():
+            stop = threading.Event()
+            return p.Meter(log, p.TimeoutNetwork(client, gate, stop), gate, stop)
+
+        timeout = APITimeoutError(request=Mock(headers={}))
+        create.side_effect = timeout
+        with pytest.raises(p.ProviderTimeout):
+            make().complete("first", req)
+        p.approve_one(log, p.checkpoint(log))
+        create.side_effect = answer
+        make().complete("first", req)
+        create.side_effect = timeout
+        with pytest.raises(p.ProviderTimeout):
+            make().complete("second", req)
+        token = p.checkpoint(log)
+        with pytest.raises(ValueError):
+            p.approve_timeouts(log, "wrong", 3)
+        p.approve_timeouts(log, token, 3)
+        p.approve_timeouts(log, token, 3)
+        with pytest.raises(ValueError):
+            p.approve_timeouts(log, token, 2)
+        m = make()
+        assert m.at_risk == Decimal("1.25")
+        if outcome == "other":
+            create.side_effect = ValueError("bad")
+            with pytest.raises(ValueError, match="bad"):
+                m.complete("second", req)
+            assert create.call_count == 4
+        elif outcome == "budget":
+            monkeypatch.setattr(p, "CAP", Decimal("1.38"))
+            with pytest.raises(store.CallLimit):
+                m.complete("second", req)
+            assert create.call_count == 3
+        elif outcome == "exhausted":
+            with pytest.raises(p.ProviderTimeout):
+                m.complete("second", req)
+            assert create.call_count == 6
+            assert log.count("recovery") == 4
+            with pytest.raises(RuntimeError, match="Uncertain retry"):
+                make()
+        else:
+            create.side_effect = [timeout, answer(**req), timeout, answer(**req)]
+            m.complete("second", req)
+            make().complete("third", req)
+            assert log.count("attempt") == 7
+            assert log.count("call") == 3
+            assert make().at_risk == Decimal("2.5")
+            create.side_effect = timeout
+            with pytest.raises(p.ProviderTimeout):
+                make().complete("fourth", req)
+            assert create.call_count == 8
+
+
+def test_concurrent_timeouts_share_grant(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from openai import APITimeoutError
+
+    cfg, _, _ = fixture(tmp_path)
+    gate = threading.Lock()
+    client = Mock()
+    create = client.chat.completions.create
+    req = dict(
+        response_format={
+            "json_schema": {"name": "test", "schema": {"properties": {"sql": {}}}}
+        }
+    )
+
+    def make():
+        stop = threading.Event()
+        return p.Meter(log, p.TimeoutNetwork(client, gate, stop), gate, stop)
+
+    with store.journal(tmp_path / "real", cfg) as log, parallel_r1.shared(log):
+        with gate:
+            for stage in ("first", "pending"):
+                create.side_effect = APITimeoutError(request=Mock(headers={}))
+                with pytest.raises(p.ProviderTimeout):
+                    make().complete(stage, req)
+                if stage == "first":
+                    p.approve_one(log, p.checkpoint(log))
+                else:
+                    p.approve_timeouts(log, p.checkpoint(log), 3)
+                create.side_effect = answer
+                make().complete(stage, req)
+            meter = make()
+        barrier = threading.Barrier(2, timeout=3)
+
+        def overlap(**request):
+            if create.call_count <= 6:
+                barrier.wait()
+                raise APITimeoutError(request=Mock(headers={}))
+            return answer(**request)
+
+        create.side_effect = overlap
+
+        def submit(stage):
+            with gate:
+                return meter.complete(stage, req)
+
+        with ThreadPoolExecutor(2) as pool:
+            assert len(list(pool.map(submit, ("a", "b")))) == 2
+        assert log.count("call") == 4 and log.count("recovery") == 4
+        assert meter.at_risk == Decimal("2.5")
+        assert create.call_count == 8
