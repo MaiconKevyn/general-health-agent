@@ -14,6 +14,8 @@ Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). 
 
 O [guia do executor R1](../experiments/ablation/runner-r1.md) descreve a verificação dos 35 bancos, a simulação local, o limite de chamadas, a retomada e a importação de respostas de outro lote compatível. Use `check --scope full` para conferir a população e `generate --scope per-db` em simulação antes de qualquer coleta. O diário e os resumos permanecem privados. Registre os derivados permitidos em estudo próprio após a coleta.
 
+O [piloto operacional do Luna](../experiments/ablation/luna-pilot-r1/README.md) usa uma pergunta por banco para estimar recursos. Na [coleta paralela P1](../experiments/ablation/runner-r1.md#coleta-paralela-p1), mantenha o núcleo R1 e registre o total de trabalhadores, os reaproveitamentos e os limites. Evite escolher variantes pela acurácia desse piloto.
+
 Consulte o [catálogo v1](../experiments/ablation/README.md) antes de escolher um controle. Ele fixa 39 definições com código e hipóteses. A [matriz](../experiments/ablation/v1/matrix.csv) separa as 234 combinações por conjunto, incluindo as que precisam de adaptações, documentação externa ou tratamento como repetição. Os resultados históricos permanecem vinculados aos protocolos de origem. O artigo congelado cobre os cinco conjuntos SQLite. A nova proposta inclui também SIHRD9 em DuckDB.
 
 1. Verifique a versão, as referências e a ordem dos casos com os [comandos de auditoria](../experiments/ablation/README.md#verificação). Preserve os 100 itens de desenvolvimento por conjunto como estrato identificável e registre o complemento separadamente.

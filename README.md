@@ -10,6 +10,8 @@ O General Health Agent transforma perguntas em SQL, executa a consulta localment
 
 O [executor R1](experiments/ablation/runner-r1.md) organiza 39 variantes nas 6.675 perguntas de seis partições, com retomada, reaproveitamento e pontuação offline. O padrão é simulação. Use `python -m research.ablation_runner plan` para conferir a cobertura. F.6 depende do dicionário autorizado do SIHRD9. As cinco células sem esse recurso ficam explicitamente indisponíveis.
 
+[Piloto real do Luna nas 39 variantes](experiments/ablation/luna-pilot-r1/README.md) · [Execução paralela](experiments/ablation/runner-r1.md#coleta-paralela-p1)
+
 **[Abrir o relatório de experimentos](experiments/README.md)** · [Filtrar resultados em CSV](experiments/resultados.csv) · [Consultar estudos e commits](experiments/registro.csv)
 
 O relatório reúne as ablações de A até H.19, os controles, as rodadas com GPT-6 Luna, GPT-5.4 mini e Qwen2.5-Coder 14B e os diagnósticos posteriores. Cada estudo aponta para suas métricas, artefatos publicados e pastas locais. Na amostra de 600 perguntas, H.14, H.15 e H.19 empataram com 353/514 acertos de execução e 68/86 recusas corretas.

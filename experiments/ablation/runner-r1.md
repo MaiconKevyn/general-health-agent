@@ -81,3 +81,17 @@ Testes locais com o inventário v1, bancos autorizados e cliente simulado. Cada 
 | C.3 e D.1 nas partições integrais com `--variants d1 --scope full` | 13.350 | 6.675 | `all-questions/` |
 
 A retomada manteve o hash do resumo. O lote com reaproveitamento importou 198 respostas, incluindo a preparação necessária. O relatório integral separou 600 itens de desenvolvimento e 6.075 do complemento por variante, com 5.267 respondíveis no total de cada uma. A integridade dos três diários e os selos de geração e pontuação foram conferidos. Os testes automatizados também exercitam queda entre etapas, resposta incerta, correção de SQL inválido, alteração de contexto, limite cumulativo e corrupção. Nenhum desses números estima desempenho do Luna.
+
+## Coleta paralela P1
+
+O [módulo paralelo](../../research/parallel_r1.py) usa o mesmo diário e os mesmos geradores de R1. Cada trabalhador segue a ordem de dependências de uma pergunta. Durante a chamada HTTP, outros trabalhadores podem preparar um pedido ou receber uma resposta. O acesso aos bancos e ao diário permanece serializado. Perguntas sobre o mesmo esquema compartilham a preparação de descrições. O módulo aceita de 1 a 32 trabalhadores e usa 8 por padrão. O [piloto com Luna](luna-pilot-r1/README.md) usou 16. A quantidade configurada limita requisições simultâneas. A vazão também depende da duração de cada consulta e dos limites da conta.
+
+Para testar o agendamento com respostas simuladas, continue no ambiente da seção de preparação.
+
+```bash
+out=$(mktemp -d "$PWD/runs/r1-parallel.XXXXXXXX")
+python -m research.parallel_r1 "${inputs[@]}" --scope per-db --workers 16 --out "$out"
+python -m research.ablation_runner score "${inputs[@]}" --out "$out"
+```
+
+O diário guarda o número de trabalhadores e o hash do agendador por início de processo. É possível retomar com menos trabalhadores. Em erro de transporte, o executor interrompe novos envios e aguarda as respostas em trânsito. A mesma regra de entrega incerta de R1 vale aqui. Confirme o custo antes de reenviar. Um lote P1 completo também pode servir como origem de `--reuse-from` se a revisão do executor, o modelo, a repetição, os ambientes, os pedidos e as fontes coincidirem.
