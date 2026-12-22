@@ -10,6 +10,8 @@ A pergunta é quanto o agente consegue descobrir ao conectar um banco autorizado
 2. **RQ5 · Transferência.** Comparar a cadeia sem documentação com D.1 em cada conjunto. Nos três EHR a versão completa já satisfaz essa restrição. Apresentar a média dos quatro conjuntos de saúde e a sensibilidade sem SIHRD9. Reservar um banco inédito para avaliar o primeiro contato.
 3. **RQ1, RQ2 e RQ4 · Mecanismos.** Usar as comparações de esquema, valores, relações e revisão para explicar ganhos, perdas, recusas e custos. Distinguir a revisão de um rascunho compartilhado de uma nova geração.
 
+A [verificação local H.20](../experiments/ablation/h20/README.md) usa o mesmo braço sem documentação como entrada. Confira os derivados com `python3 -S -m research.h20_tables`. Ela permanece fora das 42 condições congeladas. Registre toda proposta, critério e decisão no [diário do Paper 2](plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2).
+
 A seleção prioritária combina RQ3 e RQ5 em nove condições com suas dependências. O comando abaixo apenas lê o desenho. As 50.593 previsões planejadas são por repetição e modelo. Antes de qualquer coleta, registrar commit, autorizações, auditoria das referências, custo máximo e escopo. Manter em pastas separadas a simulação, o piloto histórico e cada repetição real.
 
 ```bash

@@ -17,6 +17,8 @@ Desenvolver um agente de Text-to-SQL capaz de se adaptar a bancos de saúde desc
 
 A [ablação v2](experiments/ablation/v2/README.md) tem 42 condições, incluindo 16 centrais. Use a direção e as populações de [contrasts.csv](experiments/ablation/v2/contrasts.csv). A origem do conhecimento (RQ3) e a transferência sem documentação (RQ5) são prioritárias. RQ1, RQ2 e RQ4 investigam os mecanismos. Mantenha a v1 como histórico.
 
+- Ao sugerir próximos passos, registre-os na mesma tarefa no [diário de decisões do Paper 2](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2). Identifique a pergunta de pesquisa, hipótese, comparação, dados, critério de decisão, custo previsto e estado. Após a medição, vincule o relatório, registre a decisão e atualize o manuscrito no Solaris e no Git. Uma proposta registrada não autoriza coleta.
+
 - Remova a fonte antes de criar catálogo, índice, rascunho e revisão. Preserve as dependências de geração. Nos três EHR sem documentação, H.14 completa já é o braço sem documentação. Não duplique essas observações nem trate células inaplicáveis como erro.
 - As 600 perguntas e o complemento de 6.075 pertencem a conjuntos já explorados. Para confirmar transferência, preserve um esquema e famílias inéditos, congele o método antes de conhecer os resultados e mantenha a referência independente.
 - O plano não autoriza coleta. Se a tarefa for apenas editorial ou de planejamento, limite-se a ler artefatos, conferir contratos e compilar o manuscrito. Não rode simulações, consultas, geração ou nova pontuação quando o usuário excluir experimentos. Para coleta real, obtenha autorização para dados, modelo, escopo e orçamento. A estimativa de R1 não cobre a v2.

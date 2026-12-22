@@ -15,6 +15,7 @@
 | Fontes de evidência | [H.7 e H.8](../../experiments/2026-12-21-h78/README.md), [H.10](../../experiments/2026-12-21-h10/README.md), [SIHRD9](../../experiments/2026-12-20-sihrd9/README.md) | H.7 repete D.1 nos três EHR. SIHRD9 é o único esquema de saúde com dicionário externo nesta matriz. |
 | População e sobreposição de famílias | [Inventário](../../experiments/ablation/v1/population.json) e [auditoria](../../experiments/2026-12-22-audit/development.csv) | O complemento também teve exposição. Registrar separadamente a primeira conexão com um banco inédito. |
 | Tabela II, revisão e custos | [Resultados de desenvolvimento](../../experiments/ablation/v2/luna-sample/README.md), [controles](../../experiments/ablation/v2/luna-sample/metrics.csv), [contrastes](../../experiments/ablation/v2/luna-sample/contrasts.csv) e [revisões](../../experiments/ablation/v2/luna-sample/reviews.csv) | 1.200 previsões novas. Nas duas condições sem documentação, os três EHR reaproveitam os braços completos. |
+| Verificação local de hipóteses | [Protocolo H.20](../../experiments/ablation/h20/protocol.md), [cobertura](../../experiments/ablation/h20/coverage.csv) e [comparações](../../experiments/ablation/h20/contrasts.csv) | Extensão com revisão adicional sobre saídas congeladas sem documentação. Prefixos locais podem enviesar a seleção. |
 | Análise integral proposta | [Contrastes](../../experiments/ablation/v2/contrasts.csv), [matriz](../../experiments/ablation/v2/matrix.csv) e [plano](../../docs/plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027) | As nove variantes prioritárias incluem todas as dependências de RQ3 e RQ5. |
 
 ## Edição e verificação
@@ -24,7 +25,8 @@ O original fica na pasta do Solaris com o título acima. Use a variável `solari
 Na raiz, com o [ambiente do executor](../../experiments/ablation/runner-r1.md#preparação-e-simulação), estes testes leem o contrato de planejamento, o manuscrito e derivados públicos. Não exigem bancos, chave de API, geração, simulação ou nova pontuação.
 
 ```bash
-python -m pytest -q tests/test_source_controls.py tests/test_generalization_paper.py tests/test_paper2.py::test_protocol_and_executable_contrasts
+python3 -S -m research.h20_tables
+python -m pytest -q tests/test_h20_tables.py tests/test_source_controls.py tests/test_generalization_paper.py tests/test_paper2.py::test_protocol_and_executable_contrasts
 python3 paper/build.py --paper generalization --out runs/paper-generalization
 for file in main.tex references.bib; do
   cmp "paper/generalization/$file" "$solaris/$file" || exit 1

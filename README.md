@@ -35,6 +35,8 @@ A [rodada dos três controles com Luna](experiments/ablation/v2/luna-sample/READ
 
 Sem documentação, H.14 superou D.1 em média por **2,93 pontos percentuais** nos quatro conjuntos de saúde, com peso igual por conjunto. Os três EHR já não tinham definições externas. Para esses bancos, H.10 e H.14 sem documentação reutilizam as respostas históricas. A amostra permite comparar fontes em bancos conhecidos. Testar transferência prospectiva requer um banco inédito.
 
+A [H.20](experiments/ablation/h20/README.md) testou filtros concorrentes com 196 consultas locais sem documentação. As 40 revisões extras com Luna mantiveram as 600 saídas da H.14 sem documentação. Em saúde foram **202/314 acertos**, contra 219/314 da H.14 completa. Só 13 dos 112 erros em saúde chegaram à revisão. A variante fica fora da v2 congelada. O [diário de decisões do Paper 2](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) registra a evidência e o próximo diagnóstico.
+
 A população planejada tem **35 bancos e 6.675 perguntas** em SQLite e DuckDB. MIMIC-IV, eICU, MIMIC-III e SIHRD9 compõem o recorte de saúde. Spider e BIRD são controles de domínio geral. Os seis conjuntos já foram usados durante o desenvolvimento. O complemento de 6.075 perguntas não constitui teste cego.
 
 A [matriz v2](experiments/ablation/v2/matrix.csv) preserva 39 definições e acrescenta três controles. São 16 condições nos [contrastes centrais](experiments/ablation/v2/contrasts.csv) e 26 exploratórias. A simulação anterior verificou o fluxo. **A avaliação integral da v2, a revisão independente e a transferência para um esquema inédito estão pendentes.**

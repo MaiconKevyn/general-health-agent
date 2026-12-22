@@ -30,6 +30,22 @@ A [rodada de 22 de dezembro](../experiments/ablation/v2/luna-sample/README.md) r
 
 Os resultados sugerem testar se uma evidência observada e verificável pode apoiar uma decisão sem confundir correlação com regra institucional. A prioridade é medir em novos esquemas a cadeia com a política de revisão congelada e auditar as divergências. Qualquer mudança de política deve receber outra versão. Os números acima não substituem o teste em banco inédito.
 
+## Diário de decisões do Paper 2
+
+Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hipótese, o comparador, os dados, o critério, o custo e o estado. Ao concluir, vincular os artefatos e revisar o original do manuscrito no Solaris e o espelho no Git. Registrar uma hipótese não autoriza sua execução.
+
+### 22 de dezembro de 2026 · RQ3 e RQ5 · H.20 concluída
+
+**Hipótese.** Testar no próprio banco se duas interpretações selecionam linhas diferentes pode recuperar acertos sem consultar definições externas. A H.20 adicionou revisão seletiva sobre as mesmas 600 saídas de H.14 sem documentação. A H.14 completa mede a distância para o desempenho com todas as fontes. O [protocolo](../experiments/ablation/h20/protocol.md) exigia ganho líquido em saúde e preservação de recusas.
+
+**Decisão.** Manter a H.20 como diagnóstico fora da v2. Foram 202/314 acertos em saúde, iguais aos do controle restrito, contra 219/314 na H.14 completa. As 40 revisões custaram cerca de US$ 0,0052 adicionais e não alteraram as previsões. O [relatório](../experiments/ablation/h20/README.md) separa baixa cobertura de erros, exigência de citação e efeito das fontes. O [manuscrito](../paper/generalization/main.tex) incorpora o resultado sem acrescentar tabela.
+
+### Próximo passo proposto · RQ3 e RQ4 · Auditar as alternativas antes de mudar o agente
+
+**Hipótese e comparação.** A seleção pode excluir o campo correto antes que o modelo tenha a oportunidade de escolher. Comparar, sob revisão independente e cega, as alternativas locais de H.20 com o papel solicitado na pergunta. Separar ausência de candidato, filtro sem poder de discriminação, pista sem correspondência lexical e convenção impossível de identificar sem definição externa. Incluir acertos e erros, com e sem acionamento, nos quatro conjuntos de saúde. Preservar casos indeterminados. Confrontar as classificações com os resultados das duas H.14 somente depois da anotação.
+
+**Critério e custo.** Se o campo adequado faltar entre os candidatos, priorizar recuperação. Se estiver presente com evidência explícita que a regra lexical perdeu, testar uma política de revisão separada e um controle com a mesma chamada sem a sonda. Se a convenção estiver ausente, estudar esclarecimento ou abstenção. Exigir evidência em mais de um esquema antes de propor uma mudança central. Usar artefatos locais, sem custo de API previsto. Esforço dos revisores a estimar. Proposta pendente, sem nova coleta. O teste independente em esquema inédito continua necessário para RQ5.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |

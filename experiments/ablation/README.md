@@ -4,6 +4,8 @@
 
 A v2 incorpora três controles de fonte e preserva as 39 condições de R1. Use `python -m research.paper2 plan --group core` para as 16 condições principais ou `python -m research.paper2 plan` para a matriz completa. Abaixo estão o catálogo histórico e a auditoria de dados compartilhada.
 
+A [H.20](h20/README.md) é uma extensão exploratória fora da matriz congelada. Testa hipóteses sobre filtros diretamente nos bancos a partir de H.14 sem documentação. O [diário do Paper 2](../../docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) registra as decisões sobre inclusão.
+
 [Controles de fonte com Luna em 600 perguntas](v2/luna-sample/README.md) · [Métricas por conjunto](v2/luna-sample/metrics.csv) · [Comparações pareadas](v2/luna-sample/contrasts.csv)
 
 ## Catálogo histórico v1
