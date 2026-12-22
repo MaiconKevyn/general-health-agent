@@ -296,6 +296,19 @@ O primeiro comando usa a mesma fotografia SQLite estática, dados autorizados e 
 
 A H.15 preservou as 600 respostas da H.14. Ambas acertaram 353/514 respondíveis e recusaram corretamente 68/86 irrespondíveis. As 453 revisões adicionais custaram cerca de US$ 0,1754. Para este recorte recomendamos manter a H.14.
 
+### H.16 · Planejamento por granularidade e cardinalidade
+
+A [H.16](experiments/2026-12-21-h16/README.md) combina o catálogo com um perfil local de chaves, repetição e multiplicidade. Na mesma geração, o Luna declara a unidade de observação, a identidade, a granularidade da saída, as junções e os agrupamentos antes do SQL. A revisão de campos da H.14 continua disponível em seguida.
+
+```bash
+python -m healthbench.h16 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h16_tables
+```
+
+Use uma fotografia SQLite estática, autorizada, e um cache privado. O primeiro comando pode gerar custo de preparo do catálogo, geração e revisão. Envia o contexto da H.14 e as chaves, padrões e vínculos selecionados. O perfil adicional não transmite os valores da sondagem. O segundo comando confere as tabelas sem API.
+
+Nas mesmas 600 perguntas, a H.16 acertou 340/514 e recusou corretamente 74/86. A H.14 acertou 353/514 e recusou 68/86. Mantemos a H.14 como referência de EX. Veja a [comparação agregada](experiments/2026-12-21-h16/overall.csv) e o [efeito da revisão](experiments/2026-12-21-h16/drafts.csv).
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

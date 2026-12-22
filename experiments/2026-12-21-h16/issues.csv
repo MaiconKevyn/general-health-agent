@@ -1,0 +1,8 @@
+dataset,issue,total,gains_vs_h14,losses_vs_h14,n,changed,gains_vs_h10,losses_vs_h10,refusal_gains,refusal_losses,status_changes
+sihrd9,none,91,3,3,91,0,3,2,0,0,8
+sihrd9,time,9,1,0,9,9,7,0,0,0,1
+spider,none,100,1,3,100,0,1,3,0,0,4
+bird,none,100,8,10,100,0,8,10,0,0,25
+ehrsql,none,100,1,8,80,0,1,8,1,0,12
+eicu,none,100,5,5,67,0,5,5,2,0,16
+mimic_iii,none,100,4,7,67,0,4,7,4,1,18

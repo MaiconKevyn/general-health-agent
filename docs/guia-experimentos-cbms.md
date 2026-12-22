@@ -152,6 +152,12 @@ O [estudo de revisão estrutural](../experiments/2026-12-21-h15/README.md) testa
 
 Confira os 151 contrastes com `python3 -S -m research.h15_tables`. A análise posterior executa localmente as alternativas disponíveis nos erros da H.14 usando as referências para verificar coincidências. Ela fica separada da medição do agente. Esta ablação de desenvolvimento envolve chamadas adicionais e bancos DuckDB e SQLite, fora do protocolo do manuscrito congelado.
 
+## H.16 sobre H.14
+
+O [estudo de granularidade e cardinalidade](../experiments/2026-12-21-h16/README.md) faz 600 novas gerações com plano antes do SQL e reaplica a revisão seletiva da H.14. Os rascunhos acertaram 333/514. As 125 revisões acrescentaram sete acertos no SIHRD9 e preservaram os acertos iniciais. O resultado final foi 340/514, com 23 ganhos e 36 perdas frente à H.14. As recusas corretas passaram de 68 para 74 em 86. O custo estimado foi de US$ 0,4627.
+
+A queda no MIMIC-IV foi a maior entre os seis contrastes primários. Nenhum deles alcançou significância após Holm. A H.16 usa outra geração, com evidência local, instruções e formato diferentes. Os dados não isolam cada mecanismo. Confira os resultados por pergunta e por conjunto com `python3 -S -m research.h16_tables`. O estudo de desenvolvimento com revisão adicional permanece separado do manuscrito congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.
