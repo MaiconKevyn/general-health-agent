@@ -146,6 +146,12 @@ O [estudo de relações entre colunas](../experiments/2026-12-21-h14/README.md) 
 
 A H.14 alcançou 353/514 contra 351/514 da H.13, sem perda em EX e com as mesmas 68 recusas corretas em 86 irrespondíveis. Os dois ganhos ocorreram em casos do SIHRD9 já selecionados pela H.13. As revisões custaram cerca de US$ 0,0492 contra US$ 0,0357. Nenhum contraste primário foi significativo após Holm. Esta avaliação de desenvolvimento com revisão adicional fica separada das ablações de chamada única do artigo. Confira os 145 contrastes com `python3 -S -m research.h14_tables`.
 
+## H.15 sobre H.14
+
+O [estudo de revisão estrutural](../experiments/2026-12-21-h15/README.md) testa uma edição adicional sobre o SQL da H.14, antes da validação de grafia. O gerador local ofereceu 1.857 alternativas de agregação, granularidade e junção em 453 perguntas. O Luna manteve todas as respostas. As seis comparações primárias terminaram sem pares discordantes em EX (353/514) e sem mudança de recusas (68/86). O custo acumulado estimado subiu 46,6%.
+
+Confira os 151 contrastes com `python3 -S -m research.h15_tables`. A análise posterior executa localmente as alternativas disponíveis nos erros da H.14 usando as referências para verificar coincidências. Ela fica separada da medição do agente. Esta ablação de desenvolvimento envolve chamadas adicionais e bancos DuckDB e SQLite, fora do protocolo do manuscrito congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

@@ -283,6 +283,19 @@ O primeiro comando usa uma fotografia SQLite estática e o fluxo pago da H.10 co
 
 Com o Luna, a H.14 acertou 353/514 respondíveis e recusou corretamente 68/86 irrespondíveis. Os dois ganhos sobre a H.13 vieram do SIHRD9, sem perdas nos seis conjuntos. As 21 revisões adicionais por ordem temporal mantiveram as respostas. Ainda não há evidência de ganho em novos esquemas.
 
+### H.15 · Revisão de agregações, granularidade e junções
+
+A [H.15](experiments/2026-12-21-h15/README.md) usa o SQL da H.14 e oferece edições locais de função agregada, unidade de contagem, agrupamento, tipo de junção ou chave. O Luna pode escolher uma opção com citação literal da pergunta. A abstenção original é preservada.
+
+```bash
+python -m healthbench.h15 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h15_tables
+```
+
+O primeiro comando usa a mesma fotografia SQLite estática, dados autorizados e cache privado da H.14. Além das chamadas pagas da H.14, pode enviar o SQL, esquema, pergunta, relógio, relações, definições e alternativas para uma nova revisão. O segundo recompõe as tabelas sem API.
+
+A H.15 preservou as 600 respostas da H.14. Ambas acertaram 353/514 respondíveis e recusaram corretamente 68/86 irrespondíveis. As 453 revisões adicionais custaram cerca de US$ 0,1754. Para este recorte recomendamos manter a H.14.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
