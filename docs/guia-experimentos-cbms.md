@@ -176,6 +176,12 @@ A [auditoria retrospectiva](../experiments/2026-12-21-h14-errors/README.md) clas
 
 A prioridade proposta para a H.19 é verificar o significado das colunas de resposta, com 27 divergências em cinco conjuntos. O teste separado de texto em branco teve seis ganhos no BIRD e nenhum ganho nos demais bancos. A auditoria usa perguntas de desenvolvimento já examinadas e inclui DuckDB. Ela permanece separada das análises do manuscrito congelado.
 
+## H.19 sobre a saída da H.14
+
+A [H.19](../experiments/2026-12-21-h19/README.md) segue a origem das expressões por aliases e CTEs. Quando existe alternativa elegível, o Luna declara os papéis esperados e pode selecionar uma única edição da projeção. A comparação mantém fixas as 600 saídas da H.14. Preservar uma resposta ambígua evita inventar uma convenção de apresentação, mas também pode perpetuar a omissão de uma medida.
+
+Houve 197 revisões pelo Luna, duas alterações e zero mudanças de acerto em qualquer direção. As duas variantes mantiveram EX de 68,68%, CM-DAVINT de 36,85% e 68 recusas corretas em 86. As chamadas adicionais custaram cerca de US$ 0,07056 pelas tarifas históricas. A H.14 permanece a referência. Consulte os [contrastes pareados](../experiments/2026-12-21-h19/contrasts.csv) ou execute `python3 -S -m research.h19_tables`. A análise de alternativas com acesso às referências é retrospectiva. Este estudo usa revisão adicional e amostras de desenvolvimento, fora do artigo congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

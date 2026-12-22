@@ -1,0 +1,7 @@
+dataset,misses,with_options,trials,failures,matches,questions_matched
+sihrd9,29,25,63,6,4,4
+spider,20,16,39,0,0,0
+bird,46,13,44,0,0,0
+ehrsql,16,7,11,0,4,4
+eicu,25,5,5,0,0,0
+mimic_iii,25,10,18,1,2,2

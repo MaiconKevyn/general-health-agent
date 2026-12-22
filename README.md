@@ -341,6 +341,12 @@ Nas 514 respondíveis, a H.14 teve 161 erros. Outras variantes acertaram 66 dess
 
 Use `python3 -S -m research.h14_errors` para conferir o cruzamento dos pares, a classificação e a sensibilidade a campos em branco. A auditoria não alterou o agente nem gerou novas respostas com o Luna.
 
+### H.19 · Validação semântica da resposta esperada
+
+A [H.19](experiments/2026-12-21-h19/README.md) verifica as colunas finais da H.14. O Luna distingue o que a pergunta pede para exibir dos campos usados para filtrar, agrupar e ordenar. Uma revisão pode recuperar uma medida de ordenação, remover uma coluna ou trocar sua representação. Em SQLite autorizado, use `python -m healthbench.h19 BANCO PERGUNTA --cache PASTA_PRIVADA`. A preparação do catálogo, a geração e a revisão podem gerar custo e enviar contexto ao provedor.
+
+Em 600 perguntas, 197 revisões adicionais alteraram duas consultas, sem ganhos nem perdas. H.14 e H.19 tiveram 353/514 acertos de execução e 68/86 recusas corretas. Mantemos H.14 como referência. O [comparativo](experiments/2026-12-21-h19/overall.csv) cobre as séries com os seis conjuntos. Confira as tabelas sem API com `python3 -S -m research.h19_tables`.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
