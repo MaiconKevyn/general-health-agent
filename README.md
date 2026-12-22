@@ -8,7 +8,7 @@ O General Health Agent transforma perguntas em SQL, executa a consulta localment
 
 **[Catálogo das 39 variantes](experiments/ablation/README.md)** · [Matriz por conjunto](experiments/ablation/v1/matrix.csv) · [Protocolo científico v1](experiments/ablation/v1/protocol.md)
 
-A ablação integral está em preparação. As seis partições somam 6.675 perguntas. O catálogo distingue o que cada componente testa, qual previsão reutiliza e quais adaptações faltam para uma rodada comum. Confira as definições e a cobertura com `python3 -S -m research.ablation_plan`.
+O [executor R1](experiments/ablation/runner-r1.md) organiza 39 variantes nas 6.675 perguntas de seis partições, com retomada, reaproveitamento e pontuação offline. O padrão é simulação. Use `python -m research.ablation_runner plan` para conferir a cobertura. F.6 depende do dicionário autorizado do SIHRD9. As cinco células sem esse recurso ficam explicitamente indisponíveis.
 
 **[Abrir o relatório de experimentos](experiments/README.md)** · [Filtrar resultados em CSV](experiments/resultados.csv) · [Consultar estudos e commits](experiments/registro.csv)
 

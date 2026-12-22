@@ -1,6 +1,6 @@
 # Ablação integral do General Health Agent
 
-**v1 · definições e população verificadas. Executor integral pendente.** O catálogo cobre A até H.19. A [matriz](v1/matrix.csv) mostra uma linha por variante e conjunto. Em `historical_luna` e `line` ficam o arquivo e a linha da primeira medição integral encontrada com Luna. A [série histórica](../README.md) preserva as demais medições, modelos, repetições e controles auxiliares.
+**[Executor R1](runner-r1.md) · simulação, retomada, reuso e pontuação.** O catálogo cobre A até H.19. A [matriz](v1/matrix.csv) mostra uma linha por variante e conjunto. Em `historical_luna` e `line` ficam o arquivo e a linha da primeira medição integral encontrada com Luna. A [série histórica](../README.md) preserva as demais medições, modelos, repetições e controles auxiliares.
 
 [Definições em CSV](v1/variants.csv) · [Protocolo e análise proposta](v1/protocol.md) · [Versões e hashes](v1/lock.json) · [População auditada](v1/population.json)
 
@@ -30,7 +30,7 @@ As 39 variantes representam até 260.325 pares de pergunta e variante por modelo
 | Repetições de controle | 4 | Registrar H.4 no SIHRD9 como E.1 e H.7 nos três esquemas clínicos SQLite como D.1 |
 | **Total** | **234** | |
 
-Cada linha exibe a condição principal. As dependências do controle também se aplicam. As 53 medições pertencem a estudos anteriores, com gerações e avaliadores próprios. Uma célula sem referência integral pode ter resultados amostrais.
+A tabela retrata a cobertura histórica na data do catálogo v1. O [executor R1](runner-r1.md#cobertura-e-comparabilidade) documenta as adaptações posteriores e as cinco células sem dicionário. Cada linha exibe a condição principal. As dependências do controle também se aplicam. As 53 medições pertencem a estudos anteriores, com gerações e avaliadores próprios. Uma célula sem referência integral pode ter resultados amostrais.
 
 ## Variantes e componentes
 

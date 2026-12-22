@@ -10,7 +10,9 @@ Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de de
 
 Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). Ele reúne os testes sem API, a execução do agente, a avaliação de nove perguntas, a sincronização do manuscrito e a verificação do commit remoto. Para publicação, use os protocolos completos indicados neste guia.
 
-## Ablação integral em preparação
+## Ablação integral com o executor R1
+
+O [guia do executor R1](../experiments/ablation/runner-r1.md) descreve a verificação dos 35 bancos, a simulação local, o limite de chamadas, a retomada e a importação de respostas de outro lote compatível. Use `check --scope full` para conferir a população e `generate --scope per-db` em simulação antes de qualquer coleta. O diário e os resumos permanecem privados. Registre os derivados permitidos em estudo próprio após a coleta.
 
 Consulte o [catálogo v1](../experiments/ablation/README.md) antes de escolher um controle. Ele fixa 39 definições com código e hipóteses. A [matriz](../experiments/ablation/v1/matrix.csv) separa as 234 combinações por conjunto, incluindo as que precisam de adaptações, documentação externa ou tratamento como repetição. Os resultados históricos permanecem vinculados aos protocolos de origem. O artigo congelado cobre os cinco conjuntos SQLite. A nova proposta inclui também SIHRD9 em DuckDB.
 
