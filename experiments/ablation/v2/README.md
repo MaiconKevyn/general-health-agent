@@ -6,7 +6,7 @@ A v2 mantém as [39 definições históricas](../v1/variants.csv) e acrescenta t
 
 ## Medição dos controles na amostra de desenvolvimento
 
-A [coleta com Luna](luna-sample/README.md) usa as mesmas 600 perguntas de D.1, H.10 e H.14. Consulte as [métricas](luna-sample/metrics.csv), os [pares por pergunta de pesquisa](luna-sample/questions.csv) e as [comparações completas](luna-sample/contrasts.csv). O executor da amostra reutiliza os fatos e grafos congelados e paraleliza as chamadas ao provedor. Tem um protocolo próprio para preservar o pareamento com as medições históricas. A matriz integral continua planejada.
+A [coleta com Luna](luna-sample/README.md) usa as mesmas 600 perguntas de D.1, H.10 e H.14. Consulte as [métricas](luna-sample/metrics.csv), os [pares por pergunta de pesquisa](luna-sample/questions.csv) e as [comparações completas](luna-sample/contrasts.csv). O executor da amostra reutiliza os fatos e grafos congelados e paraleliza as chamadas ao provedor. Tem um protocolo próprio para preservar o pareamento com as medições históricas. A [rodada P9.1](luna-full/README.md) cobre a população integral nas nove condições de RQ3 e RQ5. As demais ficam fora desta coleta.
 
 ## Quais variantes respondem a cada pergunta?
 

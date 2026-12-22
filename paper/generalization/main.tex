@@ -177,13 +177,13 @@ H.21 paired H.14 without definitions with the saved D.1 query. If either system 
 
 Of 89 reviews, 37 ended in ties and 24 selected D.1. H.21 gained ten matches and lost six, reaching 335 of 514. Across the four health datasets, five gains and four losses yielded 203 of 314, with 68 correct refusals unchanged. MIMIC-IV gained one net match and eICU gained two. MIMIC-III lost two and SIHRD9 stayed at 54. BIRD gained four and Spider lost one. The selector cost an estimated US\$0.031 in addition to the two candidate pipelines.
 
-\section{Planned Full-Population Evaluation}
+\section{Full-Population Evaluation Protocol}
 The following plan extends the development comparison to the full benchmark partitions.
 
 \subsection{Population and comparisons}
 The design covers 6,675 questions across 35 databases. Of these, 5,267 are answerable and 1,408 are unanswerable. The four health datasets each contribute one database. Spider contributes 20 and BIRD contributes eleven. We will separate the 600 development questions from the remaining 6,075. Prior work on these datasets and repeated question families preclude treating the remainder as an independent test set. In the three EHR datasets, 1,037 of the remaining 3,119 answerable questions share a question family with a development item in the same schema.
 
-Of 42 conditions, 16 address the five research questions and nine cover both primary questions. H.20 and H.21 remain exploratory. We will fix model, snapshot, question, evaluator and repetition within each pair and record shared generations. We exclude reference SQL, outcomes, identifiers and family labels from all model inputs.
+We selected nine of 42 conditions for RQ3 and RQ5. H.20 and H.21 remain exploratory. One fresh Luna run targets 50,593 predictions with up to 24 concurrent requests. It rebuilds catalogs and shares drafts within pairs. The snapshot and evaluator remain fixed. Model inputs exclude reference SQL, outcomes, case identifiers and family labels.
 
 \subsection{RQ3. What can the agent infer without definitions?}
 For each documented dataset, we will compare H.14 with only induced descriptions against H.14 with only external descriptions. We will also compare the full pipeline with each restricted version under the same masks as in Table~\ref{tab:controls}. SIHRD9 supplies a data dictionary, Spider supplies normalized column labels and BIRD supplies field metadata. Question-specific hints are excluded. On SIHRD9 the authorized vocabulary tables remain searchable as data when the dictionary is removed.

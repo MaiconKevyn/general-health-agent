@@ -43,7 +43,7 @@ A [H.21](experiments/ablation/h21/README.md) comparou os SQLs completos da H.14 
 
 A população planejada tem **35 bancos e 6.675 perguntas** em SQLite e DuckDB. MIMIC-IV, eICU, MIMIC-III e SIHRD9 compõem o recorte de saúde. Spider e BIRD são controles de domínio geral. Os seis conjuntos já foram usados durante o desenvolvimento. O complemento de 6.075 perguntas não constitui teste cego.
 
-A [matriz v2](experiments/ablation/v2/matrix.csv) preserva 39 definições e acrescenta três controles. São 16 condições nos [contrastes centrais](experiments/ablation/v2/contrasts.csv) e 26 exploratórias. A simulação anterior verificou o fluxo. **A avaliação integral da v2, a revisão independente e a transferência para um esquema inédito estão pendentes.**
+A [matriz v2](experiments/ablation/v2/matrix.csv) preserva 39 definições e acrescenta três controles. São 16 condições nos [contrastes centrais](experiments/ablation/v2/contrasts.csv) e 26 exploratórias. A [coleta integral das nove condições prioritárias](experiments/ablation/v2/luna-full/README.md) começou em 22 de dezembro com catálogos e gerações novos. Os resultados integrais ainda estão pendentes, assim como a revisão independente e a transferência para um esquema inédito.
 
 ### Consultar o plano sem executar experimentos
 
@@ -55,7 +55,7 @@ python -m research.paper2 plan --group core
 python -m research.paper2 plan
 ```
 
-Antes de qualquer coleta, conferir o [escopo e os critérios de decisão](docs/plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027). O piloto financeiro de R1 cobre a matriz anterior. A v2 precisa de orçamento e autorização próprios.
+Antes de qualquer coleta, conferir o [escopo e os critérios de decisão](docs/plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027). O piloto financeiro de R1 cobre a matriz anterior. A autorização desta rodada cobre uma repetição das nove condições com Luna até US$ 21.
 
 ## Resultados e histórico
 

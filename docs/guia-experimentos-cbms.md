@@ -20,6 +20,8 @@ A seleção prioritária combina RQ3 e RQ5 em nove condições com suas dependê
 python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodoc h14_noind
 ```
 
+Para acompanhar a [coleta P9.1](../experiments/ablation/v2/luna-full/README.md), use `python3 -S -m research.priority9_status runs/luna-priority9-20261222/real`. O comando lê contadores do diário privado sem abrir o provedor. Uma pergunta só entra como completa quando todas as condições aplicáveis tiverem previsões. A pontuação começa depois do fechamento da geração.
+
 ## Reprodução dos controles de fonte
 
 A [medição de desenvolvimento](../experiments/ablation/v2/luna-sample/README.md) compara os três controles com D.1, H.10 e H.14 na ordem dos pares originais. Use `python3 -S -m research.source_control_tables` para reconstruir as tabelas sem API ou banco. A [planilha de contrastes](../experiments/ablation/v2/luna-sample/contrasts.csv) usa a nova condição menos o comparador. A [tabela por pergunta científica](../experiments/ablation/v2/luna-sample/questions.csv) segue a direção de cada hipótese da v2.

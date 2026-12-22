@@ -62,6 +62,14 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 
 **Próximo controle, ainda sem coleta.** Testar se a diversidade das fontes acrescenta algo à segunda geração. Reutilizar a base e repetir a H.14 sem documentação com o catálogo congelado nas mesmas 600 perguntas. Aplicar a mesma seleção, limitando ambos os braços a duas consultas e uma decisão por divergência. Registrar a revisão interna, o custo e a latência, pois os dois geradores têm custos diferentes. A preços históricos, estimamos US$ 0,38 pela nova geração com revisões internas e cerca de US$ 0,03 pelo seletor se a taxa de divergências se repetir. Exigir vantagem da H.21 sobre essa repetição em saúde e nos EHR, sem perda de recusas, antes de investigar transferência em esquemas inéditos. Em caso de empate, o efeito da diversidade segue em aberto.
 
+### 22 de dezembro de 2026 · RQ3 e RQ5 · Coleta integral P9.1 iniciada
+
+**Decisão.** Executar [nove condições na população integral](../experiments/ablation/v2/luna-full/README.md) com uma nova geração de Luna e novos catálogos. Nenhuma previsão das 600 perguntas de desenvolvimento ou dos baselines integrais entra no novo lote. Manter as dependências internas de geração da v2. O controle adicional da H.21 permanece fora desta coleta.
+
+**Hipótese e análise.** Aplicar E1 e E2 abaixo para medir a contribuição das fontes e a diferença de EX sem documentação em relação a D.1. Examinar ganhos e perdas por banco, média simples em saúde, sensibilidade sem SIHRD9 e recusas nas irrespondíveis. Separar as 600 perguntas de desenvolvimento das 6.075 restantes. As conclusões se limitam a esquemas conhecidos.
+
+**Escopo e custo.** Uma repetição de 50.593 previsões aplicáveis, até 24 chamadas simultâneas, estimativa inicial de US$ 17,50 e limite de US$ 21 em tokens. O [protocolo](../experiments/ablation/v2/luna-full/protocol.md) fixa interrupção e retomada. Publicar os resultados após verificar a integridade dos pares e da pontuação.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |

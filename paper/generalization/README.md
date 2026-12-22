@@ -4,7 +4,7 @@
 
 [Manuscrito em inglês](main.tex) · [Referências](references.bib) · [Plano do CBMS 2027](../../docs/plano-cientifico-paper-2.md) · [Matriz v2](../../experiments/ablation/v2/README.md) · [Edição no Solaris](../../AGENTS.md#artigo-do-cbms-em-toda-mudança)
 
-**Rascunho científico.** A Tabela I recupera os resultados históricos e a Tabela II apresenta os três controles medidos no mesmo conjunto de 600 perguntas. O protocolo integral, a adjudicação independente e o teste em banco inédito são prospectivos. O texto permanece em preparação para revisão pelos autores.
+**Rascunho científico.** A Tabela I recupera os resultados históricos e a Tabela II apresenta os três controles medidos no mesmo conjunto de 600 perguntas. A [coleta integral de nove condições](../../experiments/ablation/v2/luna-full/README.md) foi iniciada. O texto documenta o desenho e aguarda os resultados. A adjudicação independente e o teste em banco inédito são prospectivos. O texto permanece em preparação para revisão pelos autores.
 
 ## Origem das afirmações
 
