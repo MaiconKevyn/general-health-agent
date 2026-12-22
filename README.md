@@ -270,6 +270,19 @@ Use os mesmos cuidados de H.10 com dados autorizados e diretório privado. O pri
 
 H.13 e H.12 alcançaram 351 acertos em 514 respondíveis e 68 recusas corretas em 86 irrespondíveis. A H.13 usou 109 revisões frente a 420 da H.12, com dois ganhos e duas perdas. As oito substituições aplicadas ocorreram no SIHRD9.
 
+### H.14 · Relações observadas entre colunas
+
+A [H.14](experiments/2026-12-21-h14/README.md) descobre localmente ordem temporal, repetição, dependências entre campos e possíveis vínculos com tabelas de referência. Ela acrescenta esse contexto à revisão da H.13 e pode sugerir outras datas para um filtro. Uma troca ainda exige evidência da pergunta ou de uma definição autorizada.
+
+```bash
+python -m healthbench.h14 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h14_tables
+```
+
+O primeiro comando usa uma fotografia SQLite estática e o fluxo pago da H.10 com até uma revisão adicional. Use dados autorizados e um diretório privado. Além do contexto da H.13, a revisão pode enviar nomes de campos, relações, faixas de suporte e padrões de repetição. O segundo comando recompõe as tabelas sem API.
+
+Com o Luna, a H.14 acertou 353/514 respondíveis e recusou corretamente 68/86 irrespondíveis. Os dois ganhos sobre a H.13 vieram do SIHRD9, sem perdas nos seis conjuntos. As 21 revisões adicionais por ordem temporal mantiveram as respostas. Ainda não há evidência de ganho em novos esquemas.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
