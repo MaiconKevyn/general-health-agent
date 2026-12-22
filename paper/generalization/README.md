@@ -1,0 +1,40 @@
+# Artigo principal · Generalização entre bancos de saúde
+
+*Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization*
+
+[Manuscrito em inglês](main.tex) · [Referências](references.bib) · [Plano do CBMS 2027](../../docs/plano-cientifico-paper-2.md) · [Matriz v2](../../experiments/ablation/v2/README.md) · [Edição no Solaris](../../AGENTS.md#artigo-do-cbms-em-toda-mudança)
+
+**Rascunho científico.** O texto discute o desempenho observado em desenvolvimento e define a avaliação proposta. Os controles de fonte da v2 e a primeira conexão com um banco inédito têm seções prospectivas. Nenhuma tabela atribui a essas etapas os acertos obtidos anteriormente. O alvo é um artigo regular. O rascunho inicial tem quatro páginas, com espaço para incorporar medições após validação.
+
+## Origem das afirmações
+
+| Parte | Base verificável | Limite |
+|---|---|---|
+| Agente e Figura 1 | [Catálogo](../../healthbench/linking/semantic_catalog.py), [relações](../../healthbench/linking/relations.py), [geração](../../healthbench/h10.py), [revisão](../../healthbench/h14.py) e [restrições v2](../../research/paper2.py) | Exemplo de datas sintético. Uma ordem observada não estabelece a regra de um indicador. |
+| Tabela I, resumo e resultados | [Contagens](../../experiments/2026-12-21-h14/metrics.csv), [pares](../../experiments/2026-12-21-h14/contrasts.csv), [decisões](../../experiments/2026-12-21-h14/decisions.csv) e [origem das alterações](../../experiments/2026-12-21-h14/README.md#o-que-mudou) | Mesmas 600 perguntas de desenvolvimento. As métricas são específicas de cada conjunto. H.10 e H.14 compartilham rascunhos. |
+| Fontes de evidência | [H.7 e H.8](../../experiments/2026-12-21-h78/README.md), [H.10](../../experiments/2026-12-21-h10/README.md), [SIHRD9](../../experiments/2026-12-20-sihrd9/README.md) | H.7 repete D.1 nos três EHR. SIHRD9 é o único esquema de saúde com dicionário externo nesta matriz. |
+| População e sobreposição de famílias | [Inventário](../../experiments/ablation/v1/population.json) e [auditoria](../../experiments/2026-12-22-audit/development.csv) | O complemento também teve exposição. Registrar separadamente a primeira conexão com um banco inédito. |
+| Tabela II e análise proposta | [Contrastes](../../experiments/ablation/v2/contrasts.csv), [matriz](../../experiments/ablation/v2/matrix.csv) e [plano](../../docs/plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027) | A tabela contém condições de comparação. As nove variantes prioritárias incluem todas as dependências de RQ3 e RQ5. |
+
+## Edição e verificação
+
+O original fica na pasta do Solaris com o título acima. Use a variável `solaris` do [AGENTS.md](../../AGENTS.md#artigo-do-cbms-em-toda-mudança) e compare o par de arquivos com o Git antes de editar. Preserve contribuições manuais nas duas cópias. Edite as referências em `references.bib`. No Overleaf, importe o ZIP como projeto e selecione `main.tex`. A compilação de referência usa Tectonic e BibTeX.
+
+Na raiz, com o [ambiente do executor](../../experiments/ablation/runner-r1.md#preparação-e-simulação), estes testes leem o contrato de planejamento, o manuscrito e derivados públicos. Não exigem bancos, chave de API, geração, simulação ou nova pontuação.
+
+```bash
+python -m pytest -q tests/test_generalization_paper.py tests/test_paper2.py::test_protocol_and_executable_contrasts
+python3 paper/build.py --paper generalization --out runs/paper-generalization
+for file in main.tex references.bib; do
+  cmp "paper/generalization/$file" "$solaris/$file" || exit 1
+  unzip -p runs/paper-generalization/overleaf.zip "$file" | cmp - "paper/generalization/$file" || exit 1
+done
+```
+
+O comando de compilação grava `main.pdf` e `overleaf.zip` em `runs/paper-generalization/`. Confira visualmente as duas colunas, tabelas, figura, referências e paginação. O ZIP contém somente os dois fontes. O argumento `--paper generalization` seleciona explicitamente este manuscrito.
+
+## Antes de submeter
+
+- Atualizar resumo, resultados, discussão e conclusão a partir de estudos verificados. Identificar o commit, o modelo, a partição, os custos e as limitações de cada comparação. Conservar efeitos negativos.
+- Confirmar os autores, afiliações, contatos, revisão humana e declaração de uso de IA. Documentar permissões sobre dados e processamento externo, aprovação institucional ou dispensa e consentimento quando aplicável. Não presumir aprovação.
+- Rever originalidade, trilha, formato e prazo na [chamada](https://2027.cbms-conference.org/call-for-papers) e nas [instruções de submissão](https://2027.cbms-conference.org/copia-di-journal-special-issue). Restringir as conclusões às perguntas efetivamente avaliadas.

@@ -1,12 +1,12 @@
-# Segundo artigo · Quanto um agente de Text-to-SQL aprende ao conectar um banco de saúde?
+# CBMS 2027 · Quanto um agente de Text-to-SQL aprende ao conectar um banco de saúde?
 
-[Protocolo executável](../experiments/ablation/v2/README.md) · [Contrastes por pergunta de pesquisa](../experiments/ablation/v2/contrasts.csv) · [Matriz de variantes](../experiments/ablation/v2/matrix.csv) · [Primeiro artigo](../paper/README.md)
+[Protocolo executável](../experiments/ablation/v2/README.md) · [Contrastes por pergunta de pesquisa](../experiments/ablation/v2/contrasts.csv) · [Matriz de variantes](../experiments/ablation/v2/matrix.csv) · [Manuscrito principal](../paper/generalization/main.tex)
 
 **Título de trabalho** *Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization*
 
 **Pergunta central** — Ao receber uma pergunta e acesso de leitura a um banco desconhecido, quanto o agente consegue descobrir sobre a estrutura, o significado dos campos e as convenções locais para responder ou se abster corretamente, sem escrever regras para cada instituição?
 
-O primeiro artigo investiga o que a acurácia por execução pode esconder. O segundo estuda a origem do conhecimento usado para gerar e revisar o SQL. A unidade experimental é a mesma pergunta, na mesma fotografia do banco, com o mesmo modelo e repetição. Alteramos as evidências ou o procedimento de revisão. Mantemos código, instruções da variante e critérios de decisão comuns entre bancos. Adaptadores cuidam de permissões, relógio, dialeto e avaliação.
+Estudamos a origem do conhecimento usado para gerar e revisar o SQL. Autoadaptação significa construir um catálogo a partir das fontes permitidas, sem ajuste de pesos nem código semântico por instituição. Mediremos também o trabalho humano de integração. A unidade experimental é a mesma pergunta, na mesma fotografia do banco, com o mesmo modelo e repetição. Alteramos as evidências ou o procedimento de revisão. Mantemos código, instruções da variante e critérios de decisão comuns entre bancos. Adaptadores cuidam de permissões, relógio, dialeto e avaliação.
 
 ## O que motivou a hipótese
 
@@ -27,7 +27,7 @@ H.14 ganhou 49 acertos e perdeu 23 frente a D.1. Dos 26 acertos líquidos, 20 vi
 | **RQ1** Quanto acrescentam valores, instruções e validação local ao esquema? | B contra A, C.3 contra B, D.1 contra o mesmo C.3 bruto | Se só C.3 melhorar, atribuir a diferença ao pacote de instruções. Comparar com o avaliador sensível à caixa para interpretar D.1. |
 | **RQ2** Perfis e relações observáveis ajudam a escolher medidas e junções? | H.4 contra D.1 com os mesmos candidatos, F.4 contra F.3 com o mesmo planejamento | Examinar as questões com junções e perdas de linhas. Um perfil pode sugerir cardinalidade sem estabelecer a unidade de análise. |
 | **RQ3** Em que medida descrições induzidas podem substituir documentação externa? | H.14 sem documentação contra H.14 sem indução. Medir também cada remoção contra H.14 completa, H.10 com e sem documentação e H.8 contra H.7 | Separar o efeito de retirar uma fonte do efeito de trocar de fonte. Se o ganho ficar restrito ao dicionário local, reportar dependência documental. |
-| **RQ4** Quando a revisão corrige mais respostas do que estraga? | G.1 contra D.1, H.14 contra H.10 e H.13, e H.14 contra H.10 sem documentação | Contar mudanças, ganhos, perdas e custo tanto no total quanto nos acionamentos. O ganho contra H.13 inclui mudanças nas alternativas de revisão. |
+| **RQ4** Quando a revisão corrige mais respostas do que estraga? | G.1 contra D.1, H.14 contra H.10 e H.13, e H.14 sem documentação contra H.10 sem documentação | Contar mudanças, ganhos, perdas e custo tanto no total quanto nos acionamentos. O ganho contra H.13 inclui mudanças nas alternativas de revisão. |
 | **RQ5** O efeito persiste ao mudar esquema, domínio ou modelo? | H.14 sem documentação contra D.1 nos seis conjuntos. Onde a documentação existe, mostrar também H.14 completa contra D.1 | Mostrar resultados por banco e sem SIHRD9. Um ganho concentrado em um banco sustenta uma conclusão local. Replicar em novos esquemas e outro modelo antes de ampliar a alegação. |
 
 **Prioridade para o artigo** — RQ3 e RQ5 sustentam a contribuição sobre autonomia e transferência. RQ1, RQ2 e RQ4 explicam o mecanismo e os limites. Os [16 braços principais](../experiments/ablation/v2/README.md) incluem comparadores e rascunhos compartilhados. As outras 26 variações permanecem reproduzíveis para diagnóstico e suplemento. O número de variantes não constitui evidência independente.
@@ -57,6 +57,83 @@ Exemplo sintético. Duas datas ordenadas sugerem início e término. A ordem soz
 5. **Investigar erros e custo.** Auditar ganhos, regressões e uma amostra de acertos estáveis com critérios independentes, incluindo duplicação, granularidade, entidade, datas e literais. Separar custo de preparação por banco, custo marginal por pergunta, latência, revisões e custo com rascunhos. Identificar correções guiadas pelo gabarito apenas como diagnósticos. Registrar estabilidade por repetição e modelo.
 6. **Testar transferência prospectiva.** Congelar o código, os contrastes, as fontes autorizadas e o orçamento antes de selecionar um esquema de saúde ainda não usado no desenvolvimento. Validar referências separadamente. Registrar a intervenção humana necessária para conectar o banco. Qualquer regra ou ajuste específico retira a condição do teste de autonomia. Replicar os contrastes centrais em modelo aberto com protocolo e custo próprios.
 
-## Próximas decisões
+## Plano de experimentos para o CBMS 2027
 
-A matriz e os controles estão implementados. A simulação local testa integração. O [piloto Luna de R1](../experiments/ablation/luna-pilot-r1/README.md) cobre apenas a versão anterior. A coleta real v2, a estimação de incerteza, a revisão independente e a transferência prospectiva continuam pendentes. Começar pelos contrastes de RQ3 e RQ5 após aprovação de escopo e custo. Preservar a rodada das 42 condições para a ablação completa. Publicar apenas derivados autorizados. O agente permanece experimental, sem validação assistencial.
+**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. Os resultados acima são históricos. O [piloto de custo](../experiments/ablation/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
+
+### 1. Delimitar a população e as fontes
+
+| Partição da [população congelada](../experiments/ablation/v1/population.json) | Bancos | Respondíveis | Irrespondíveis | Documentação externa disponível |
+|---|---:|---:|---:|---|
+| SIHRD9 v3.2 | 1 | 400 | 0 | Dicionário autorizado |
+| EHRSQL 2024 · MIMIC-IV Demo, validação | 1 | 931 | 232 | Nenhuma |
+| EHRSQL · eICU, teste | 1 | 1.204 | 588 | Nenhuma |
+| EHRSQL · MIMIC-III, teste | 1 | 1.198 | 588 | Nenhuma |
+| Spider dev | 20 | 1.034 | 0 | Rótulos de colunas |
+| BIRD Mini-Dev | 11 | 500 | 0 | Descrições de campos, sem dicas por pergunta |
+| **Total** | **35** | **5.267** | **1.408** | |
+
+SIHRD9 é o único banco de saúde com documentação externa nesta matriz. Ele usa português e DuckDB. Os demais usam SQLite. Retirar o dicionário preserva o acesso autorizado aos 17 catálogos públicos de vocabulário como dados. Registrar a disponibilidade de cada fonte, sua cobertura por campo e o que chegou ao modelo. Separar documentação ausente, informação disponível mas não recuperada e definição recuperada mas ignorada.
+
+Os seis conjuntos servem à comparação retrospectiva. Na [auditoria de famílias](../experiments/2026-12-22-audit/development.csv), 1.037 das 3.119 respondíveis do complemento EHR compartilham família com a amostra de desenvolvimento no próprio esquema. Separar famílias vistas e inéditas onde houver identificação. Excluir do contexto do agente IDs, famílias, respostas, consultas de referência e informações da avaliação.
+
+### 2. Escolher uma coleta e congelar o protocolo
+
+Os escopos são **alternativas aninhadas**. Cada total é por modelo e repetição sobre a população completa. O primeiro já inclui os rascunhos e os comparadores de RQ3 e RQ5. Escolher o escopo antes de ver resultados. Se houver expansão, reutilizar apenas entradas idênticas e compatíveis na mesma repetição, com proveniência registrada.
+
+| Escopo | Condições | Previsões aplicáveis | Finalidade |
+|---|---:|---:|---|
+| **Prioritário** | **9** | **50.593** | Fonte de conhecimento e transferência. Permite também examinar H.14 contra o próprio rascunho. |
+| Principal da v2, grupo `core` | 16 | 97.318 | Todos os 17 contrastes das cinco perguntas. |
+| Completo | 42 | 264.593 | Mais 26 condições exploratórias para diagnóstico. |
+
+Para conferir apenas o tamanho dos escopos no [ambiente do executor](../experiments/ablation/runner-r1.md#preparação-e-simulação), sem abrir bancos ou chamar modelos, use os comandos abaixo.
+
+```bash
+python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodoc h14_noind
+python -m research.paper2 plan --group core
+python -m research.paper2 plan
+```
+
+A matriz completa reserva 252 combinações entre condição e conjunto. Há 11 inaplicáveis, incluindo F.6 nos cinco conjuntos SQLite e os dois controles sem documentação nos três EHR. H.7 nesses EHR repete D.1 e H.4 no SIHRD9 repete E.1. Identificar as repetições sem contar evidência independente. As 264.593 previsões excluem 15.757 posições inaplicáveis. Previsões não equivalem a chamadas.
+
+Antes de coletar, registrar em estudo próprio o commit, ambiente, versões dos dados e avaliadores, hashes, escopo, política de falhas, ordem dos pedidos, limites de tentativas, custo máximo e permissões por fonte. Auditar as referências e a separação entre geração e avaliação. Verificar se nenhuma máscara deixa uma descrição no catálogo, no índice, no rascunho ou na revisão. Interromper diante de exposição indevida, divergência de hashes ou orçamento esgotado. Manter lotes incompletos identificados, sem extrapolar resultados.
+
+Propor uma repetição integral com `gpt-6-luna`, o modelo real suportado pela v2. Se autorizadas antes da coleta, acrescentar duas repetições independentes dos contrastes prioritários com catálogos reconstruídos, registrando a variabilidade entre rodadas. Não reutilizar gerações entre repetições. Uma replicação com modelo aberto precisa de outro protocolo e adaptador. Comparar os mesmos pares dentro de cada modelo.
+
+### 3. Executar os contrastes após autorização
+
+**E1 · Origem do conhecimento (RQ3).** Estimar, em cada conjunto documentado, EX de `h14_nodoc` menos EX de `h14_noind`. O primeiro conserva descrições induzidas e o segundo conserva definições externas. Comparar também H.14 completa contra cada remoção, H.10 contra `h10_nodoc` e H.8 contra H.7. Usar os sinais de [contrasts.csv](../experiments/ablation/v2/contrasts.csv). Nos três EHR, `h14_noind` fica sem ambas as fontes de descrição. Ali é possível estimar o acréscimo da indução. Nos bancos documentados falta a célula sem ambas as fontes. A v2 não identifica a interação de um fatorial completo. A troca de fonte pode alterar a recuperação e a autorização para revisar, além do texto lido pelo modelo.
+
+**E2 · Transferência (RQ5).** Para cada conjunto, subtrair EX de D.1 da EX de H.14 sem documentação. Usar `h14_nodoc` no SIHRD9, Spider e BIRD e `h14` nos três EHR. A média simples dos quatro efeitos em saúde é o resumo principal. Mostrar separadamente os três EHR, cada domínio de controle e o contraste adicional com toda a documentação disponível. Um saldo positivo restrito ao SIHRD9 limita a conclusão a esse contexto. Publicar também qualquer queda de recusas corretas e aumento de tentativas nas irrespondíveis.
+
+**E3 · Mecanismos (RQ1, RQ2, RQ4).** Se escolhido o grupo principal, executar os controles da tabela de perguntas acima. D.1 reaproveita C.3. H.14 e `h14_nodoc` revisam respectivamente H.10 e `h10_nodoc`. O braço `h14_noind` produz seu próprio rascunho interno. Separar conflitos detectados, revisões acionadas, mudanças propostas, vetos, correções e regressões. Uma relação observada pode sugerir uma alternativa. Em H.14, a troca precisa de apoio explícito da pergunta ou de uma definição autorizada. Comparar no total e, como diagnóstico, nos casos ativados. Registrar chamadas adicionais sem debitar duas vezes o mesmo rascunho.
+
+### 4. Verificar significado e transferência prospectiva
+
+**E4 · Auditoria independente.** Proposta de amostragem para congelar antes da coleta. Sortear até 20 perguntas por conjunto de saúde, cinco em cada estrato de RQ5 (ganho, perda, acerto estável, erro estável). Censar estratos menores sem repor casos de outro estrato. Selecionar ainda até dez irrespondíveis por EHR, divididas igualmente entre recusa e tentativa do agente sem documentação. Registrar semente, tamanhos e frações. Analisar separadamente as divergências de RQ3 no SIHRD9 com o mesmo desenho e deduplicar perguntas na leitura. Reportar por estrato, sem transformar essa amostra balanceada em prevalência global.
+
+Dois revisores, sem rótulos de variante ou pontuação, registram primeiro a entidade, a unidade de contagem, o evento temporal, a multiplicidade das junções e a regra de abstenção com base em fontes independentes. Depois examinam as descrições, evidências e consultas em ordem aleatória. Classificar cada escolha como sustentada, contradita ou indeterminável. Medir a fração sustentada entre decisões determináveis e reportar a fração indeterminável, recusas, discordâncias e adjudicação em separado. Usar exemplos sintéticos discriminantes quando duas leituras coincidirem no banco. Preservar a EX original. Sem revisão independente, limitar as conclusões à concordância com a referência.
+
+**E5 · Banco inédito.** Antes de abrir o próximo esquema, definir critérios de inclusão, permissões e um conjunto de perguntas e famílias independentes com avaliadores externos ao desenvolvimento. Incluir perguntas irrespondíveis e convenções locais com definições verificáveis. Definir o tamanho pelo número esperado de pares discordantes e pela precisão desejada. Congelar o método e reservar o banco até o teste. Medir tempo até a primeira resposta, tempo humano, intervenções, alterações no adaptador e qualquer mapeamento manual. Comparar D.1 e a cadeia sem documentação na primeira conexão. Se houver dicionário, repetir o contraste de fontes de E1 em condições isoladas. Manter o gabarito inacessível até concluir as previsões. Separar toda adaptação guiada pelos erros em uma nova fase de desenvolvimento. Um banco adicional oferece uma replicação localizada. Sem ele, apresentar apenas a comparação nos esquemas conhecidos.
+
+**Comparador externo.** O [EHRNavigator](https://doi.org/10.1038/s44401-026-00149-1) já explora esquemas clínicos sem mapeamento manual. A contribuição em teste é medir o efeito da origem das descrições na geração e na revisão do SQL. Antes de alegar vantagem sobre outro agente, verificar se há implementação e licença compatíveis, igualar partição, fontes, modelo, orçamento, formato de resposta e avaliador. Registrar qualquer comparação adicional em protocolo próprio. Resultados publicados em outro cenário servem para contextualização.
+
+### 5. Preparar resultados e decidir o formato
+
+- **Tabela principal.** Por conjunto e repetição, apresentar EX pareada, ganhos, perdas, intervalos, cobertura, falhas e recusas com denominadores. No SIHRD9, apresentar também projeção exata. Manter os avaliadores originais e identificar sensibilidades separadamente.
+- **Figura de proveniência.** Mostrar quanto cada fonte muda a decisão antes e depois da revisão, com veto, erros introduzidos e custo. Separar a evidência prospectiva da retrospectiva.
+- **Custo e viabilidade.** Orçar preparação por banco, indução, rascunhos, revisões e novas tentativas com tarifas datadas. Reportar custo por pergunta para um lote de tamanho N como custo de preparação dividido por N mais custo marginal médio. Medir latência mediana e p95, tempo humano e limites de acesso. Não extrapolar o piloto de R1 sem conferir o perfil da v2.
+- **Reprodução e privacidade.** Publicar somente protocolos, hashes autorizados, código e agregados revisados. Manter em ambiente privado dados, perguntas, previsões, planos gerados, catálogos e diários. Registrar versão, condições de uso e enquadramento ético de cada fonte antes de coletar.
+
+**Cronograma proposto e condicionado às autorizações.** A [chamada do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) prevê artigo regular de seis páginas em inglês no formato IEEE em duas colunas, incluindo figuras e referências. A [trilha THALAMUS](https://sites.google.com/uniupo.it/thalamus/call-for-papers) é a primeira opção pelo foco em agentes e dados de saúde. A trilha principal também é compatível. Selecionar uma única trilha. O [prazo oficial de submissão](https://2027.cbms-conference.org/copia-di-journal-special-issue) é 20 de janeiro de 2027 às 23h59 AoE.
+
+| Janela proposta | Entrega e decisão |
+|---|---|
+| 22–26 dez. | Congelar plano, acesso, ética, autores, revisores e orçamento. Reservar o banco inédito e estimar duração antes de escolher o escopo. |
+| 27 dez.–4 jan. | Com autorização, verificar a integração e coletar E1 e E2 no mesmo lote. Incluir E3 conforme o escopo aprovado. |
+| 5–11 jan. | Conduzir E4 e, se os pré-requisitos forem atendidos, E5. Registrar lacunas sem adaptar o método ao teste. |
+| 12–16 jan. | Fechar análise pareada, incerteza, efeitos negativos, custos e limitações. Revisar alegações à luz das evidências disponíveis. |
+| 17–20 jan. | Revisar autoria e afiliações, originalidade, declaração de uso de IA, aprovação ética ou dispensa justificada e consentimento aplicável. Conferir PDF e referências. |
+
+Se houver apenas resultados preliminares suficientes para sustentar uma contribuição delimitada, avaliar o formato curto de até quatro páginas. Se faltarem permissões, evidência mínima ou condições éticas, adiar a submissão. O sistema permanece experimental e sem validação assistencial.

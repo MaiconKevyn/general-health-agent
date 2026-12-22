@@ -43,16 +43,16 @@ def compile_project(folder):
     )
 
 
-def build(out):
+def build(out, source=HERE):
     sources = {
-        name: (HERE / name).read_bytes() for name in ("main.tex", "references.bib")
+        name: (source / name).read_bytes() for name in ("main.tex", "references.bib")
     }
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         for name, content in sources.items():
             (work / name).write_bytes(content)
         count = compile_project(work)
-        if any((HERE / name).read_bytes() != data for name, data in sources.items()):
+        if any((source / name).read_bytes() != data for name, data in sources.items()):
             raise ValueError("Sources changed during compilation")
         out.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(work / "main.pdf", out / "main.pdf")
@@ -64,6 +64,11 @@ def build(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=HERE.parent / "runs/paper-build")
+    parser.add_argument(
+        "--paper", choices=("original", "generalization"), default="original"
+    )
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    build(args.out)
+    source = HERE / "generalization" if args.paper == "generalization" else HERE
+    name = "paper-generalization" if args.paper == "generalization" else "paper-build"
+    build(args.out or HERE.parent / "runs" / name, source)

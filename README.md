@@ -1,38 +1,42 @@
 # General Health Agent
 
-**Quanto um agente de Text-to-SQL consegue descobrir sobre um banco de saúde desconhecido sem regras escritas para cada hospital?** O General Health Agent recebe uma pergunta e um banco autorizado, inspeciona o esquema e os valores disponíveis, gera SQL e devolve as linhas ou se abstém. O projeto investiga transferência entre esquemas. É experimental e não foi validado para atendimento clínico.
+**Quanto um agente de Text-to-SQL consegue descobrir ao se conectar a um banco de saúde desconhecido?** O objetivo é responder em diferentes instituições sem escrever regras específicas para cada hospital. O agente recebe uma pergunta e acesso autorizado de leitura. Inspeciona o esquema, recupera evidências, gera e valida SQL e devolve a consulta e as linhas ou se abstém. O uso é experimental, sem validação assistencial.
 
-[Plano científico do segundo artigo](docs/plano-cientifico-paper-2.md) · [Ablação v2](experiments/ablation/v2/README.md) · [Matriz das 42 condições](experiments/ablation/v2/matrix.csv) · [Experimentos realizados](experiments/README.md) · [Início rápido](#início-rápido)
+[Início rápido](#início-rápido) · [Manuscrito principal em inglês](paper/generalization/main.tex) · [Plano experimental CBMS 2027](docs/plano-cientifico-paper-2.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Instruções do projeto](AGENTS.md)
 
-## Segundo artigo · Autonomia e transferência
+## Autonomia e transferência entre bancos
 
-O objetivo é medir quanto do desempenho vem do banco, das descrições induzidas pelo modelo e da documentação fornecida por pessoas. A avaliação inclui três esquemas de prontuário, SIHRD9 em português e dois conjuntos de domínio geral. São **35 bancos e 6.675 perguntas** em SQLite e DuckDB.
+Em um exemplo sintético, o banco mostra que a data de entrada precede a de alta. Essa ordem ajuda a interpretar os campos. Para contar internações de um mês, ainda precisamos saber qual evento a instituição usa no indicador. O agente deve distinguir o que observou, o que inferiu e o que uma fonte autorizada definiu. Se a pergunta e as evidências não resolvem a escolha, avaliaremos se ele se abstém.
 
-| Pergunta de pesquisa | Comparação em destaque |
+O [artigo principal](paper/generalization/README.md) investiga a origem desse conhecimento e sua transferência. A [ablação v2](experiments/ablation/v2/README.md) mantém as cinco perguntas de pesquisa. **RQ3 e RQ5 orientam a próxima coleta.**
+
+| Pergunta | Comparação e interpretação |
 |---|---|
-| RQ1 · Quanto ajudam os valores e a validação de literais? | A, B, C.3 e D.1 |
-| RQ2 · O que o agente descobre com perfis e relações? | H.4 contra D.1 e F.4 contra F.3 |
-| RQ3 · Descrições induzidas podem substituir documentação? | H.7, H.8, H.10 e H.14 com remoções de fonte |
-| RQ4 · Quando revisar o SQL recupera mais acertos do que perde? | G.1 contra D.1 e revisões do mesmo rascunho de H.10 |
-| RQ5 · O ganho persiste em outros esquemas, domínios e modelos? | H.14 sem documentação contra D.1, por conjunto, com recusas e custo |
+| RQ1 · Quanto ajudam valores, instruções e validação de literais? | De A a B e C.3. D.1 valida a grafia na mesma geração de C.3. |
+| RQ2 · Perfis e relações ajudam a escolher campos e junções? | H.4 contra D.1 e F.4 contra F.3. Medir também perdas por duplicação e granularidade. |
+| **RQ3 · O que a indução consegue recuperar sem documentação externa?** | Comparar H.14 sem documentação com H.14 sem indução onde as duas fontes existem. Medir cada remoção contra a versão completa. |
+| RQ4 · Quando a revisão seletiva compensa? | Contrastar G.1 com D.1, H.14 com H.10 e H.13. Separar correções, regressões e custo. |
+| **RQ5 · O ganho sem documentação se mantém entre esquemas?** | Comparar com D.1 por conjunto. Nos três EHR, H.14 já opera sem dicionário externo. Reservar um novo esquema para confirmação. |
 
-Na [amostra de desenvolvimento com Luna](experiments/2026-12-21-h14/contrasts.csv), 20 dos 26 acertos líquidos de H.14 sobre D.1 vieram do SIHRD9. Para investigar essa concentração, a v2 acrescenta **H.10 sem documentação, H.14 sem documentação e H.14 sem descrições induzidas**. As 39 definições anteriores permanecem disponíveis. Os [contrastes principais](experiments/ablation/v2/contrasts.csv) usam 16 condições. As outras 26 ficam para análise exploratória.
+### O que sabemos e o que falta medir
 
-Com o ambiente instalado, confira o plano sem API nem bancos.
+Na [amostra de desenvolvimento com Luna](experiments/2026-12-21-h14/contrasts.csv), H.14 ganhou 49 acertos e perdeu 23 frente a D.1. Dos 26 acertos líquidos, 20 vieram do SIHRD9. Nos três EHR, H.10 e H.14 acertaram 148 das 214 respondíveis, frente a 142 de D.1. A concentração do ganho motivou os controles de fonte. As 600 perguntas influenciaram a arquitetura.
+
+A população planejada tem **35 bancos e 6.675 perguntas** em SQLite e DuckDB. MIMIC-IV, eICU, MIMIC-III e SIHRD9 compõem o recorte de saúde. Spider e BIRD são controles de domínio geral. Os seis conjuntos já foram usados durante o desenvolvimento. O complemento de 6.075 perguntas não constitui teste cego.
+
+A [matriz v2](experiments/ablation/v2/matrix.csv) preserva 39 definições e acrescenta três controles. São 16 condições nos [contrastes centrais](experiments/ablation/v2/contrasts.csv) e 26 exploratórias. A simulação anterior verificou o fluxo. **A avaliação integral da v2, a revisão independente e a transferência para um esquema inédito estão pendentes.**
+
+### Consultar o plano sem executar experimentos
+
+Com o [ambiente do executor](experiments/ablation/runner-r1.md#preparação-e-simulação), os comandos abaixo leem a matriz e as dependências sem API, bancos ou geração. A primeira seleção combina as nove condições de RQ3 e RQ5 e prevê 50.593 saídas por modelo e repetição. O número de chamadas depende de rascunhos compartilhados e revisões.
 
 ```bash
-python -m research.paper2 plan --group RQ3
+python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodoc h14_noind
 python -m research.paper2 plan --group core
 python -m research.paper2 plan
 ```
 
-O [protocolo v2](experiments/ablation/v2/README.md) descreve simulação, retomada e pontuação pareada. A simulação local verificou o fluxo nos 35 bancos. Os três controles ainda aguardam medição real. Os seis conjuntos já foram usados no desenvolvimento. A confirmação em esquema inédito é uma etapa futura.
-
-## Primeiro artigo · Auditoria da acurácia por execução
-
-[*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) investiga divergências que persistem mesmo quando consultas acertam repetidamente. O manuscrito e suas perguntas de pesquisa têm protocolo próprio.
-
-[Instruções do projeto](AGENTS.md) · [Estudo para o laboratório](docs/guia-laboratorio.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex) · [Segundo parecer FAMOUS](docs/parecer-famous-rq3.md)
+Antes de qualquer coleta, conferir o [escopo e os critérios de decisão](docs/plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027). O piloto financeiro de R1 cobre a matriz anterior. A v2 precisa de orçamento e autorização próprios.
 
 ## Resultados e histórico
 
@@ -103,7 +107,7 @@ A variante padrão é D.1. Para comparar, use `--variant a` ou `--variant c3`. O
 
 ### Contribuir
 
-Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, revise a documentação e mantenha o [artigo no Solaris e no repositório](paper/README.md) sincronizado. Faça commit e push para `main` por padrão e confira o SHA remoto. O repositório público contém código, protocolos e resultados derivados. Bancos, credenciais, previsões, planos e relatórios detalhados ficam exclusivamente no ambiente local.
+Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, revise a documentação e mantenha o [artigo no Solaris e no repositório](paper/generalization/README.md) sincronizado. Faça commit e push para `main` por padrão e confira o SHA remoto. O repositório público contém código, protocolos e resultados derivados. Bancos, credenciais, previsões, planos de consulta e relatórios detalhados ficam exclusivamente no ambiente local.
 
 ## Variantes
 
@@ -397,6 +401,12 @@ Em 600 perguntas, 197 revisões adicionais alteraram duas consultas, sem ganhos 
 
 ## Estudo para o CBMS
 
+O [plano do CBMS 2027](docs/plano-cientifico-paper-2.md) separa resultados de desenvolvimento, contrastes de fonte e transferência prospectiva. O [guia do manuscrito](paper/generalization/README.md) identifica as fontes, os testes e o pacote para Overleaf.
+
+### Evidência histórica sobre avaliação e confiabilidade
+
+Estes estudos orientam a escolha de controles e a interpretação de divergências. Suas populações, perguntas de pesquisa e métricas pertencem aos respectivos protocolos.
+
 **[Auditoria após o parecer](experiments/2026-12-22-audit/README.md)** · [Resposta às críticas](docs/revisao-auditoria-cbms.md) · [Risco e cobertura](experiments/2026-12-22-audit/risk.svg) · [Revisão clínica CR-2](experiments/2026-12-22-audit/clinical.md)
 
 Entre as 1.899 perguntas com três acertos do Luna D.1, 112 divergiram da referência em alguma rodada nos bancos modificados. **Em 93, uma mesma intervenção revelou divergência nas três rodadas**, inclusive 84 com três textos SQL diferentes. Na única rodada do Mini, 122 de 1.701 acertos elegíveis divergiram. A reexecução local usou previsões congeladas.
@@ -405,17 +415,13 @@ A [investigação das 93 perguntas](experiments/2026-12-22-persistence/README.md
 
 A diferença de frequência entre falha posterior e acerto repetido caiu de 4,31 para 0,68 p.p. ao padronizar 135 famílias (intervalo de 95% de −2,21 a +3,87). Sob RS(10), recusar todas as perguntas superou D.1 R1 nos três esquemas. A decisão institucional, as permissões de processamento externo e a coleta de pareceres independentes continuam pendentes.
 
-O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
+**Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. A [análise pós-hoc de confiabilidade](experiments/2026-12-20-rq3/README.md) estima uma diferença de 4,31 pontos percentuais (intervalo de 95% de 0,45 a 8,49) e um intervalo de 73,20% a 88,04% para a fração omitida. Vale incluir ambos os grupos na auditoria. A alocação sob orçamento fixo fica para outro estudo.
 
-**[Versão anterior com seis tabelas](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-layout/paper).** A revisão atual mantém três tabelas com as partições, a estabilidade sob intervenções e as ablações. A Figura 3 mostra a replicação do efeito de D.1. A comparação absoluta de modelos permanece nos artefatos. O [PDF atual](paper/README.md#como-compilar-e-usar-no-overleaf) segue o modelo em duas colunas, sem numeração lateral de linhas. As seis páginas incluem as 24 referências. A seção 5.5 aponta para [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8), que inclui os scripts dos intervalos da RQ3. A seção 5.4 descreve os dados enviados à API da OpenAI, os limites dos filtros e a execução local de SQL. Falta preencher autoria, afiliações e contatos. O [guia do manuscrito](paper/README.md#versão-científica-congelada) explica como recuperar os fontes e conferir a versão antes do envio.
-
-**Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. A [análise pós-hoc da RQ3](experiments/2026-12-20-rq3/README.md) estima uma diferença de 4,31 pontos percentuais (intervalo de 95% de 0,45 a 8,49) e um intervalo de 73,20% a 88,04% para a fração omitida. Vale incluir ambos os grupos na auditoria. A alocação sob orçamento fixo fica para outro estudo.
-
-O cruzamento é retrospectivo. O acerto se refere ao resultado avaliado e admite textos SQL diferentes. Na Figura 1, os testes usam o SQL de R1. A extensão mede a persistência nas três rodadas separadamente. A divergência não determina qual consulta está clinicamente correta. [Critérios e exemplos](docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) · [Contagens originais](docs/parecer-famous-2027.md#como-conferir-os-recortes) · [Verificações adicionais](docs/parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) · [Manuscrito e pendências](paper/README.md).
+O cruzamento é retrospectivo. O acerto se refere ao resultado avaliado e admite textos SQL diferentes. Na análise inicial, os testes usam o SQL de R1. A extensão mede a persistência nas três rodadas separadamente. A divergência não determina qual consulta está clinicamente correta. [Critérios e exemplos](docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) · [Contagens originais](docs/parecer-famous-2027.md#como-conferir-os-recortes) · [Verificações adicionais](docs/parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer).
 
 **O efeito do planejamento depende da métrica.** Nos três esquemas clínicos, B.2 teve menor acurácia de execução que B.1 e maior RS(10). Entre as 3.333 perguntas respondíveis houve 74 recusas a mais. Entre as 1.408 irrespondíveis houve 82 recusas corretas a mais. A comparação também envolve mudanças no formato da resposta e na validação. [Como calcular o efeito de cada recusa](docs/guia-experimentos-cbms.md#como-interpretar-o-saldo-de-abstenções).
 
-**Coleta encerrada com a [replicação em cinco conjuntos](docs/resultado-segundo-modelo.md).** Em 6.275 perguntas, o GPT-5.4 mini com D.1 obteve EX de 76,11% no Spider, 37,80% no BIRD, 55,85% em MIMIC-IV, 47,26% no eICU e 52,67% em MIMIC-III. O GPT-6 Luna teve maior EX nos cinco conjuntos na comparação de uma rodada por modelo. O ganho de D.1 sobre o SQL bruto em MIMIC-IV foi de 2,58 p.p. no mini e 5,69 p.p. na média de três rodadas do Luna. Nos dois testes externos o ganho foi zero pelo avaliador original. Os dois modelos são do mesmo provedor. [Protocolo e reprodução](experiments/2026-12-20-mini/README.md).
+**A série histórica inclui a [replicação em cinco conjuntos](docs/resultado-segundo-modelo.md).** Em 6.275 perguntas, o GPT-5.4 mini com D.1 obteve EX de 76,11% no Spider, 37,80% no BIRD, 55,85% em MIMIC-IV, 47,26% no eICU e 52,67% em MIMIC-III. O GPT-6 Luna teve maior EX nos cinco conjuntos na comparação de uma rodada por modelo. O ganho de D.1 sobre o SQL bruto em MIMIC-IV foi de 2,58 p.p. no mini e 5,69 p.p. na média de três rodadas do Luna. Nos dois testes externos o ganho foi zero pelo avaliador original. Os dois modelos são do mesmo provedor. [Protocolo e reprodução](experiments/2026-12-20-mini/README.md).
 
 ### Estudos com o GPT-6 Luna
 
@@ -442,8 +448,6 @@ O estudo de transferência aplica as sete configurações congeladas a 3.578 per
 Em 2.697 novas gerações, o D.1 mudou 106 consultas, com 66 ganhos e uma perda. Sobre o mesmo SQL antes da validação (C.3r), a EX passou de 668 para 722 acertos em 931 perguntas respondíveis no EHRSQL (+5,80 pp), de 231 para 239 em 500 no BIRD (+1,60 pp) e de 803 para 806 em 1.034 no Spider (+0,29 pp). A abstenção permaneceu idêntica. O controle posterior com `COLLATE NOCASE` empatou em todas as 895 consultas verificadas. D.1 liderou entre as variantes no EHRSQL e BIRD, A no Spider e B.2 nas recusas corretas. Estes resultados são exploratórios.
 
 Na série anterior de sete variantes, C.3 acertou 657/931 respondíveis (70,57%), 31 a mais que C.1 e 91 a mais que B.1. Acertou 202/232 recusas. B.2 liderou nas recusas (212/232), A no Spider (814/1.034) e B no BIRD (236/500). Estas são comparações exploratórias de uma execução por condição.
-
-[Manuscrito LaTeX](paper/main.tex) · [Referências BibTeX](paper/references.bib) · [Solaris, Overleaf e verificação das tabelas](paper/README.md)
 
 Comece pelo [guia de arquitetura, resultados e limites](docs/guia-experimentos-cbms.md) e pelo [protocolo de reprodução](experiments/2026-12-19-d1/README.md). O [plano inicial](docs/arquitetura-e-benchmarks.md) também descreve etapas futuras. Os caminhos em `runs/` referem-se a arquivos gerados localmente.
 

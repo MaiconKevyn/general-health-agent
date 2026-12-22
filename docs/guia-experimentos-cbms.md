@@ -1,20 +1,26 @@
-# Do agente genérico ao estudo para o CBMS
+# CBMS 2027 · Autonomia e transferência entre bancos de saúde
+
+[Plano de experimentos](plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027) · [Artigo principal](../paper/generalization/main.tex) · [Fontes e compilação](../paper/generalization/README.md) · [Fluxo do projeto e Solaris](../AGENTS.md)
+
+## Prioridade científica
+
+A pergunta é quanto o agente consegue descobrir ao conectar um banco autorizado sem regras locais. A [ablação v2](../experiments/ablation/v2/README.md) preserva as 39 condições históricas e acrescenta dois controles sem documentação e um sem indução. Dos 42 braços, 16 compõem o grupo principal. Os [contrastes](../experiments/ablation/v2/contrasts.csv) definem a direção das diferenças e em quais conjuntos se aplicam.
+
+1. **RQ3 · Origem do conhecimento.** Em SIHRD9, Spider e BIRD, comparar H.14 sem documentação com H.14 sem indução. Medir também cada remoção contra a cadeia completa. Aplicar a restrição desde a construção do catálogo até a revisão.
+2. **RQ5 · Transferência.** Comparar a cadeia sem documentação com D.1 em cada conjunto. Nos três EHR a versão completa já satisfaz essa restrição. Apresentar a média dos quatro conjuntos de saúde e a sensibilidade sem SIHRD9. Reservar um banco inédito para avaliar o primeiro contato.
+3. **RQ1, RQ2 e RQ4 · Mecanismos.** Usar as comparações de esquema, valores, relações e revisão para explicar ganhos, perdas, recusas e custos. Distinguir a revisão de um rascunho compartilhado de uma nova geração.
+
+A seleção prioritária combina RQ3 e RQ5 em nove condições com suas dependências. O comando abaixo apenas lê o desenho. As 50.593 previsões planejadas são por repetição e modelo. Antes de qualquer coleta, registrar commit, autorizações, auditoria das referências, custo máximo e escopo. Manter em pastas separadas a simulação, o piloto histórico e cada repetição real.
+
+```bash
+python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodoc h14_noind
+```
+
+## Protocolos históricos e reprodução
 
 [Comece pelo guia do laboratório](guia-laboratorio.md) · [Estudo de D.1](../experiments/2026-12-19-d1/README.md) · [Resultados D.1](resultado-baseline-d1.md) · [Critérios de parada](decisao-cbms.md) · [Estudo de C.3](../experiments/2026-12-19-c3/README.md) · [Sete variantes](resultado-baseline-c3.md) · [Estudo de C.2](../experiments/2026-12-19-c2/README.md) · [Seis variantes](resultado-baseline-c2.md) · [Estudo de C.1](../experiments/2026-12-19-c1/README.md) · [Cinco variantes](resultado-baseline-c1.md) · [Reprodução da ablação](../experiments/2026-12-19-b1/README.md) · [Comparação das quatro variantes](resultado-baseline-b1.md) · [Plano inicial](arquitetura-e-benchmarks.md) · [Resultados A](resultado-baseline.md) · [B](resultado-baseline-b.md) · [B.2](resultado-baseline-b2.md)
 
-A tag [`cbms-2027-famous-layout`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-layout/paper) fixa o [layout de seis páginas](../paper/README.md#versão-científica-congelada). O manuscrito usa o modo padrão de `ieeeconf` em duas colunas, sem numeração lateral de linhas. A revisão atual mantém seis páginas e reduz as tabelas de seis para três. Os arquivos de cada estudo mantêm a numeração histórica. O [manuscrito congelado](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-final/paper) preserva os resultados dos estudos. A seção 5.5 identifica [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8) como a versão dos protocolos, desfechos e scripts de reprodução. A tag `cbms-2027-famous-final` preserva o texto anterior à revisão editorial da seção 5.4. A abertura do resumo explicita que o acerto se repete por pergunta, mesmo quando o texto SQL varia. A Figura 1 preserva o cruzamento original de R1 e a seção 4.1 inclui nova reexecução local de R2, R3 e Mini. O [guia do manuscrito](../paper/README.md#versão-científica-congelada) identifica a versão, vincula as tabelas aos experimentos e explica como compilar a versão atual. Falta preencher os dados de autoria.
-
-O [parecer simulado da FAMOUS](parecer-famous-2027.md) revisa as três perguntas e documenta dois cruzamentos exploratórios posteriores, sobre os acertos repetidos e as mudanças de recusa. O manuscrito revisado incorporou ambos os recortes como análises posteriores aos estudos. O [parecer anterior](revisao-cientifica-cbms.md) distingue o efeito do avaliador, das mudanças nos dados e das novas gerações. A [bibliografia](../paper/references.bib) acompanha o manuscrito no Solaris e no ZIP para Overleaf. A [extensão da auditoria](../experiments/2026-12-22-audit/README.md) combina reanálise, simulações e novas execuções de SQL sem novas previsões.
-
-Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de desenvolvimento](../experiments/2026-12-19-d1/metrics.csv) e de [transferência](../experiments/2026-12-19-transfer/metrics.csv). Em MIMIC-IV, eICU e MIMIC-III, as diferenças em `correct_abstention` somam +82 entre 1.408 irrespondíveis. Em `missed`, somam +74 entre 3.333 respondíveis. São diferenças de contagem com denominadores distintos. A troca também modifica o contrato de saída e a validação. O [teste do contraste](../tests/test_paper_project.py) protege a comparação ao atualizar o texto.
-
-Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). Ele reúne os testes sem API, a execução do agente, a avaliação de nove perguntas, a sincronização do manuscrito e a verificação do commit remoto. Para publicação, use os protocolos completos indicados neste guia.
-
-## Segundo artigo · Autonomia e transferência
-
-O [plano científico](plano-cientifico-paper-2.md) define cinco perguntas próprias. O primeiro artigo permanece centrado na auditoria de EX. Para o segundo, selecione os [contrastes por pergunta](../experiments/ablation/v2/contrasts.csv) e consulte o [protocolo v2](../experiments/ablation/v2/README.md). O grupo principal reúne 16 das 42 condições. A remoção de documentação em H.10 e H.14 e a remoção de indução em H.14 valem desde a geração do rascunho.
-
-Use `python -m research.paper2 plan --group RQ3` para conferir os braços de origem do conhecimento. Antes de coletar, verifique a população integral, simule uma pergunta por banco e registre custo e autorização. Para RQ5 compare H.14 sem documentação com D.1 por conjunto e separe os resultados sem SIHRD9. Os três EHR já operam sem documentação. Registre a v2 com o próprio commit e diretório, mantendo separados os resultados históricos, a simulação e as novas medições.
+As seções seguintes conservam os estudos com suas versões e numeração de origem. Use a v2 e o plano acima para preparar o próximo estudo. O piloto R1 e a execução paralela P1 têm contratos próprios.
 
 ## Ablação integral com o executor R1
 
@@ -22,7 +28,7 @@ O [guia do executor R1](../experiments/ablation/runner-r1.md) descreve a verific
 
 O [piloto operacional do Luna](../experiments/ablation/luna-pilot-r1/README.md) usa uma pergunta por banco para estimar recursos. Na [coleta paralela P1](../experiments/ablation/runner-r1.md#coleta-paralela-p1), mantenha o núcleo R1 e registre o total de trabalhadores, os reaproveitamentos e os limites. Evite escolher variantes pela acurácia desse piloto.
 
-Consulte o [catálogo v1](../experiments/ablation/README.md) antes de escolher um controle. Ele fixa 39 definições com código e hipóteses. A [matriz](../experiments/ablation/v1/matrix.csv) separa as 234 combinações por conjunto, incluindo as que precisam de adaptações, documentação externa ou tratamento como repetição. Os resultados históricos permanecem vinculados aos protocolos de origem. O artigo congelado cobre os cinco conjuntos SQLite. A nova proposta inclui também SIHRD9 em DuckDB.
+Consulte o [catálogo v1](../experiments/ablation/README.md) antes de escolher um controle. Ele fixa 39 definições com código e hipóteses. A [matriz](../experiments/ablation/v1/matrix.csv) separa as 234 combinações por conjunto, incluindo as que precisam de adaptações, documentação externa ou tratamento como repetição. Os resultados históricos permanecem vinculados aos protocolos de origem. A matriz inclui os cinco conjuntos SQLite e o SIHRD9 em DuckDB.
 
 1. Verifique a versão, as referências e a ordem dos casos com os [comandos de auditoria](../experiments/ablation/README.md#verificação). Preserve os 100 itens de desenvolvimento por conjunto como estrato identificável e registre o complemento separadamente.
 2. Fixe o executor e as escolhas do [plano de análise](../experiments/ablation/v1/protocol.md) antes de coletar. Ao mudar uma intervenção, crie outra versão e guarde a anterior. Identifique as revisões que partem da mesma geração, sem cobrar ou contar o rascunho duas vezes.
@@ -55,7 +61,7 @@ Na máquina da coleta, `python3 -S -m research.tracking --local` cria `runs/indi
 
 ## Perguntas da FAMOUS 2027
 
-O manuscrito [*What Execution Accuracy Hides in Clinical Text-to-SQL*](../paper/main.tex) segue o [tema A da FAMOUS](https://sites.google.com/unicz.it/famous-ieeecbms2027/). As perguntas organizam retrospectivamente os estudos. Os protocolos individuais registram quais contrastes e expectativas antecederam cada coleta.
+Esta numeração é histórica. As três perguntas abaixo organizam os estudos de confiabilidade. Na v2, RQ3 trata da origem das descrições. Os protocolos individuais registram quais contrastes e expectativas antecederam cada coleta.
 
 | Pergunta | Comparação | Limite da conclusão |
 |---|---|---|
@@ -63,13 +69,13 @@ O manuscrito [*What Execution Accuracy Hides in Clinical Text-to-SQL*](../paper/
 | RQ2. Quais ganhos se repetem em outros esquemas e com outro modelo? | Tabela 3 e Figura 3. A e C.3 no eICU e MIMIC-III, com recorte por sobreposição de templates. C.3 e D.1 compartilham a resposta em cada rodada. | O Mini repete a validação e o controle simples. Uma rodada permite examinar intervenções, sem medir a estabilidade do Mini. |
 | RQ3. Que falhas a EX pode ocultar? | Tabela 2 e Figuras 1–3. Repetir a geração com o banco fixo, trocar a normalização com as previsões fixas e intervir nos dados com as consultas fixas. | A preservação de caixa é uma sensibilidade. A Figura 1 usa R1 e a extensão testa as três rodadas. Uma divergência não identifica qual SQL atende à intenção clínica. |
 
-Os [dados e testes por tabela](../paper/README.md) permitem conferir o artigo sem gerar novas respostas. A [versão anterior](../paper/history/2026-12-20-mini.tex) conserva a numeração usada nos relatórios históricos. O título novo não altera o diretório de edição no Solaris.
+Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de desenvolvimento](../experiments/2026-12-19-d1/metrics.csv) e de [transferência](../experiments/2026-12-19-transfer/metrics.csv). Em MIMIC-IV, eICU e MIMIC-III, as diferenças em `correct_abstention` somam +82 entre 1.408 irrespondíveis. Em `missed`, somam +74 entre 3.333 respondíveis. São diferenças de contagem com denominadores distintos. A troca também modifica o contrato de saída e a validação. O [teste do contraste](../tests/test_paper_project.py) protege a comparação ao atualizar o texto.
 
-## Transferência em português fora do artigo
+## Transferência em português com SIHRD9
 
 O [estudo SIHRD9 v3.2](../experiments/2026-12-20-sihrd9/README.md) avaliou uma geração por pergunta com o GPT-6 Luna e outras condições de execução. O esquema autorizado contém 22 tabelas em DuckDB. A recuperação consulta apenas 17 catálogos. A avaliação inicial aceitou 246/400 resultados e a sensibilidade com séries locais aceitou 252/400. O especialista obteve 390/400 na primeira rodada histórica. Com o mesmo número de colunas do gabarito e as normalizações do avaliador, as contagens foram 250/400 e 291/400, respectivamente, na comparação com séries. O critério de projeção afeta a diferença entre os sistemas.
 
-O conjunto contém apenas perguntas respondíveis de desenvolvimento. Não misture estes totais com as 6.275 perguntas do manuscrito, que investiga estabilidade em SQLite sob outro protocolo. O experimento em português não repetiu as gerações do generalista nem aplicou as intervenções da RQ3.
+O conjunto contém apenas perguntas respondíveis de desenvolvimento. O estudo de estabilidade com 6.275 perguntas em SQLite usa outro protocolo. Na v2, as 400 perguntas em português integram a população e devem aparecer separadamente.
 
 ### Descoberta de evidências em tempo de execução
 
@@ -517,7 +523,9 @@ B.2 custou cerca de 34,34% a mais que B segundo os coeficientes históricos de [
 - Entre os 25 erros de B atribuídos à representação textual de booleanos no EHRSQL, B.2 acertou 22. Entre 35 questões sobre medidas por período, A, B e B.2 acertaram apenas uma cada. Entre 167 referências com `DENSE_RANK`, os acertos passaram de 2 para 3 e 13. Esses recortes vêm da [análise exploratória de B.2](resultado-baseline-b2.md), podem se sobrepor e não isolam causas.
 - Os cenários retrospectivos de 73,47% e 77,55% no EHRSQL usaram intervenções definidas após ver os erros. Eles ajudam a formular hipóteses e devem ficar fora da tabela de desempenho dos agentes.
 
-## 4. O que falta para o paper
+## 4. Encerramento do estudo de estabilidade em SQLite
+
+Estas decisões descrevem a série histórica com cinco conjuntos. Para o trabalho atual, siga o [plano do CBMS 2027](plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027).
 
 A [replicação com o GPT-5.4 mini](resultado-segundo-modelo.md) encerra a coleta. O [protocolo](../experiments/2026-12-20-mini/README.md) cobre cinco partições, 6.275 perguntas e uma nova geração por pergunta. Para verificar a antiga Tabela 6, use `python3 -m research.mini_tables`. A [proposta inicial](segundo-modelo-cbms.md) estimava custos para apenas três partições. A troca de modelo não foi avaliada nos testes contrafactuais ou nas ablações A a C.2.
 
@@ -529,7 +537,3 @@ Após D.1, a [decisão de pesquisa](decisao-cbms.md) atualiza as prioridades. En
 4. **Controlar proveniência.** Versionar código e prompts antes de rodar e preservar o ambiente. Hoje o manifesto registra hashes parciais da geração. A não registrou a versão do orquestrador. B registra um hash de versão anterior. O pacote atual preserva o estado da auditoria. Não há commit histórico recuperado, versão datada imutável do modelo, semente ou temperatura explicitamente fixada. A série original registra `gpt-6-luna`. A replicação usa `gpt-5.4-mini-2026-03-17` com o mesmo SDK 3.74.1. As tabelas e a reavaliação das previsões são a referência verificável.
 5. **Definir comparadores e escopo.** Comparar com trabalhos que usem a mesma partição, evidência, avaliador e política de abstenção. Uma comparação com leaderboard em outra condição requer uma rodada compatível. Discutir a possibilidade de exposição anterior do modelo a benchmarks públicos e a ausência de validação clínica prospectiva.
 6. **Dados e APIs.** A seção 5.4 registra o que a API da OpenAI recebeu nas gerações. Enviamos perguntas e esquemas e, quando aplicável, horários de referência e valores candidatos filtrados. Os filtros não garantem privacidade. A execução SQL e os resultados ficaram no ambiente local. Mantivemos as previsões privadas. Antes de reproduzir, conferir licenças, autorização para envio ao provedor e restrições de redistribuição.
-
-A [chamada oficial do CBMS 2027](https://2027.cbms-conference.org/call-for-papers) informa submissão até **20 de janeiro de 2027, 23h59 AoE**. Artigo regular em inglês, PDF de duas colunas no formato IEEE, seis páginas incluindo referências e figuras, com até duas páginas extras pagas. Artigo curto de até quatro páginas para resultados preliminares. A revisão é simples-cega, com nomes e afiliações no PDF. Antes do envio, conferir os requisitos de ética na versão vigente da chamada, separadamente da descrição técnica da seção 5.4.
-
-Sugestão de organização para seis páginas. Introdução e trabalhos relacionados apresentam o problema de confiabilidade clínica. Métodos descrevem o fluxo comum, as intervenções e o protocolo congelado. Resultados apresentam EX por conjunto, RS e cobertura clínica, regressões pareadas e custo. Discussão inclui o efeito dos booleanos, erros temporais e de ranking, validação externa, ética e limitações. O material de reprodução deve identificar a revisão exata e distinguir o pacote de tabelas dos dados privados.

@@ -4,13 +4,29 @@ When a user message starts with `/make-mr`, use the personal `make-mr` skill and
 
 ## Objetivo e critérios de aceitação
 
-Construir e avaliar um agente de Text-to-SQL que receba uma pergunta e um banco SQLite autorizado, descubra o esquema e os valores relevantes em tempo de execução e devolva SQL e linhas ou uma abstenção. O foco é a transferência entre esquemas clínicos. O projeto é experimental e não foi validado para decisões assistenciais.
+Desenvolver um agente de Text-to-SQL capaz de se adaptar a bancos de saúde desconhecidos com mínima configuração humana. Dada uma pergunta e uma fonte autorizada, descobrir o esquema, os valores e as relações pertinentes, produzir SQL e linhas ou se abster. O agente é experimental e não foi validado para decisões assistenciais.
 
-- **Generalização.** Mantenha o agente independente de tabelas, valores, hospitais e benchmarks específicos. Regras dos conjuntos, relógio e normalização pertencem aos adaptadores e avaliadores. Nunca forneça gabaritos, IDs de casos, famílias ou resultados do avaliador à geração.
-- **Modularidade.** Separe introspecção e recuperação (`healthbench/linking/`), geração, validação local (`grounding.py`), execução em leitura (`database.py`) e avaliação. Preserve os limites de execução e a possibilidade de abstenção.
-- **Comparabilidade.** D.1 está congelado. Usa a única geração de C.3 e valida a grafia de literais localmente. Preserve os baselines e atribua outro nome e protocolo a mudanças de prompt, contexto, formato, modelo, número de chamadas ou métrica. Teste o comportamento em esquemas diferentes.
-- **Evidência.** Compare por pergunta e por conjunto. Relate ganhos e perdas, inclusive efeitos negativos e custo. Distinga execução correta, abstenção e equivalência semântica. Marque hipóteses, simulações, replay e novas medições. Nunca apresente uma correção guiada pelo gabarito como melhoria medida do agente.
-- **Entrega.** Toda mudança inclui testes pertinentes, revisão do README, do [guia do CBMS](docs/guia-experimentos-cbms.md) e do artigo, commit, push e verificação remota.
+- **Generalização.** Não codifique regras por hospital, tabela, valor ou benchmark no agente. Isole autorização, dialeto, relógio, acesso e normalização em adaptadores e avaliadores. O agente de referência usa SQLite. O SIHRD9 usa um adaptador DuckDB com escopo próprio. Nunca passe gabaritos, IDs, famílias, dicas do avaliador ou resultados de avaliação à geração, à indução ou à revisão.
+- **Proveniência.** Distinga esquema declarado, perfil e relações observados, descrições induzidas e documentação externa autorizada. Identifique a origem de cada afirmação. Um padrão de datas não define uma convenção institucional. Quando faltar evidência, preserve a opção de abstenção. Registre toda intervenção humana na conexão de uma nova fonte.
+- **Modularidade.** Separe introspecção e recuperação (`healthbench/linking/`), geração, revisão, validação local (`grounding.py`), execução em leitura (`database.py`) e avaliação. Preserve limites de execução, escopo e isolamento de catálogos por fotografia e condição.
+- **Comparabilidade.** D.1 está congelado e valida a grafia na única geração de C.3. H.14 é uma referência de desenvolvimento. Preserve históricos, prompts, hashes e definições. Dê outro identificador e protocolo a mudanças de contexto, fontes, formato, modelo, número de chamadas ou métrica. Teste o comportamento em esquemas diferentes.
+- **Evidência.** Compare por pergunta e conjunto. Relate ganhos, perdas, recusas, falhas e custo. Distinga execução, concordância com a referência, equivalência semântica e validade clínica. Identifique hipóteses, simulações, reuso e medições. Nunca apresente correção orientada pelo gabarito como melhoria medida.
+- **Entrega.** Toda mudança inclui testes pertinentes, revisão do README, do [guia do CBMS](docs/guia-experimentos-cbms.md), do [plano experimental](docs/plano-cientifico-paper-2.md) e do manuscrito principal, commit, push e verificação remota.
+
+## Prioridade científica e controle de escopo
+
+A [ablação v2](experiments/ablation/v2/README.md) tem 42 condições, incluindo 16 centrais. Use a direção e as populações de [contrasts.csv](experiments/ablation/v2/contrasts.csv). A origem do conhecimento (RQ3) e a transferência sem documentação (RQ5) são prioritárias. RQ1, RQ2 e RQ4 investigam os mecanismos. Mantenha a v1 como histórico.
+
+- Remova a fonte antes de criar catálogo, índice, rascunho e revisão. Preserve as dependências de geração. Nos três EHR sem documentação, H.14 completa já é o braço sem documentação. Não duplique essas observações nem trate células inaplicáveis como erro.
+- As 600 perguntas e o complemento de 6.075 pertencem a conjuntos já explorados. Para confirmar transferência, preserve um esquema e famílias inéditos, congele o método antes de conhecer os resultados e mantenha a referência independente.
+- O plano não autoriza coleta. Se a tarefa for apenas editorial ou de planejamento, limite-se a ler artefatos, conferir contratos e compilar o manuscrito. Não rode simulações, consultas, geração ou nova pontuação quando o usuário excluir experimentos. Para coleta real, obtenha autorização para dados, modelo, escopo e orçamento. A estimativa de R1 não cobre a v2.
+
+Com o [ambiente do executor](experiments/ablation/runner-r1.md#preparação-e-simulação), confira o tamanho da seleção prioritária de nove condições ou do grupo de 16 sem iniciar coleta.
+
+```bash
+python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodoc h14_noind
+python -m research.paper2 plan --group core
+```
 
 ## Ambiente e testes
 
@@ -85,6 +101,8 @@ Confira `summary.json` e `cases.csv` de cada pasta e `report.html` local. Para r
 
 ### Medir uma variante
 
+Para o projeto atual, siga o [plano do CBMS](docs/plano-cientifico-paper-2.md#plano-de-experimentos-para-o-cbms-2027) e o [executor v2](experiments/ablation/v2/README.md). A verificação em nove perguntas acima cobre apenas o fluxo C.3 e D.1. Use os protocolos históricos abaixo quando reproduzir essas condições.
+
 1. Antes de medir, registre commit, dependências, dados, hashes, partições, parâmetros, hipóteses, controle e critérios em `experiments/<estudo>`. Use pastas inéditas em `runs/`. Audite as referências antes de gerar. Não edite protocolos, resultados ou hashes históricos para fazer um teste passar.
 2. Para o lote completo e o relatório pareado, siga [D.1 em desenvolvimento](experiments/2026-12-19-d1/README.md). Para eICU e MIMIC-III, siga [transferência](experiments/2026-12-19-transfer/README.md) e [D.1 externo](experiments/2026-12-19-d1-transfer/README.md). Use a mesma geração para C.3, D.1 e controle simples. Não misture a normalização original com a sensibilidade à caixa.
 3. Confira alinhamento dos IDs e completude. Informe EX como acertos de execução sobre respondíveis, com abstenções indevidas no denominador. Nas irrespondíveis, informe recusas corretas e tentativas. Registre falhas, cobertura, custos, latência, variação e limitações. Analise perdas, falsos negativos, tempo e coincidências conforme a [auditoria semântica](experiments/2026-12-19-semantic/README.md).
@@ -92,22 +110,26 @@ Confira `summary.json` e `cases.csv` de cada pasta e `report.html` local. Para r
 
 ## Artigo do CBMS em toda mudança
 
-Sempre revise o manuscrito completo e mantenha as duas cópias atualizadas na mesma tarefa. O original de edição fica no Solaris. Consulte [paper/README.md](paper/README.md). Antes de editar, compare `main.tex` e `references.bib` nos dois locais com a última versão do Git.
+O artigo principal é **Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization**. Edite o original no Solaris e mantenha o [espelho do Git](paper/generalization/main.tex) sincronizado. Consulte o [guia do manuscrito](paper/generalization/README.md). Preserve os outros manuscritos e seus arquivos de reprodução.
 
 ```bash
-solaris="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Database-Agnostic Text-to-SQL Agents for Healthcare: Evaluating Dynamic Value Linking, Structured Planning and Reliable Abstention"
-diff -u paper/main.tex "$solaris/main.tex"
-diff -u paper/references.bib "$solaris/references.bib"
+solaris="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers/Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization"
+paper=paper/generalization
+for file in main.tex references.bib; do
+  git diff HEAD -- "$paper/$file"
+  diff -u "$paper/$file" "$solaris/$file"
+done
 ```
 
-- Reconcilie diferenças preservando edições manuais. Atualize resumo, métodos, tabelas, discussão, limitações, ética e conclusão conforme o impacto. Mudanças operacionais podem afetar a reprodução. Se nada no texto precisar mudar, registre a revisão e a justificativa na entrega. Sem acesso ao Solaris, atualize o repositório e informe a pendência de sincronização.
-- Após editar qualquer um dos dois arquivos, sincronize o par entre `paper/` e `$solaris/`. Mantenha `main.tex` e `references.bib` na mesma pasta em ambos os locais e confira os dois com `cmp`. O Solaris e o Overleaf usam `\bibliography{references}` com o estilo `IEEEtran`. Edite as referências somente em `references.bib`. Não incorpore o conteúdo do `.bbl` em `main.tex`.
-- Preserve o formato IEEE, confira a paginação e citações, preserve versões usadas nos estudos e execute os testes do manuscrito indicados em `paper/README.md`. Com Tectonic disponível, valide também a compilação.
+- Antes de editar, compare os dois arquivos com a última versão do Git, reconcilie diferenças e preserve edições manuais. Revise o texto integral a cada mudança, inclusive efeitos sobre a reprodução. Atualize resumo, método, tabelas, discussão, limitações, ética e conclusão conforme necessário. Registre na entrega a justificativa se o texto permanecer igual.
+- Mantenha separados resultados históricos, protocolo proposto e medições novas. Só incorpore resultados com fontes verificadas. Não preencha autoria, aprovação institucional ou avaliação independente por suposição.
+- Após editar, sincronize o par `main.tex` e `references.bib` entre as duas pastas e confira com `cmp`. Sem acesso ao Solaris, atualize o espelho e informe a pendência. Preserve o formato IEEE em duas colunas, `\bibliography{references}` e o estilo `IEEEtran`. Edite referências apenas no BibTeX. Não incorpore o `.bbl`.
+- Execute os testes do guia e, com Tectonic disponível, compile o artigo selecionado explicitamente. Confira citações, paginação, legibilidade e o conteúdo do ZIP.
 
 ```bash
-python3 paper/build.py --out runs/paper-build
-cmp paper/main.tex "$solaris/main.tex"
-cmp paper/references.bib "$solaris/references.bib"
+python3 paper/build.py --paper generalization --out runs/paper-generalization
+cmp "$paper/main.tex" "$solaris/main.tex"
+cmp "$paper/references.bib" "$solaris/references.bib"
 ```
 
 ## Commit e push obrigatórios
@@ -115,7 +137,7 @@ cmp paper/references.bib "$solaris/references.bib"
 Ao concluir cada mudança, faça commit e push para `main` por padrão, salvo orientação explícita diferente do usuário. Não deixe mudanças concluídas somente no computador.
 
 1. Verifique `git status -sb`, a branch atual, o destino de `origin` e `git fetch origin`. Preserve trabalho concorrente, resolva divergências sem apagar histórico e nunca force o push.
-2. Revise os arquivos e selecione explicitamente os da tarefa com `git add -- <caminhos>`. O repositório é público. Não publique credenciais, `.env`, dados brutos, bancos, logs, perguntas reais, previsões, planos, relatórios privados ou conteúdo identificável. Preserve `data/` e `runs/` fora do Git. Revise licenças e privacidade dos derivados.
+2. Revise os arquivos e selecione explicitamente os da tarefa com `git add -- <caminhos>`. O repositório é público. Não publique credenciais, `.env`, dados brutos, bancos, logs, perguntas reais, previsões, planos de consulta, relatórios privados ou conteúdo identificável. Preserve `data/` e `runs/` fora do Git. Revise licenças e privacidade dos derivados.
 3. Na `main`, após os testes e a revisão do artigo, confira o diff e publique com uma mensagem específica. Adapte a mensagem e a branch se necessário.
 
 ```bash
