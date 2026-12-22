@@ -37,6 +37,8 @@ Sem documentação, H.14 superou D.1 em média por **2,93 pontos percentuais** n
 
 A [H.20](experiments/ablation/h20/README.md) testou filtros concorrentes com 196 consultas locais sem documentação. As 40 revisões extras com Luna mantiveram as 600 saídas da H.14 sem documentação. Em saúde foram **202/314 acertos**, contra 219/314 da H.14 completa. Só 13 dos 112 erros em saúde chegaram à revisão. A variante fica fora da v2 congelada. O [diário de decisões do Paper 2](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) registra a evidência e o próximo diagnóstico.
 
+A [auditoria das 250 trocas](experiments/ablation/h20-audit/README.md) encontrou alternativas que acertariam apenas nove dos 183 erros, todas no SIHRD9. As saídas anteriores de D.1 ou H.8 cobriam 31 erros, incluindo 15 nos três EHR. Em 43 acertos, pelo menos uma dessas duas saídas errava. A [H.21 proposta](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) investigará como selecionar entre consultas completas sem documentação.
+
 A população planejada tem **35 bancos e 6.675 perguntas** em SQLite e DuckDB. MIMIC-IV, eICU, MIMIC-III e SIHRD9 compõem o recorte de saúde. Spider e BIRD são controles de domínio geral. Os seis conjuntos já foram usados durante o desenvolvimento. O complemento de 6.075 perguntas não constitui teste cego.
 
 A [matriz v2](experiments/ablation/v2/matrix.csv) preserva 39 definições e acrescenta três controles. São 16 condições nos [contrastes centrais](experiments/ablation/v2/contrasts.csv) e 26 exploratórias. A simulação anterior verificou o fluxo. **A avaliação integral da v2, a revisão independente e a transferência para um esquema inédito estão pendentes.**

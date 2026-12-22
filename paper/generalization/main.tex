@@ -170,6 +170,13 @@ H.20 ran 196 probes on 99 of the 600 questions. Fifty-five alternatives qualifie
 
 A post hoc check helps explain this result. Review reached only 16 of the 183 mismatches without definitions. Of those 16, just five questions contained a distinctive term for a qualifying alternative. Across the three EHR datasets, review reached none of the 66 mismatches. We cannot attribute the unchanged score to the value of local evidence alone, given the narrow coverage and the requirement for explicit wording.
 
+\subsection{Did the candidate set contain a successful edit?}
+We replayed all 250 proposed field substitutions locally, one at a time, including those screened out before review. We held the rest of the query fixed. Of 183 mismatches, 124 had no candidate. The 119 substitutions on the other 59 questions recovered a reference match on just nine questions, all in SIHRD9. Eight involved the choice of event date. The probes excluded seven of the nine successful substitutions. Only two reached review, although 16 mismatches triggered a call. A question could trigger review for a different field.
+
+Among the 331 original matches, 56 had at least one harmful substitution. The only edit the model proposed would have lost a match. These retrospective counts use the evaluator to identify alternatives. They measure coverage and risk, not the performance of a selection policy.
+
+In a separate post hoc comparison, the saved D.1 or H.8 query matched the reference on 31 of the 183 mismatches, including 15 of 66 in the three EHR datasets. At least one of those two systems failed on 43 original matches. This motivates testing a choice between complete queries with different evidence sources. A new study must separate the effect of candidate diversity from the benefit of a further generation.
+
 \section{Planned Full-Population Evaluation}
 The following plan extends the development comparison to the full benchmark partitions.
 
@@ -209,7 +216,7 @@ SIHRD9 is the only documented health dataset in the design. Language, database e
 \section{Ethics and Reproducibility}
 This research concerns database queries and has no validation for patient care. We executed SQL locally. Depending on the condition, model requests included questions, schema information, candidate values, profiles and definitions. The local probes supplied categorical evidence to the reviewer without transmitting sampled rows. Filtering cannot guarantee anonymity. Before further collection, each source requires a documented review of access, provider transfer, retention and redistribution permissions. Institutional review status and applicable consent requirements remain to be confirmed before submission.
 
-Revision \texttt{c2e87cd} of the \href{https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369}{General Health Agent repository} on GitHub contains the development aggregates and the protocol for varying evidence sources. The \href{https://github.com/MaiconKevyn/general-health-agent/tree/main/experiments/ablation/v2/luna-sample}{paired source-control report} includes the new measurements and code for reconstructing the tables. The \href{https://github.com/MaiconKevyn/general-health-agent/tree/main/experiments/ablation/h20}{H.20 report} records probe coverage and paired outcomes. The public package excludes private databases, prompts containing data, generated queries and review logs.
+Revision \texttt{c2e87cd} of the \href{https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369}{General Health Agent repository} on GitHub contains the development aggregates and the protocol for varying evidence sources. The \href{https://github.com/MaiconKevyn/general-health-agent/tree/main/experiments/ablation/v2/luna-sample}{paired source-control report} includes the new measurements and code for reconstructing the tables. The \href{https://github.com/MaiconKevyn/general-health-agent/tree/main/experiments/ablation/h20}{H.20 report} records probe coverage and paired outcomes. The \href{https://github.com/MaiconKevyn/general-health-agent/tree/main/experiments/ablation/h20-audit}{candidate audit} records the alternative outcomes and provisional error labels. These labels lack independent adjudication. The public package excludes private databases, prompts containing data, generated queries and review logs.
 
 \section{Conclusion}
 The historical comparison localizes the benefit of selective review to one documented database. Whether a system can infer a field's role and whether that role justifies a reporting decision are distinct questions. The restricted system retained a small advantage over the baseline across the four health datasets, while losing 17 matches on the documented admissions database relative to the full pipeline. The local tests exposed differences between filters without resolving the intended field. A first-connection study is still needed to establish how much assistance a new institution must provide.
@@ -217,7 +224,6 @@ The historical comparison localizes the benefit of selective review to one docum
 \section*{Acknowledgment}
 OpenAI Codex assisted with drafting and editing the manuscript, preparing the diagram and developing consistency checks. Author review of the text and disclosures is pending.
 
-\IEEEtriggeratref{2}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
