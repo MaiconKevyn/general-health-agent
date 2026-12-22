@@ -1,0 +1,94 @@
+dataset,ordinal,mechanism,category,scenarios,probes,distinct_texts,all_pred_equal,mini_common,retained
+mimic_iv,44,position,ambiguous,missing,exclude_null,3,1,,0
+mimic_iv,45,position,ambiguous,missing,exclude_null,3,1,1,0
+mimic_iv,47,position,ambiguous,missing,exclude_null,3,1,,0
+mimic_iv,55,position,ambiguous,missing,exclude_null,3,1,1,0
+mimic_iv,56,position,ambiguous,missing,exclude_null,3,1,0,0
+mimic_iv,57,position,ambiguous,ties,rank_records,3,1,,0
+mimic_iv,58,position,ambiguous,ties,rank_records,3,1,,0
+mimic_iv,59,position,ambiguous,missing ties,exclude_null rank_records,3,1,1,0
+mimic_iv,60,position,ambiguous,ties,rank_records,3,1,1,0
+mimic_iv,61,position,ambiguous,ties,rank_records,3,1,,0
+mimic_iv,62,position,ambiguous,ties,rank_records,3,1,,0
+mimic_iv,63,position,ambiguous,ties,rank_records,3,1,1,0
+mimic_iv,67,position,ambiguous,missing,exclude_null,3,1,1,0
+mimic_iv,69,position,ambiguous,missing,exclude_null,3,1,,0
+mimic_iv,74,position,ambiguous,ties,rank_records,3,1,1,0
+mimic_iv,75,position,ambiguous,ties,rank_records,3,1,,0
+mimic_iv,140,multiplicity,multiplicity,duplicate,distinct,3,1,,1
+mimic_iv,146,multiplicity,multiplicity,duplicate,distinct,3,1,1,1
+mimic_iv,231,projection,ambiguous,day1,test_column,3,1,1,1
+mimic_iv,245,names,ambiguous,day1,agent_subset,3,0,1,1
+mimic_iv,287,zero,zero_policy,day30 day365,remove_zero remove_zero,3,1,1,1
+mimic_iv,288,zero,zero_policy,day365,remove_zero,3,1,1,1
+mimic_iv,289,zero,zero_policy,day30 day365,remove_zero remove_zero,2,1,,1
+mimic_iv,290,zero,zero_policy,day365,remove_zero,3,1,1,1
+mimic_iv,291,zero,zero_policy,day30 day365,remove_zero remove_zero,3,0,1,1
+mimic_iv,292,zero,zero_policy,day365,remove_zero,3,1,1,1
+mimic_iv,293,zero,zero_policy,day365,remove_zero,3,1,1,1
+mimic_iv,294,tied_value,ambiguous,ties duplicate,one_of_many distinct,3,0,1,1
+mimic_iv,297,tied_value,ambiguous,ties,one_of_many,2,0,1,0
+mimic_iv,300,tied_value,ambiguous,ties,one_of_many,2,1,1,0
+mimic_iv,378,extreme,reference,missing,no_numeric_extreme,3,0,1,0
+mimic_iv,381,extreme,reference,missing,exclude_null,3,1,1,0
+mimic_iv,384,extreme,reference,missing,no_numeric_extreme,3,1,1,0
+mimic_iv,427,extreme,reference,missing,exclude_null,3,1,,0
+mimic_iv,429,extreme,reference,missing,exclude_null,3,1,,0
+mimic_iv,905,relative,ambiguous,day30 day365,clock_window clock_window,3,1,1,1
+eicu,80,position,ambiguous,ties,rank_records,3,1,1,0
+eicu,81,position,ambiguous,ties,rank_records,3,1,1,0
+eicu,86,position,ambiguous,ties,rank_records,3,1,1,0
+eicu,100,comparison,agent,day1 day30 day365 missing ties,absent_operand absent_operand absent_operand absent_operand absent_operand,3,1,0,1
+eicu,162,calendar,ambiguous,day365,through_cutoff,2,1,1,1
+eicu,299,zero,zero_policy,day1 day30 day365,remove_zero remove_zero remove_zero,3,1,0,1
+eicu,350,tied_value,ambiguous,ties,one_of_many,3,1,1,0
+eicu,351,tied_value,ambiguous,ties,one_of_many,2,1,1,0
+eicu,352,tied_value,ambiguous,ties,one_of_many,3,1,1,0
+eicu,353,tied_value,ambiguous,ties,one_of_many,3,1,1,0
+eicu,354,tied_value,ambiguous,ties,one_of_many,2,0,1,0
+eicu,355,tied_value,ambiguous,ties,one_of_many,3,1,1,0
+eicu,518,multiplicity,multiplicity,ties,distinct,3,1,1,0
+eicu,519,multiplicity,multiplicity,ties,distinct,3,1,1,0
+eicu,520,multiplicity,multiplicity,ties duplicate,distinct distinct,3,1,1,1
+eicu,521,multiplicity,multiplicity,ties,distinct,3,1,1,0
+eicu,522,multiplicity,multiplicity,ties,distinct,3,1,1,0
+eicu,523,multiplicity,multiplicity,ties,distinct,3,1,1,0
+eicu,524,multiplicity,multiplicity,ties duplicate,distinct distinct,3,1,1,1
+eicu,525,multiplicity,multiplicity,ties duplicate,distinct distinct,3,1,1,1
+eicu,583,calendar,ambiguous,day365,through_cutoff,2,1,,1
+eicu,857,unit,mixed,day30 day365,term_not_unit term_not_unit,3,1,1,1
+eicu,890,episode,agent,day365,same_stay,3,1,1,1
+eicu,893,episode,agent,day365,same_stay,3,1,1,1
+eicu,903,sequence,reference,day30,reverse_order,3,1,1,1
+eicu,1013,event_date,ambiguous,day30,date_of_diagnosis,3,1,1,1
+mimic_iii,79,position,ambiguous,missing,rank_and_null,3,1,1,0
+mimic_iii,82,position,ambiguous,missing,exclude_null,3,1,1,0
+mimic_iii,91,position,ambiguous,ties,rank_records,3,1,1,0
+mimic_iii,97,position,ambiguous,missing ties duplicate,exclude_null rank_records rank_records,3,1,1,1
+mimic_iii,99,position,ambiguous,missing,exclude_null,3,1,,0
+mimic_iii,102,position,ambiguous,missing,exclude_null,3,1,1,0
+mimic_iii,103,position,ambiguous,missing,exclude_null,3,1,1,0
+mimic_iii,104,position,ambiguous,missing,exclude_null,3,1,1,0
+mimic_iii,106,position,ambiguous,missing duplicate,rank_alone rank_records,3,1,1,1
+mimic_iii,109,position,ambiguous,ties duplicate,rank_records rank_records,3,1,1,1
+mimic_iii,110,position,ambiguous,missing ties,exclude_null rank_records,3,1,1,0
+mimic_iii,283,names,ambiguous,day30,mixed_subset,3,0,,1
+mimic_iii,328,zero,zero_policy,day30 day365,remove_zero remove_zero,3,1,0,1
+mimic_iii,343,broad,agent,day1,exact_label,3,1,,1
+mimic_iii,357,zero,zero_policy,day30 day365,remove_zero remove_zero,3,1,,1
+mimic_iii,358,zero,zero_policy,day365,remove_zero,3,1,1,1
+mimic_iii,360,tied_value,ambiguous,ties duplicate,one_of_many distinct,3,1,1,1
+mimic_iii,362,tied_value,ambiguous,ties,one_of_many,3,1,1,0
+mimic_iii,363,tied_value,ambiguous,ties,one_of_many,3,1,,0
+mimic_iii,365,tied_value,ambiguous,ties,one_of_many,3,0,1,0
+mimic_iii,454,simultaneous,ambiguous,day30,month_entry,3,1,0,1
+mimic_iii,480,extreme,reference,missing,exclude_null,3,1,1,0
+mimic_iii,484,extreme,reference,missing,no_numeric_extreme,3,1,1,0
+mimic_iii,485,extreme,reference,missing,exclude_null,3,1,1,0
+mimic_iii,535,multiplicity,multiplicity,ties duplicate,distinct distinct,2,1,,1
+mimic_iii,539,extreme,reference,missing,exclude_null,3,1,1,0
+mimic_iii,543,extreme,reference,missing,exclude_null,3,1,1,0
+mimic_iii,544,extreme,reference,missing,exclude_null,3,1,1,0
+mimic_iii,545,calendar,ambiguous,day30,through_cutoff,2,1,1,1
+mimic_iii,557,admission,agent,day365,arrival_source,3,1,0,1
+mimic_iii,1104,pairing,agent,day30,same_admission,3,1,,1

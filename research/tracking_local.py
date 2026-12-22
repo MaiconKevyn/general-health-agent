@@ -131,6 +131,12 @@ def inspect(folder, study):
     elif name.startswith("hf-samples"):
         count(folder, "requests/*/*-*.json", 6700)
         return "entradas preparadas"
+    elif name == "persistent93":
+        count(folder, "fichas.html", 1)
+        count(folder, "replica/PRIVATE.json", 1)
+        compare(folder / "initial/PRIVATE.json", folder / "replica/PRIVATE.json")
+        for item in ("probes.csv", "positions.csv", "families.csv"):
+            compare(folder / "replica" / item, public / item)
     elif name.startswith("clinical-review"):
         return "preparação, sem pareceres"
     else:
@@ -166,6 +172,7 @@ def audit(studies):
                         "report.html",
                         "variabilidade.html",
                         "robustez.html",
+                        "fichas.html",
                     )
                     if (folder / name).is_file()
                 ),

@@ -32,6 +32,7 @@ python3 -m research.robust_tables
 python3 -m research.variability_tables
 python3 -m research.rq3_tables
 python3 -m research.audit_tables
+python3 -m research.persistence_tables
 python3 -m research.mini_tables
 ```
 
@@ -367,6 +368,8 @@ Em 600 perguntas, 197 revisões adicionais alteraram duas consultas, sem ganhos 
 **[Auditoria após o parecer](experiments/2026-12-22-audit/README.md)** · [Resposta às críticas](docs/revisao-auditoria-cbms.md) · [Risco e cobertura](experiments/2026-12-22-audit/risk.svg) · [Revisão clínica CR-2](experiments/2026-12-22-audit/clinical.md)
 
 Entre as 1.899 perguntas com três acertos do Luna D.1, 112 divergiram da referência em alguma rodada nos bancos modificados. **Em 93, uma mesma intervenção revelou divergência nas três rodadas**, inclusive 84 com três textos SQL diferentes. Na única rodada do Mini, 122 de 1.701 acertos elegíveis divergiram. A reexecução local usou previsões congeladas.
+
+A [investigação das 93 perguntas](experiments/2026-12-22-persistence/README.md) separa os indícios de erro do agente e do gabarito das ambiguidades e dos efeitos de ausência ou multiplicidade. Sem criar empates nem introduzir medidas ausentes, persistem 39 divergências. Veja também as [fichas por pergunta](experiments/2026-12-22-persistence/cases.csv).
 
 A diferença de frequência entre falha posterior e acerto repetido caiu de 4,31 para 0,68 p.p. ao padronizar 135 famílias (intervalo de 95% de −2,21 a +3,87). Sob RS(10), recusar todas as perguntas superou D.1 R1 nos três esquemas. A decisão institucional, as permissões de processamento externo e a coleta de pareceres independentes continuam pendentes.
 

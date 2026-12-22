@@ -2,6 +2,8 @@
 
 ## Extensão da RQ3 após o parecer
 
+A [análise de mecanismos](../experiments/2026-12-22-persistence/README.md) examina 93 perguntas e 118 comparações. A seção 4.1 informa a persistência antes e depois das exclusões e o intervalo por molde global. A seção 5.1 traz exemplos de nulos no gabarito e zeros nas previsões. A interpretação dos casos é técnica e retrospectiva. As hipóteses permanecem fora da coleta cega e da pontuação.
+
 O [estudo de 22 de dezembro](../experiments/2026-12-22-audit/README.md) mantém as contagens históricas da Figura 1 e da Tabela 2. A seção 4.1 acrescenta o teste de persistência em R2 e R3 e a rodada única do Mini. A seção 5 distingue a participação de cada grupo entre as divergências da taxa de divergência padronizada por família. Inclui a recusa total e a [comparação entre voto por texto e por resultado](../experiments/2026-12-22-audit/consistency.csv) com o mesmo orçamento de geração. Veja a [matriz de evidências e pendências](../docs/revisao-auditoria-cbms.md).
 
 A seção 5.4 explicita que o enquadramento institucional e as permissões para processamento externo ainda carecem de confirmação. Antes de submeter, registrar a determinação real, revisar a redação e completar a autoria. A preparação local da [CR-2](../experiments/2026-12-22-audit/clinical.md) não constitui avaliação humana.
@@ -94,6 +96,7 @@ python3 -m research.robust_tables
 python3 -m research.variability_tables
 python3 -m research.rq3_tables
 python3 -m research.audit_tables
+python3 -m research.persistence_tables
 .venv/bin/python -m pytest -q tests/test_audit.py
 python3 -m research.mini_tables
 .venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_famous.py tests/test_paper_rq3.py tests/test_rq3_tables.py tests/test_mini.py

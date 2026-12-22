@@ -6,6 +6,8 @@ A mesma intervenção revelou discordância entre consulta e referência nas tr�
 
 ## Evidências e população
 
+O [suplemento sobre as 93 perguntas persistentes](../2026-12-22-persistence/README.md) examina os mecanismos nas 118 combinações de pergunta e intervenção, incluindo a sensibilidade sem ausências e empates e a reamostragem por molde compartilhado entre esquemas.
+
 A [RQ3 original](../2026-12-20-rq3/README.md) parte de 2.169 acertos de Luna D.1 na primeira rodada. Exclui 22 sem igualdade integral, deixando 2.147. A [bateria RSQ-1](../2026-12-20-robustness/README.md) já havia testado R1. R2 e R3 então só definiam se o acerto no banco original se repetia. Nesta extensão, mantivemos os resultados históricos e reexecutamos localmente os SQLs de R2 e R3 dessas 1.899 perguntas, além de todos os 1.720 acertos da rodada Mini. Nenhuma chamada nova ao provedor. O estudo não muda EX, o agente ou o D.1.
 
 O controle exige que o resultado concorde com a referência pelo avaliador e no multiconjunto completo de tuplas serializadas, sem ordem, com repetições. A discordância em cada cópia precisa ocorrer nas duas comparações e repetir-se em nova conexão. O filtro estrito exclui a intervenção de maiúsculas e diferenças limitadas a nenhuma linha versus nulo ou escalares a até 10⁻⁶. Um nulo versus uma medida continua contando.
