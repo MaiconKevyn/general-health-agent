@@ -10,6 +10,31 @@ Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de de
 
 Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). Ele reúne os testes sem API, a execução do agente, a avaliação de nove perguntas, a sincronização do manuscrito e a verificação do commit remoto. Para publicação, use os protocolos completos indicados neste guia.
 
+## Registro de experimentos
+
+O [relatório geral](../experiments/README.md) abre com a comparação por conjunto nas seis amostras. O [registro](../experiments/registro.csv) tem uma entrada por estudo. Uma pasta pode reunir várias variantes ou reaproveitar previsões anteriores. O [CSV de resultados](../experiments/resultados.csv) separa estudo, etapa, modelo, variante, conjunto, modo do avaliador e repetição. EX é recalculada em porcentagem pelos acertos e respondíveis de cada linha. CM mantém a precisão publicada. O arquivo inclui resultados principais e sensibilidades registradas por modo. Para dificuldade, subgrupos, custo e latência, abra as tabelas originais pelo índice.
+
+### O que fica salvo
+
+- **Git** guarda as fontes, protocolos, resultados derivados e evidências de cada estudo. O campo `commit_resultado` identifica a revisão do primeiro arquivo listado em `arquivos`. Não representa necessariamente o código anterior à coleta. Consulte o protocolo ou recibo para essa revisão.
+- **Máquina de coleta** guarda bancos, respostas, SQL, pontuações e relatórios detalhados. Os caminhos de `pastas_locais` são relativos a `runs/`. Na série H, procure `<conjunto>/jobs.json`, a resposta por posição e o diretório `scores/`. A posição privada começa em zero e o par público em um. H.3 usa `h3-paired.csv` para o resultado final. Os outros estudos H usam `paired.csv`. Estudos com revisão também dependem dos rascunhos indicados no protocolo.
+- **Exemplo de consulta** — para H.19, abra o [relatório](../experiments/2026-12-21-h19/README.md), filtre `arm=h19` nas [métricas](../experiments/2026-12-21-h19/metrics.csv) e use `dataset` e `pair` nos [pares](../experiments/2026-12-21-h19/paired.csv). Na máquina original, abra `runs/h19-luna-20261221/relatorio.html`. O HTML e as previsões permanecem privados.
+
+### Conferência e atualização
+
+1. Registre o protocolo antes da coleta e use um diretório privado novo. Ao retomar, conserve a pasta e os parâmetros da mesma rodada. Exporte somente derivados sem conteúdo clínico. Registre no estudo as tentativas parciais, repetições e etapas que reutilizaram respostas.
+2. Inclua a pasta em `experiments/registro.csv`. Separe variantes, pastas e nomes de arquivo por espaço. Use a primeira coluna para o nome exato do diretório. Quando houver uma pasta por variante, mantenha a mesma ordem. Para um novo resultado publicado junto do índice, deixe o commit vazio até existir uma revisão que contenha o arquivo. Para recuperar o SHA depois, use `git log -1 --format=%H -- experiments/PASTA/metrics.csv`, adaptando o caminho ao arquivo principal.
+3. Para uma nova matriz cumulativa, atualize o verificador importado como `latest` em [research/tracking.py](../research/tracking.py), os destaques do relatório e a descrição no README. Para um novo formato de arquivos, registre como conferir os artefatos em [research/tracking_local.py](../research/tracking_local.py). Não copie respostas para o índice.
+4. Execute os comandos abaixo. Revise o diff do índice, do CSV e da documentação. Preserve os estudos anteriores e publique apenas os arquivos autorizados.
+
+```bash
+python3 -S -m research.tracking --write
+python3 -S -m research.tracking
+python -m pytest -q tests/test_tracking.py
+```
+
+Na máquina da coleta, `python3 -S -m research.tracking --local` cria `runs/indice-experimentos.md`. A verificação adicional confere os pares e os hashes dos arquivos listados nos manifestos da série H. Nos estudos anteriores confere contagens, arquivos de referência ou cópias de métricas conforme o formato disponível. Não reexecuta consultas, não valida todos os bancos e não cria backup. Uma cópia pública do repositório pode passar pela verificação do índice sem ter acesso aos arquivos locais.
+
 ## Perguntas da FAMOUS 2027
 
 O manuscrito [*What Execution Accuracy Hides in Clinical Text-to-SQL*](../paper/main.tex) segue o [tema A da FAMOUS](https://sites.google.com/unicz.it/famous-ieeecbms2027/). As perguntas organizam retrospectivamente os estudos. Os protocolos individuais registram quais contrastes e expectativas antecederam cada coleta.

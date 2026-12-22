@@ -4,6 +4,14 @@ O General Health Agent transforma perguntas em SQL, executa a consulta localment
 
 [Instruções do projeto](AGENTS.md) · [Estudo para o laboratório](docs/guia-laboratorio.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex) · [Segundo parecer FAMOUS](docs/parecer-famous-rq3.md)
 
+## Resultados e histórico
+
+**[Abrir o relatório de experimentos](experiments/README.md)** · [Filtrar resultados em CSV](experiments/resultados.csv) · [Consultar estudos e commits](experiments/registro.csv)
+
+O relatório reúne as ablações de A até H.19, os controles, as rodadas com GPT-6 Luna, GPT-5.4 mini e Qwen2.5-Coder 14B e os diagnósticos posteriores. Cada estudo aponta para suas métricas, artefatos publicados e pastas locais. Na amostra de 600 perguntas, H.14, H.15 e H.19 empataram com 353/514 acertos de execução e 68/86 recusas corretas.
+
+Use `python3 -S -m research.tracking` para conferir o índice sem API ou bancos. Na máquina da coleta, `python3 -S -m research.tracking --local` também confere o inventário privado e cria `runs/indice-experimentos.md` com os relatórios locais disponíveis. Consulte o [procedimento de registro](docs/guia-experimentos-cbms.md#registro-de-experimentos) para a próxima rodada.
+
 ## Início rápido
 
 ### Conferir os resultados sem API ou bancos

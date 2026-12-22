@@ -1,0 +1,45 @@
+estudo,grupo,titulo,etapa,modelo,variantes,pastas_locais,arquivos,casos,commit_resultado
+2026-12-19,SQLite,"A, B e B.2 · esquema, valores e plano",geração,Luna,a b b2,baseline baseline-b baseline-b2,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-b1,SQLite,B.1 · instruções de resposta,geração,Luna,b1,baseline-b1,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-c1,SQLite,C.1 · projeção,geração,Luna,c1,baseline-c1,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-c2,SQLite,C.2 · ranking e empates,geração,Luna,c2,baseline-c2,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-c3,SQLite,C.3 · projeção e ranking,geração,Luna,c3,baseline-c3,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-d1,SQLite,C.3r e D.1 · revisão local da grafia,geração e validação,Luna,c3r d1,baseline-d1-raw baseline-d1,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-transfer,SQLite,A a C.3 · eICU e MIMIC-III,transferência,Luna,a b b1 b2 c1 c2 c3,transfer-2026-12-19,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-d1-transfer,SQLite,D.1 e NOCASE · transferência de C.3,reavaliação,Luna,c3 d1 nocase,d1-transfer-2026-12-19,metrics.csv,outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-19-d1-recheck,SQLite,D.1 · reaplicação externa,reprodução,Luna,c3 d1 nocase,d1-recheck-2026-12-19,reproduced/metrics.csv,reproduced/outcomes.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-20-variability,SQLite,C.3 e D.1 · três gerações clínicas,R1 histórica e R2–R3 novas,Luna,c3 d1,variability-2026-12-20,metrics.csv,outcomes.csv,f7f5ab12c916650ad0590f1b44b4368438366687
+2026-12-20-mini,SQLite,C.3 e D.1 · replicação em cinco conjuntos,Mini novo e Luna histórico,Mini + Luna,luna_c3 luna_d1 mini_c3 mini_d1 mini_nocase,mini-2026-12-20,metrics.csv,outcomes.csv,bc20304531e45cdf11458896d352fd49493baf07
+2026-12-20-cm,SQLite,Componentes SQL · cinco conjuntos,CM retrospectivo,Mini + Luna,luna_a luna_c3 luna_d1 mini_c3 mini_d1,cm-review/verified,metrics.csv sensitivity.csv,,f078d0f04750427d6c2b51fcf02900a947728803
+2026-12-20-sihrd9,SIHRD9,C.3 e D.1 · 400,geração e sensibilidade,Luna,c3 d1 especialista,sih-luna-Unl7NQXX,metrics.csv series.csv specialist_r1.csv,,2ee785864e2bb9ac65c52caeaf4bc3b973e34258
+2026-12-20-discovery,SIHRD9,"E.1–E.5 · perfil, relações, valores, tempo e combinação",geração,Luna,e1 e2 e3 e4 e5,e-luna-ItSHUtAY,metrics.csv,paired.csv,4c673d496aba7b5392b68a7ad384094b34b74ffc
+2026-12-20-inference,SIHRD9,"F.1–F.3 · contrastes, ambiguidade e plano",geração,Luna,f1 f2 f3,f-luna-oc87ISeC,metrics.csv,paired.csv,657088a9f029323a525c60e1e60db444935c8f51
+2026-12-21-semantics,SIHRD9,"F.4–F.6 · junções, representações e dicionário",geração,Luna,f4 f5 f6,f456-luna-fJuFN4fm,metrics.csv,paired.csv,0b10b54dec603ec55e7f5536ccc1ddfd9ad9bc3e
+2026-12-20-qwen14,SIHRD9,"Zero-shot adaptado, JSON, A, C.3 e D.1 · 20",piloto,Qwen,zero json a c3 d1,qwen14-miIAgdTH,metrics.csv,outcomes.csv,ac15b840e9d7e58b8bcbb7a18f4a51d086beabdf
+2026-12-20-qwen400,SIHRD9,"Zero-shot adaptado, C.3 e D.1 · 400",geração e validação,Qwen,zero c3 d1,qwen400-20261220,metrics.csv,outcomes.csv,6ddbd8a9b52fd3d8baf98f3572aeea445a3b9c08
+2026-12-20-g1,SIHRD9,G.1 · EXPLAIN e autocorreção · 400,revisão de D.1,Qwen,g1,g1-20261220,metrics.csv,outcomes.csv,3fb6a9ae4149af97386525febe96dcc88f1bd422
+2026-12-21-qwen-ef-50,SIHRD9,"D.1, E.1–E.5 e F.1–F.6 · prefixo de 50",comparação pareada,Qwen + Luna,d1 e1 e2 e3 e4 e5 f1 f2 f3 f4 f5 f6,qwen-ef-prefix50-20261221,metrics.csv matrix.csv,outcomes.csv,88127cf2f59409fb7642aa65e9a3700ad10b794b
+2026-12-21-qwen-ef,SIHRD9,"D.1, E.1–E.5 e F.1–F.6 · amostra de 100",comparação pareada,Qwen + Luna,d1 e1 e2 e3 e4 e5 f1 f2 f3 f4 f5 f6,qwen-ef-20261221,metrics.csv matrix.csv,outcomes.csv,71e513a725c32ef28293b24fa4ba17d525c9f7a1
+2026-12-21-h1,Seis amostras,H.1 · plano temporal,geração,Luna,h1,h1-luna-20261221,metrics.csv,paired.csv,feabc36534e087710b5db920373818aed76ab447
+2026-12-21-h2,Seis amostras,H.2 · ativação temporal condicional,geração,Luna,h2,h2-luna-20261221,metrics.csv,paired.csv,2fe5cb76fcabe518450ba6692b70482549342330
+2026-12-21-h3,Seis amostras,H.3 · cobertura das relações,H.2r e revisão,Luna,draft h3,h3-luna-20261221,metrics.csv,paired.csv,d04973055291ce473419625112a0b2ddb600fb05
+2026-12-21-h456,Seis amostras,"H.4 perfil, H.5 tempo e H.6 largura",gerações sobre D.1,Luna,h4 h5 h6,h456-luna-20261221,metrics.csv,paired.csv,e862123a58a9aaa83d1703bd16bc2ad1b8e5894d
+2026-12-21-h78,Seis amostras,H.7 dicionário externo e H.8 inferido,gerações sobre D.1,Luna,h7 h8,h78-luna-20261221,metrics.csv,paired.csv,0070a878f8e2a258ed3837ce6af844e75ebd66e8
+2026-12-21-h9,Seis amostras,H.9 · sondagens prévias,plano e geração,Luna,h9,h9-luna-20261221,metrics.csv,paired.csv,d0520e1ea106882916dd12ef4e4bfee9edf82e36
+2026-12-21-h10,Seis amostras,H.10 · catálogo e proveniência,geração sobre D.1,Luna,h10,h10-luna-20261221,metrics.csv,paired.csv,fffc10beffaed51c5d95b703c643c9300ef884f3
+2026-12-21-h11,Seis amostras,H.11 · consistência semântica,revisão de H.10,Luna,h11,h11-luna-20261221,metrics.csv,paired.csv,df3af25341935cd196ec032a858d67967f9a5cdc
+2026-12-21-h12,Seis amostras,H.12 · predicados e projeção protegida,revisão de H.10,Luna,h12,h12-luna-20261221,metrics.csv,paired.csv,95c4382b7b1a8434d936acb4b058ae145dd4f7e0
+2026-12-21-h13,Seis amostras,H.13 · conflitos entre evidências,revisão de H.10,Luna,h13,h13-luna-20261221,metrics.csv,paired.csv,4e977b9a11b32992526321d5dfbcd7b0c9c13d39
+2026-12-21-h14,Seis amostras,H.14 · relações entre colunas,revisão de H.10,Luna,h14,h14-luna-20261221,metrics.csv,paired.csv,9db78543c9645c712a5e4d6420138ef9ed9e8b86
+2026-12-21-h15,Seis amostras,"H.15 · agregações, granularidade e junções",revisão de H.14,Luna,h15,h15-luna-20261221,metrics.csv,paired.csv,1ef3057906aabfe1e12bbbc9f45fd7d7b5901156
+2026-12-21-h16,Seis amostras,H.16 · plano com cardinalidade,nova geração e revisão,Luna,h16,h16-luna-20261221,metrics.csv,paired.csv,edefd2db1f6c59ede0a942cecbf7576a0b47b449
+2026-12-21-h17,Seis amostras,H.17 · cardinalidade e SQL direto,nova geração e revisão,Luna,h17,h17-luna-20261221,metrics.csv,paired.csv,f0f84bf8456a882ddb12d286cb5985b11fa464dc
+2026-12-21-h18,Seis amostras,H.18 · cardinalidade após geração,revisão de H.14,Luna,h18,h18-luna-20261221,metrics.csv,paired.csv,b818248764ea12bdf289b8cbf07d0b5781061546
+2026-12-21-h19,Seis amostras,H.19 · campos esperados na resposta,revisão de H.14,Luna,h19,h19-luna-20261221,metrics.csv,paired.csv,24363e1d751362aa56d5c8ace0f8a425139cb3aa
+2026-12-19-semantic,Análises e preparação,D.1 · três esquemas clínicos,auditoria,,,semantic-2026-12-19,coverage.csv mechanisms.csv,cases.csv,da554e4f0cc9fe18aa6b832f6c8b57382b75b062
+2026-12-20-robustness,Análises e preparação,D.1 · oito intervenções,robustez,,,robustness-2026-12-20,summary.csv sensitivity.csv,pairs.csv,b45d360fc46731ffd22af0744918a738022a2b1d
+2026-12-20-rq3,Análises e preparação,RQ3 · acertos repetidos,reanálise pública,,,,counts.csv intervals.csv,,34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8
+2026-12-21-h14-errors,Análises e preparação,H.14 · 161 erros,diagnóstico,,,h14-error-audit,causes.csv blank_summary.csv,inventory.csv,d52efa8192a857fd1a3b5ca61cb88b8d46ba907c
+2026-12-21-samples,Análises e preparação,Seleção de 100 por conjunto,amostragem,,,,samples.json,,a1ad7a708e0dab15a74c049fcb8b3c011bd74c56
+2026-12-20-clinical-review,Análises e preparação,CR-1 · sem pareceres,adiada,,,clinical-review-2026-12-20,protocol.md,,135099176370e620c13d0d4002935595d5562134
+2026-12-21-hf-samples,Análises e preparação,Hugging Face · piloto sintético e preparação,sem EX real,,,hf-14b-speed-W7GIr4Ai hf-samples-20261221,preflight.json,,9713e7d936e2d4c2315ed79e119e1959f27d149e
