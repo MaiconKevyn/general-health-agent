@@ -1,12 +1,18 @@
-# CBMS 2027 · Quanto um agente de Text-to-SQL aprende ao conectar um banco de saúde?
+# CBMS 2027 · Quanto um agente de Text-to-SQL consegue inferir de um banco de saúde?
 
 [Protocolo executável](../experiments/ablation/v2/README.md) · [Contrastes por pergunta de pesquisa](../experiments/ablation/v2/contrasts.csv) · [Matriz de variantes](../experiments/ablation/v2/matrix.csv) · [Manuscrito principal](../paper/generalization/main.tex)
 
-**Título de trabalho** *Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization*
+**Título de trabalho** *How Much Can Text-to-SQL Agents Infer from Healthcare Databases? A Cross-Schema Study of Semantic Evidence, Provenance and Selective Revision*
 
-**Pergunta central** — Ao receber uma pergunta e acesso de leitura a um banco desconhecido, quanto o agente consegue descobrir sobre a estrutura, o significado dos campos e as convenções locais para responder ou se abster corretamente, sem escrever regras para cada instituição?
+**Pergunta central** — Ao conectar um banco de saúde, que evidências ajudam o agente a escolher um campo no primeiro SQL e quais justificam substituí-lo durante a revisão? Quanto do desempenho se mantém em outros esquemas sem documentação externa?
 
 Estudamos a origem do conhecimento usado para gerar e revisar o SQL. Autoadaptação significa construir um catálogo a partir das fontes permitidas, sem ajuste de pesos nem código semântico por instituição. Mediremos também o trabalho humano de integração. A unidade experimental é a mesma pergunta, na mesma fotografia do banco, com o mesmo modelo e repetição. Alteramos as evidências ou o procedimento de revisão. Mantemos código, instruções da variante e critérios de decisão comuns entre bancos. Adaptadores cuidam de permissões, relógio, dialeto e avaliação.
+
+## Como a literatura delimita a contribuição
+
+A [revisão dirigida dos seis conjuntos](revisao-literatura-paper-2.md) identifica precedentes para explorar esquemas clínicos (EHRNavigator), variar descrições (Wretblad et al.), verificar metadados (Rosetta) e controlar revisões (MIRA e RubikSQL-HB). A contribuição em teste é medir, na mesma pergunta, como a origem da evidência se relaciona com o desempenho antes e depois da revisão e se os ganhos persistem entre esquemas de saúde sem documentação. As comparações publicadas servem para interpretar magnitudes e limitações. Diferenças de modelo, treino, partição, evidências e avaliador impedem estabelecer um ranking.
+
+Uma relação entre datas pode sugerir um campo alternativo. Em H.14, a troca exige também uma citação válida da pergunta ou de uma definição autorizada. Essa verificação comprova a presença do texto citado. A interpretação da regra local requer avaliação independente. O efeito de remover uma fonte inclui a mudança nas alternativas que podem ser justificadas.
 
 ## O que motivou a hipótese
 
@@ -70,15 +76,29 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 
 **Escopo e custo.** Uma repetição de 50.593 previsões aplicáveis, até 24 chamadas simultâneas, estimativa inicial de US$ 17,50 e limite de US$ 21 em tokens. O [protocolo](../experiments/ablation/v2/luna-full/protocol.md) fixa interrupção e retomada. Publicar os resultados após verificar a integridade dos pares e da pontuação.
 
+### 22 de dezembro de 2026 · RQ3 e RQ5 · Posicionamento após a revisão da literatura
+
+**Decisão editorial.** Após o início da P9.1, revisamos o [manuscrito](../paper/generalization/main.tex) à luz da [literatura](revisao-literatura-paper-2.md) e dos [pares de desenvolvimento](../experiments/ablation/v2/luna-sample/questions.csv). Não usamos resultados parciais da coleta. Permanecem fixos os braços, a ordem dos contrastes, os desfechos e o orçamento. Custo incremental de inferência de US$ 0.
+
+**Leitura dos resultados.** No SIHRD9, a diferença com e sem dicionário passou de dez acertos líquidos no rascunho (13 ganhos, três perdas) para 17 após a revisão (20 ganhos, três perdas). H.7 acertou 72 contra 71 de H.14. Nos três EHR os seis acertos líquidos adicionais sobre D.1 já estavam no rascunho. Relatar o saldo por etapa e banco. As duas condições de fonte geram rascunhos próprios. Essas diferenças não isolam o valor da exigência de citação.
+
+### 22 de dezembro de 2026 · RQ4 · Proposta separada sobre a exigência de citação
+
+**Hipótese e contraste.** Exigir apoio explícito pode evitar mais regressões do que correções. Comparar a decisão atual com uma decisão que dispensa apenas a verificação da citação. Fixar rascunhos, candidatos, ordem, votos originais e salvaguardas estruturais. O efeito estimado é o da validação sobre propostas já feitas sob as instruções originais.
+
+**Dados e critério.** Verificar primeiro se os registros autorizados das 600 perguntas preservam propostas aceitas e rejeitadas antes da validação. Sem registros suficientes, declarar o contraste inviável. Não reconstruir votos ausentes. Contar propostas elegíveis, decisões discordantes, ganhos e perdas por esquema, com sensibilidade à projeção estrita no SIHRD9 e revisão independente do significado. Exigir saldo favorável à verificação, intervalo pareado de 95% acima de zero e concordância da revisão independente para sustentar benefício nesta amostra. Sem discordâncias ou com incerteza excessiva, manter a questão em aberto.
+
+**Estado e custo.** Proposta exploratória posterior ao início da P9.1, fora da matriz congelada. Nenhuma coleta ou reavaliação autorizada por esta entrada. US$ 0 de API se os registros bastarem para análise local. Tempo de auditoria e avaliação humana a estimar.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |
 |---|---|---|
 | **RQ1** Quanto acrescentam valores, instruções e validação local ao esquema? | B contra A, C.3 contra B, D.1 contra o mesmo C.3 bruto | Se só C.3 melhorar, atribuir a diferença ao pacote de instruções. Comparar com o avaliador sensível à caixa para interpretar D.1. |
 | **RQ2** Perfis e relações observáveis ajudam a escolher medidas e junções? | H.4 contra D.1 com os mesmos candidatos, F.4 contra F.3 com o mesmo planejamento | Examinar as questões com junções e perdas de linhas. Um perfil pode sugerir cardinalidade sem estabelecer a unidade de análise. |
-| **RQ3** Em que medida descrições induzidas podem substituir documentação externa? | H.14 sem documentação contra H.14 sem indução. Medir também cada remoção contra H.14 completa, H.10 com e sem documentação e H.8 contra H.7 | Separar o efeito de retirar uma fonte do efeito de trocar de fonte. Se o ganho ficar restrito ao dicionário local, reportar dependência documental. |
+| **RQ3** Como varia o desempenho ao trocar ou retirar fontes de descrição no rascunho e na revisão? | H.14 sem documentação contra H.14 sem indução. Medir também cada remoção contra H.14 completa, H.10 com e sem documentação e H.8 contra H.7 | Separar o efeito de retirar uma fonte do efeito de trocar de fonte. Se o ganho ficar restrito ao dicionário local, reportar dependência documental. |
 | **RQ4** Quando a revisão corrige mais respostas do que estraga? | G.1 contra D.1, H.14 contra H.10 e H.13, e H.14 sem documentação contra H.10 sem documentação | Contar mudanças, ganhos, perdas e custo tanto no total quanto nos acionamentos. O ganho contra H.13 inclui mudanças nas alternativas de revisão. |
-| **RQ5** O efeito persiste ao mudar esquema, domínio ou modelo? | H.14 sem documentação contra D.1 nos seis conjuntos. Onde a documentação existe, mostrar também H.14 completa contra D.1 | Mostrar resultados por banco e sem SIHRD9. Um ganho concentrado em um banco sustenta uma conclusão local. Replicar em novos esquemas e outro modelo antes de ampliar a alegação. |
+| **RQ5** O efeito sem documentação persiste entre esquemas e domínios com Luna? | H.14 sem documentação contra D.1 nos seis conjuntos. Onde a documentação existe, mostrar também H.14 completa contra D.1 | Mostrar resultados por banco e sem SIHRD9. Um ganho concentrado em um banco sustenta uma conclusão local. Replicar em novos esquemas e outro modelo antes de ampliar a alegação. |
 
 **Prioridade para o artigo** — RQ3 e RQ5 sustentam a contribuição sobre autonomia e transferência. RQ1, RQ2 e RQ4 explicam o mecanismo e os limites. Os [16 braços principais](../experiments/ablation/v2/README.md) incluem comparadores e rascunhos compartilhados. As outras 26 variações permanecem reproduzíveis para diagnóstico e suplemento. O número de variantes não constitui evidência independente.
 
@@ -109,7 +129,7 @@ Exemplo sintético. Duas datas ordenadas sugerem início e término. A ordem soz
 
 ## Plano de experimentos para o CBMS 2027
 
-**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. A amostra de desenvolvimento inclui os três controles medidos. A coleta integral segue planejada. O [piloto de custo](../experiments/ablation/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
+**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. A amostra de desenvolvimento inclui os três controles medidos. A [P9.1](../experiments/ablation/v2/luna-full/protocol.md) começou com nove condições. Os resultados integrais estão pendentes. O [piloto de custo](../experiments/ablation/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
 
 ### 1. Delimitar a população e as fontes
 
@@ -149,7 +169,7 @@ A matriz completa reserva 252 combinações entre condição e conjunto. Há 11 
 
 Antes de coletar, registrar em estudo próprio o commit, ambiente, versões dos dados e avaliadores, hashes, escopo, política de falhas, ordem dos pedidos, limites de tentativas, custo máximo e permissões por fonte. Auditar as referências e a separação entre geração e avaliação. Verificar se nenhuma máscara deixa uma descrição no catálogo, no índice, no rascunho ou na revisão. Interromper diante de exposição indevida, divergência de hashes ou orçamento esgotado. Manter lotes incompletos identificados, sem extrapolar resultados.
 
-Propor uma repetição integral com `gpt-6-luna`, o modelo real suportado pela v2. Se autorizadas antes da coleta, acrescentar duas repetições independentes dos contrastes prioritários com catálogos reconstruídos, registrando a variabilidade entre rodadas. Não reutilizar gerações entre repetições. Uma replicação com modelo aberto precisa de outro protocolo e adaptador. Comparar os mesmos pares dentro de cada modelo.
+A P9.1 usa uma repetição integral com `gpt-6-luna`. Com autorização e protocolo próprios, avaliar duas repetições independentes dos contrastes prioritários com catálogos reconstruídos, registrando a variabilidade entre rodadas. Não reutilizar gerações entre repetições. Uma replicação com modelo aberto precisa de outro protocolo e adaptador. Comparar os mesmos pares dentro de cada modelo.
 
 ### 3. Executar os contrastes após autorização
 
@@ -167,7 +187,7 @@ Dois revisores, sem rótulos de variante ou pontuação, registram primeiro a en
 
 **E5 · Banco inédito.** Antes de abrir o próximo esquema, definir critérios de inclusão, permissões e um conjunto de perguntas e famílias independentes com avaliadores externos ao desenvolvimento. Incluir perguntas irrespondíveis e convenções locais com definições verificáveis. Definir o tamanho pelo número esperado de pares discordantes e pela precisão desejada. Congelar o método e reservar o banco até o teste. Medir tempo até a primeira resposta, tempo humano, intervenções, alterações no adaptador e qualquer mapeamento manual. Comparar D.1 e a cadeia sem documentação na primeira conexão. Se houver dicionário, repetir o contraste de fontes de E1 em condições isoladas. Manter o gabarito inacessível até concluir as previsões. Separar toda adaptação guiada pelos erros em uma nova fase de desenvolvimento. Um banco adicional oferece uma replicação localizada. Sem ele, apresentar apenas a comparação nos esquemas conhecidos.
 
-**Comparador externo.** O [EHRNavigator](https://doi.org/10.1038/s44401-026-00149-1) já explora esquemas clínicos sem mapeamento manual. A contribuição em teste é medir o efeito da origem das descrições na geração e na revisão do SQL. Antes de alegar vantagem sobre outro agente, verificar se há implementação e licença compatíveis, igualar partição, fontes, modelo, orçamento, formato de resposta e avaliador. Registrar qualquer comparação adicional em protocolo próprio. Resultados publicados em outro cenário servem para contextualização.
+**Comparador externo.** A [revisão dirigida](revisao-literatura-paper-2.md) registra quais métricas têm denominadores compatíveis. O [EHRNavigator](https://doi.org/10.1038/s44401-026-00149-1) já explora esquemas clínicos sem mapeamento manual. A contribuição em teste é medir o efeito da origem das descrições na geração e na revisão do SQL. Antes de alegar vantagem sobre outro agente, verificar se há implementação e licença compatíveis, igualar partição, fontes, modelo, orçamento, formato de resposta e avaliador. Registrar qualquer comparação adicional em protocolo próprio. Resultados publicados em outro cenário servem para contextualização.
 
 ### 5. Preparar resultados e decidir o formato
 
@@ -180,8 +200,8 @@ Dois revisores, sem rótulos de variante ou pontuação, registram primeiro a en
 
 | Janela proposta | Entrega e decisão |
 |---|---|
-| 22–26 dez. | Congelar plano, acesso, ética, autores, revisores e orçamento. Reservar o banco inédito e estimar duração antes de escolher o escopo. |
-| 27 dez.–4 jan. | Com autorização, verificar a integração e coletar E1 e E2 no mesmo lote. Incluir E3 conforme o escopo aprovado. |
+| 22–26 dez. | Acompanhar a P9.1 congelada. Conferir permissões, ética, autores e revisores. Reservar o banco inédito. |
+| 27 dez.–4 jan. | Após o fechamento da P9.1, verificar integridade e pareamento para E1 e E2. Limitar E3 aos mecanismos observáveis nas nove condições. |
 | 5–11 jan. | Conduzir E4 e, se os pré-requisitos forem atendidos, E5. Registrar lacunas sem adaptar o método ao teste. |
 | 12–16 jan. | Fechar análise pareada, incerteza, efeitos negativos, custos e limitações. Revisar alegações à luz das evidências disponíveis. |
 | 17–20 jan. | Revisar autoria e afiliações, originalidade, declaração de uso de IA, aprovação ética ou dispensa justificada e consentimento aplicável. Conferir PDF e referências. |

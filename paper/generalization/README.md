@@ -1,6 +1,6 @@
 # Artigo principal · Generalização entre bancos de saúde
 
-*Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization*
+*How Much Can Text-to-SQL Agents Infer from Healthcare Databases? A Cross-Schema Study of Semantic Evidence, Provenance and Selective Revision*
 
 [Manuscrito em inglês](main.tex) · [Referências](references.bib) · [Plano do CBMS 2027](../../docs/plano-cientifico-paper-2.md) · [Matriz v2](../../experiments/ablation/v2/README.md) · [Edição no Solaris](../../AGENTS.md#artigo-do-cbms-em-toda-mudança)
 
@@ -10,6 +10,8 @@
 
 | Parte | Base verificável | Limite |
 |---|---|---|
+| Trabalhos relacionados e comparação externa | [Revisão dirigida e links para as tabelas originais](../../docs/revisao-literatura-paper-2.md) e [BibTeX](references.bib) | Resultados publicados em protocolos diferentes. Os autores deste projeto não reexecutaram esses sistemas. |
+| Discussão, séries históricas integrais | [D.1 em MIMIC-IV](../../experiments/2026-12-19-d1/metrics.csv), [D.1 em MIMIC-III](../../experiments/2026-12-19-d1-transfer/metrics.csv), [F.3 e F.6 no SIHRD9](../../experiments/2026-12-21-semantics/metrics.csv) e [pares](../../experiments/2026-12-21-semantics/contrasts.csv) | Resultados anteriores à P9.1. Separar acurácia global e EX, aceitação e projeção estrita. |
 | Agente e Figura 1 | [Catálogo](../../healthbench/linking/semantic_catalog.py), [relações](../../healthbench/linking/relations.py), [geração](../../healthbench/h10.py), [revisão](../../healthbench/h14.py) e [restrições v2](../../research/paper2.py) | Exemplo de datas sintético. Uma ordem observada não estabelece a regra de um indicador. |
 | Tabela I, resumo e resultados | [Contagens](../../experiments/2026-12-21-h14/metrics.csv), [pares](../../experiments/2026-12-21-h14/contrasts.csv), [decisões](../../experiments/2026-12-21-h14/decisions.csv) e [origem das alterações](../../experiments/2026-12-21-h14/README.md#o-que-mudou) | Mesmas 600 perguntas de desenvolvimento. As métricas são específicas de cada conjunto. H.10 e H.14 compartilham rascunhos. |
 | Fontes de evidência | [H.7 e H.8](../../experiments/2026-12-21-h78/README.md), [H.10](../../experiments/2026-12-21-h10/README.md), [SIHRD9](../../experiments/2026-12-20-sihrd9/README.md) | H.7 repete D.1 nos três EHR. SIHRD9 é o único esquema de saúde com dicionário externo nesta matriz. |
@@ -22,7 +24,11 @@
 
 ## Edição e verificação
 
-O original fica na pasta do Solaris com o título acima. Use a variável `solaris` do [AGENTS.md](../../AGENTS.md#artigo-do-cbms-em-toda-mudança) e compare o par de arquivos com o Git antes de editar. Preserve contribuições manuais nas duas cópias. Edite as referências em `references.bib`. No Overleaf, importe o ZIP como projeto e selecione `main.tex`. A compilação de referência usa Tectonic e BibTeX.
+O título mudou após a revisão da literatura. O original mantém o caminho histórico no Solaris para preservar os vínculos de edição.
+
+`Solaris/Papers/Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization`
+
+Use a variável `solaris` do [AGENTS.md](../../AGENTS.md#artigo-do-cbms-em-toda-mudança) e compare o par de arquivos com o Git antes de editar. Preserve contribuições manuais nas duas cópias. Edite as referências em `references.bib`. No Overleaf, importe o ZIP como projeto e selecione `main.tex`. A compilação de referência usa Tectonic e BibTeX.
 
 Na raiz, com o [ambiente do executor](../../experiments/ablation/runner-r1.md#preparação-e-simulação), estes testes leem o contrato de planejamento, o manuscrito e derivados públicos. Não exigem bancos, chave de API, geração, simulação ou nova pontuação.
 

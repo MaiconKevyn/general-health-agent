@@ -4,7 +4,7 @@
 
 ## Prioridade científica
 
-A pergunta é quanto o agente consegue descobrir ao conectar um banco autorizado sem regras locais. A [ablação v2](../experiments/ablation/v2/README.md) preserva as 39 condições históricas e acrescenta dois controles sem documentação e um sem indução. Dos 42 braços, 16 compõem o grupo principal. Os [contrastes](../experiments/ablation/v2/contrasts.csv) definem a direção das diferenças e em quais conjuntos se aplicam.
+A pergunta é quanto o agente consegue descobrir ao conectar um banco autorizado sem regras locais. Registrar separadamente a evidência disponível no rascunho, a origem das alternativas, a fonte citada para cada mudança e a decisão do validador. Uma relação observada pode sugerir outro campo. H.14 exige apoio na pergunta ou em uma definição autorizada para trocá-lo. A [ablação v2](../experiments/ablation/v2/README.md) preserva as 39 condições históricas e acrescenta dois controles sem documentação e um sem indução. Dos 42 braços, 16 compõem o grupo principal. Os [contrastes](../experiments/ablation/v2/contrasts.csv) definem a direção das diferenças e em quais conjuntos se aplicam.
 
 1. **RQ3 · Origem do conhecimento.** Em SIHRD9, Spider e BIRD, comparar H.14 sem documentação com H.14 sem indução. Medir também cada remoção contra a cadeia completa. Aplicar a restrição desde a construção do catálogo até a revisão.
 2. **RQ5 · Transferência.** Comparar a cadeia sem documentação com D.1 em cada conjunto. Nos três EHR a versão completa já satisfaz essa restrição. Apresentar a média dos quatro conjuntos de saúde e a sensibilidade sem SIHRD9. Reservar um banco inédito para avaliar o primeiro contato.
@@ -19,6 +19,8 @@ A seleção prioritária combina RQ3 e RQ5 em nove condições com suas dependê
 ```bash
 python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodoc h14_noind
 ```
+
+A [revisão dirigida](revisao-literatura-paper-2.md) compara as séries históricas e documenta as diferenças de partição, modelo, treinamento, pistas e avaliador. Identificar o denominador de cada métrica. Em MIMIC-III, por exemplo, EX exclui as irrespondíveis e a acurácia global inclui as recusas corretas. Separar esses resultados das 600 perguntas de desenvolvimento e da P9.1. A coleta integral varia as fontes e mantém fixa a regra de autorização da H.14.
 
 Para acompanhar a [coleta P9.1](../experiments/ablation/v2/luna-full/README.md), use `python3 -S -m research.priority9_status runs/luna-priority9-20261222/real`. O comando lê contadores do diário privado sem abrir o provedor. Uma pergunta só entra como completa quando todas as condições aplicáveis tiverem previsões. A pontuação começa depois do fechamento da geração.
 

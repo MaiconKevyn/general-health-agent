@@ -23,7 +23,11 @@ def rows(path):
 def test_manuscript_location_and_bibliography():
     title = re.search(r"\\title\{([^}]+)\}", TEX)[1].replace("~", " ")
     assert title in PLAN
-    assert f"Solaris/Papers/{title}" in (ROOT / "AGENTS.md").read_text()
+    guide = (PAPER / "README.md").read_text()
+    assert title in guide
+    # The paper title can change without moving the author's Solaris project.
+    location = re.search(r"`(Solaris/Papers/[^`]+)`", guide)[1]
+    assert f'/{location}"' in (ROOT / "AGENTS.md").read_text()
     assert "paper/generalization/main.tex" in (ROOT / "README.md").read_text()
     assert r"\bibliographystyle{IEEEtran}" in TEX
     assert TEX.count(r"\bibliography{references}") == 1
@@ -108,3 +112,49 @@ def test_plan_covers_source_and_transfer_dependencies():
     seen = sum(int(row["seen_family"]) for row in overlap)
     remaining = sum(int(row["remaining_answerable"]) for row in overlap)
     assert f"{seen:,} of the remaining {remaining:,} answerable questions" in TEX
+
+
+def test_historical_comparisons_keep_denominators_and_projection_rules():
+    studies = ROOT / "experiments"
+    mimic = next(
+        r
+        for r in rows(studies / "2026-12-19-d1-transfer/metrics.csv")
+        if (r["dataset"], r["mode"], r["variant"]) == ("mimic_iii", "published", "d1")
+    )
+    total, answerable, matches, refused = (
+        int(mimic[key])
+        for key in ("n", "answerable", "correct_sql", "correct_abstention")
+    )
+    assert (
+        f"matched {matches} of {answerable:,} answerable items "
+        f"({100 * matches / answerable:.2f}\\%) and correctly refused "
+        f"{refused} of {total - answerable}, giving "
+        f"{100 * (matches + refused) / total:.2f}\\% overall" in TEX
+    )
+    demo = next(
+        r
+        for r in rows(studies / "2026-12-19-d1/metrics.csv")
+        if (r["dataset"], r["variant"]) == ("ehrsql", "d1")
+    )
+    hits = int(demo["correct_sql"]) + int(demo["correct_abstention"])
+    wrong = int(demo["wrong_result"]) + int(demo["unanswerable_attempt"])
+    rs10 = 100 * (hits - 10 * wrong) / int(demo["n"])
+    assert f"scored ${rs10:.2f}$ per 100 questions" in TEX
+
+    local = studies / "2026-12-21-semantics"
+    arms = {r["arm"]: r for r in rows(local / "metrics.csv") if r["level"] == "total"}
+    pair = next(
+        r
+        for r in rows(local / "contrasts.csv")
+        if (r["level"], r["arm"], r["control"]) == ("total", "f6", "f3")
+    )
+    base, docs = arms["f3"], arms["f6"]
+    assert base["n"] == docs["n"] == pair["n"]
+    assert f"all {pair['n']} SIHRD9 questions" in TEX
+    assert (
+        f"from {base['accepted']} to {docs['accepted']} "
+        f"({pair['gains']} gains, {pair['losses']} losses)" in TEX
+    )
+    assert (
+        f"strict projection the counts were {base['exact']} and {docs['exact']}" in TEX
+    )

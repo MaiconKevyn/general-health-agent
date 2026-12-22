@@ -8,7 +8,7 @@
 
 Em um exemplo sintético, o banco mostra que a data de entrada precede a de alta. Essa ordem ajuda a interpretar os campos. Para contar internações de um mês, ainda precisamos saber qual evento a instituição usa no indicador. O agente deve distinguir o que observou, o que inferiu e o que uma fonte autorizada definiu. Se a pergunta e as evidências não resolvem a escolha, avaliaremos se ele se abstém.
 
-O [artigo principal](paper/generalization/README.md) investiga a origem desse conhecimento e sua transferência. A [ablação v2](experiments/ablation/v2/README.md) mantém as cinco perguntas de pesquisa. **RQ3 e RQ5 orientam a avaliação de autonomia e transferência.**
+O [artigo principal](paper/generalization/README.md) investiga duas decisões. Que evidência ajuda a escolher o campo no rascunho? Quando há respaldo para substituí-lo? A [revisão da literatura](docs/revisao-literatura-paper-2.md) situa essas perguntas frente a trabalhos que já exploram esquemas clínicos e verificam correções de SQL. A [ablação v2](experiments/ablation/v2/README.md) mantém as cinco perguntas de pesquisa. **RQ3 e RQ5 orientam a avaliação de autonomia e transferência.**
 
 | Pergunta | Comparação e interpretação |
 |---|---|
@@ -22,7 +22,7 @@ O [artigo principal](paper/generalization/README.md) investiga a origem desse co
 
 Na [amostra de desenvolvimento com Luna](experiments/2026-12-21-h14/contrasts.csv), H.14 ganhou 49 acertos e perdeu 23 frente a D.1. Dos 26 acertos líquidos, 20 vieram do SIHRD9. Nos três EHR, H.10 e H.14 acertaram 148 das 214 respondíveis, frente a 142 de D.1. A concentração do ganho motivou os controles de fonte. As 600 perguntas influenciaram a arquitetura.
 
-A [rodada dos três controles com Luna](experiments/ablation/v2/luna-sample/README.md) mostra que **a documentação externa explica parte importante do desempenho observado no SIHRD9**. Das 100 perguntas, H.14 acertou 71 com ambas as fontes, 54 sem documentação e 73 sem indução. A revisão sem documentação manteve os 95 rascunhos que inspecionou nos três conjuntos documentados.
+A [rodada dos três controles com Luna](experiments/ablation/v2/luna-sample/README.md) mostra que **a documentação externa explica parte importante do desempenho observado no SIHRD9**. Das 100 perguntas, H.14 acertou 71 com ambas as fontes, 54 sem documentação e 73 sem indução. Dez dos 17 acertos líquidos de diferença já apareciam entre os rascunhos (64 e 54). A revisão somou sete com o dicionário e zero sem ele. H.7, que adiciona o dicionário a D.1, acertou 72. A P9.1 mantém a mesma regra de autorização das trocas em todas as condições de H.14.
 
 | Condição | Acertos nas 514 respondíveis | EX | Recusas corretas em 86 | Ganhos / perdas frente a D.1 |
 |---|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ A [auditoria das 250 trocas](experiments/ablation/h20-audit/README.md) encontrou
 
 A [H.21](experiments/ablation/h21/README.md) comparou os SQLs completos da H.14 sem documentação e de D.1. Nas 600 perguntas, Luna revisou 89 divergências e escolheu D.1 em 24. Frente à base sem documentação, a seleção passou de 331 para 335 acertos em 514 respondíveis. Em saúde passou de 202 para 203 em 314, com cinco ganhos, quatro perdas e as mesmas 68 recusas corretas em 86. O ganho líquido em BIRD foi de quatro e a perda em MIMIC-III foi de dois. A [decisão de pesquisa](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) mantém essa extensão fora da matriz congelada.
 
-A população planejada tem **35 bancos e 6.675 perguntas** em SQLite e DuckDB. MIMIC-IV, eICU, MIMIC-III e SIHRD9 compõem o recorte de saúde. Spider e BIRD são controles de domínio geral. Os seis conjuntos já foram usados durante o desenvolvimento. O complemento de 6.075 perguntas não constitui teste cego.
+A população da coleta prioritária tem **35 bancos e 6.675 perguntas** em SQLite e DuckDB. MIMIC-IV, eICU, MIMIC-III e SIHRD9 compõem o recorte de saúde. Spider e BIRD são controles de domínio geral. Os seis conjuntos já foram usados durante o desenvolvimento. O complemento de 6.075 perguntas não constitui teste cego.
 
 A [matriz v2](experiments/ablation/v2/matrix.csv) preserva 39 definições e acrescenta três controles. São 16 condições nos [contrastes centrais](experiments/ablation/v2/contrasts.csv) e 26 exploratórias. A [coleta integral das nove condições prioritárias](experiments/ablation/v2/luna-full/README.md) começou em 22 de dezembro com catálogos e gerações novos. Os resultados integrais ainda estão pendentes, assim como a revisão independente e a transferência para um esquema inédito.
 
