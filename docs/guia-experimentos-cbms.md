@@ -164,6 +164,12 @@ O [estudo de geração direta com cardinalidade](../experiments/2026-12-21-h17/R
 
 A H.17 ganhou 20 e perdeu 32 frente à H.14, com saldo de −12. Frente à H.16, ganhou 25 e perdeu 24. A recuperação de seis acertos líquidos no MIMIC-IV coincidiu com perdas líquidas de três no BIRD e três no MIMIC-III. Nenhum dos 12 contrastes primários atingiu significância após Holm. Mantemos a H.14 como referência. Confira os pares com `python3 -S -m research.h17_tables`. As gerações independentes e a reutilização da amostra limitam a atribuição causal. Esta ablação com revisão adicional e dois dialetos permanece separada do artigo congelado.
 
+## H.18 sobre a saída da H.14
+
+O [estudo de validação dinâmica](../experiments/2026-12-21-h18/README.md) mantém fixas as 600 saídas do Luna da H.14 e mede o efeito da revisão após sondagens locais de cardinalidade. Em 94 perguntas sondadas, 43 apresentaram repetição, 41 não apresentaram repetição detectável e dez tiveram resultado inconclusivo. Das 25 revisões adicionais (US$ 0,00934), uma alterou o SQL. A revisão passou a contar categorias em vez de eventos no SIHRD9.
+
+A H.18 acertou 352/514, contra 353/514 da H.14, com as mesmas 68 recusas corretas em 86. Nenhum dos seis contrastes primários atingiu significância após Holm. A referência continua sendo a H.14. Confira os resultados com `python3 -S -m research.h18_tables`. Em [diagnóstico posterior](../experiments/2026-12-21-h18/diagnosis.csv), nenhuma das nove alternativas oferecidas em oito erros da H.14 coincidiu com a referência. Essa análise local usa os gabaritos após a medição. A ablação com revisão adicional, SQLite e DuckDB permanece separada do manuscrito congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

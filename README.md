@@ -322,6 +322,19 @@ O primeiro comando usa SQLite estático autorizado e cache privado. Pode gerar c
 
 Nas mesmas 600 perguntas, a H.17 acertou 341/514 respondíveis e recusou corretamente 65/86 irrespondíveis. Frente à H.16, ganhou 25 acertos e perdeu 24. Frente à H.14, ganhou 20 e perdeu 32. Mantemos a H.14 como referência de EX. Veja a [comparação entre variantes](experiments/2026-12-21-h17/overall.csv) e os [contrastes por conjunto](experiments/2026-12-21-h17/contrasts.csv).
 
+### H.18 · Validação de cardinalidade após a geração
+
+A [H.18](experiments/2026-12-21-h18/README.md) usa o SQL da H.14 para verificar se a junção repete linhas de origem após os filtros, dentro do grupo ou da tupla projetada. Quando encontra repetição e uma edição elegível, pede ao modelo que mantenha o SQL ou escolha uma correção.
+
+```bash
+python -m healthbench.h18 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h18_tables
+```
+
+Use SQLite estático autorizado e cache privado. Além das chamadas pagas da H.14, o primeiro comando pode enviar à API a pergunta, o esquema, o dialeto, a consulta e as alternativas com os aliases afetados. Os registros e as contagens das sondagens ficam locais. O segundo comando confere os pares sem API.
+
+Reutilizamos as 600 respostas do Luna da H.14. A H.18 fez 98 sondagens em 94 perguntas e chamou o Luna 25 vezes. A única edição perdeu um acerto no SIHRD9. Mantemos a H.14 como referência com 353/514 contra 352/514 da H.18. Ambas recusaram corretamente 68/86. Veja a [comparação agregada](experiments/2026-12-21-h18/overall.csv) e a [cobertura das sondagens](experiments/2026-12-21-h18/probes.csv).
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

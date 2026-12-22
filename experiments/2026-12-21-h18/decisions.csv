@@ -1,0 +1,12 @@
+dataset,decision,total,gains_vs_h17,losses_vs_h17,gains_vs_h14,losses_vs_h14,n,changed,gains_vs_h10,losses_vs_h10,refusal_gains,refusal_losses,status_changes
+sihrd9,repaired,1,0,1,0,1,1,1,0,0,0,0,1
+sihrd9,skipped,99,3,4,0,0,99,0,6,0,0,0,0
+spider,skipped,100,2,1,0,0,100,0,0,0,0,0,0
+bird,kept,5,0,0,0,0,5,0,0,0,0,0,0
+bird,skipped,95,9,4,0,0,95,0,0,0,0,0,0
+ehrsql,kept,8,0,2,0,0,7,0,0,0,0,0,0
+ehrsql,skipped,92,7,4,0,0,73,0,0,0,0,0,0
+eicu,kept,5,0,1,0,0,5,0,0,0,0,0,0
+eicu,skipped,95,3,2,0,0,62,0,0,0,0,0,0
+mimic_iii,kept,6,2,0,0,0,6,0,0,0,0,0,0
+mimic_iii,skipped,94,6,2,0,0,61,0,0,0,0,0,0
