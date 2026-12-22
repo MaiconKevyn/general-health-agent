@@ -1,5 +1,11 @@
 # Manuscrito para a FAMOUS no IEEE CBMS 2027
 
+## Extensão da RQ3 após o parecer
+
+O [estudo de 22 de dezembro](../experiments/2026-12-22-audit/README.md) mantém as contagens históricas da Figura 1 e da Tabela 2. A seção 4.1 acrescenta o teste de persistência em R2 e R3 e a rodada única do Mini. A seção 5 distingue a participação de cada grupo entre as divergências da taxa de divergência padronizada por família. Inclui a recusa total e a [comparação entre voto por texto e por resultado](../experiments/2026-12-22-audit/consistency.csv) com o mesmo orçamento de geração. Veja a [matriz de evidências e pendências](../docs/revisao-auditoria-cbms.md).
+
+A seção 5.4 explicita que o enquadramento institucional e as permissões para processamento externo ainda carecem de confirmação. Antes de submeter, registrar a determinação real, revisar a redação e completar a autoria. A preparação local da [CR-2](../experiments/2026-12-22-audit/clinical.md) não constitui avaliação humana.
+
 ## Revisão com três tabelas
 
 A versão de trabalho mantém as partições (Tabela 1), a estabilidade e as intervenções (Tabela 2) e a ablação por conjunto (Tabela 3). Os rótulos da ablação identificam a mudança de cada variante. As seções de métodos e resultados descrevem as configurações, as recusas e os erros de polaridade. A Figura 3 mostra a replicação do efeito da validação de grafia em cada modelo. A comparação absoluta entre modelos fica nos [resultados da replicação](../docs/resultado-segundo-modelo.md).
@@ -16,7 +22,7 @@ Ao preencher a autoria, compare os fontes com essa tag e verifique novamente a p
 
 A tag [`cbms-2027-famous-final`](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-final/paper) preserva a versão de seis páginas anterior à revisão da seção 5.4, com as 24 referências. O texto dessa tag difere do manuscrito de [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8) apenas pela inclusão do identificador do commit na seção 5.5. Esse commit contém os protocolos, os desfechos derivados e os scripts de reprodução, inclusive [`research.rq3_tables`](../research/rq3_tables.py). O comando `python3 -m research.rq3_tables` reconstrói os intervalos pós-hoc sem API. Reexecutar o SQL exige os bancos e as previsões privadas.
 
-Na [versão atual](main.tex), a seção 5.4 (*Data handling and API use*) descreve os dados, o contexto enviado à API da OpenAI, os limites dos filtros e o processamento local. Removemos a nota provisória dessa seção. O PDF atual tem seis páginas, três tabelas, três figuras e 24 referências. Os resultados e a bibliografia permanecem idênticos aos da tag.
+Na [versão atual](main.tex), a seção 5.4 (*Ethics, data handling and API use*) descreve os dados, o contexto enviado à API da OpenAI, os limites dos filtros e o processamento local. A redação atual explicita a pendência de confirmação institucional. O PDF atual tem seis páginas, três tabelas, três figuras e 24 referências. A bibliografia permanece idêntica à da tag. A revisão de 22 de dezembro preserva os resultados históricos e acrescenta a extensão acima.
 
 Para obter o **PDF e o ZIP atuais**, siga as [instruções de compilação](#como-compilar-e-usar-no-overleaf). Para recuperar os fontes do layout congelado e compará-los com a versão de trabalho, execute na raiz do repositório. O último comando mostra os cortes da revisão em relação à tag.
 
@@ -87,6 +93,8 @@ python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
 python3 -m research.rq3_tables
+python3 -m research.audit_tables
+.venv/bin/python -m pytest -q tests/test_audit.py
 python3 -m research.mini_tables
 .venv/bin/python -m pytest -q tests/test_robustness.py tests/test_variability.py tests/test_paper_project.py tests/test_famous.py tests/test_paper_rq3.py tests/test_rq3_tables.py tests/test_mini.py
 .venv/bin/python -m pytest -q tests/test_semantic.py tests/test_d1_recheck.py tests/test_external_d1.py tests/test_manuscript.py tests/test_c3_diagnosis.py tests/test_d1.py
@@ -116,7 +124,7 @@ A [revisão clínica CR-1](../experiments/2026-12-20-clinical-review/protocol.md
 
 A Tabela VIII descreve somente a [auditoria semântica inicial](../experiments/2026-12-19-semantic/README.md). Consulte os [casos](../experiments/2026-12-19-semantic/cases.csv), os [rótulos](../experiments/2026-12-19-semantic/review.tsv), os [testes](../tests/test_semantic.py) e a [versão arquivada](history/2026-12-19-semantic.tex). Os denominadores de FN e FP excluem resultados sem previsão binária.
 
-A Tabela X e o resumo de variabilidade usam as [métricas de três rodadas](../experiments/2026-12-20-variability/metrics.csv), os [desvios entre rodadas](../experiments/2026-12-20-variability/variation.csv), a [estabilidade por pergunta](../experiments/2026-12-20-variability/stability.csv) e os [intervalos por família](../experiments/2026-12-20-variability/intervals.csv). R1 mantém os resultados das Tabelas V e VII. As novas rodadas não entram na revisão semântica ou nos testes contrafactuais. Veja o [protocolo de reprodução](../experiments/2026-12-20-variability/README.md).
+A Tabela X e o resumo de variabilidade usam as [métricas de três rodadas](../experiments/2026-12-20-variability/metrics.csv), os [desvios entre rodadas](../experiments/2026-12-20-variability/variation.csv), a [estabilidade por pergunta](../experiments/2026-12-20-variability/stability.csv) e os [intervalos por família](../experiments/2026-12-20-variability/intervals.csv). R1 mantém os resultados das Tabelas V e VII. No estudo original essas rodadas não entraram nos testes contrafactuais. A extensão de 22 de dezembro avalia R2 e R3 separadamente. Veja o [protocolo de reprodução](../experiments/2026-12-20-variability/README.md).
 
 A Tabela IX descreve a [extensão com oito cenários](../experiments/2026-12-20-robustness/README.md). Cada cenário usa [scenarios.csv](../experiments/2026-12-20-robustness/scenarios.csv). As uniões usam [summary.csv](../experiments/2026-12-20-robustness/summary.csv) e [sensitivity.csv](../experiments/2026-12-20-robustness/sensitivity.csv). A seleção anterior está contida na nova execução. Não somar os dois estudos nem alterar a EX.
 

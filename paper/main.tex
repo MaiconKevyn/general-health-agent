@@ -569,7 +569,7 @@
 \maketitle
 
 \begin{abstract}
-Repeated agreement with a reference answer does not guarantee that a generated SQL query will continue to match that reference when clinical records change. We studied 6,275 questions across 34 SQLite databases. On three electronic health record schemas, we ran GPT-6 Luna three times per question. The standard deviation of execution accuracy across runs was below one percentage point in each schema, yet 467 of 3,333 answerable questions switched match status. For 2,147 first-run query pairs with identical results on the original records, we tested agreement under eight database interventions. A post hoc analysis identified 1,899 questions that matched in all three runs, regardless of SQL text. Among these, 591 pairs (31.12\%) diverged under at least one intervention. Excluding capitalization changes left 252 (13.27\%). Discounting differences limited to empty versus null results or scalar differences of at most $10^{-6}$ left 102 (5.37\%). Auditing only questions with a later nonmatch would have missed 102 of the 126 divergences (80.95\%) under this filter (95\% family bootstrap interval, 73.20--88.04\%). Spelling validation improved execution accuracy on MIMIC-IV with two models, but scorer normalization erased its effect on eICU and MIMIC-III. We recommend auditing repeated matches alongside unstable predictions. Divergence alone cannot establish clinical error.
+Which clinical text-to-SQL predictions should an audit revisit? We ran GPT-6 Luna three times per question on three electronic health record schemas. Aggregate execution accuracy varied little, yet 14\% of answerable questions switched match status. We applied eight database interventions to 2,147 first-run query pairs that returned identical results on the original records. In a post hoc analysis, 1,899 questions matched the reference in all three runs, regardless of SQL text. Even after excluding capitalization changes, empty versus null differences and scalar differences up to $10^{-6}$, 102 first-run pairs in this group diverged (5.37\%). Auditing only later nonmatches would miss 102 of the 126 divergences (80.95\%) under this filter (95\% family interval 73.20--88.04\%). For 93 questions, at least one intervention exposed disagreement in all three runs on replay. The gap in divergence rates between groups narrowed from 4.31 to 0.68 percentage points after we standardized the mix of shared template families. Audits should sample both groups and distinguish disagreement under changed records from clinical error.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -608,26 +608,26 @@ Stricter filter/0/102/5.37}{
 \label{fig:repeat}
 \end{figure}
 
-What would an audit miss if it focused on unstable answers? Our retrospective analysis examines how generation strategies and scoring rules shape the evidence available for that decision.
+We use a single-call system to study case selection for audits. Our questions organize earlier experiments retrospectively. We retain their identifiers and give priority to the joint analysis.
 
-\noindent\textbf{RQ1.} How do value linking, answer instructions and explicit plans affect performance and refusals?
+\noindent\textbf{RQ3.} \emph{Primary audit question.} Which disagreements would an audit miss by examining only questions that failed in a later run? Do the same interventions separate predictions from references across runs?
 
-\noindent\textbf{RQ2.} Which gains transfer across EHR schemas, and does spelling validation help a second model?
+\noindent\textbf{RQ1.} How do retrieval, output instructions and planning affect matches and refusals?
 
-\noindent\textbf{RQ3.} What does EX conceal when generation, scoring or records change? In particular, how often do first-run query pairs diverge even after three successful generations?
+\noindent\textbf{RQ2.} Which gains transfer across schemas, templates and models under different scoring rules?
 
 \section{Related work}
 \subsection{What a match establishes}
-Distilled test suites compare SQL results across databases~\cite{suite}, and SpotIt uses bounded verification to find databases that distinguish queries~\cite{spotit}. Dr.Spider perturbs questions, databases and SQL~\cite{drspider}, while FLEX reassesses agreement with model judgments~\cite{flex}. SQLPrompt selects candidates by execution consistency~\cite{sqlprompt}, and SQLStructEval examines structural variation among successful generations~\cite{sqleval}. For questions with repeated matches, we track how the first generated query and its reference respond to changes in the records.
+Distilled test suites compare denotations across generated databases~\cite{suite}. SpotIt searches for distinguishing instances~\cite{spotit}. Dr.Spider perturbs questions, databases and SQL~\cite{drspider}, and FLEX uses model judgments~\cite{flex}. SQLPrompt selects candidates by execution consistency~\cite{sqlprompt}. SQLStructEval measures structural diversity among correct generations~\cite{sqleval}. We link two observations per question, repeated agreement on the original database and loss of agreement under fixed changes to EHR records. Their intersection quantifies the blind spot of an audit based on later failures.
 
 \subsection{Clinical queries and validation}
-EHRSQL draws on hospital staff requests~\cite{ehrsql}. The 2024 task penalizes incorrect attempts~\cite{shared}. Systems have used answerability classifiers~\cite{airi} and confidence thresholds~\cite{thomas}. ClinSQL evaluates expert-defined patient cohorts~\cite{clinsql}. SCARE jointly tests answerability and SQL correction on the same three EHR schemas used here~\cite{scare}. We isolate a spelling edit that cannot alter refusals and check whether scoring preserves it.
+EHRSQL draws on hospital staff requests~\cite{ehrsql}. The 2024 task penalizes incorrect attempts~\cite{shared}. Systems use answerability classifiers~\cite{airi} or confidence thresholds~\cite{thomas}. ClinSQL adds clinical criteria for cohort queries~\cite{clinsql}. SCARE tests answerability and SQL correction on the same EHR schemas~\cite{scare}. Our interventions test the sensitivity of scorer matches, leaving clinical adjudication open.
 
 \subsection{Generalization across databases}
-Spider and BIRD test cross-database transfer~\cite{spider,bird}. Audits of BIRD Mini-Dev and Spider 2.0-Snow document reference defects~\cite{jin}. We use Spider 1.0. Prior work examines schema linking~\cite{ratsql}, cell retrieval~\cite{bridge}, decomposition~\cite{din}, value errors~\cite{xu} and iterative verification~\cite{pv}. With one model call per question, we test whether retrieval and prompt gains transfer across schemas and whether scoring preserves the effect of value correction.
+Spider and BIRD test cross-database transfer~\cite{spider,bird}. Audits report reference defects in BIRD Mini-Dev and Spider 2.0-Snow~\cite{jin}. We use Spider 1.0. Prior work covers schema linking~\cite{ratsql}, value retrieval~\cite{bridge}, decomposition~\cite{din}, literal errors~\cite{xu} and iterative verification~\cite{pv}. We test how retrieval, prompting and validation affect measured agreement.
 \section{Methods}
 \subsection{Benchmarks and outcomes}
-Table~\ref{tab:data} separates the development splits from two subsequent transfer tests. We used Spider 1.0 development, BIRD Mini-Dev SQLite without evidence hints and EHRSQL 2024 v1.1.2 validation. The latter adapts the MIMIC-IV Clinical Database Demo v2.2~\cite{demo,mimic,physionet}. Transfer used the original EHRSQL v1.5.0 test splits~\cite{ehrsql,release}, which contain shuffled patient values. The clock was December 31 at 23:59 in 2100 for MIMIC-IV and 2105 for both transfer tests. We audited references before generation, checked EHRSQL 2024 against released answers and ran all 2,402 external SQL references twice. They returned stable, nonempty results.
+The 34 databases comprise 31 general benchmark databases and three EHR schemas (Table~\ref{tab:data}). We used Spider 1.0 development, BIRD Mini-Dev SQLite without evidence hints and EHRSQL 2024 v1.1.2 validation. The latter adapts the MIMIC-IV Clinical Database Demo v2.2~\cite{demo,mimic,physionet}. Transfer used the original EHRSQL v1.5.0 test splits~\cite{ehrsql,release}, which contain shuffled patient values. The clock was December 31 at 23:59 in 2100 for MIMIC-IV and 2105 for both transfer tests. We audited references before generation, checked EHRSQL 2024 against released answers and ran all 2,402 external SQL references twice. They returned stable, nonempty results.
 
 \begin{table}[t]
 \caption{Question counts by split. A and U denote answerable and unanswerable questions. DB counts databases.}
@@ -649,7 +649,7 @@ Total & & 34 & 4,867 & 1,408 & 6,275\\
 \end{tabular*}
 \end{table}
 
-EX is the percentage of answerable questions matching the reference. Refusals (misses) and SQL failures remain in the denominator. Gains and losses are matches unique to the second and first conditions, respectively. We report correct refusals on unanswerable items separately. For planning, we apply the EHRSQL reliability score~\cite{shared} to both releases. Across $N$ questions, $\rs(10)=100(C-10E)/N$, where $C$ counts matches and correct refusals, $E$ counts incorrect attempts and misses score zero.
+EX counts reference matches among all answerable questions, including refusals (misses) and execution failures in the denominator. We count correct refusals separately. We apply the EHRSQL reliability score~\cite{shared} to both releases. Across $N$ items, $\rs(p)=100(C-pE)/N$, where $C$ counts matches and correct refusals, $E$ counts incorrect attempts including SQL failures and misses score zero. Refusing all earns $100U/N$ for $U$ unanswerable items. Coverage counts completed executions among all items. Risk is the fraction of those executions without a match.
 
 Spider uses reference-dependent order sensitivity. BIRD compares sets of tuples. EHRSQL 2024 applies official postprocessing. The original EHRSQL scorer lowercases SQL before execution and sorts tuple strings from the first 100 rows. We compare configurations within each split. Pooling EX across releases would conflate different definitions of agreement.
 
@@ -669,7 +669,7 @@ We froze A through C.3 before applying them to eICU and MIMIC-III. We compared C
 
 We specified the first D.1 comparison on MIMIC-IV before regenerating C.3 on the three development splits. We call this new raw generation C.3r. We applied D.1 to existing external C.3 outputs after inspecting the scorer. Together these five batches form round one (R1) for GPT-6 Luna. Each validation contrast uses the same underlying response in both conditions.
 
-We ran GPT-5.4 mini (Mini) once per question on all five splits with the same retrieval, C.3 prompts, D.1, simple control and evaluators. We replicated only the validation contrast. Before this run we expected a gain on MIMIC-IV (primary endpoint) and none under the original external normalization.
+We ran GPT-5.4 mini (Mini) once per question on all five splits with the same retrieval, C.3 prompts, D.1, simple control and evaluators. The planned replication concerned validation. Before this run we expected a gain on MIMIC-IV (primary endpoint) and none under the original external normalization.
 
 \subsection{RQ3. Stability, scoring and changes to records}
 \emph{Repeated generation.} We collected two further responses (R2 and R3) per clinical question with Luna and applied D.1 unchanged. Before these runs, we expected individual matches to vary even with stable mean EX. We verified distinct response IDs and measured the sample standard deviation of EX across runs. Per question, we tracked changes in reference agreement on answerable items and switches between refusal and attempted execution on unanswerable items.
@@ -678,24 +678,32 @@ We ran GPT-5.4 mini (Mini) once per question on all five splits with the same re
 
 \emph{Interventions.} In two initial tests we shifted timestamps back 30 and 365 days for all Boolean matches and 12 other temporal matches per schema. They revealed discrepancies in six of 350 Boolean matches and five of 36 other temporal matches. Expecting more discrepancies with broader testing, we extended both shifts to all first-run matches and created six further copies per schema. We shifted timestamps back one day, uppercased selected labels, removed nullable measurements for keys divisible by three, tied same-day observation times by stay and item, duplicated observations for keys divisible by five or copied first observations to the same person's next stay. Each copy received one intervention.
 
-We fixed the clock and both R1 queries throughout. Eligibility required a scorer match and equal complete multisets of serialized rows on the original database. A divergence required disagreement under both comparisons, confirmed on replay. We counted each question once across interventions.
+We held the clock, reference and prediction fixed across copies. Eligibility required a scorer match and equal complete multisets of serialized rows on the original database. A divergence required disagreement under both comparisons, confirmed on replay. We counted each question once across interventions.
 
-\emph{Post hoc intersection.} After inspecting both studies, we joined eligible pairs to runs by schema and question ordinal. Repeated matches required scorer agreement in all three runs regardless of SQL text. Only R1 queries faced interventions. We pooled counts and retained schema denominators. After inspecting discrepancies, we excluded capitalization and then discounted differences limited to no rows versus null or scalar values within $10^{-6}$.
+\emph{Post hoc intersection.} We linked eligible R1 pairs by schema and ordinal to R2 and R3. Repeated matches required scorer agreement in all runs regardless of SQL text. The initial audit tested R1 only. After inspecting discrepancies we excluded capitalization, then discounted no rows versus null and scalar differences within $10^{-6}$. We call the remaining divergences strict.
+
+\emph{Follow-up.} We fixed this filter and replayed R2 and R3 for repeated matches and all Mini clinical matches on the original and modified databases. We required full original agreement for each query. We counted questions with strict divergence in any run, in every run and under a common intervention. We also simulated withholding R1 unless its processed SQL recurred in one or both later runs.
+
+\emph{Voting without labels.} We separately adapted execution voting from SQLPrompt~\cite{sqlprompt}. We reran the three fixed predictions per question, taking the first completed query whose full result multiset occurred at least twice, otherwise abstaining. We compared this rule with unanimity and with both thresholds applied to SQL text at equal generation cost. Neither errors nor refusals cast votes.
 
 \emph{Polarity.} We counted false negatives (reference one, prediction zero) and false positives (the reverse) for outer Boolean predicates with binary results. An AI assistant compared the question and both queries for every polarity error and 12 hash-sampled temporal errors per schema, assigning a primary mechanism when several were plausible. These labels are technical hypotheses.
 
 \subsection{Implementation and uncertainty}
 We used \texttt{gpt-6-luna} and \texttt{gpt-5.4-mini-2026-03-17} via OpenAI Python SDK 3.74.1 with structured output, transport retries and unspecified sampling parameters. Concurrency varied. Read-only SQLite 3.50.4 ran under Python 3.14.6. Timeouts counted as errors after 30 seconds in development or 60 seconds on transfer. Reference failures halted scoring.
 
-Descriptive 95\% intervals use percentiles from 10,000 bootstrap draws of template families with replacement within schemas (134, 165 and 167 families). We weighted questions equally and kept runs and paired responses together. Seeds were 20261219 for R1 contrasts, 20261220 for repeated runs and 20261221 for Mini. For the post hoc audit (seed 20261222), we resampled eligible families (125, 146 and 144), reweighted to the original eligible schema sizes and computed both rates, their difference and the missed share jointly. Intervals condition on observed generations.
+Descriptive 95\% intervals use percentiles from 10,000 bootstrap draws of template families with replacement within schemas (134, 165 and 167 families). We weighted questions equally and kept runs and paired responses together. Seeds were 20261219 for R1 contrasts, 20261220 for repeated runs and 20261221 for Mini. For the post hoc audit (seed 20261222), we resampled eligible families (125, 146 and 144), reweighted to the original eligible schema sizes and computed both rates, their difference and the missed share jointly. For a sensitivity analysis, we restricted both groups to shared schema-specific families. We weighted both rates by each family's later-nonmatch count, repeating the bootstrap with fixed schema weights from that group. Intervals condition on observed generations.
 
 \section{Results}
 \subsection{RQ3. What repeated matches conceal}
 Luna D.1 matched 2,169 of 3,333 answerable clinical questions in R1. We excluded 22 MIMIC-IV matches that depended on normalization. All 17,176 comparisons of the remaining 2,147 pairs completed (Table~\ref{tab:robust}).
 
-\emph{Repeated success.} Among 1,899 eligible questions matched in all three runs, 591 R1 pairs diverged on modified records (Fig.~\ref{fig:repeat}). Excluding capitalization left 252. Even the stricter filter retained 102 divergences, including 39/638 on MIMIC-IV, 30/614 on eICU and 33/647 on MIMIC-III. For the other 248 eligible questions the corresponding counts were 112, 35 and 24. After scorer processing, only 80 of the 1,899 repeated matches had identical SQL text across runs. Even alias changes count as text differences.
+\emph{Repeated success.} Among 1,899 eligible questions matched in all three runs, 591 (31.12\%) diverged in R1 on modified records (Fig.~\ref{fig:repeat}). Excluding capitalization left 252 (13.27\%). Even the stricter filter retained 102 divergences, including 39/638 on MIMIC-IV, 30/614 on eICU and 33/647 on MIMIC-III. For the other 248 eligible questions the corresponding counts were 112, 35 and 24. After scorer processing, only 80 of the 1,899 repeated matches had identical SQL text across runs. Even alias changes count as text differences.
 
-\emph{Sensitivity to intervention.} Across all 2,147 pairs the same counts were 703 (32.74\%), 287 (13.37\%) and 126 (5.87\%). Only the reference changed in 399 of 543 capitalization disagreements. Of 350 Boolean matches, 82 produced opposite answers in at least one scenario, falling to 12 without capitalization. The next-stay intervention changed only six answers, limiting what its zero divergences establish.
+\emph{Sensitivity to intervention.} Across all 2,147 eligible R1 pairs, the corresponding counts were 703 (32.74\%), 287 (13.37\%) and 126 (5.87\%). Only the reference changed in 399 of 543 capitalization disagreements. Of 350 Boolean matches, 82 produced opposite answers in at least one scenario, falling to 12 without capitalization. The next-stay intervention changed only six answers, limiting what its zero divergences establish.
+
+\emph{Does disagreement persist?} On the original database, R2 and R3 reproduced the full reference results for all 1,899 questions. Across the eight copies, strict divergence affected 102, 105 and 101 questions in R1, R2 and R3, respectively. Of 112 affected in any run, 93 diverged in all three under at least one common intervention. These 93 spanned 41 schema-specific families. They included 36 MIMIC-IV, 26 eICU and 31 MIMIC-III questions. Even among 1,442 questions with three distinct SQL texts, 84 showed this pattern. Tied times exposed 39 of the 93 and missing measurements exposed 29, with possible overlap.
+
+\emph{Second model.} Of 1,720 Mini matches, 19 lacked full original agreement. We found strict divergence in 122 of 1,701 eligible pairs. Among 1,529 questions eligible for both Mini and Luna R1, 82 diverged with both, 22 with Mini alone and seven with Luna alone. In a further exploratory intersection, 67 of 1,429 questions eligible in all four generations diverged under a common intervention across both models.
 
 \begin{table}[t]
 \caption{Luna D.1 stability. A reports EX (\%), SD in points and counts of answerable questions switching match status across the three runs. B counts divergent R1 pairs among initial matches with identical complete results. The last two rows count distinct pairs across interventions.}
@@ -850,34 +858,42 @@ Across three Luna runs the mean MIMIC-IV gain was 5.69 points (3.30 to 8.26). Mi
 \subsection{Why audit questions that repeatedly match?}
 Questions with a later nonmatch diverged more often (24/248, 9.68\%, 95\% interval 5.62--14.15\%) than repeated matches (102/1,899, 5.37\%, 3.63--7.31\%) under the strictest filter. The gap of 4.31 points (0.45 to 8.49) may reflect difficulty or template mix.
 
-Repeated matches comprised 1,899/2,147 (88.45\%) of eligible pairs. Auditing only later nonmatches would miss 102 of the 126 divergences (80.95\%), with a 95\% interval of 73.20--88.04\%. The share was 39/45 (86.67\%) on MIMIC-IV, 30/38 (78.95\%) on eICU and 33/43 (76.74\%) on MIMIC-III. Later nonmatches had a higher yield per review. An audit that samples only this group cannot estimate divergence among repeated matches. The optimal allocation remains open.
+Repeated matches comprised 1,899/2,147 (88.45\%) of eligible pairs. Auditing only later nonmatches would miss 102 of the 126 divergences (80.95\%) with a 95\% interval of 73.20--88.04\%. This share was 39/45 (86.67\%) on MIMIC-IV, 30/38 (78.95\%) on eICU and 33/43 (76.74\%) on MIMIC-III. The larger group contributed most disagreements despite its lower rate.
+
+Only 135 of 415 families contained both groups. Restriction left 36/559 repeated matches and 20/208 later nonmatches with divergences, a 3.18-point gap. Standardization gave 8.93\% and 9.62\%, a difference of 0.68 points ($-2.21$ to $+3.87$). The interval includes zero. This selected comparison cannot establish equivalence or a causal effect of instability.
 
 Setting measurements to null exposed 33 of those 102 divergences. Null versus a recorded value, as in our example, survives the filter. We discounted no rows versus null. In 211 of 222 such pairs, the reference used ordering with a limit and the prediction a minimum or maximum. These constructs may occur in subqueries, so the association cannot explain every case.
 
 \subsection{Which rule determines the outcome?}
-Consider a stored label \texttt{aspirin} and a prediction filtering for \texttt{Aspirin}. Correcting the literal can matter under binary equality. Lowercasing the entire query before execution makes both versions identical. Preserving case lowered the raw comparator's score, leaving D.1 unchanged. The positive sensitivity contrast cannot establish a benefit in deployment.
+Lowercasing both \texttt{Aspirin} and \texttt{aspirin} can erase a spelling edit before execution. Preserving case lowered the comparator's score and left D.1 unchanged. The simple control likewise challenges a benefit specific to uniqueness.
 
-Under $\rs(10)$, replacing an attempt with a refusal changes the raw score on an answerable question by $+10$ for an incorrect attempt or $-1$ for a correct answer. On an unanswerable question the change is $+11$ (from $-10$ to $+1$). These weights require separate clinical justification. Report transitions in both directions alongside EX.
+Under $\rs(10)$, replacing an attempt with a refusal changes the raw score on an answerable question by $+10$ for an incorrect attempt or $-1$ for a correct answer. On an unanswerable question the change is $+11$ (from $-10$ to $+1$). The weights lack clinical validation.
+
+Refusing every question outscored Luna D.1 R1 under $\rs(10)$ on MIMIC-IV ($19.95$ versus $-118.31$), eICU ($32.81$ versus $-257.37$) and MIMIC-III ($32.92$ versus $-259.80$). The ranking reversed at zero penalty. Total refusal has zero coverage and undefined precision. On eICU, requiring the R1 SQL text in one then both later runs reduced coverage from 70.20\% to 8.54\% then 2.23\%. Risk fell from 43.64\% to 32.68\% but rose to 42.50\% under unanimity. These rules provide no calibrated probabilities.
+
+Replay changed 60 of 14,223 outcomes. Relative to replayed R1, a result majority gained 17 matches and lost 17 on MIMIC-IV, gained 35 and lost 27 on eICU and gained 38 and lost 22 on MIMIC-III. Majority coverage was 68.86--79.97\% by result and 12.17--17.45\% by text. Neither beat total refusal on $\rs(10)$.
+
+As expected from selection on full agreement, unanimous results retained all 93 persistent divergences in a post hoc check. Unanimous SQL text retained none but accepted only 80 of the other 1,806 repeated matches.
 
 \subsection{Limitations}
-Development errors informed the prompts. Most conditions have one generation per item, and we tested a single instruction order. Format and validation changed with explicit planning. Shared templates, shuffled records, a supplied clock and a known SQLite schema limit transfer claims to the tested tasks. Both models share a provider. Distinct IDs do not guarantee independence. Family intervals omit design selection, dependence across schemas and provider drift. Training exposure is unknown.
+We tuned prompts on development errors and tested one instruction order. We lack a matched comparison of full external systems. Format and validation changed with explicit planning. Shared templates, shuffled records, a supplied clock and a known SQLite schema limit transfer claims to the tested tasks. Both models share a provider. Mini had only one run. A shared intervention can expose different mechanisms or a common reference defect. Distinct IDs do not guarantee independence. Family intervals omit design selection, dependence across schemas and provider drift. Training exposure is unknown.
 
-Selection by initial agreement excludes first-run errors. Our joint analysis cannot estimate risk on all questions. Modified records can violate assumptions of either query, and exposure differs by intervention. These tests cannot establish semantic equivalence, predict clinical harm or assess regeneration on changed records. Independent clinical review remains future work.
+Selection by initial agreement excludes first-run errors. Our joint analysis cannot estimate risk on all questions. Modified records can violate assumptions of either query, and exposure differs by intervention. These tests cannot establish semantic equivalence, predict clinical harm or assess regeneration on changed records. Independent clinical review remains future work. A blinded review should assess both queries and intervention plausibility separately, including concordant controls.
 
-\subsection{Data handling and API use}
-We used the deidentified MIMIC-IV demo and two external benchmarks with shuffled patient values. We sent benchmark questions and database schemas to the OpenAI API, along with reference times and filtered candidate values when applicable. Filtering cannot guarantee privacy. We executed SQL locally and kept query results on the same system. Predictions remained private. No clinical decisions were made.
+\subsection{Ethics, data handling and API use}
+We used deidentified demo data and benchmarks with shuffled values. The OpenAI API received questions, schemas and, where applicable, reference times and filtered values. Filtering cannot guarantee privacy. SQL execution and results stayed local. Predictions remained private. We made no clinical decisions. Institutional review status and permissions for external processing remain unconfirmed. We claim no exemption.
 
 \subsection{Code and reproducibility}
-Commit \texttt{34d3e0c} provides the protocols, derived outcomes and scripts for reconstructing the reported results~(\url{https://github.com/MaiconKevyn/general-health-agent}). The module \path{research.rq3_tables} reconstructs the post hoc intervals offline. SQL replay requires the databases and private predictions. The repository also reports costs, refusals by schema and absolute model scores.
+Commit \texttt{34d3e0c} archives the original studies~(\url{https://github.com/MaiconKevyn/general-health-agent}). The modules \path{research.rq3_tables} and \path{research.audit_tables} reconstruct the initial and follow-up analyses from public labels. Replaying SQL requires databases and private predictions.
 
 \section{Conclusion}
-Repeated matches can conceal disagreements when records change. Auditing only later nonmatches would have detected 24 of 126 divergences under our strictest filter. We recommend sampling repeated matches too and tracking which query changes its result. Normalization masked spelling gains. Explicit planning lowered EX but raised $\rs(10)$ on all three EHR schemas. Evaluations should report scoring rules and refusal transitions.
+Only 24 of 126 strict R1 divergences involved a later nonmatch. For 93 questions, at least one intervention exposed disagreement across all three runs. Sample both groups within schemas and families. Record inclusion probabilities and which query changed. Report scoring transformations, coverage and a refusal baseline. Clinical correctness requires independent review.
 
 \begin{acknowledgments}
 OpenAI Codex assisted with implementation, analysis and SQL review and with drafting and revising all sections, including the TikZ figures and tables.
 \end{acknowledgments}
 
-\IEEEtriggeratref{13}
+\IEEEtriggeratref{3}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

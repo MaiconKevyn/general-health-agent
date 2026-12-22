@@ -82,7 +82,11 @@ def test_repeated_matches_and_r1_divergences():
         assert f"/{n}/{rate:.2f}" in next(
             line for line in PAPER.splitlines() if line.startswith(label + "/")
         )
-        assert rf"{n} " in ABSTRACT and rf"({rate:.2f}\%)" in ABSTRACT
+        # The abstract now reports the strict endpoint. Figure 1 retains all filters.
+        if label == "Stricter filter":
+            assert rf"{n} " in ABSTRACT and rf"({rate:.2f}\%)" in ABSTRACT
+        else:
+            assert rf"{n} ({rate:.2f}\%)" in PAPER.split(r"\section{Results}")[1]
         assert rf"{len(changed)} ({100 * len(changed) / len(eligible):.2f}\%)" in PAPER
     for db in ("mimic_iv", "eicu", "mimic_iii"):
         subset = {k for k in repeated if cases[k]["dataset"] == db}

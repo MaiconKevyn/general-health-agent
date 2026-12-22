@@ -1,6 +1,6 @@
 # Resultados e histórico de experimentos
 
-[Resultados por variante e conjunto](resultados.csv) · [Registro dos 44 estudos](registro.csv) · [Procedimento de atualização](../docs/guia-experimentos-cbms.md#registro-de-experimentos)
+[Resultados por variante e conjunto](resultados.csv) · [Registro dos 45 estudos](registro.csv) · [Procedimento de atualização](../docs/guia-experimentos-cbms.md#registro-de-experimentos)
 
 ## Luna nas seis amostras
 
@@ -115,3 +115,4 @@ Os diagnósticos retrospectivos, a seleção e os protocolos sem coleta de respo
 | [Seleção de 100 por conjunto](2026-12-21-samples/README.md) | amostragem | [samples](2026-12-21-samples/samples.json) | [a1ad7a7](https://github.com/MaiconKevyn/general-health-agent/commit/a1ad7a708e0dab15a74c049fcb8b3c011bd74c56) | Derivado público |
 | [CR-1 · sem pareceres](2026-12-20-clinical-review/README.md) | adiada | [protocol](2026-12-20-clinical-review/protocol.md) | [1350991](https://github.com/MaiconKevyn/general-health-agent/commit/135099176370e620c13d0d4002935595d5562134) | `clinical-review-2026-12-20` |
 | [Hugging Face · piloto sintético e preparação](2026-12-21-hf-samples/README.md) | sem EX real | [preflight](2026-12-21-hf-samples/preflight.json) | [9713e7d](https://github.com/MaiconKevyn/general-health-agent/commit/9713e7d936e2d4c2315ed79e119e1959f27d149e) | `hf-14b-speed-W7GIr4Ai`<br>`hf-samples-20261221` |
+| [RQ3 · persistência e recusa](2026-12-22-audit/README.md) | Luna + Mini · reexecução local | [persistence](2026-12-22-audit/persistence.csv) · [composition](2026-12-22-audit/composition.csv) · [controls](2026-12-22-audit/controls.csv) · [models](2026-12-22-audit/models.csv) · [shared](2026-12-22-audit/shared.csv) · [risk](2026-12-22-audit/risk.csv) · [utility](2026-12-22-audit/utility.csv) · [development](2026-12-22-audit/development.csv) · [clinical](2026-12-22-audit/clinical.md) · [vote](2026-12-22-audit/vote.md) · [consistency](2026-12-22-audit/consistency.csv) · [drift](2026-12-22-audit/drift.csv) · [retained](2026-12-22-audit/retained.csv) · [mini-plan](2026-12-22-audit/mini-plan.csv) · [labels](2026-12-22-audit/labels.csv) · [votes](2026-12-22-audit/votes.csv) · [protocol](2026-12-22-audit/protocol.md) | Nesta versão | `audit-rq3-20261222`<br>`clinical-review-cr2-20261222` |

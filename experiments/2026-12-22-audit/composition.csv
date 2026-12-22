@@ -1,0 +1,13 @@
+dataset,mode,families,repeated,strict_repeated,later,strict_later,repeated_pct,later_pct,gap_pp,low_pp,high_pp
+mimic_iv,original,125,638,39,62,6,6.1129,9.6774,3.5646,,
+mimic_iv,common,40,166,14,56,6,8.4337,10.7143,2.2806,,
+mimic_iv,weighted,40,166,14,56,6,12.9167,10.7143,-2.2024,,
+eicu,original,146,614,30,95,8,4.886,8.4211,3.5351,,
+eicu,common,47,207,7,80,5,3.3816,6.25,2.8684,,
+eicu,weighted,47,207,7,80,5,5.6369,6.25,0.6131,,
+mimic_iii,original,144,647,33,91,10,5.1005,10.989,5.8885,,
+mimic_iii,common,48,186,15,72,9,8.0645,12.5,4.4355,,
+mimic_iii,weighted,48,186,15,72,9,9.4907,12.5,3.0093,,
+all,original,415,1899,102,248,24,5.3712,9.6774,4.3062,,
+all,common,135,559,36,208,20,6.4401,9.6154,3.1753,,
+all,weighted,135,559,36,208,20,8.9309,9.6154,0.6845,-2.2098,3.8731

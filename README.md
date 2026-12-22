@@ -31,6 +31,7 @@ python3 -m research.semantic_tables
 python3 -m research.robust_tables
 python3 -m research.variability_tables
 python3 -m research.rq3_tables
+python3 -m research.audit_tables
 python3 -m research.mini_tables
 ```
 
@@ -363,13 +364,19 @@ Em 600 perguntas, 197 revisões adicionais alteraram duas consultas, sem ganhos 
 
 ## Estudo para o CBMS
 
+**[Auditoria após o parecer](experiments/2026-12-22-audit/README.md)** · [Resposta às críticas](docs/revisao-auditoria-cbms.md) · [Risco e cobertura](experiments/2026-12-22-audit/risk.svg) · [Revisão clínica CR-2](experiments/2026-12-22-audit/clinical.md)
+
+Entre as 1.899 perguntas com três acertos do Luna D.1, 112 divergiram da referência em alguma rodada nos bancos modificados. **Em 93, uma mesma intervenção revelou divergência nas três rodadas**, inclusive 84 com três textos SQL diferentes. Na única rodada do Mini, 122 de 1.701 acertos elegíveis divergiram. A reexecução local usou previsões congeladas.
+
+A diferença de frequência entre falha posterior e acerto repetido caiu de 4,31 para 0,68 p.p. ao padronizar 135 famílias (intervalo de 95% de −2,21 a +3,87). Sob RS(10), recusar todas as perguntas superou D.1 R1 nos três esquemas. A decisão institucional, as permissões de processamento externo e a coleta de pareceres independentes continuam pendentes.
+
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
 
 **[Versão anterior com seis tabelas](https://github.com/MaiconKevyn/general-health-agent/tree/cbms-2027-famous-layout/paper).** A revisão atual mantém três tabelas com as partições, a estabilidade sob intervenções e as ablações. A Figura 3 mostra a replicação do efeito de D.1. A comparação absoluta de modelos permanece nos artefatos. O [PDF atual](paper/README.md#como-compilar-e-usar-no-overleaf) segue o modelo em duas colunas, sem numeração lateral de linhas. As seis páginas incluem as 24 referências. A seção 5.5 aponta para [`34d3e0c`](https://github.com/MaiconKevyn/general-health-agent/tree/34d3e0c5772694dfc7dd2c2708a30f42fbcc7eb8), que inclui os scripts dos intervalos da RQ3. A seção 5.4 descreve os dados enviados à API da OpenAI, os limites dos filtros e a execução local de SQL. Falta preencher autoria, afiliações e contatos. O [guia do manuscrito](paper/README.md#versão-científica-congelada) explica como recuperar os fontes e conferir a versão antes do envio.
 
 **Auditar apenas perguntas com falha posterior deixaria de fora 102 das 126 divergências (80,95%) no filtro mais restritivo.** Entre os pares elegíveis de Luna D.1, a frequência foi maior nas perguntas com falha posterior (24/248, 9,68%) do que nas que acertaram três vezes (102/1.899, 5,37%). Os acertos repetidos representam 88,45% dos pares. A [análise pós-hoc da RQ3](experiments/2026-12-20-rq3/README.md) estima uma diferença de 4,31 pontos percentuais (intervalo de 95% de 0,45 a 8,49) e um intervalo de 73,20% a 88,04% para a fração omitida. Vale incluir ambos os grupos na auditoria. A alocação sob orçamento fixo fica para outro estudo.
 
-O cruzamento é retrospectivo. O acerto se refere ao resultado avaliado e admite textos SQL diferentes. Só as consultas da primeira rodada foram testadas nos registros modificados. A divergência não determina qual consulta está clinicamente correta. [Critérios e exemplos](docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) · [Contagens originais](docs/parecer-famous-2027.md#como-conferir-os-recortes) · [Verificações adicionais](docs/parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) · [Manuscrito e pendências](paper/README.md).
+O cruzamento é retrospectivo. O acerto se refere ao resultado avaliado e admite textos SQL diferentes. Na Figura 1, os testes usam o SQL de R1. A extensão mede a persistência nas três rodadas separadamente. A divergência não determina qual consulta está clinicamente correta. [Critérios e exemplos](docs/guia-experimentos-cbms.md#quando-acertos-repetidos-divergem) · [Contagens originais](docs/parecer-famous-2027.md#como-conferir-os-recortes) · [Verificações adicionais](docs/parecer-famous-rq3.md#reprodução-das-verificações-deste-parecer) · [Manuscrito e pendências](paper/README.md).
 
 **O efeito do planejamento depende da métrica.** Nos três esquemas clínicos, B.2 teve menor acurácia de execução que B.1 e maior RS(10). Entre as 3.333 perguntas respondíveis houve 74 recusas a mais. Entre as 1.408 irrespondíveis houve 82 recusas corretas a mais. A comparação também envolve mudanças no formato da resposta e na validação. [Como calcular o efeito de cada recusa](docs/guia-experimentos-cbms.md#como-interpretar-o-saldo-de-abstenções).
 
@@ -381,7 +388,7 @@ Na [avaliação de três gerações clínicas](docs/variabilidade-geracoes.md), 
 
 No [teste de robustez semântica](docs/robustez-semantica.md), **703 de 2.147 pares de SQL (32,74%)** que retornavam as mesmas linhas divergiram em pelo menos uma de oito cópias modificadas por esquema. Sem a intervenção de capitalização, foram 287 (13,37%). Uma divergência não determina qual consulta está clinicamente correta. Consulte o [protocolo e a reprodução sem API](experiments/2026-12-20-robustness/README.md) ou gere o painel interativo com `python3 -m research.robust_report --out runs/robustez.html`.
 
-A [revisão clínica independente CR-1](experiments/2026-12-20-clinical-review/README.md) fica como **trabalho futuro**. Preservamos o protocolo para 40 erros de polaridade, 11 contraexemplos iniciais e 15 ganhos. Não houve coleta de pareceres clínicos.
+A [revisão clínica independente CR-1](experiments/2026-12-20-clinical-review/README.md) fica como **trabalho futuro**. Preservamos o protocolo para 40 erros de polaridade, 11 contraexemplos iniciais e 15 ganhos. Não houve coleta de pareceres clínicos. A [CR-2](experiments/2026-12-22-audit/clinical.md) usa outros 90 casos, 45 divergências e 45 controles, com dois cadernos locais sem distribuição.
 
 A [revisão semântica de D.1](docs/revisao-semantica.md) encontrou 32 negativas incorretas entre 349 referências positivas com previsão binária. Testes com datas deslocadas revelaram divergências em 6 de 350 acertos booleanos. A [reprodução do painel inferior da Tabela 4](experiments/2026-12-19-semantic/README.md) usa `python3 -m research.semantic_tables` sem dados clínicos ou acesso ao modelo. A EX original permanece congelada.
 

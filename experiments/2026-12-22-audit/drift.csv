@@ -1,0 +1,10 @@
+dataset,rep,n,changed,sql_errors,new_errors,resolved_errors,new_matches,lost_matches
+mimic_iv,1,1163,0,0,0,0,0,0
+mimic_iv,2,1163,2,8,0,2,0,0
+mimic_iv,3,1163,2,2,0,2,0,0
+eicu,1,1792,3,24,0,3,0,0
+eicu,2,1792,6,18,0,6,0,0
+eicu,3,1792,13,25,1,12,1,0
+mimic_iii,1,1786,10,43,1,9,5,0
+mimic_iii,2,1786,7,38,0,7,4,0
+mimic_iii,3,1786,17,41,1,16,12,0

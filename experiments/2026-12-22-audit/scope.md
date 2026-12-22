@@ -1,0 +1,3 @@
+# Dependência da série H
+
+Diagnóstico descritivo prévio à avaliação do complemento pela série H nesta tarefa. Origem f8ff6b3, mesmos desfechos, ambiente e hashes da auditoria. Acrescentar o [seletor original](../../research/sample100.py) e o [manifesto de desenvolvimento](../2026-12-21-samples/samples.json). Reconstruir as 100 posições de cada esquema clínico a partir dos estratos de respondibilidade, validar os hashes e contar nas respondíveis de fora quantas têm família já representada na amostra do mesmo esquema. A família zero nas irrespondíveis não define um molde. Não publicar posições. Não examinar acertos por variante nem declarar independência entre esquemas. Um item ausente da amostra H ainda pode ter participado de outras avaliações do projeto.

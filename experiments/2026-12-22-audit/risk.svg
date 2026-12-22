@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 488" width="1130" height="488" role="img" aria-labelledby="title desc">
+<title id="title">Cobertura e risco de discordância por esquema</title>
+<desc id="desc">Três regras de aceitação do SQL de R1. A exigência de repetição textual reduz a cobertura. No eICU o risco volta a subir com a exigência mais restritiva.</desc>
+<rect width="1130" height="488" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#1c3040">
+<text x="26" y="34" font-weight="bold" font-size="23">O custo de exigir que o SQL se repita</text>
+<text x="26" y="62">Luna D.1  ·  Risco entre execuções concluídas (%)  ×  Cobertura sobre todas as perguntas (%)</text>
+<g transform="translate(58,110)">
+<text y="-9" font-weight="bold" font-size="18">MIMIC-IV</text>
+<path d="M0 205.0h300" stroke="#dce4e9"/>
+<text x="-8" y="210.0" text-anchor="end" fill="#455e6f">0</text>
+<path d="M0 167.0h300" stroke="#dce4e9"/>
+<text x="-8" y="172.0" text-anchor="end" fill="#455e6f">10</text>
+<path d="M0 129.0h300" stroke="#dce4e9"/>
+<text x="-8" y="134.0" text-anchor="end" fill="#455e6f">20</text>
+<path d="M0 91.0h300" stroke="#dce4e9"/>
+<text x="-8" y="96.0" text-anchor="end" fill="#455e6f">30</text>
+<path d="M0 53.0h300" stroke="#dce4e9"/>
+<text x="-8" y="58.0" text-anchor="end" fill="#455e6f">40</text>
+<path d="M0 15.0h300" stroke="#dce4e9"/>
+<text x="-8" y="20.0" text-anchor="end" fill="#455e6f">50</text>
+<text x="0" y="229" fill="#455e6f" text-anchor="middle">0</text>
+<text x="75" y="229" fill="#455e6f" text-anchor="middle">25</text>
+<text x="150" y="229" fill="#455e6f" text-anchor="middle">50</text>
+<text x="225" y="229" fill="#455e6f" text-anchor="middle">75</text>
+<text x="300" y="229" fill="#455e6f" text-anchor="middle">100</text>
+<polyline points="245.57,113.19 41.01,157.20 9.80,165.00" stroke="#687e8c" stroke-width="1.8" fill="none"/>
+<circle cx="245.57" cy="113.19" r="6.5" fill="#125882" stroke="#fff" stroke-width="1.5"/>
+<text y="256" fill="#125882" font-weight="bold">R1</text>
+<text x="300" y="256" text-anchor="end">81,9% cob,    24,2% risco</text>
+<circle cx="41.01" cy="157.20" r="6.5" fill="#ab4d12" stroke="#fff" stroke-width="1.5"/>
+<text y="279" fill="#ab4d12" font-weight="bold">≥ 2 iguais</text>
+<text x="300" y="279" text-anchor="end">13,7% cob,    12,6% risco</text>
+<circle cx="9.80" cy="165.00" r="6.5" fill="#087561" stroke="#fff" stroke-width="1.5"/>
+<text y="302" fill="#087561" font-weight="bold">3 iguais</text>
+<text x="300" y="302" text-anchor="end">3,3% cob,    10,5% risco</text>
+</g>
+<g transform="translate(425,110)">
+<text y="-9" font-weight="bold" font-size="18">eICU</text>
+<path d="M0 205.0h300" stroke="#dce4e9"/>
+<text x="-8" y="210.0" text-anchor="end" fill="#455e6f">0</text>
+<path d="M0 167.0h300" stroke="#dce4e9"/>
+<text x="-8" y="172.0" text-anchor="end" fill="#455e6f">10</text>
+<path d="M0 129.0h300" stroke="#dce4e9"/>
+<text x="-8" y="134.0" text-anchor="end" fill="#455e6f">20</text>
+<path d="M0 91.0h300" stroke="#dce4e9"/>
+<text x="-8" y="96.0" text-anchor="end" fill="#455e6f">30</text>
+<path d="M0 53.0h300" stroke="#dce4e9"/>
+<text x="-8" y="58.0" text-anchor="end" fill="#455e6f">40</text>
+<path d="M0 15.0h300" stroke="#dce4e9"/>
+<text x="-8" y="20.0" text-anchor="end" fill="#455e6f">50</text>
+<text x="0" y="229" fill="#455e6f" text-anchor="middle">0</text>
+<text x="75" y="229" fill="#455e6f" text-anchor="middle">25</text>
+<text x="150" y="229" fill="#455e6f" text-anchor="middle">50</text>
+<text x="225" y="229" fill="#455e6f" text-anchor="middle">75</text>
+<text x="300" y="229" fill="#455e6f" text-anchor="middle">100</text>
+<polyline points="210.60,39.17 25.61,80.82 6.70,43.50" stroke="#687e8c" stroke-width="1.8" fill="none"/>
+<circle cx="210.60" cy="39.17" r="6.5" fill="#125882" stroke="#fff" stroke-width="1.5"/>
+<text y="256" fill="#125882" font-weight="bold">R1</text>
+<text x="300" y="256" text-anchor="end">70,2% cob,    43,6% risco</text>
+<circle cx="25.61" cy="80.82" r="6.5" fill="#ab4d12" stroke="#fff" stroke-width="1.5"/>
+<text y="279" fill="#ab4d12" font-weight="bold">≥ 2 iguais</text>
+<text x="300" y="279" text-anchor="end">8,5% cob,    32,7% risco</text>
+<circle cx="6.70" cy="43.50" r="6.5" fill="#087561" stroke="#fff" stroke-width="1.5"/>
+<text y="302" fill="#087561" font-weight="bold">3 iguais</text>
+<text x="300" y="302" text-anchor="end">2,2% cob,    42,5% risco</text>
+</g>
+<g transform="translate(792,110)">
+<text y="-9" font-weight="bold" font-size="18">MIMIC-III</text>
+<path d="M0 205.0h300" stroke="#dce4e9"/>
+<text x="-8" y="210.0" text-anchor="end" fill="#455e6f">0</text>
+<path d="M0 167.0h300" stroke="#dce4e9"/>
+<text x="-8" y="172.0" text-anchor="end" fill="#455e6f">10</text>
+<path d="M0 129.0h300" stroke="#dce4e9"/>
+<text x="-8" y="134.0" text-anchor="end" fill="#455e6f">20</text>
+<path d="M0 91.0h300" stroke="#dce4e9"/>
+<text x="-8" y="96.0" text-anchor="end" fill="#455e6f">30</text>
+<path d="M0 53.0h300" stroke="#dce4e9"/>
+<text x="-8" y="58.0" text-anchor="end" fill="#455e6f">40</text>
+<path d="M0 15.0h300" stroke="#dce4e9"/>
+<text x="-8" y="20.0" text-anchor="end" fill="#455e6f">50</text>
+<text x="0" y="229" fill="#455e6f" text-anchor="middle">0</text>
+<text x="75" y="229" fill="#455e6f" text-anchor="middle">25</text>
+<text x="150" y="229" fill="#455e6f" text-anchor="middle">50</text>
+<text x="225" y="229" fill="#455e6f" text-anchor="middle">75</text>
+<text x="300" y="229" fill="#455e6f" text-anchor="middle">100</text>
+<polyline points="213.33,45.82 27.55,75.24 5.54,89.85" stroke="#687e8c" stroke-width="1.8" fill="none"/>
+<circle cx="213.33" cy="45.82" r="6.5" fill="#125882" stroke="#fff" stroke-width="1.5"/>
+<text y="256" fill="#125882" font-weight="bold">R1</text>
+<text x="300" y="256" text-anchor="end">71,1% cob,    41,9% risco</text>
+<circle cx="27.55" cy="75.24" r="6.5" fill="#ab4d12" stroke="#fff" stroke-width="1.5"/>
+<text y="279" fill="#ab4d12" font-weight="bold">≥ 2 iguais</text>
+<text x="300" y="279" text-anchor="end">9,2% cob,    34,1% risco</text>
+<circle cx="5.54" cy="89.85" r="6.5" fill="#087561" stroke="#fff" stroke-width="1.5"/>
+<text y="302" fill="#087561" font-weight="bold">3 iguais</text>
+<text x="300" y="302" text-anchor="end">1,8% cob,    30,3% risco</text>
+</g>
+<text x="26" y="446">Simulação com R1 fixo. Os pontos representam decisões discretas, sem estimativas entre limiares.</text>
+<text x="26" y="471">Recusar tudo dá cobertura zero e risco indefinido. Discordância com a referência não mede dano clínico.</text>
+</g></svg>
