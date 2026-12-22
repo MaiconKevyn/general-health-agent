@@ -170,6 +170,12 @@ O [estudo de validação dinâmica](../experiments/2026-12-21-h18/README.md) man
 
 A H.18 acertou 352/514, contra 353/514 da H.14, com as mesmas 68 recusas corretas em 86. Nenhum dos seis contrastes primários atingiu significância após Holm. A referência continua sendo a H.14. Confira os resultados com `python3 -S -m research.h18_tables`. Em [diagnóstico posterior](../experiments/2026-12-21-h18/diagnosis.csv), nenhuma das nove alternativas oferecidas em oito erros da H.14 coincidiu com a referência. Essa análise local usa os gabaritos após a medição. A ablação com revisão adicional, SQLite e DuckDB permanece separada do manuscrito congelado.
 
+## Diagnóstico da H.14 após a H.18
+
+A [auditoria retrospectiva](../experiments/2026-12-21-h14-errors/README.md) classifica os 161 erros da H.14 nas 514 respondíveis. Os 66 casos com acerto em outro controle e os 73 casos com coincidência em diagnóstico têm 35 casos em comum. A união de 104 casos depende de evidência retrospectiva e não estima ganho de EX. O verificador `python3 -S -m research.h14_errors` recompõe os cruzamentos sem SQL nem API.
+
+A prioridade proposta para a H.19 é verificar o significado das colunas de resposta, com 27 divergências em cinco conjuntos. O teste separado de texto em branco teve seis ganhos no BIRD e nenhum ganho nos demais bancos. A auditoria usa perguntas de desenvolvimento já examinadas e inclui DuckDB. Ela permanece separada das análises do manuscrito congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

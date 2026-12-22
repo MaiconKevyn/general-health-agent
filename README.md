@@ -335,6 +335,12 @@ Use SQLite estático autorizado e cache privado. Além das chamadas pagas da H.1
 
 Reutilizamos as 600 respostas do Luna da H.14. A H.18 fez 98 sondagens em 94 perguntas e chamou o Luna 25 vezes. A única edição perdeu um acerto no SIHRD9. Mantemos a H.14 como referência com 353/514 contra 352/514 da H.18. Ambas recusaram corretamente 68/86. Veja a [comparação agregada](experiments/2026-12-21-h18/overall.csv) e a [cobertura das sondagens](experiments/2026-12-21-h18/probes.csv).
 
+### Auditoria dos erros da H.14 e proposta para a H.19
+
+Nas 514 respondíveis, a H.14 teve 161 erros. Outras variantes acertaram 66 desses casos. Em 38 adicionais, apenas testes diagnósticos orientados pela referência produziram uma coincidência. Em 57 ainda não observamos recuperação. A [auditoria por pergunta](experiments/2026-12-21-h14-errors/README.md) descreve os critérios, as incertezas e a proposta de revisar o significado das colunas de saída na H.19.
+
+Use `python3 -S -m research.h14_errors` para conferir o cruzamento dos pares, a classificação e a sensibilidade a campos em branco. A auditoria não alterou o agente nem gerou novas respostas com o Luna.
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.
