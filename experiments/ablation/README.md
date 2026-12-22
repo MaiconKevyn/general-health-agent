@@ -1,5 +1,11 @@
 # Ablação integral do General Health Agent
 
+**Segundo artigo** · [Plano científico](../../docs/plano-cientifico-paper-2.md) · [Protocolo v2](v2/README.md) · [Matriz de 42 condições](v2/matrix.csv) · [Contrastes de RQ1 a RQ5](v2/contrasts.csv)
+
+A v2 incorpora três controles de fonte e preserva as 39 condições de R1. Use `python -m research.paper2 plan --group core` para as 16 condições principais ou `python -m research.paper2 plan` para a matriz completa. Abaixo estão o catálogo histórico e a auditoria de dados compartilhada.
+
+## Catálogo histórico v1
+
 **[Executor R1](runner-r1.md) · simulação, retomada, reuso e pontuação.** O catálogo cobre A até H.19. A [matriz](v1/matrix.csv) mostra uma linha por variante e conjunto. Em `historical_luna` e `line` ficam o arquivo e a linha da primeira medição integral encontrada com Luna. A [série histórica](../README.md) preserva as demais medições, modelos, repetições e controles auxiliares.
 
 [Definições em CSV](v1/variants.csv) · [Protocolo e análise proposta](v1/protocol.md) · [Versões e hashes](v1/lock.json) · [População auditada](v1/population.json)
@@ -110,7 +116,8 @@ src="$PWD/../../text-to-sql-chatbot"
 db="$PWD/../../databases/sihrd9.duckdb"
 (cd "$src" && unset PYTHONPATH && DATABASE_PATH="$db" .venv/bin/python -m eval.run_eval --validar) > "$folder/sih.log"
 python -m research.ablation_population --source "$src" --db "$db" --sih-log "$folder/sih.log" --out "$folder/population"
-python -S -m research.ablation_plan --git --checkout --inventory "$folder/population/inventory.json"
+python -S -m research.ablation_plan --git --inventory "$folder/population/inventory.json"
+python -m research.paper2 check --scope full --inventory "$folder/population/inventory.json" --source "$src" --db "$db"
 ```
 
 O inventário compara hashes dos dados, da ordem dos casos e das evidências de auditoria, inclusive do log externo. Investigue qualquer diferença antes da coleta. Mantenha os arquivos de avaliação, perguntas, logs e previsões em `runs/`. A auditoria não chama modelos.

@@ -20,7 +20,7 @@ def positive(raw):
     return n
 
 
-def arguments(argv):
+def arguments(argv, design=protocol.R1):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action", choices=("plan", "check", "generate", "score", "report", "status")
@@ -34,9 +34,14 @@ def arguments(argv):
         choices=protocol.DATASETS,
         default=list(protocol.DATASETS),
     )
-    parser.add_argument(
-        "--variants", nargs="+", choices=plan.ARMS, default=list(plan.ARMS)
-    )
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--variants", nargs="+", choices=design.arms)
+    if design.groups:
+        variants.add_argument(
+            "--group",
+            choices=design.groups,
+            help="Core contrasts or a research question with its comparators",
+        )
     parser.add_argument(
         "--scope",
         choices=("smoke", "per-db", "development", "other", "full"),
@@ -53,6 +58,13 @@ def arguments(argv):
     for name in ("inventory", "db", "source", "out"):
         parser.add_argument("--" + name, type=Path)
     args = parser.parse_args(argv)
+    if args.variants is None:
+        group = getattr(args, "group", None)
+        if group and args.action not in ("plan", "check", "generate"):
+            parser.error("The recorded selection applies to this action")
+        args.variants = [
+            a for a in design.arms if not group or a in design.groups[group]
+        ]
     for items in (args.datasets, args.variants):
         if len(set(items)) != len(items):
             parser.error("Repeated selection")
@@ -106,10 +118,10 @@ def status(folder):
         )
 
 
-def main(argv=None):
-    args = arguments(argv)
+def main(argv=None, design=protocol.R1):
+    args = arguments(argv, design)
     if args.action == "plan":
-        rows = plan.verify()
+        rows = design.verify()
         sizes = plan.read(plan.SPEC / "matrix.csv")
         config = dict(
             positions={
@@ -117,30 +129,34 @@ def main(argv=None):
                 for r in sizes
                 if r["dataset"] in args.datasets
             },
-            arms=protocol.selection(args.variants),
+            arms=protocol.selection(args.variants, design),
         )
-        print("Full population", protocol.describe(rows, config))
+        print("Arms", *config["arms"])
+        print("Full population", protocol.describe(rows, config, design))
         return
     if args.action == "status":
         return status(args.out)
     if args.action in ("score", "report"):
         with journal(args.out) as log:
             cfg = log.config
-            if cfg["runtime"]["runner"] != protocol.runtime()["runner"]:
+            if (
+                cfg["protocol"] != design.name
+                or cfg["runtime"]["runner"] != design.runtime()["runner"]
+            ):
                 raise ValueError("Changed runner")
             if args.action == "score":
                 args.datasets = list(cfg["positions"])
                 args.variants = cfg["requested"]
                 for name in ("model", "scope", "max_calls", "rep"):
                     setattr(args, name, cfg[name])
-                if protocol.preflight(args)[0] != {
+                if protocol.preflight(args, design)[0] != {
                     k: v for k, v in cfg.items() if k != "reuse"
                 }:
                     raise ValueError("Changed scoring environment")
-                evaluate.score(log, args)
-            evaluate.report(log)
+                evaluate.score(log, args, design)
+            evaluate.report(log, design)
         return
-    config, inputs, hashes = protocol.preflight(args)
+    config, inputs, hashes = protocol.preflight(args, design)
     print(args.action, args.model, config["expected"], flush=True)
     if args.action == "check":
         return
@@ -151,7 +167,7 @@ def main(argv=None):
     ):
         transport = Transport(log, client, args.retry_uncertain, source)
         try:
-            protocol.generate(log, transport, inputs, hashes, args)
+            protocol.generate(log, transport, inputs, hashes, args, design)
         except CallLimit:
             raise SystemExit(
                 "Cumulative call limit reached. Run is incomplete."

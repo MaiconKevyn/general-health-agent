@@ -10,6 +10,12 @@ Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de de
 
 Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). Ele reúne os testes sem API, a execução do agente, a avaliação de nove perguntas, a sincronização do manuscrito e a verificação do commit remoto. Para publicação, use os protocolos completos indicados neste guia.
 
+## Segundo artigo · Autonomia e transferência
+
+O [plano científico](plano-cientifico-paper-2.md) define cinco perguntas próprias. O primeiro artigo permanece centrado na auditoria de EX. Para o segundo, selecione os [contrastes por pergunta](../experiments/ablation/v2/contrasts.csv) e consulte o [protocolo v2](../experiments/ablation/v2/README.md). O grupo principal reúne 16 das 42 condições. A remoção de documentação em H.10 e H.14 e a remoção de indução em H.14 valem desde a geração do rascunho.
+
+Use `python -m research.paper2 plan --group RQ3` para conferir os braços de origem do conhecimento. Antes de coletar, verifique a população integral, simule uma pergunta por banco e registre custo e autorização. Para RQ5 compare H.14 sem documentação com D.1 por conjunto e separe os resultados sem SIHRD9. Os três EHR já operam sem documentação. Registre a v2 com o próprio commit e diretório, mantendo separados os resultados históricos, a simulação e as novas medições.
+
 ## Ablação integral com o executor R1
 
 O [guia do executor R1](../experiments/ablation/runner-r1.md) descreve a verificação dos 35 bancos, a simulação local, o limite de chamadas, a retomada e a importação de respostas de outro lote compatível. Use `check --scope full` para conferir a população e `generate --scope per-db` em simulação antes de qualquer coleta. O diário e os resumos permanecem privados. Registre os derivados permitidos em estudo próprio após a coleta.

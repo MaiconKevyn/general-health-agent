@@ -1,0 +1,253 @@
+rq,role,version,component,dataset,n,control,reuse,status,definition
+RQ1,core,a@1,Esquema e pergunta com relógio quando disponível,bird,500,,,planned,378ef85f70fc4fa6b87b6b06fedf8a6f5c1e6206a5618c27cdfe0240c9971897
+RQ1,core,a@1,Esquema e pergunta com relógio quando disponível,ehrsql,1163,,,planned,378ef85f70fc4fa6b87b6b06fedf8a6f5c1e6206a5618c27cdfe0240c9971897
+RQ1,core,a@1,Esquema e pergunta com relógio quando disponível,eicu,1792,,,planned,378ef85f70fc4fa6b87b6b06fedf8a6f5c1e6206a5618c27cdfe0240c9971897
+RQ1,core,a@1,Esquema e pergunta com relógio quando disponível,mimic_iii,1786,,,planned,378ef85f70fc4fa6b87b6b06fedf8a6f5c1e6206a5618c27cdfe0240c9971897
+RQ1,core,a@1,Esquema e pergunta com relógio quando disponível,sihrd9,400,,,planned,378ef85f70fc4fa6b87b6b06fedf8a6f5c1e6206a5618c27cdfe0240c9971897
+RQ1,core,a@1,Esquema e pergunta com relógio quando disponível,spider,1034,,,planned,378ef85f70fc4fa6b87b6b06fedf8a6f5c1e6206a5618c27cdfe0240c9971897
+RQ1,core,b@1,Vinculação dinâmica de valores categóricos,bird,500,a,,planned,8cb0373d72a04897b50b9da3c95cf49734c1c2e660104aa35d8e82e84f459c9a
+RQ1,core,b@1,Vinculação dinâmica de valores categóricos,ehrsql,1163,a,,planned,8cb0373d72a04897b50b9da3c95cf49734c1c2e660104aa35d8e82e84f459c9a
+RQ1,core,b@1,Vinculação dinâmica de valores categóricos,eicu,1792,a,,planned,8cb0373d72a04897b50b9da3c95cf49734c1c2e660104aa35d8e82e84f459c9a
+RQ1,core,b@1,Vinculação dinâmica de valores categóricos,mimic_iii,1786,a,,planned,8cb0373d72a04897b50b9da3c95cf49734c1c2e660104aa35d8e82e84f459c9a
+RQ1,core,b@1,Vinculação dinâmica de valores categóricos,sihrd9,400,a,,planned,8cb0373d72a04897b50b9da3c95cf49734c1c2e660104aa35d8e82e84f459c9a
+RQ1,core,b@1,Vinculação dinâmica de valores categóricos,spider,1034,a,,planned,8cb0373d72a04897b50b9da3c95cf49734c1c2e660104aa35d8e82e84f459c9a
+RQ1,exploratory,b1@1,Instruções sobre entidade e formato da resposta,bird,500,b,,planned,8e675289b00e9a0599d627e0e104962270964ad3418b5b95e872a332fd0a9776
+RQ1,exploratory,b1@1,Instruções sobre entidade e formato da resposta,ehrsql,1163,b,,planned,8e675289b00e9a0599d627e0e104962270964ad3418b5b95e872a332fd0a9776
+RQ1,exploratory,b1@1,Instruções sobre entidade e formato da resposta,eicu,1792,b,,planned,8e675289b00e9a0599d627e0e104962270964ad3418b5b95e872a332fd0a9776
+RQ1,exploratory,b1@1,Instruções sobre entidade e formato da resposta,mimic_iii,1786,b,,planned,8e675289b00e9a0599d627e0e104962270964ad3418b5b95e872a332fd0a9776
+RQ1,exploratory,b1@1,Instruções sobre entidade e formato da resposta,sihrd9,400,b,,planned,8e675289b00e9a0599d627e0e104962270964ad3418b5b95e872a332fd0a9776
+RQ1,exploratory,b1@1,Instruções sobre entidade e formato da resposta,spider,1034,b,,planned,8e675289b00e9a0599d627e0e104962270964ad3418b5b95e872a332fd0a9776
+RQ1,exploratory,b2@1,Plano estruturado e SQL na mesma geração,bird,500,b1,,planned,ffd960b8316b6d65f78e2708b83a06ca53993d5757532cd721dde99b43ffb68a
+RQ1,exploratory,b2@1,Plano estruturado e SQL na mesma geração,ehrsql,1163,b1,,planned,ffd960b8316b6d65f78e2708b83a06ca53993d5757532cd721dde99b43ffb68a
+RQ1,exploratory,b2@1,Plano estruturado e SQL na mesma geração,eicu,1792,b1,,planned,ffd960b8316b6d65f78e2708b83a06ca53993d5757532cd721dde99b43ffb68a
+RQ1,exploratory,b2@1,Plano estruturado e SQL na mesma geração,mimic_iii,1786,b1,,planned,ffd960b8316b6d65f78e2708b83a06ca53993d5757532cd721dde99b43ffb68a
+RQ1,exploratory,b2@1,Plano estruturado e SQL na mesma geração,sihrd9,400,b1,,planned,ffd960b8316b6d65f78e2708b83a06ca53993d5757532cd721dde99b43ffb68a
+RQ1,exploratory,b2@1,Plano estruturado e SQL na mesma geração,spider,1034,b1,,planned,ffd960b8316b6d65f78e2708b83a06ca53993d5757532cd721dde99b43ffb68a
+RQ1,exploratory,c1@1,Instruções de projeção dinâmica,bird,500,b1,,planned,0ca4516659a67ebd9d1c29ef657cba4f8c2020e88db79042ca9e72832f66ba5e
+RQ1,exploratory,c1@1,Instruções de projeção dinâmica,ehrsql,1163,b1,,planned,0ca4516659a67ebd9d1c29ef657cba4f8c2020e88db79042ca9e72832f66ba5e
+RQ1,exploratory,c1@1,Instruções de projeção dinâmica,eicu,1792,b1,,planned,0ca4516659a67ebd9d1c29ef657cba4f8c2020e88db79042ca9e72832f66ba5e
+RQ1,exploratory,c1@1,Instruções de projeção dinâmica,mimic_iii,1786,b1,,planned,0ca4516659a67ebd9d1c29ef657cba4f8c2020e88db79042ca9e72832f66ba5e
+RQ1,exploratory,c1@1,Instruções de projeção dinâmica,sihrd9,400,b1,,planned,0ca4516659a67ebd9d1c29ef657cba4f8c2020e88db79042ca9e72832f66ba5e
+RQ1,exploratory,c1@1,Instruções de projeção dinâmica,spider,1034,b1,,planned,0ca4516659a67ebd9d1c29ef657cba4f8c2020e88db79042ca9e72832f66ba5e
+RQ1,exploratory,c2@1,Instruções de ranking e desempate,bird,500,b1,,planned,08d7e92794d177f5372bd54d0f096cb3d7b411a3a5ab1a821201bca0e5420164
+RQ1,exploratory,c2@1,Instruções de ranking e desempate,ehrsql,1163,b1,,planned,08d7e92794d177f5372bd54d0f096cb3d7b411a3a5ab1a821201bca0e5420164
+RQ1,exploratory,c2@1,Instruções de ranking e desempate,eicu,1792,b1,,planned,08d7e92794d177f5372bd54d0f096cb3d7b411a3a5ab1a821201bca0e5420164
+RQ1,exploratory,c2@1,Instruções de ranking e desempate,mimic_iii,1786,b1,,planned,08d7e92794d177f5372bd54d0f096cb3d7b411a3a5ab1a821201bca0e5420164
+RQ1,exploratory,c2@1,Instruções de ranking e desempate,sihrd9,400,b1,,planned,08d7e92794d177f5372bd54d0f096cb3d7b411a3a5ab1a821201bca0e5420164
+RQ1,exploratory,c2@1,Instruções de ranking e desempate,spider,1034,b1,,planned,08d7e92794d177f5372bd54d0f096cb3d7b411a3a5ab1a821201bca0e5420164
+RQ1,core,c3@1,Projeção e ranking em conjunto,bird,500,b1,,planned,6859c853fc227248f02957b0a2e59d8f1fbf5b8d36759e5813e8080bcc99516f
+RQ1,core,c3@1,Projeção e ranking em conjunto,ehrsql,1163,b1,,planned,6859c853fc227248f02957b0a2e59d8f1fbf5b8d36759e5813e8080bcc99516f
+RQ1,core,c3@1,Projeção e ranking em conjunto,eicu,1792,b1,,planned,6859c853fc227248f02957b0a2e59d8f1fbf5b8d36759e5813e8080bcc99516f
+RQ1,core,c3@1,Projeção e ranking em conjunto,mimic_iii,1786,b1,,planned,6859c853fc227248f02957b0a2e59d8f1fbf5b8d36759e5813e8080bcc99516f
+RQ1,core,c3@1,Projeção e ranking em conjunto,sihrd9,400,b1,,planned,6859c853fc227248f02957b0a2e59d8f1fbf5b8d36759e5813e8080bcc99516f
+RQ1,core,c3@1,Projeção e ranking em conjunto,spider,1034,b1,,planned,6859c853fc227248f02957b0a2e59d8f1fbf5b8d36759e5813e8080bcc99516f
+RQ1,core,d1@1,Validar grafia do literal na coluna,bird,500,c3,c3.raw,planned,7c7f693c067080dd059fd56605e23a5ab7d148a3c9d0317016923023e02cc87d
+RQ1,core,d1@1,Validar grafia do literal na coluna,ehrsql,1163,c3,c3.raw,planned,7c7f693c067080dd059fd56605e23a5ab7d148a3c9d0317016923023e02cc87d
+RQ1,core,d1@1,Validar grafia do literal na coluna,eicu,1792,c3,c3.raw,planned,7c7f693c067080dd059fd56605e23a5ab7d148a3c9d0317016923023e02cc87d
+RQ1,core,d1@1,Validar grafia do literal na coluna,mimic_iii,1786,c3,c3.raw,planned,7c7f693c067080dd059fd56605e23a5ab7d148a3c9d0317016923023e02cc87d
+RQ1,core,d1@1,Validar grafia do literal na coluna,sihrd9,400,c3,c3.raw,planned,7c7f693c067080dd059fd56605e23a5ab7d148a3c9d0317016923023e02cc87d
+RQ1,core,d1@1,Validar grafia do literal na coluna,spider,1034,c3,c3.raw,planned,7c7f693c067080dd059fd56605e23a5ab7d148a3c9d0317016923023e02cc87d
+RQ2,exploratory,e1@1,Perfil de preenchimento e cardinalidade,bird,500,d1,,planned,8aa978d2ab2dd5ecaf7a71ef6abb030783c6d329a76e465bdd3be5c9b5ff29f8
+RQ2,exploratory,e1@1,Perfil de preenchimento e cardinalidade,ehrsql,1163,d1,,planned,8aa978d2ab2dd5ecaf7a71ef6abb030783c6d329a76e465bdd3be5c9b5ff29f8
+RQ2,exploratory,e1@1,Perfil de preenchimento e cardinalidade,eicu,1792,d1,,planned,8aa978d2ab2dd5ecaf7a71ef6abb030783c6d329a76e465bdd3be5c9b5ff29f8
+RQ2,exploratory,e1@1,Perfil de preenchimento e cardinalidade,mimic_iii,1786,d1,,planned,8aa978d2ab2dd5ecaf7a71ef6abb030783c6d329a76e465bdd3be5c9b5ff29f8
+RQ2,exploratory,e1@1,Perfil de preenchimento e cardinalidade,sihrd9,400,d1,,planned,8aa978d2ab2dd5ecaf7a71ef6abb030783c6d329a76e465bdd3be5c9b5ff29f8
+RQ2,exploratory,e1@1,Perfil de preenchimento e cardinalidade,spider,1034,d1,,planned,8aa978d2ab2dd5ecaf7a71ef6abb030783c6d329a76e465bdd3be5c9b5ff29f8
+RQ2,exploratory,e2@1,Chaves e relacionamentos candidatos,bird,500,d1,,planned,fcdea61dea5a374edf2bafcc6d92a9cc3800e3731a00fc727b32e140d05de179
+RQ2,exploratory,e2@1,Chaves e relacionamentos candidatos,ehrsql,1163,d1,,planned,fcdea61dea5a374edf2bafcc6d92a9cc3800e3731a00fc727b32e140d05de179
+RQ2,exploratory,e2@1,Chaves e relacionamentos candidatos,eicu,1792,d1,,planned,fcdea61dea5a374edf2bafcc6d92a9cc3800e3731a00fc727b32e140d05de179
+RQ2,exploratory,e2@1,Chaves e relacionamentos candidatos,mimic_iii,1786,d1,,planned,fcdea61dea5a374edf2bafcc6d92a9cc3800e3731a00fc727b32e140d05de179
+RQ2,exploratory,e2@1,Chaves e relacionamentos candidatos,sihrd9,400,d1,,planned,fcdea61dea5a374edf2bafcc6d92a9cc3800e3731a00fc727b32e140d05de179
+RQ2,exploratory,e2@1,Chaves e relacionamentos candidatos,spider,1034,d1,,planned,fcdea61dea5a374edf2bafcc6d92a9cc3800e3731a00fc727b32e140d05de179
+RQ2,exploratory,e3@1,Busca aproximada de códigos e texto,bird,500,d1,,planned,f60369df17999de55bc3809794b08babe80fd9bf85fc515f7221033d6dbe80d3
+RQ2,exploratory,e3@1,Busca aproximada de códigos e texto,ehrsql,1163,d1,,planned,f60369df17999de55bc3809794b08babe80fd9bf85fc515f7221033d6dbe80d3
+RQ2,exploratory,e3@1,Busca aproximada de códigos e texto,eicu,1792,d1,,planned,f60369df17999de55bc3809794b08babe80fd9bf85fc515f7221033d6dbe80d3
+RQ2,exploratory,e3@1,Busca aproximada de códigos e texto,mimic_iii,1786,d1,,planned,f60369df17999de55bc3809794b08babe80fd9bf85fc515f7221033d6dbe80d3
+RQ2,exploratory,e3@1,Busca aproximada de códigos e texto,sihrd9,400,d1,,planned,f60369df17999de55bc3809794b08babe80fd9bf85fc515f7221033d6dbe80d3
+RQ2,exploratory,e3@1,Busca aproximada de códigos e texto,spider,1034,d1,,planned,f60369df17999de55bc3809794b08babe80fd9bf85fc515f7221033d6dbe80d3
+RQ2,exploratory,e4@1,Faixas e ordem temporal entre colunas,bird,500,d1,,planned,c4da2880cb83579cd099aafccef63cde1a6ad9a1834d0dda32c6c59de2abd23b
+RQ2,exploratory,e4@1,Faixas e ordem temporal entre colunas,ehrsql,1163,d1,,planned,c4da2880cb83579cd099aafccef63cde1a6ad9a1834d0dda32c6c59de2abd23b
+RQ2,exploratory,e4@1,Faixas e ordem temporal entre colunas,eicu,1792,d1,,planned,c4da2880cb83579cd099aafccef63cde1a6ad9a1834d0dda32c6c59de2abd23b
+RQ2,exploratory,e4@1,Faixas e ordem temporal entre colunas,mimic_iii,1786,d1,,planned,c4da2880cb83579cd099aafccef63cde1a6ad9a1834d0dda32c6c59de2abd23b
+RQ2,exploratory,e4@1,Faixas e ordem temporal entre colunas,sihrd9,400,d1,,planned,c4da2880cb83579cd099aafccef63cde1a6ad9a1834d0dda32c6c59de2abd23b
+RQ2,exploratory,e4@1,Faixas e ordem temporal entre colunas,spider,1034,d1,,planned,c4da2880cb83579cd099aafccef63cde1a6ad9a1834d0dda32c6c59de2abd23b
+RQ2,exploratory,e5@1,Combinação dos quatro blocos de E,bird,500,d1,,planned,e96cb6e679ba31b2e7d9c31fedd6431f0e23a68d9f6e152bfb56dc0e8f3e182b
+RQ2,exploratory,e5@1,Combinação dos quatro blocos de E,ehrsql,1163,d1,,planned,e96cb6e679ba31b2e7d9c31fedd6431f0e23a68d9f6e152bfb56dc0e8f3e182b
+RQ2,exploratory,e5@1,Combinação dos quatro blocos de E,eicu,1792,d1,,planned,e96cb6e679ba31b2e7d9c31fedd6431f0e23a68d9f6e152bfb56dc0e8f3e182b
+RQ2,exploratory,e5@1,Combinação dos quatro blocos de E,mimic_iii,1786,d1,,planned,e96cb6e679ba31b2e7d9c31fedd6431f0e23a68d9f6e152bfb56dc0e8f3e182b
+RQ2,exploratory,e5@1,Combinação dos quatro blocos de E,sihrd9,400,d1,,planned,e96cb6e679ba31b2e7d9c31fedd6431f0e23a68d9f6e152bfb56dc0e8f3e182b
+RQ2,exploratory,e5@1,Combinação dos quatro blocos de E,spider,1034,d1,,planned,e96cb6e679ba31b2e7d9c31fedd6431f0e23a68d9f6e152bfb56dc0e8f3e182b
+RQ2,exploratory,f1@1,Perfis condicionais entre campos,bird,500,e1,,planned,5bde91768cfd1f8c0060dd3014c83d04f415c2f6549cdcc120d8ce1b90825030
+RQ2,exploratory,f1@1,Perfis condicionais entre campos,ehrsql,1163,e1,,planned,5bde91768cfd1f8c0060dd3014c83d04f415c2f6549cdcc120d8ce1b90825030
+RQ2,exploratory,f1@1,Perfis condicionais entre campos,eicu,1792,e1,,planned,5bde91768cfd1f8c0060dd3014c83d04f415c2f6549cdcc120d8ce1b90825030
+RQ2,exploratory,f1@1,Perfis condicionais entre campos,mimic_iii,1786,e1,,planned,5bde91768cfd1f8c0060dd3014c83d04f415c2f6549cdcc120d8ce1b90825030
+RQ2,exploratory,f1@1,Perfis condicionais entre campos,sihrd9,400,e1,,planned,5bde91768cfd1f8c0060dd3014c83d04f415c2f6549cdcc120d8ce1b90825030
+RQ2,exploratory,f1@1,Perfis condicionais entre campos,spider,1034,e1,,planned,5bde91768cfd1f8c0060dd3014c83d04f415c2f6549cdcc120d8ce1b90825030
+RQ2,exploratory,f2@1,Contrastes e interpretações alternativas,bird,500,e1,,planned,2d3b2a5db7b82eee465c341e2f36e7a5348dd832f588972cc11c4a1b560e0b53
+RQ2,exploratory,f2@1,Contrastes e interpretações alternativas,ehrsql,1163,e1,,planned,2d3b2a5db7b82eee465c341e2f36e7a5348dd832f588972cc11c4a1b560e0b53
+RQ2,exploratory,f2@1,Contrastes e interpretações alternativas,eicu,1792,e1,,planned,2d3b2a5db7b82eee465c341e2f36e7a5348dd832f588972cc11c4a1b560e0b53
+RQ2,exploratory,f2@1,Contrastes e interpretações alternativas,mimic_iii,1786,e1,,planned,2d3b2a5db7b82eee465c341e2f36e7a5348dd832f588972cc11c4a1b560e0b53
+RQ2,exploratory,f2@1,Contrastes e interpretações alternativas,sihrd9,400,e1,,planned,2d3b2a5db7b82eee465c341e2f36e7a5348dd832f588972cc11c4a1b560e0b53
+RQ2,exploratory,f2@1,Contrastes e interpretações alternativas,spider,1034,e1,,planned,2d3b2a5db7b82eee465c341e2f36e7a5348dd832f588972cc11c4a1b560e0b53
+RQ2,core,f3@1,Plano analítico de seis campos seguido de SQL,bird,500,e1,,planned,c8ac599706d9f4f97801d37bd5ef4382240f7811f5f3ee62d2439746db44f4db
+RQ2,core,f3@1,Plano analítico de seis campos seguido de SQL,ehrsql,1163,e1,,planned,c8ac599706d9f4f97801d37bd5ef4382240f7811f5f3ee62d2439746db44f4db
+RQ2,core,f3@1,Plano analítico de seis campos seguido de SQL,eicu,1792,e1,,planned,c8ac599706d9f4f97801d37bd5ef4382240f7811f5f3ee62d2439746db44f4db
+RQ2,core,f3@1,Plano analítico de seis campos seguido de SQL,mimic_iii,1786,e1,,planned,c8ac599706d9f4f97801d37bd5ef4382240f7811f5f3ee62d2439746db44f4db
+RQ2,core,f3@1,Plano analítico de seis campos seguido de SQL,sihrd9,400,e1,,planned,c8ac599706d9f4f97801d37bd5ef4382240f7811f5f3ee62d2439746db44f4db
+RQ2,core,f3@1,Plano analítico de seis campos seguido de SQL,spider,1034,e1,,planned,c8ac599706d9f4f97801d37bd5ef4382240f7811f5f3ee62d2439746db44f4db
+RQ2,core,f4@1,Cobertura e multiplicação em junções,bird,500,f3,,planned,b3b494296c5a46c2a19182e0fe822ab9fc1baa03c413b8175a40208fee9cf9bc
+RQ2,core,f4@1,Cobertura e multiplicação em junções,ehrsql,1163,f3,,planned,b3b494296c5a46c2a19182e0fe822ab9fc1baa03c413b8175a40208fee9cf9bc
+RQ2,core,f4@1,Cobertura e multiplicação em junções,eicu,1792,f3,,planned,b3b494296c5a46c2a19182e0fe822ab9fc1baa03c413b8175a40208fee9cf9bc
+RQ2,core,f4@1,Cobertura e multiplicação em junções,mimic_iii,1786,f3,,planned,b3b494296c5a46c2a19182e0fe822ab9fc1baa03c413b8175a40208fee9cf9bc
+RQ2,core,f4@1,Cobertura e multiplicação em junções,sihrd9,400,f3,,planned,b3b494296c5a46c2a19182e0fe822ab9fc1baa03c413b8175a40208fee9cf9bc
+RQ2,core,f4@1,Cobertura e multiplicação em junções,spider,1034,f3,,planned,b3b494296c5a46c2a19182e0fe822ab9fc1baa03c413b8175a40208fee9cf9bc
+RQ2,exploratory,f5@1,Ausência e escala e possíveis unidades,bird,500,f3,,planned,44a0a133af952a5a1c9ded40df7833a492ddfe352f31c4a6bc19d22c830c1bf2
+RQ2,exploratory,f5@1,Ausência e escala e possíveis unidades,ehrsql,1163,f3,,planned,44a0a133af952a5a1c9ded40df7833a492ddfe352f31c4a6bc19d22c830c1bf2
+RQ2,exploratory,f5@1,Ausência e escala e possíveis unidades,eicu,1792,f3,,planned,44a0a133af952a5a1c9ded40df7833a492ddfe352f31c4a6bc19d22c830c1bf2
+RQ2,exploratory,f5@1,Ausência e escala e possíveis unidades,mimic_iii,1786,f3,,planned,44a0a133af952a5a1c9ded40df7833a492ddfe352f31c4a6bc19d22c830c1bf2
+RQ2,exploratory,f5@1,Ausência e escala e possíveis unidades,sihrd9,400,f3,,planned,44a0a133af952a5a1c9ded40df7833a492ddfe352f31c4a6bc19d22c830c1bf2
+RQ2,exploratory,f5@1,Ausência e escala e possíveis unidades,spider,1034,f3,,planned,44a0a133af952a5a1c9ded40df7833a492ddfe352f31c4a6bc19d22c830c1bf2
+RQ2,exploratory,h1@1,Plano temporal em todas as perguntas,bird,500,f3,,planned,7822dc263f09733563e2c10027df611e031521fc56d7463979c1582010b8a6ae
+RQ2,exploratory,h1@1,Plano temporal em todas as perguntas,ehrsql,1163,f3,,planned,7822dc263f09733563e2c10027df611e031521fc56d7463979c1582010b8a6ae
+RQ2,exploratory,h1@1,Plano temporal em todas as perguntas,eicu,1792,f3,,planned,7822dc263f09733563e2c10027df611e031521fc56d7463979c1582010b8a6ae
+RQ2,exploratory,h1@1,Plano temporal em todas as perguntas,mimic_iii,1786,f3,,planned,7822dc263f09733563e2c10027df611e031521fc56d7463979c1582010b8a6ae
+RQ2,exploratory,h1@1,Plano temporal em todas as perguntas,sihrd9,400,f6,,planned,7822dc263f09733563e2c10027df611e031521fc56d7463979c1582010b8a6ae
+RQ2,exploratory,h1@1,Plano temporal em todas as perguntas,spider,1034,f3,,planned,7822dc263f09733563e2c10027df611e031521fc56d7463979c1582010b8a6ae
+RQ2,exploratory,h2@1,Plano temporal apenas com datas concorrentes,bird,500,h1,,planned,401e6db90ae0081891c505324a669a3230ae433fffab7362af836108b079114d
+RQ2,exploratory,h2@1,Plano temporal apenas com datas concorrentes,ehrsql,1163,h1,,planned,401e6db90ae0081891c505324a669a3230ae433fffab7362af836108b079114d
+RQ2,exploratory,h2@1,Plano temporal apenas com datas concorrentes,eicu,1792,h1,,planned,401e6db90ae0081891c505324a669a3230ae433fffab7362af836108b079114d
+RQ2,exploratory,h2@1,Plano temporal apenas com datas concorrentes,mimic_iii,1786,h1,,planned,401e6db90ae0081891c505324a669a3230ae433fffab7362af836108b079114d
+RQ2,exploratory,h2@1,Plano temporal apenas com datas concorrentes,sihrd9,400,h1,,planned,401e6db90ae0081891c505324a669a3230ae433fffab7362af836108b079114d
+RQ2,exploratory,h2@1,Plano temporal apenas com datas concorrentes,spider,1034,h1,,planned,401e6db90ae0081891c505324a669a3230ae433fffab7362af836108b079114d
+RQ2,core,h4@1,Perfil E.1 junto aos candidatos de D.1,bird,500,d1,,planned,2ec37875a54ccd58ee56f70bcc0c5ec16d217961ccc6d56d37fbdcfa5b99c784
+RQ2,core,h4@1,Perfil E.1 junto aos candidatos de D.1,ehrsql,1163,d1,,planned,2ec37875a54ccd58ee56f70bcc0c5ec16d217961ccc6d56d37fbdcfa5b99c784
+RQ2,core,h4@1,Perfil E.1 junto aos candidatos de D.1,eicu,1792,d1,,planned,2ec37875a54ccd58ee56f70bcc0c5ec16d217961ccc6d56d37fbdcfa5b99c784
+RQ2,core,h4@1,Perfil E.1 junto aos candidatos de D.1,mimic_iii,1786,d1,,planned,2ec37875a54ccd58ee56f70bcc0c5ec16d217961ccc6d56d37fbdcfa5b99c784
+RQ2,core,h4@1,Perfil E.1 junto aos candidatos de D.1,sihrd9,400,d1,,repetição de E.1,2ec37875a54ccd58ee56f70bcc0c5ec16d217961ccc6d56d37fbdcfa5b99c784
+RQ2,core,h4@1,Perfil E.1 junto aos candidatos de D.1,spider,1034,d1,,planned,2ec37875a54ccd58ee56f70bcc0c5ec16d217961ccc6d56d37fbdcfa5b99c784
+RQ2,exploratory,h5@1,Planejamento temporal condicional sobre C.3,bird,500,d1,,planned,fa7399ed839e68d11af18f6bc93400c8a7e25781e0bfe2b7c356b1f0654822eb
+RQ2,exploratory,h5@1,Planejamento temporal condicional sobre C.3,ehrsql,1163,d1,,planned,fa7399ed839e68d11af18f6bc93400c8a7e25781e0bfe2b7c356b1f0654822eb
+RQ2,exploratory,h5@1,Planejamento temporal condicional sobre C.3,eicu,1792,d1,,planned,fa7399ed839e68d11af18f6bc93400c8a7e25781e0bfe2b7c356b1f0654822eb
+RQ2,exploratory,h5@1,Planejamento temporal condicional sobre C.3,mimic_iii,1786,d1,,planned,fa7399ed839e68d11af18f6bc93400c8a7e25781e0bfe2b7c356b1f0654822eb
+RQ2,exploratory,h5@1,Planejamento temporal condicional sobre C.3,sihrd9,400,d1,,planned,fa7399ed839e68d11af18f6bc93400c8a7e25781e0bfe2b7c356b1f0654822eb
+RQ2,exploratory,h5@1,Planejamento temporal condicional sobre C.3,spider,1034,d1,,planned,fa7399ed839e68d11af18f6bc93400c8a7e25781e0bfe2b7c356b1f0654822eb
+RQ2,exploratory,h9@1,Propor sondagens locais antes do SQL,bird,500,d1,,planned,e32821017ff225c6ada81a5d7e3d0b5712131db87b2076baed8e52527cc32df1
+RQ2,exploratory,h9@1,Propor sondagens locais antes do SQL,ehrsql,1163,d1,,planned,e32821017ff225c6ada81a5d7e3d0b5712131db87b2076baed8e52527cc32df1
+RQ2,exploratory,h9@1,Propor sondagens locais antes do SQL,eicu,1792,d1,,planned,e32821017ff225c6ada81a5d7e3d0b5712131db87b2076baed8e52527cc32df1
+RQ2,exploratory,h9@1,Propor sondagens locais antes do SQL,mimic_iii,1786,d1,,planned,e32821017ff225c6ada81a5d7e3d0b5712131db87b2076baed8e52527cc32df1
+RQ2,exploratory,h9@1,Propor sondagens locais antes do SQL,sihrd9,400,d1,,planned,e32821017ff225c6ada81a5d7e3d0b5712131db87b2076baed8e52527cc32df1
+RQ2,exploratory,h9@1,Propor sondagens locais antes do SQL,spider,1034,d1,,planned,e32821017ff225c6ada81a5d7e3d0b5712131db87b2076baed8e52527cc32df1
+RQ3,exploratory,f6@1,Definições externas recuperadas,bird,500,f3,,missing authorized dictionary,821d74432b6a7b2a8991e372e3c5e677b2765463757e3e265cc2f67e58c7cf49
+RQ3,exploratory,f6@1,Definições externas recuperadas,ehrsql,1163,f3,,missing authorized dictionary,821d74432b6a7b2a8991e372e3c5e677b2765463757e3e265cc2f67e58c7cf49
+RQ3,exploratory,f6@1,Definições externas recuperadas,eicu,1792,f3,,missing authorized dictionary,821d74432b6a7b2a8991e372e3c5e677b2765463757e3e265cc2f67e58c7cf49
+RQ3,exploratory,f6@1,Definições externas recuperadas,mimic_iii,1786,f3,,missing authorized dictionary,821d74432b6a7b2a8991e372e3c5e677b2765463757e3e265cc2f67e58c7cf49
+RQ3,exploratory,f6@1,Definições externas recuperadas,sihrd9,400,f3,,planned,821d74432b6a7b2a8991e372e3c5e677b2765463757e3e265cc2f67e58c7cf49
+RQ3,exploratory,f6@1,Definições externas recuperadas,spider,1034,f3,,missing authorized dictionary,821d74432b6a7b2a8991e372e3c5e677b2765463757e3e265cc2f67e58c7cf49
+RQ3,core,h7@1,Recuperar metadados externos com D.1,bird,500,d1,,planned,4d6d2e52c8e6cac37c9246f2235c8d69f56b4c11a7ca97b871fdb121adcfd6c9
+RQ3,core,h7@1,Recuperar metadados externos com D.1,ehrsql,1163,d1,,repetição de D.1,4d6d2e52c8e6cac37c9246f2235c8d69f56b4c11a7ca97b871fdb121adcfd6c9
+RQ3,core,h7@1,Recuperar metadados externos com D.1,eicu,1792,d1,,repetição de D.1,4d6d2e52c8e6cac37c9246f2235c8d69f56b4c11a7ca97b871fdb121adcfd6c9
+RQ3,core,h7@1,Recuperar metadados externos com D.1,mimic_iii,1786,d1,,repetição de D.1,4d6d2e52c8e6cac37c9246f2235c8d69f56b4c11a7ca97b871fdb121adcfd6c9
+RQ3,core,h7@1,Recuperar metadados externos com D.1,sihrd9,400,d1,,planned,4d6d2e52c8e6cac37c9246f2235c8d69f56b4c11a7ca97b871fdb121adcfd6c9
+RQ3,core,h7@1,Recuperar metadados externos com D.1,spider,1034,d1,,planned,4d6d2e52c8e6cac37c9246f2235c8d69f56b4c11a7ca97b871fdb121adcfd6c9
+RQ3,core,h8@1,Recuperar descrições induzidas por esquema,bird,500,d1,,planned,ee234592cecd7ffda7125838846febb8162d94973916532cad8c7f5154437bbc
+RQ3,core,h8@1,Recuperar descrições induzidas por esquema,ehrsql,1163,d1,,planned,ee234592cecd7ffda7125838846febb8162d94973916532cad8c7f5154437bbc
+RQ3,core,h8@1,Recuperar descrições induzidas por esquema,eicu,1792,d1,,planned,ee234592cecd7ffda7125838846febb8162d94973916532cad8c7f5154437bbc
+RQ3,core,h8@1,Recuperar descrições induzidas por esquema,mimic_iii,1786,d1,,planned,ee234592cecd7ffda7125838846febb8162d94973916532cad8c7f5154437bbc
+RQ3,core,h8@1,Recuperar descrições induzidas por esquema,sihrd9,400,d1,,planned,ee234592cecd7ffda7125838846febb8162d94973916532cad8c7f5154437bbc
+RQ3,core,h8@1,Recuperar descrições induzidas por esquema,spider,1034,d1,,planned,ee234592cecd7ffda7125838846febb8162d94973916532cad8c7f5154437bbc
+RQ3,core,h10@1,Catálogo persistente com proveniência,bird,500,d1,,planned,06583dc4cc517db6f3f2472dbd11a32a06d7eacd56933cd509b78f4762c661d1
+RQ3,core,h10@1,Catálogo persistente com proveniência,ehrsql,1163,d1,,planned,06583dc4cc517db6f3f2472dbd11a32a06d7eacd56933cd509b78f4762c661d1
+RQ3,core,h10@1,Catálogo persistente com proveniência,eicu,1792,d1,,planned,06583dc4cc517db6f3f2472dbd11a32a06d7eacd56933cd509b78f4762c661d1
+RQ3,core,h10@1,Catálogo persistente com proveniência,mimic_iii,1786,d1,,planned,06583dc4cc517db6f3f2472dbd11a32a06d7eacd56933cd509b78f4762c661d1
+RQ3,core,h10@1,Catálogo persistente com proveniência,sihrd9,400,d1,,planned,06583dc4cc517db6f3f2472dbd11a32a06d7eacd56933cd509b78f4762c661d1
+RQ3,core,h10@1,Catálogo persistente com proveniência,spider,1034,d1,,planned,06583dc4cc517db6f3f2472dbd11a32a06d7eacd56933cd509b78f4762c661d1
+RQ3,core,h10_nodoc@1,H.10 sem documentação externa,bird,500,h10,,planned,05ccbf65a36513aad05691a4da4fe49ec847161d8508dbdce602883173b26a18
+RQ3,core,h10_nodoc@1,H.10 sem documentação externa,ehrsql,1163,h10,,already without external documentation,05ccbf65a36513aad05691a4da4fe49ec847161d8508dbdce602883173b26a18
+RQ3,core,h10_nodoc@1,H.10 sem documentação externa,eicu,1792,h10,,already without external documentation,05ccbf65a36513aad05691a4da4fe49ec847161d8508dbdce602883173b26a18
+RQ3,core,h10_nodoc@1,H.10 sem documentação externa,mimic_iii,1786,h10,,already without external documentation,05ccbf65a36513aad05691a4da4fe49ec847161d8508dbdce602883173b26a18
+RQ3,core,h10_nodoc@1,H.10 sem documentação externa,sihrd9,400,h10,,planned,05ccbf65a36513aad05691a4da4fe49ec847161d8508dbdce602883173b26a18
+RQ3,core,h10_nodoc@1,H.10 sem documentação externa,spider,1034,h10,,planned,05ccbf65a36513aad05691a4da4fe49ec847161d8508dbdce602883173b26a18
+RQ3,core,h14_nodoc@1,H.14 sem documentação externa desde o rascunho,bird,500,h14,h10_nodoc.raw,planned,04377b6d7ae313aefcccd796a955197922a0a54d1dca500de8db0bbb098fa91c
+RQ3,core,h14_nodoc@1,H.14 sem documentação externa desde o rascunho,ehrsql,1163,h14,h10_nodoc.raw,already without external documentation,04377b6d7ae313aefcccd796a955197922a0a54d1dca500de8db0bbb098fa91c
+RQ3,core,h14_nodoc@1,H.14 sem documentação externa desde o rascunho,eicu,1792,h14,h10_nodoc.raw,already without external documentation,04377b6d7ae313aefcccd796a955197922a0a54d1dca500de8db0bbb098fa91c
+RQ3,core,h14_nodoc@1,H.14 sem documentação externa desde o rascunho,mimic_iii,1786,h14,h10_nodoc.raw,already without external documentation,04377b6d7ae313aefcccd796a955197922a0a54d1dca500de8db0bbb098fa91c
+RQ3,core,h14_nodoc@1,H.14 sem documentação externa desde o rascunho,sihrd9,400,h14,h10_nodoc.raw,planned,04377b6d7ae313aefcccd796a955197922a0a54d1dca500de8db0bbb098fa91c
+RQ3,core,h14_nodoc@1,H.14 sem documentação externa desde o rascunho,spider,1034,h14,h10_nodoc.raw,planned,04377b6d7ae313aefcccd796a955197922a0a54d1dca500de8db0bbb098fa91c
+RQ3,core,h14_noind@1,H.14 sem descrições induzidas desde o rascunho,bird,500,h14,,planned,bcc45f789006b02c1a7668862341d3cfe47310494e95b6537cc0485fcb06540b
+RQ3,core,h14_noind@1,H.14 sem descrições induzidas desde o rascunho,ehrsql,1163,h14,,planned,bcc45f789006b02c1a7668862341d3cfe47310494e95b6537cc0485fcb06540b
+RQ3,core,h14_noind@1,H.14 sem descrições induzidas desde o rascunho,eicu,1792,h14,,planned,bcc45f789006b02c1a7668862341d3cfe47310494e95b6537cc0485fcb06540b
+RQ3,core,h14_noind@1,H.14 sem descrições induzidas desde o rascunho,mimic_iii,1786,h14,,planned,bcc45f789006b02c1a7668862341d3cfe47310494e95b6537cc0485fcb06540b
+RQ3,core,h14_noind@1,H.14 sem descrições induzidas desde o rascunho,sihrd9,400,h14,,planned,bcc45f789006b02c1a7668862341d3cfe47310494e95b6537cc0485fcb06540b
+RQ3,core,h14_noind@1,H.14 sem descrições induzidas desde o rascunho,spider,1034,h14,,planned,bcc45f789006b02c1a7668862341d3cfe47310494e95b6537cc0485fcb06540b
+RQ4,core,g1@1,EXPLAIN e uma autocorreção em erro de compilação,bird,500,d1,c3.raw,planned,cdfcaf231a80a05e148302aa220948dea38153a4a522db8431a78c5c89aed6d1
+RQ4,core,g1@1,EXPLAIN e uma autocorreção em erro de compilação,ehrsql,1163,d1,c3.raw,planned,cdfcaf231a80a05e148302aa220948dea38153a4a522db8431a78c5c89aed6d1
+RQ4,core,g1@1,EXPLAIN e uma autocorreção em erro de compilação,eicu,1792,d1,c3.raw,planned,cdfcaf231a80a05e148302aa220948dea38153a4a522db8431a78c5c89aed6d1
+RQ4,core,g1@1,EXPLAIN e uma autocorreção em erro de compilação,mimic_iii,1786,d1,c3.raw,planned,cdfcaf231a80a05e148302aa220948dea38153a4a522db8431a78c5c89aed6d1
+RQ4,core,g1@1,EXPLAIN e uma autocorreção em erro de compilação,sihrd9,400,d1,c3.raw,planned,cdfcaf231a80a05e148302aa220948dea38153a4a522db8431a78c5c89aed6d1
+RQ4,core,g1@1,EXPLAIN e uma autocorreção em erro de compilação,spider,1034,d1,c3.raw,planned,cdfcaf231a80a05e148302aa220948dea38153a4a522db8431a78c5c89aed6d1
+RQ4,exploratory,h3@1,Sondar cobertura e revisar junções com alerta,bird,500,h2,h2.raw,planned,01f9f4e62baf810667357c04a491e9f1470eeeac76b03f4ded482c5a9194a174
+RQ4,exploratory,h3@1,Sondar cobertura e revisar junções com alerta,ehrsql,1163,h2,h2.raw,planned,01f9f4e62baf810667357c04a491e9f1470eeeac76b03f4ded482c5a9194a174
+RQ4,exploratory,h3@1,Sondar cobertura e revisar junções com alerta,eicu,1792,h2,h2.raw,planned,01f9f4e62baf810667357c04a491e9f1470eeeac76b03f4ded482c5a9194a174
+RQ4,exploratory,h3@1,Sondar cobertura e revisar junções com alerta,mimic_iii,1786,h2,h2.raw,planned,01f9f4e62baf810667357c04a491e9f1470eeeac76b03f4ded482c5a9194a174
+RQ4,exploratory,h3@1,Sondar cobertura e revisar junções com alerta,sihrd9,400,h2,h2.raw,planned,01f9f4e62baf810667357c04a491e9f1470eeeac76b03f4ded482c5a9194a174
+RQ4,exploratory,h3@1,Sondar cobertura e revisar junções com alerta,spider,1034,h2,h2.raw,planned,01f9f4e62baf810667357c04a491e9f1470eeeac76b03f4ded482c5a9194a174
+RQ4,exploratory,h6@1,Declarar campos e verificar largura,bird,500,d1,,planned,fd8a91373763a42a7c220319708e06ba9baba4b7dc56adc4fcc86a126f130e57
+RQ4,exploratory,h6@1,Declarar campos e verificar largura,ehrsql,1163,d1,,planned,fd8a91373763a42a7c220319708e06ba9baba4b7dc56adc4fcc86a126f130e57
+RQ4,exploratory,h6@1,Declarar campos e verificar largura,eicu,1792,d1,,planned,fd8a91373763a42a7c220319708e06ba9baba4b7dc56adc4fcc86a126f130e57
+RQ4,exploratory,h6@1,Declarar campos e verificar largura,mimic_iii,1786,d1,,planned,fd8a91373763a42a7c220319708e06ba9baba4b7dc56adc4fcc86a126f130e57
+RQ4,exploratory,h6@1,Declarar campos e verificar largura,sihrd9,400,d1,,planned,fd8a91373763a42a7c220319708e06ba9baba4b7dc56adc4fcc86a126f130e57
+RQ4,exploratory,h6@1,Declarar campos e verificar largura,spider,1034,d1,,planned,fd8a91373763a42a7c220319708e06ba9baba4b7dc56adc4fcc86a126f130e57
+RQ4,exploratory,h11@1,Revisão semântica ampla com citação,bird,500,h10,h10.raw,planned,77cf679c280e52826f849c806931636bbaf37ffddfef9690eea0ff149d4acca1
+RQ4,exploratory,h11@1,Revisão semântica ampla com citação,ehrsql,1163,h10,h10.raw,planned,77cf679c280e52826f849c806931636bbaf37ffddfef9690eea0ff149d4acca1
+RQ4,exploratory,h11@1,Revisão semântica ampla com citação,eicu,1792,h10,h10.raw,planned,77cf679c280e52826f849c806931636bbaf37ffddfef9690eea0ff149d4acca1
+RQ4,exploratory,h11@1,Revisão semântica ampla com citação,mimic_iii,1786,h10,h10.raw,planned,77cf679c280e52826f849c806931636bbaf37ffddfef9690eea0ff149d4acca1
+RQ4,exploratory,h11@1,Revisão semântica ampla com citação,sihrd9,400,h10,h10.raw,planned,77cf679c280e52826f849c806931636bbaf37ffddfef9690eea0ff149d4acca1
+RQ4,exploratory,h11@1,Revisão semântica ampla com citação,spider,1034,h10,h10.raw,planned,77cf679c280e52826f849c806931636bbaf37ffddfef9690eea0ff149d4acca1
+RQ4,exploratory,h12@1,Revisão seletiva com estrutura e projeção protegidas,bird,500,h10,h10.raw,planned,dd77d229d37ac4d4296b5217e6c35c10366c7367a8976367d7b2fedfaba784f6
+RQ4,exploratory,h12@1,Revisão seletiva com estrutura e projeção protegidas,ehrsql,1163,h10,h10.raw,planned,dd77d229d37ac4d4296b5217e6c35c10366c7367a8976367d7b2fedfaba784f6
+RQ4,exploratory,h12@1,Revisão seletiva com estrutura e projeção protegidas,eicu,1792,h10,h10.raw,planned,dd77d229d37ac4d4296b5217e6c35c10366c7367a8976367d7b2fedfaba784f6
+RQ4,exploratory,h12@1,Revisão seletiva com estrutura e projeção protegidas,mimic_iii,1786,h10,h10.raw,planned,dd77d229d37ac4d4296b5217e6c35c10366c7367a8976367d7b2fedfaba784f6
+RQ4,exploratory,h12@1,Revisão seletiva com estrutura e projeção protegidas,sihrd9,400,h10,h10.raw,planned,dd77d229d37ac4d4296b5217e6c35c10366c7367a8976367d7b2fedfaba784f6
+RQ4,exploratory,h12@1,Revisão seletiva com estrutura e projeção protegidas,spider,1034,h10,h10.raw,planned,dd77d229d37ac4d4296b5217e6c35c10366c7367a8976367d7b2fedfaba784f6
+RQ4,core,h13@1,Disputa de campos em predicados,bird,500,h12,h10.raw,planned,f7a6902b4f507846d99c69d6083532d6aaec7d0ae5569ca59d0adb75d239ea43
+RQ4,core,h13@1,Disputa de campos em predicados,ehrsql,1163,h12,h10.raw,planned,f7a6902b4f507846d99c69d6083532d6aaec7d0ae5569ca59d0adb75d239ea43
+RQ4,core,h13@1,Disputa de campos em predicados,eicu,1792,h12,h10.raw,planned,f7a6902b4f507846d99c69d6083532d6aaec7d0ae5569ca59d0adb75d239ea43
+RQ4,core,h13@1,Disputa de campos em predicados,mimic_iii,1786,h12,h10.raw,planned,f7a6902b4f507846d99c69d6083532d6aaec7d0ae5569ca59d0adb75d239ea43
+RQ4,core,h13@1,Disputa de campos em predicados,sihrd9,400,h12,h10.raw,planned,f7a6902b4f507846d99c69d6083532d6aaec7d0ae5569ca59d0adb75d239ea43
+RQ4,core,h13@1,Disputa de campos em predicados,spider,1034,h12,h10.raw,planned,f7a6902b4f507846d99c69d6083532d6aaec7d0ae5569ca59d0adb75d239ea43
+RQ4,core,h14@1,Relações semânticas entre colunas,bird,500,h13,h10.raw,planned,da8f433cddc666b1655c2e6edb8dd1b67d9f9312084a9ed3c54920a3cf58517a
+RQ4,core,h14@1,Relações semânticas entre colunas,ehrsql,1163,h13,h10.raw,planned,da8f433cddc666b1655c2e6edb8dd1b67d9f9312084a9ed3c54920a3cf58517a
+RQ4,core,h14@1,Relações semânticas entre colunas,eicu,1792,h13,h10.raw,planned,da8f433cddc666b1655c2e6edb8dd1b67d9f9312084a9ed3c54920a3cf58517a
+RQ4,core,h14@1,Relações semânticas entre colunas,mimic_iii,1786,h13,h10.raw,planned,da8f433cddc666b1655c2e6edb8dd1b67d9f9312084a9ed3c54920a3cf58517a
+RQ4,core,h14@1,Relações semânticas entre colunas,sihrd9,400,h13,h10.raw,planned,da8f433cddc666b1655c2e6edb8dd1b67d9f9312084a9ed3c54920a3cf58517a
+RQ4,core,h14@1,Relações semânticas entre colunas,spider,1034,h13,h10.raw,planned,da8f433cddc666b1655c2e6edb8dd1b67d9f9312084a9ed3c54920a3cf58517a
+RQ4,exploratory,h15@1,Revisão de agregações e junções e granularidade,bird,500,h14,h14.final,planned,f9f06b074493ebe821482da3770a8c39c00d0cdd8a8aa0102ecef1d93457f453
+RQ4,exploratory,h15@1,Revisão de agregações e junções e granularidade,ehrsql,1163,h14,h14.final,planned,f9f06b074493ebe821482da3770a8c39c00d0cdd8a8aa0102ecef1d93457f453
+RQ4,exploratory,h15@1,Revisão de agregações e junções e granularidade,eicu,1792,h14,h14.final,planned,f9f06b074493ebe821482da3770a8c39c00d0cdd8a8aa0102ecef1d93457f453
+RQ4,exploratory,h15@1,Revisão de agregações e junções e granularidade,mimic_iii,1786,h14,h14.final,planned,f9f06b074493ebe821482da3770a8c39c00d0cdd8a8aa0102ecef1d93457f453
+RQ4,exploratory,h15@1,Revisão de agregações e junções e granularidade,sihrd9,400,h14,h14.final,planned,f9f06b074493ebe821482da3770a8c39c00d0cdd8a8aa0102ecef1d93457f453
+RQ4,exploratory,h15@1,Revisão de agregações e junções e granularidade,spider,1034,h14,h14.final,planned,f9f06b074493ebe821482da3770a8c39c00d0cdd8a8aa0102ecef1d93457f453
+RQ4,exploratory,h16@1,Perfil de cardinalidade e plano de granularidade com revisão,bird,500,h14,,planned,7f8aa34515d613c6b0f6a7632da50ea999a8e65c8685c063fe73a40c560e22d2
+RQ4,exploratory,h16@1,Perfil de cardinalidade e plano de granularidade com revisão,ehrsql,1163,h14,,planned,7f8aa34515d613c6b0f6a7632da50ea999a8e65c8685c063fe73a40c560e22d2
+RQ4,exploratory,h16@1,Perfil de cardinalidade e plano de granularidade com revisão,eicu,1792,h14,,planned,7f8aa34515d613c6b0f6a7632da50ea999a8e65c8685c063fe73a40c560e22d2
+RQ4,exploratory,h16@1,Perfil de cardinalidade e plano de granularidade com revisão,mimic_iii,1786,h14,,planned,7f8aa34515d613c6b0f6a7632da50ea999a8e65c8685c063fe73a40c560e22d2
+RQ4,exploratory,h16@1,Perfil de cardinalidade e plano de granularidade com revisão,sihrd9,400,h14,,planned,7f8aa34515d613c6b0f6a7632da50ea999a8e65c8685c063fe73a40c560e22d2
+RQ4,exploratory,h16@1,Perfil de cardinalidade e plano de granularidade com revisão,spider,1034,h14,,planned,7f8aa34515d613c6b0f6a7632da50ea999a8e65c8685c063fe73a40c560e22d2
+RQ4,exploratory,h17@1,Cardinalidade e SQL direto com revisão,bird,500,h14,,planned,51b92d6485b9129a2c19be93ba7bb9b75b98cc9b22661dc232849ca819a74643
+RQ4,exploratory,h17@1,Cardinalidade e SQL direto com revisão,ehrsql,1163,h14,,planned,51b92d6485b9129a2c19be93ba7bb9b75b98cc9b22661dc232849ca819a74643
+RQ4,exploratory,h17@1,Cardinalidade e SQL direto com revisão,eicu,1792,h14,,planned,51b92d6485b9129a2c19be93ba7bb9b75b98cc9b22661dc232849ca819a74643
+RQ4,exploratory,h17@1,Cardinalidade e SQL direto com revisão,mimic_iii,1786,h14,,planned,51b92d6485b9129a2c19be93ba7bb9b75b98cc9b22661dc232849ca819a74643
+RQ4,exploratory,h17@1,Cardinalidade e SQL direto com revisão,sihrd9,400,h14,,planned,51b92d6485b9129a2c19be93ba7bb9b75b98cc9b22661dc232849ca819a74643
+RQ4,exploratory,h17@1,Cardinalidade e SQL direto com revisão,spider,1034,h14,,planned,51b92d6485b9129a2c19be93ba7bb9b75b98cc9b22661dc232849ca819a74643
+RQ4,exploratory,h18@1,Sondagem após SQL com revisão seletiva,bird,500,h14,h14.final,planned,886f3759e2617b32e573de937e7d85a02bd0290fc95b8eb15f5ece866c0d6bc0
+RQ4,exploratory,h18@1,Sondagem após SQL com revisão seletiva,ehrsql,1163,h14,h14.final,planned,886f3759e2617b32e573de937e7d85a02bd0290fc95b8eb15f5ece866c0d6bc0
+RQ4,exploratory,h18@1,Sondagem após SQL com revisão seletiva,eicu,1792,h14,h14.final,planned,886f3759e2617b32e573de937e7d85a02bd0290fc95b8eb15f5ece866c0d6bc0
+RQ4,exploratory,h18@1,Sondagem após SQL com revisão seletiva,mimic_iii,1786,h14,h14.final,planned,886f3759e2617b32e573de937e7d85a02bd0290fc95b8eb15f5ece866c0d6bc0
+RQ4,exploratory,h18@1,Sondagem após SQL com revisão seletiva,sihrd9,400,h14,h14.final,planned,886f3759e2617b32e573de937e7d85a02bd0290fc95b8eb15f5ece866c0d6bc0
+RQ4,exploratory,h18@1,Sondagem após SQL com revisão seletiva,spider,1034,h14,h14.final,planned,886f3759e2617b32e573de937e7d85a02bd0290fc95b8eb15f5ece866c0d6bc0
+RQ4,exploratory,h19@1,Revisão dos papéis esperados na saída,bird,500,h14,h14.final,planned,712da286e1a0ccda9aa9cd5e5a5427ebb286d559de92a4c0ca220db31383e0a5
+RQ4,exploratory,h19@1,Revisão dos papéis esperados na saída,ehrsql,1163,h14,h14.final,planned,712da286e1a0ccda9aa9cd5e5a5427ebb286d559de92a4c0ca220db31383e0a5
+RQ4,exploratory,h19@1,Revisão dos papéis esperados na saída,eicu,1792,h14,h14.final,planned,712da286e1a0ccda9aa9cd5e5a5427ebb286d559de92a4c0ca220db31383e0a5
+RQ4,exploratory,h19@1,Revisão dos papéis esperados na saída,mimic_iii,1786,h14,h14.final,planned,712da286e1a0ccda9aa9cd5e5a5427ebb286d559de92a4c0ca220db31383e0a5
+RQ4,exploratory,h19@1,Revisão dos papéis esperados na saída,sihrd9,400,h14,h14.final,planned,712da286e1a0ccda9aa9cd5e5a5427ebb286d559de92a4c0ca220db31383e0a5
+RQ4,exploratory,h19@1,Revisão dos papéis esperados na saída,spider,1034,h14,h14.final,planned,712da286e1a0ccda9aa9cd5e5a5427ebb286d559de92a4c0ca220db31383e0a5

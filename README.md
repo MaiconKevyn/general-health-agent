@@ -1,12 +1,42 @@
 # General Health Agent
 
-O General Health Agent transforma perguntas em SQL, executa a consulta localmente em um banco SQLite e devolve as linhas ou se abstém. O objetivo é testar quanto um agente consegue aprender sobre um esquema em tempo de execução sem instruções específicas de um hospital. A avaliação cobre Spider, BIRD Mini-Dev e três esquemas do EHRSQL. O projeto é experimental e não foi validado para atendimento clínico.
+**Quanto um agente de Text-to-SQL consegue descobrir sobre um banco de saúde desconhecido sem regras escritas para cada hospital?** O General Health Agent recebe uma pergunta e um banco autorizado, inspeciona o esquema e os valores disponíveis, gera SQL e devolve as linhas ou se abstém. O projeto investiga transferência entre esquemas. É experimental e não foi validado para atendimento clínico.
+
+[Plano científico do segundo artigo](docs/plano-cientifico-paper-2.md) · [Ablação v2](experiments/ablation/v2/README.md) · [Matriz das 42 condições](experiments/ablation/v2/matrix.csv) · [Experimentos realizados](experiments/README.md) · [Início rápido](#início-rápido)
+
+## Segundo artigo · Autonomia e transferência
+
+O objetivo é medir quanto do desempenho vem do banco, das descrições induzidas pelo modelo e da documentação fornecida por pessoas. A avaliação inclui três esquemas de prontuário, SIHRD9 em português e dois conjuntos de domínio geral. São **35 bancos e 6.675 perguntas** em SQLite e DuckDB.
+
+| Pergunta de pesquisa | Comparação em destaque |
+|---|---|
+| RQ1 · Quanto ajudam os valores e a validação de literais? | A, B, C.3 e D.1 |
+| RQ2 · O que o agente descobre com perfis e relações? | H.4 contra D.1 e F.4 contra F.3 |
+| RQ3 · Descrições induzidas podem substituir documentação? | H.7, H.8, H.10 e H.14 com remoções de fonte |
+| RQ4 · Quando revisar o SQL recupera mais acertos do que perde? | G.1 contra D.1 e revisões do mesmo rascunho de H.10 |
+| RQ5 · O ganho persiste em outros esquemas, domínios e modelos? | H.14 sem documentação contra D.1, por conjunto, com recusas e custo |
+
+Na [amostra de desenvolvimento com Luna](experiments/2026-12-21-h14/contrasts.csv), 20 dos 26 acertos líquidos de H.14 sobre D.1 vieram do SIHRD9. Para investigar essa concentração, a v2 acrescenta **H.10 sem documentação, H.14 sem documentação e H.14 sem descrições induzidas**. As 39 definições anteriores permanecem disponíveis. Os [contrastes principais](experiments/ablation/v2/contrasts.csv) usam 16 condições. As outras 26 ficam para análise exploratória.
+
+Com o ambiente instalado, confira o plano sem API nem bancos.
+
+```bash
+python -m research.paper2 plan --group RQ3
+python -m research.paper2 plan --group core
+python -m research.paper2 plan
+```
+
+O [protocolo v2](experiments/ablation/v2/README.md) descreve simulação, retomada e pontuação pareada. A simulação local verificou o fluxo nos 35 bancos. Os três controles ainda aguardam medição real. Os seis conjuntos já foram usados no desenvolvimento. A confirmação em esquema inédito é uma etapa futura.
+
+## Primeiro artigo · Auditoria da acurácia por execução
+
+[*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) investiga divergências que persistem mesmo quando consultas acertam repetidamente. O manuscrito e suas perguntas de pesquisa têm protocolo próprio.
 
 [Instruções do projeto](AGENTS.md) · [Estudo para o laboratório](docs/guia-laboratorio.md) · [Guia de pesquisa](docs/guia-experimentos-cbms.md) · [Resultados para o CBMS](#estudo-para-o-cbms) · [Manuscrito](paper/main.tex) · [Segundo parecer FAMOUS](docs/parecer-famous-rq3.md)
 
 ## Resultados e histórico
 
-**[Catálogo das 39 variantes](experiments/ablation/README.md)** · [Matriz por conjunto](experiments/ablation/v1/matrix.csv) · [Protocolo científico v1](experiments/ablation/v1/protocol.md)
+**[Catálogo histórico das 39 variantes](experiments/ablation/README.md)** · [Matriz por conjunto](experiments/ablation/v1/matrix.csv) · [Protocolo científico v1](experiments/ablation/v1/protocol.md)
 
 O [executor R1](experiments/ablation/runner-r1.md) organiza 39 variantes nas 6.675 perguntas de seis partições, com retomada, reaproveitamento e pontuação offline. O padrão é simulação. Use `python -m research.ablation_runner plan` para conferir a cobertura. F.6 depende do dicionário autorizado do SIHRD9. As cinco células sem esse recurso ficam explicitamente indisponíveis.
 
@@ -76,6 +106,8 @@ A variante padrão é D.1. Para comparar, use `--variant a` ou `--variant c3`. O
 Siga o [AGENTS.md](AGENTS.md). A cada mudança, execute os testes pertinentes, revise a documentação e mantenha o [artigo no Solaris e no repositório](paper/README.md) sincronizado. Faça commit e push para `main` por padrão e confira o SHA remoto. O repositório público contém código, protocolos e resultados derivados. Bancos, credenciais, previsões, planos e relatórios detalhados ficam exclusivamente no ambiente local.
 
 ## Variantes
+
+Consulte a [organização por pergunta de pesquisa](experiments/ablation/v2/README.md#quais-variantes-respondem-a-cada-pergunta) para escolher comparações. A tabela abaixo resume os primeiros controles. As seções seguintes preservam os resultados e comandos históricos.
 
 | Variante | Mudança em relação à base indicada |
 |---|---|
@@ -585,6 +617,8 @@ python -m healthbench.ask \
 O comando usa A por padrão. Acrescente `--variant b` para ativar a busca de valores em um banco público, `--variant b1` para usar instruções de saída, `--variant b2` para obter também o plano estruturado, `--variant c1` para interpretar a projeção, `--variant c2` para orientar rankings e empates ou `--variant c3` para combinar os dois blocos. Ele aceita um arquivo SQLite local e retorna a consulta e as linhas ou uma abstenção. O DDL e o texto da pergunta vão ao provedor do modelo. Os resultados ficam no computador. Use apenas material autorizado para esse envio. Perguntas, definições de visões e SQL salvo podem conter valores sensíveis.
 
 ## Protocolo
+
+Esta seção descreve os três conjuntos de desenvolvimento iniciais. A [população da ablação v2](experiments/ablation/README.md#o-que-está-pronto) inclui também eICU, MIMIC-III e SIHRD9.
 
 | Conjunto | Partição | Casos | Bancos | Como o resultado é comparado |
 |---|---|---:|---:|---|

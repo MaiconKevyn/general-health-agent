@@ -14,43 +14,92 @@ from healthbench.run import read
 from research import ablation_plan as plan, sample_sets, sihrd9, transfer
 from research.semantics import DOCUMENT
 from .arms import dependencies
+from .context import Schema
 from .store import fingerprint
 
 DATASETS = tuple(read(plan.SPEC / "population.json"))
 SEED = 20261221
 
 
-def selection(arms):
+class R1:
+    name = "R1"
+    groups = {}
+    schema = Schema
+    arms = plan.ARMS
+    reuse = plan.REUSE
+
+    @staticmethod
+    def verify(checkout=False, inventory_path=None):
+        rows = plan.verify(inventory_path=inventory_path)
+        if checkout:
+            files = read(plan.SPEC / "lock.json")["files"]
+            # The local results index at 0c1ee7b is the only additional allowed digest.
+            for name, expected in files.items():
+                actual = digest(plan.ROOT / name)
+                if (
+                    name == "research/tracking_local.py"
+                    and actual
+                    == "bb343c2ebd1bfc55d4d4559f081ed0ca9113ab93a9f2d966cf15fe2622b74119"
+                ):
+                    continue
+                if actual != expected:
+                    raise ValueError(f"Source drift: {name}")
+            if any(
+                str(p.relative_to(plan.ROOT)) not in files
+                for p in (plan.ROOT / "healthbench").rglob("*.py")
+            ):
+                raise ValueError("Unexpected agent module")
+        return rows
+
+    @staticmethod
+    def versions():
+        return read(plan.SPEC / "lock.json")["variants"]
+
+    @staticmethod
+    def unavailable(name, arm):
+        if not available(name, arm):
+            return "missing authorized dictionary"
+
+    @staticmethod
+    def predict(question, arm, key, parent, context):
+        return question.predict(arm, key, parent, context)
+
+    @staticmethod
+    def runtime():
+        return runtime()
+
+
+def selection(arms, design=R1):
     required = set(arms)
     for arm in arms:
-        required.update(dependencies(arm))
-    if not required or not required.issubset(plan.ARMS):
+        required.update(dependencies(arm, design.reuse))
+    if not required or not required.issubset(design.arms):
         raise ValueError("Unknown arm")
-    return [arm for arm in plan.ARMS if arm in required]
+    return [arm for arm in design.arms if arm in required]
 
 
-def order(arms, rng):
+def order(arms, rng, design=R1):
     emitted = set()
     for arm in rng.sample(arms, len(arms)):
-        for item in (*dependencies(arm), arm):
+        for item in (*dependencies(arm, design.reuse), arm):
             if item not in emitted:
                 emitted.add(item)
                 yield item
 
 
-def schedule(positions, arms, rep):
+def schedule(positions, arms, rep, design=R1):
     rng = random.Random(SEED + rep)
     cases = [(name, i) for name, items in positions.items() for i in items]
     rng.shuffle(cases)
     for name, i in cases:
-        yield name, i, list(order(arms, rng))
+        yield name, i, list(order(arms, rng, design))
 
 
 def available(name, arm):
     return arm != "f6" or name == plan.SIH
 
 
-def describe(rows, config):
+def describe(rows, config, design=R1):
     totals = Counter(predictions=0, unavailable=0)
     for row in rows:
         name, arm = row["dataset"], row["version"].split("@")[0]
@@ -58,7 +107,9 @@ def describe(rows, config):
             n = len(config["positions"][name])
             totals["cells"] += 1
             totals["slots"] += n
-            totals["predictions" if available(name, arm) else "unavailable"] += n
+            totals[
+                "unavailable" if design.unavailable(name, arm) else "predictions"
+            ] += n
     return dict(totals)
 
 
@@ -67,6 +118,8 @@ def runtime():
     return dict(
         runner={p.name: digest(p) for p in sorted(folder.glob("*.py"))},
         lock=digest(plan.SPEC / "lock.json"),
+        plan=digest(Path(plan.__file__)),
+        index=digest(plan.ROOT / "research/tracking_local.py"),
         python=sys.version,
         sqlite=sqlite3.sqlite_version,
         packages={
@@ -100,22 +153,22 @@ def positions(scope, inputs, flags):
     ]
 
 
-def preflight(args):
+def preflight(args, design=R1):
     inventory = args.inventory
-    rows = plan.verify(checkout=True, inventory_path=inventory)
+    rows = design.verify(checkout=True, inventory_path=inventory)
     cm.evaluator()
     population = read(inventory)
     selected = {}
     config = dict(
-        protocol="R1",
-        runtime=runtime(),
+        protocol=design.name,
+        runtime=design.runtime(),
         seed=SEED,
         rep=args.rep,
         model=args.model,
         max_calls=args.max_calls,
         scope=args.scope,
         requested=list(args.variants),
-        arms=selection(args.variants),
+        arms=selection(args.variants, design),
         positions={},
         development={},
         inputs={},
@@ -172,7 +225,7 @@ def preflight(args):
             i for i, flag in enumerate(data["development"]) if flag
         ]
         selected[name] = inputs
-    config["expected"] = describe(rows, config)
+    config["expected"] = describe(rows, config, design)
     return config, selected, hashes
 
 
@@ -180,21 +233,20 @@ def case_key(name, i, arm):
     return f"{name}/{i}/{arm}"
 
 
-def generate(log, transport, inputs, hashes, args):
+def generate(log, transport, inputs, hashes, args, design=R1):
     from contextlib import ExitStack
     from research import h78_catalog
     from .arms import Question
-    from .context import Schema
 
     config = log.config
     models = {}
     docs = {}
     completed = 0
     total = config["expected"]["predictions"]
-    versions = read(plan.SPEC / "lock.json")["variants"]
+    versions = design.versions()
     with ExitStack() as stack:
         for name, i, arms in schedule(
-            config["positions"], config["arms"], config["rep"]
+            config["positions"], config["arms"], config["rep"], design
         ):
             item = inputs[name][i]
             path = item.path
@@ -208,7 +260,7 @@ def generate(log, transport, inputs, hashes, args):
                     if name == plan.SIH
                     else None
                 )
-                schema = Schema(
+                schema = design.schema(
                     name, path, hashes[path], args.source, transport, docs[name], db
                 )
                 if db is not None:
@@ -223,15 +275,15 @@ def generate(log, transport, inputs, hashes, args):
                 [log.identity, schema.identity, item.question, item.clock]
             )
             for arm in arms:
-                if not available(name, arm):
+                if design.unavailable(name, arm):
                     continue
                 key = case_key(name, i, arm)
                 parent = None
-                if arm in plan.REUSE:
-                    source, stage = plan.REUSE[arm].split(".")
+                if arm in design.reuse:
+                    source, stage = design.reuse[arm].split(".")
                     parent = preds[source][stage]
                 context = [identity, versions[arm]["sha256"], parent]
-                preds[arm] = question.predict(arm, key, parent, context)
+                preds[arm] = design.predict(question, arm, key, parent, context)
                 completed += 1
             if completed % 1000 < len(arms) or completed == total:
                 print(

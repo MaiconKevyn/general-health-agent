@@ -41,11 +41,11 @@ BASES = dict(
 REVIEWS = dict(h11=h11, h12=h12, h13=h13, h14=h14, h15=h15, h18=h18, h19=h19)
 
 
-def dependencies(arm):
-    stage = plan.REUSE.get(arm)
+def dependencies(arm, reuse=plan.REUSE):
+    stage = reuse.get(arm)
     if stage:
         parent = stage.split(".")[0]
-        yield from dependencies(parent)
+        yield from dependencies(parent, reuse)
         yield parent
 
 

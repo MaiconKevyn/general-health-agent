@@ -16,7 +16,7 @@ from research import (
     transfer,
 )
 from research.discovery_score import connection
-from .protocol import available, case_key
+from .protocol import R1, case_key
 from .store import fingerprint
 
 
@@ -63,7 +63,7 @@ def assess(case, ref, pred, db=None, judge=None):
     )
 
 
-def score(log, args):
+def score(log, args, design=R1):
     config = log.config
     if not log.get("complete", "generation", log.identity):
         raise ValueError("Resume generation before scoring")
@@ -77,7 +77,7 @@ def score(log, args):
             for i in positions:
                 case, ref = refs[i]
                 for arm in config["arms"]:
-                    if not available(name, arm):
+                    if design.unavailable(name, arm):
                         continue
                     key = case_key(name, i, arm)
                     pred = log.get("prediction", key)
@@ -105,7 +105,7 @@ def calls(log):
             if not key.startswith("catalog/")
             else (key.split("/")[1], "", "catalog", "")
         )
-        group = totals[name, arm]
+        group = totals[name, arm.removesuffix("_draft")]
         if "reused_from" in record:
             group["reused"] += 1
             continue
@@ -155,14 +155,14 @@ def summary(items, controls):
     )
 
 
-def report(log):
+def report(log, design=R1):
     if not log.get("complete", "scoring", log.identity):
         raise ValueError("Incomplete scoring")
     log.check_seal("scoring")
     config = log.config
     usage = calls(log)
     results = []
-    for row in plan.verify():
+    for row in design.verify():
         name = row["dataset"]
         arm = row["version"].split("@")[0]
         if name not in config["positions"] or arm not in config["arms"]:
@@ -173,8 +173,10 @@ def report(log):
             control=row["control"],
             reuse=row["reuse"],
         )
-        if not available(name, arm):
-            results.append(dict(cell, unavailable="missing authorized dictionary"))
+        if "rq" in row:
+            cell.update(rq=row["rq"], role=row["role"])
+        if design.unavailable(name, arm):
+            results.append(dict(cell, unavailable=design.unavailable(name, arm)))
             continue
 
         def load(a, name=name):
@@ -201,8 +203,8 @@ def report(log):
                 )
         cumulative = Counter(usage[name, arm])
         ancestor = arm
-        while ancestor in plan.REUSE:
-            ancestor = plan.REUSE[ancestor].split(".")[0]
+        while ancestor in design.reuse:
+            ancestor = design.reuse[ancestor].split(".")[0]
             cumulative.update(usage[name, ancestor])
         results.append(
             dict(
@@ -225,6 +227,8 @@ def report(log):
         attempts=log.count("attempt"),
         cells=results,
     )
+    if hasattr(design, "contrasts"):
+        body["contrasts"] = design.contrasts(log)
     dest = log.folder / "summary.json"
     if dest.exists() and read(dest) != body:
         raise ValueError("Report drift")
