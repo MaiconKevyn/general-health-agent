@@ -94,6 +94,32 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 
 **Estado e custo.** Proposta exploratória posterior ao início da P9.1, fora da matriz congelada. Nenhuma coleta ou reavaliação autorizada por esta entrada. US$ 0 de API se os registros bastarem para análise local. Tempo de auditoria e avaliação humana a estimar.
 
+### 22 de dezembro de 2026 · RQ1–RQ5 · Da ablação à escolha do agente
+
+**Estado.** Auditoria do desenho após a geração da P9.1, durante a pontuação, sem consultar acertos parciais. As propostas abaixo são exploratórias. Preservar os desfechos e comparadores registrados na [P9.1](../experiments/ablation/v2/luna-full/protocol.md). A [v2](../experiments/ablation/v2/README.md) reúne 42 condições. As 16 centrais cobrem os 17 [contrastes](../experiments/ablation/v2/contrasts.csv). As nove da P9.1 permitem 11 deles, contando cada linha do protocolo uma vez, antes da divisão por conjunto.
+
+| Pergunta | Cobertura P9.1 | O que fica fora desta rodada |
+|---|---:|---|
+| RQ1 · Valores e instruções | 1/3 | B contra A e C.3 contra B. A validação D.1 sobre o mesmo C.3 está coberta. |
+| RQ2 · Perfis e vínculos | 0/2 | H.4 contra D.1 e F.4 contra F.3. |
+| RQ3 · Fontes | 5/5 | Nos conjuntos documentados falta a condição sem as duas fontes para estimar sua interação. |
+| RQ4 · Revisão | 2/4 | G.1 contra D.1 e H.14 contra H.13. Este último muda relações e opções de revisão em conjunto. |
+| RQ5 · Transferência | 3/3 | A confirmação em esquema inédito pertence a E5. |
+
+**Hipótese 1 · O ganho da revisão depende da documentação (RQ3 e RQ4).** Após validar os pares, calcular por pergunta a diferença entre os efeitos de revisar com e sem documentação, mantendo a indução ativa. Em SIHRD9, Spider e BIRD, estimar em pontos percentuais `(H.14 − H.10) − (H.14 sem documentação − H.10 sem documentação)`. Incluir todos os itens respondíveis, inclusive os sem revisão. Usar o pareamento das quatro decisões e os intervalos por grupos do plano. Examinar ativações, ganhos e perdas. Cada par compartilha o rascunho, mas os dois pares podem partir de SQLs diferentes. O contraste mede a interação no procedimento inteiro. A exigência de citação continua fixa. Nos três EHR só existe a condição sem documentação.
+
+**Hipótese 2 · Uma solução mais simples pode preservar o ganho (RQ3 e RQ5).** Comparar, como análise adicional, H.14 com H.7 nos conjuntos documentados e H.14 sem documentação com H.8 e D.1 nos seis conjuntos, respeitando as equivalências da matriz. Separar os cenários de acesso. Os [pares de desenvolvimento](../experiments/2026-12-21-h14/contrasts.csv) no SIHRD9 mostram sete ganhos e nenhuma perda contra H.10, mas cinco ganhos e seis perdas contra H.7. Superar o próprio rascunho é insuficiente para selecionar o sistema completo.
+
+**Hipótese 3 · A indução pode complementar ou repetir a documentação (RQ3).** Para separar esse efeito, manter a mesma cadeia de H.10 e H.14 e cruzar documentação presente ou ausente com indução presente ou ausente. Em SIHRD9, Spider e BIRD falta o par sem ambas as fontes. D.1 também muda a construção do contexto e não preenche essa célula. Se essa interação for decisiva para a escolha, uma repetição do par ausente nos três conjuntos exigiria 1.934 rascunhos novos e revisões condicionais. Nos três EHR a documentação já está ausente. Avaliar o ganho da indução dentro de cada condição de acesso e a diferença entre esses ganhos onde houver os quatro pares de rascunho e revisão.
+
+**Seleção proposta.** Usar as 600 perguntas de desenvolvimento para escolher uma configuração comum por cenário, sem escolher um vencedor por banco. Antes de comparar finalistas, fixar a lista de componentes e dependências, o ganho mínimo relevante, as margens admissíveis de perda por banco e de recusas corretas e os limites de custo e latência. Entre os elegíveis, priorizar a média de EX com peso igual nos quatro conjuntos de saúde, conferir a estabilidade sem SIHRD9 e preferir a solução mais simples diante de ganhos incertos. Mostrar também os dois controles gerais. As 6.075 perguntas restantes permitem verificar estabilidade retrospectiva. Não constituem teste cego.
+
+**Confirmação proposta (RQ1–RQ5).** Congelar a candidata e a alternativa simples. Comparar com D.1 e retirar um componente por vez da candidata, mantendo os demais quando possível. Se a remoção inviabilizar outra etapa, declarar o bloco avaliado. Para interações prioritárias, comparar os dois componentes juntos, cada um sozinho e ambos ausentes sobre a mesma base. Repetir os contrastes decisivos com gerações independentes e comparar sob orçamento equivalente quando houver chamadas adicionais. Reservar a confirmação de transferência para E5. Restringir a conclusão às combinações testadas.
+
+**Viabilidade e custo.** Analisar pares já pontuados custa US$ 0 de API. O [executor](../research/paper2.py) registra o rascunho sem indução como etapa interna. Verificar integridade e aplicar a mesma validação de literais e avaliação em estudo separado antes de usá-lo como controle. Essa etapa não é uma previsão já pontuada de H.10.
+
+Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver reuso integral compatível das nove condições. Isso não equivale ao número de chamadas nem resolve a seleção por si só. Priorizar lacunas relevantes para a candidata. Orçar novas gerações e repetições após definir os finalistas. Nenhuma extensão, reavaliação ou coleta foi autorizada por esta entrada.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |
