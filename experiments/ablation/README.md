@@ -6,6 +6,8 @@ A v2 incorpora três controles de fonte e preserva as 39 condições de R1. Use 
 
 A [H.20](h20/README.md) é uma extensão exploratória fora da matriz congelada. Testa hipóteses sobre filtros diretamente nos bancos a partir de H.14 sem documentação. O [diário do Paper 2](../../docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) registra as decisões sobre inclusão.
 
+[H.21 com Luna](h21/README.md) · [Comparações com os braços anteriores](h21/contrasts.csv) · [Decisões do seletor](h21/paired.csv)
+
 [Auditoria das hipóteses H.20](h20-audit/README.md) · [Classificação de 183 erros](h20-audit/inventory.csv) · [Cobertura e risco nos 514 pares respondíveis](h20-audit/coverage.csv)
 
 [Controles de fonte com Luna em 600 perguntas](v2/luna-sample/README.md) · [Métricas por conjunto](v2/luna-sample/metrics.csv) · [Comparações pareadas](v2/luna-sample/contrasts.csv)

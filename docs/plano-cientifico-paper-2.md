@@ -46,7 +46,7 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 
 **Decisão.** Preservar a validação da H.20 para reprodução. Não reduzir o limiar ou remover a citação com base no replay. Em 15 dos 66 erros nos EHR, D.1 ou H.8 já tinha uma resposta aceita, enquanto nenhuma troca de campo da H.20 acertou nesses bancos. Isso justifica estudar alternativas que possam mudar outras partes da consulta. O artigo registra a cobertura e o risco de regressão.
 
-### H.21 proposta · RQ3 e RQ5 · Escolha entre consultas completas sem documentação
+### 22 dez 2026 · H.21 medida · RQ3 e RQ5 · Escolha entre consultas completas sem documentação
 
 **Hipótese.** Comparar duas consultas produzidas com evidências diferentes permite corrigir decisões de fonte, junção, granularidade e projeção que uma troca de campo não alcança. A H.14 sem documentação fornece a resposta padrão. D.1 fornece uma alternativa gerada sem glossas. Entre os 183 erros, D.1 acertou 26 e errou 30 dos 331 acertos da base. Acrescentar H.8 elevaria a cobertura para 31 erros e a exposição para 43 acertos. Estes são limites observados por seleção retrospectiva, sem estimativa de ganho líquido.
 
@@ -56,7 +56,11 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 4. **Isolar o efeito.** Comparar a seleção com a H.14 sem documentação e com D.1 sozinha. Como controle de orçamento, repetir H.14 sem documentação e usar o mesmo seletor entre os dois rascunhos completos, registrando chamadas, tokens e latência. Separar a revisão interna de H.14 do custo do seletor. Reservar H.8 para uma ablação adicional. Se a repetição igualar o efeito, não atribuir o ganho à diversidade de fontes.
 5. **Decidir.** Exigir ganho líquido nas 314 respondíveis de saúde, saldo positivo também nos três EHR juntos e em pelo menos dois esquemas de saúde, sem reduzir as 68 recusas corretas em 86. Informar ganhos, perdas, falhas, cobertura, CM, custo incremental e total. Relatar separadamente a sensibilidade sem SIHRD9 e os controles gerais. A promoção à matriz ainda exige protocolo próprio e confirmação em banco e famílias inéditos.
 
-**Estado e custo.** Proposta sem implementação ou coleta. O primeiro braço pode reutilizar as duas gerações históricas e consumir até uma revisão extra por pergunta divergente. O controle exige outra geração com sua revisão interna quando aplicável. Estimar custo real por braço após medir as divergências localmente e antes de autorizar inferência. Manter as 42 condições da v2 intactas.
+**Resultado.** A [seleção medida](../experiments/ablation/h21/README.md) atingiu os critérios direcionais na amostra de desenvolvimento. Em saúde, passou de 202 para 203 em 314, com cinco ganhos e quatro perdas. Nos três EHR juntos passou de 148 para 149 em 214. EHRSQL ganhou um acerto e eICU ganhou dois. MIMIC-III perdeu dois e SIHRD9 permaneceu em 54. As 68 recusas corretas foram preservadas. Dos quatro acertos líquidos no total, BIRD contribuiu com quatro, Spider perdeu um e saúde ganhou um. Reutilizar as duas gerações exigiu 89 novas chamadas ao Luna, estimadas em US$ 0,031. Com os dois caminhos de geração e preparo, o custo estimado seria US$ 0,733.
+
+**Decisão.** Manter as 42 condições da v2 intactas. Um acerto líquido em saúde numa amostra já explorada não justifica promover a H.21. Duas das três perdas em MIMIC-III ocorreram em trocas que o revisor classificou como projeção. Auditar essas trocas sem criar exceções por banco.
+
+**Próximo controle, ainda sem coleta.** Testar se a diversidade das fontes acrescenta algo à segunda geração. Reutilizar a base e repetir a H.14 sem documentação com o catálogo congelado nas mesmas 600 perguntas. Aplicar a mesma seleção, limitando ambos os braços a duas consultas e uma decisão por divergência. Registrar a revisão interna, o custo e a latência, pois os dois geradores têm custos diferentes. A preços históricos, estimamos US$ 0,38 pela nova geração com revisões internas e cerca de US$ 0,03 pelo seletor se a taxa de divergências se repetir. Exigir vantagem da H.21 sobre essa repetição em saúde e nos EHR, sem perda de recusas, antes de investigar transferência em esquemas inéditos. Em caso de empate, o efeito da diversidade segue em aberto.
 
 ## Perguntas e decisões científicas
 
