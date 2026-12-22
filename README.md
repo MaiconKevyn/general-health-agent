@@ -6,6 +6,10 @@ O General Health Agent transforma perguntas em SQL, executa a consulta localment
 
 ## Resultados e histórico
 
+**[Catálogo das 39 variantes](experiments/ablation/README.md)** · [Matriz por conjunto](experiments/ablation/v1/matrix.csv) · [Protocolo científico v1](experiments/ablation/v1/protocol.md)
+
+A ablação integral está em preparação. As seis partições somam 6.675 perguntas. O catálogo distingue o que cada componente testa, qual previsão reutiliza e quais adaptações faltam para uma rodada comum. Confira as definições e a cobertura com `python3 -S -m research.ablation_plan`.
+
 **[Abrir o relatório de experimentos](experiments/README.md)** · [Filtrar resultados em CSV](experiments/resultados.csv) · [Consultar estudos e commits](experiments/registro.csv)
 
 O relatório reúne as ablações de A até H.19, os controles, as rodadas com GPT-6 Luna, GPT-5.4 mini e Qwen2.5-Coder 14B e os diagnósticos posteriores. Cada estudo aponta para suas métricas, artefatos publicados e pastas locais. Na amostra de 600 perguntas, H.14, H.15 e H.19 empataram com 353/514 acertos de execução e 68/86 recusas corretas.

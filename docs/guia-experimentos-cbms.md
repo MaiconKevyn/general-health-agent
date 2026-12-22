@@ -10,6 +10,14 @@ Para avaliar o planejamento explícito, compare B.2 com B.1 nas [métricas de de
 
 Para iniciar uma mudança, siga o [fluxo de trabalho do projeto](../AGENTS.md). Ele reúne os testes sem API, a execução do agente, a avaliação de nove perguntas, a sincronização do manuscrito e a verificação do commit remoto. Para publicação, use os protocolos completos indicados neste guia.
 
+## Ablação integral em preparação
+
+Consulte o [catálogo v1](../experiments/ablation/README.md) antes de escolher um controle. Ele fixa 39 definições com código e hipóteses. A [matriz](../experiments/ablation/v1/matrix.csv) separa as 234 combinações por conjunto, incluindo as que precisam de adaptações, documentação externa ou tratamento como repetição. Os resultados históricos permanecem vinculados aos protocolos de origem. O artigo congelado cobre os cinco conjuntos SQLite. A nova proposta inclui também SIHRD9 em DuckDB.
+
+1. Verifique a versão, as referências e a ordem dos casos com os [comandos de auditoria](../experiments/ablation/README.md#verificação). Preserve os 100 itens de desenvolvimento por conjunto como estrato identificável e registre o complemento separadamente.
+2. Fixe o executor e as escolhas do [plano de análise](../experiments/ablation/v1/protocol.md) antes de coletar. Ao mudar uma intervenção, crie outra versão e guarde a anterior. Identifique as revisões que partem da mesma geração, sem cobrar ou contar o rascunho duas vezes.
+3. Registre para cada lote a versão e seu hash, o modelo, o conjunto, a repetição, a entrada reutilizada, o avaliador, a cobertura, o custo e o caminho privado. Teste a retomada com cliente simulado. Publique apenas derivados permitidos e registre cada estudo conforme o fluxo abaixo.
+
 ## Registro de experimentos
 
 O [relatório geral](../experiments/README.md) abre com a comparação por conjunto nas seis amostras. O [registro](../experiments/registro.csv) tem uma entrada por estudo. Uma pasta pode reunir várias variantes ou reaproveitar previsões anteriores. O [CSV de resultados](../experiments/resultados.csv) separa estudo, etapa, modelo, variante, conjunto, modo do avaliador e repetição. EX é recalculada em porcentagem pelos acertos e respondíveis de cada linha. CM mantém a precisão publicada. O arquivo inclui resultados principais e sensibilidades registradas por modo. Para dificuldade, subgrupos, custo e latência, abra as tabelas originais pelo índice.
