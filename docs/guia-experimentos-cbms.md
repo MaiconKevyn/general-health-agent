@@ -158,6 +158,12 @@ O [estudo de granularidade e cardinalidade](../experiments/2026-12-21-h16/README
 
 A queda no MIMIC-IV foi a maior entre os seis contrastes primários. Nenhum deles alcançou significância após Holm. A H.16 usa outra geração, com evidência local, instruções e formato diferentes. Os dados não isolam cada mecanismo. Confira os resultados por pergunta e por conjunto com `python3 -S -m research.h16_tables`. O estudo de desenvolvimento com revisão adicional permanece separado do manuscrito congelado.
 
+## H.17 frente à H.14 e à H.16
+
+O [estudo de geração direta com cardinalidade](../experiments/2026-12-21-h17/README.md) reutiliza os 34 perfis e as 600 entradas da H.16. A H.17 acrescenta evidência de cardinalidade ao contexto da H.14 e mantém seu contrato de resposta. Gerou 336 acertos iniciais e chegou a 341/514 (66,34%) após 131 revisões. Os cinco ganhos da revisão ocorreram no SIHRD9. As recusas corretas somaram 65/86. O custo estimado foi de US$ 0,4127.
+
+A H.17 ganhou 20 e perdeu 32 frente à H.14, com saldo de −12. Frente à H.16, ganhou 25 e perdeu 24. A recuperação de seis acertos líquidos no MIMIC-IV coincidiu com perdas líquidas de três no BIRD e três no MIMIC-III. Nenhum dos 12 contrastes primários atingiu significância após Holm. Mantemos a H.14 como referência. Confira os pares com `python3 -S -m research.h17_tables`. As gerações independentes e a reutilização da amostra limitam a atribuição causal. Esta ablação com revisão adicional e dois dialetos permanece separada do artigo congelado.
+
 ## Análise adicional de componentes SQL
 
 O [CM-DAVINT v1](../experiments/2026-12-20-cm/README.md) mede semelhança de cláusulas sobre os SQLs salvos, antes do pós-processamento dos avaliadores. Use `python -m healthbench.cm --source runs/baseline-d1` após a [preparação](../README.md#correspondência-de-componentes-sql-cm). Para o painel com transferência e Mini, o protocolo indica os arquivos privados e a verificação das somas de controle.

@@ -309,6 +309,19 @@ Use uma fotografia SQLite estática, autorizada, e um cache privado. O primeiro 
 
 Nas mesmas 600 perguntas, a H.16 acertou 340/514 e recusou corretamente 74/86. A H.14 acertou 353/514 e recusou 68/86. Mantemos a H.14 como referência de EX. Veja a [comparação agregada](experiments/2026-12-21-h16/overall.csv) e o [efeito da revisão](experiments/2026-12-21-h16/drafts.csv).
 
+### H.17 · Evidência de cardinalidade e geração direta de SQL
+
+A [H.17](experiments/2026-12-21-h17/README.md) fornece ao Luna os padrões de repetição, chaves e vínculos da H.16. O modelo responde diretamente com SQL ou nulo. A revisão seletiva e a validação local seguem a H.14.
+
+```bash
+python -m healthbench.h17 "$db" "How many different singers performed at each stadium?" --cache runs/catalog-h10
+python3 -S -m research.h17_tables
+```
+
+O primeiro comando usa SQLite estático autorizado e cache privado. Pode gerar custo de catálogo, geração e revisão. Envia o contexto da H.14 e a evidência de cardinalidade selecionada. O segundo confere as tabelas sem API.
+
+Nas mesmas 600 perguntas, a H.17 acertou 341/514 respondíveis e recusou corretamente 65/86 irrespondíveis. Frente à H.16, ganhou 25 acertos e perdeu 24. Frente à H.14, ganhou 20 e perdeu 32. Mantemos a H.14 como referência de EX. Veja a [comparação entre variantes](experiments/2026-12-21-h17/overall.csv) e os [contrastes por conjunto](experiments/2026-12-21-h17/contrasts.csv).
+
 ## Estudo para o CBMS
 
 O artigo [*What Execution Accuracy Hides in Clinical Text-to-SQL*](paper/main.tex) segue o [tema A da FAMOUS 2027](https://sites.google.com/unicz.it/famous-ieeecbms2027/). A questão central (RQ3) é se acertar repetidamente no mesmo banco basta para confiar na consulta quando os registros mudam. As ablações (RQ1) e a transferência entre esquemas e modelos (RQ2) contextualizam essa análise.

@@ -1,0 +1,7 @@
+dataset,n,initial_accepted,final_accepted,gains,losses,initial_cm,reviewed,changed,with_links,with_observed_many,gains_vs_h16draft,losses_vs_h16draft
+sihrd9,100,67,72,5,0,40.4717,39,9,100,100,3,1
+spider,100,79,79,0,0,40.5808,7,0,100,57,1,0
+bird,100,49,49,0,0,37.3129,50,0,100,92,5,8
+ehrsql,80,63,63,0,0,40.1375,14,0,100,100,8,2
+eicu,67,42,42,0,0,32.2239,9,0,100,100,4,4
+mimic_iii,67,36,36,0,0,27.6269,12,0,100,100,5,8
