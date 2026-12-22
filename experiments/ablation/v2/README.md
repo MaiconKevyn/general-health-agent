@@ -4,6 +4,10 @@
 
 A v2 mantém as [39 definições históricas](../v1/variants.csv) e acrescenta três controles de fonte. A [população](../v1/population.json) e a auditoria são as mesmas de R1. Cada condição tem um identificador, um componente, uma pergunta principal, um comparador e uma dependência de geração quando aplicável. A coluna `control` orienta a comparação local da célula. A coluna `reuse` identifica o rascunho consumido. Para o artigo, a direção dos efeitos segue `intervention` menos `control` em [contrasts.csv](contrasts.csv).
 
+## Medição dos controles na amostra de desenvolvimento
+
+A [coleta com Luna](luna-sample/README.md) usa as mesmas 600 perguntas de D.1, H.10 e H.14. Consulte as [métricas](luna-sample/metrics.csv), os [pares por pergunta de pesquisa](luna-sample/questions.csv) e as [comparações completas](luna-sample/contrasts.csv). O executor da amostra reutiliza os fatos e grafos congelados e paraleliza as chamadas ao provedor. Tem um protocolo próprio para preservar o pareamento com as medições históricas. A matriz integral continua planejada.
+
 ## Quais variantes respondem a cada pergunta?
 
 | Grupo | Comparações centrais | Extensões exploratórias da família |
@@ -71,4 +75,4 @@ O arquivo privado `$out/summary.json` separa métricas por célula, custos incre
 
 A v2 verifica o [contrato v1](../v1/lock.json), a matriz e os hashes de implementação. O executor admite também a revisão de [0c1ee7b](https://github.com/MaiconKevyn/general-health-agent/commit/0c1ee7b) do indexador local de relatórios, registrada por hash. A verificação histórica estrita de v1 continua disponível no checkout original. Mudanças de fontes, prompts ou protocolo exigem outra revisão.
 
-**Limite da validação** — A simulação usa respostas sintéticas. Apenas `generate` com modelo real explícito e limite acumulado de tentativas abre o provedor. Qualquer coleta real exige registrar antes permissões, custo, modelo, commit, partição e repetição. Manter dados, perguntas, previsões e diários privados. Publicar somente derivados revisados em estudo próprio.
+**Limite da simulação** — A simulação usa respostas sintéticas. Apenas `generate` com modelo real explícito e limite acumulado de tentativas abre o provedor. Qualquer coleta real exige registrar antes permissões, custo, modelo, commit, partição e repetição. Manter dados, perguntas, previsões e diários privados. Publicar somente derivados revisados em estudo próprio.

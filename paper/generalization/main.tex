@@ -9,7 +9,7 @@
     ItalicFont=texgyretermes-italic.otf,
     BoldItalicFont=texgyretermes-bolditalic.otf]
 \fi
-\usepackage{amsmath,balance,booktabs,tikz,url}
+\usepackage{amsmath,booktabs,tikz,url}
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \hyphenation{data-base data-bases bench-mark bench-marks}
@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-Which parts of a hospital reporting rule can a text-to-SQL agent recover from a database? We study an agent that builds a catalog of declared types, observed relations, model-generated descriptions and local definitions. It uses the origin of each statement to decide which changes to a query are permissible. In an exploratory comparison of 600 questions, the catalog and review pipeline gained 49 execution matches and lost 23 relative to a baseline that linked values and checked literal spelling. One documented admissions database accounted for 20 of the 26 net gains. All 11 accepted edits to the catalog-based drafts relied on definitions from that database. These observations motivate two paired comparisons. We will vary access to external and generated descriptions throughout retrieval, drafting and review, then measure performance without external descriptions across health databases. A separate first-connection test will assess transfer to an unseen schema. The development results leave open whether the agent can recover local reporting conventions without documentation.
+Which parts of a hospital reporting rule can a text-to-SQL agent recover from a database? We study an agent that builds a catalog of declared types, observed relations, model-generated descriptions and local definitions. It uses the origin of each statement to decide which changes to a query are permissible. In an exploratory comparison of 600 questions, the catalog and review pipeline gained 49 execution matches and lost 23 relative to a baseline that linked values and checked literal spelling. One documented admissions database accounted for 20 of the 26 net gains. All 11 accepted edits to the catalog-based drafts relied on definitions from that database. On that database, removing the dictionary reduced matches from 71 to 54 per 100 questions. Keeping the dictionary and removing generated descriptions yielded 73 matches. Across four health datasets, the system without external definitions improved on the baseline by 2.93 percentage points on average. The results suggest that gains from review can depend on local documentation. Transfer to an unseen institution remains untested.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -35,7 +35,7 @@ Consider a hospital with one inpatient stay, from June 30 to July 2. A monthly r
 
 The distinction matters when moving a query interface between hospitals. A team can supply a dictionary for one installation and still have little evidence about what the same agent will do at the next one. Even two systems with similar execution scores may differ in the evidence they use and the work required to connect them.
 
-We define \emph{self-adaptation} as building and using a database-specific catalog under a common procedure, with fixed model weights and no hand-coded reporting rules for the target institution. We separate the permissions and SQL dialect supplied by a database adapter from the semantic information supplied by a dictionary. Our primary questions concern the source of field meanings and the transfer of a system that operates without external descriptions. We first examine existing development results. We then specify which comparisons could distinguish these explanations and where an independent evaluation is necessary.
+We define \emph{self-adaptation} as building and using a database-specific catalog under a common procedure, with fixed model weights and no hand-coded reporting rules for the target institution. We separate the permissions and SQL dialect supplied by a database adapter from the semantic information supplied by a dictionary. Our primary questions concern the source of field meanings and the transfer of a system that operates without external descriptions. We compare three source restrictions on the same development questions and specify a separate test on an unseen schema.
 
 \section{Related Work}
 EHRSQL collected questions from hospital staff and introduced answerable and unanswerable tasks over electronic health records (EHRs)~\cite{ehrsql}. The EHRSQL 2024 shared task studied reliable query generation and abstention~\cite{shared} using a MIMIC-IV demonstration database~\cite{demo}. Work on patient similarity also evaluates the reasoning behind cohort definitions with clinical rubrics~\cite{clinsql}. In the monthly report example, a reviewer likewise needs to establish the intended event before judging the query.
@@ -127,10 +127,41 @@ H.14 matched 353 of 514 references, compared with 327 for D.1. The 26 additional
 A simpler method provides an important control. On SIHRD9, adding the external dictionary to the baseline yielded 72 matches. Using generated descriptions alone yielded 54. The complete review pipeline yielded 71, of which 70 also passed the evaluator's stricter projection criterion. The comparison does not isolate documentation because these systems differ in retrieval and generation.
 
 \subsection{What did review change?}
-The comparison with H.10 holds the raw draft fixed. H.14 requested 130 reviews. The model proposed twelve edits, of which the validator accepted eleven. All eleven cited documented definitions in SIHRD9. Seven converted a mismatch into a match. Two preserved a match and two preserved a mismatch. Review changed no SQL in the other five datasets. Thus the additional EHR matches relative to D.1 were already present before review. Without a control that removes documentation at the start of the process, the development data cannot establish how much of the advantage would survive a new connection.
+The comparison with H.10 holds the raw draft fixed. H.14 requested 130 reviews. The model proposed twelve edits, of which the validator accepted eleven. All eleven cited documented definitions in SIHRD9. Seven converted a mismatch into a match. Two preserved a match and two preserved a mismatch. Review changed no SQL in the other five datasets. Thus the additional EHR matches relative to D.1 were already present before review. This concentration motivated a second experiment that varied access to descriptions from the start of retrieval.
 
-\section{Planned Paired Evaluation}
-We have implemented the source controls. The following design concerns the planned full-population evaluation. Table~\ref{tab:development} contains only historical development results.
+\subsection{Removing a source of field descriptions}
+We retained the frozen schema facts, candidate values, database snapshots and relation graphs from the historical runs. On the 300 questions with external descriptions, we removed these descriptions before rebuilding the retrieval index. H.14 reviewed the resulting H.10 draft. On the other 300 questions the original systems already lacked external descriptions, so we reused their predictions. For the control without induced descriptions, we generated a separate draft on each of the 600 questions. In the EHR datasets this last control has neither source of descriptions.
+
+\begin{table}[t]
+\caption{Source controls on the development sample. A counts answerable questions. System columns count accepted results. D and I denote removal of external definitions and induced descriptions, respectively. Gains and losses compare H.14 without external definitions with D.1. The three EHR rows reuse the original outputs in both D columns.}
+\label{tab:controls}
+\centering
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Dataset & A & H.10 $-$D & H.14 $-$D & H.14 $-$I & G & L \\
+\midrule
+SIHRD9 & 100 & 54 & 54 & 73 & 5 & 2 \\
+MIMIC-IV & 80 & 64 & 64 & 59 & 6 & 5 \\
+eICU & 67 & 42 & 42 & 45 & 6 & 4 \\
+MIMIC-III & 67 & 42 & 42 & 40 & 7 & 4 \\
+\midrule
+Spider & 100 & 80 & 80 & 79 & 2 & 1 \\
+BIRD & 100 & 49 & 49 & 49 & 4 & 10 \\
+\midrule
+Total & 514 & 331 & 331 & 345 & 30 & 26 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The new run used 900 draft calls and 188 review calls to GPT-6 Luna. Estimated incremental inference cost was US\$0.53 at the project rates, excluding earlier catalog construction and reused outputs. On the 300 newly evaluated questions without external definitions, the reviewer retained all 95 drafts it inspected. Without induction it inspected 93 drafts and changed ten, all in SIHRD9 and all citing documented definitions. Our review policy requires evidence from the question or an authorized definition. Removing definitions therefore changes both retrieval and the evidence that can justify an edit.
+
+Table~\ref{tab:controls} shows that removing the dictionary in SIHRD9 reduced H.14 from 71 matches to 54, with three gains and 20 losses. Keeping the dictionary and removing induced descriptions yielded 73 matches, with five gains and three losses relative to the full pipeline. The stricter projection criterion accepted 53 and 71 results, respectively. In Spider, the two restricted versions matched 80 and 79 references. In BIRD both matched 49, but each succeeded on five questions the other missed.
+
+Without external descriptions, H.14 gained 24 matches and lost 15 relative to D.1 across the four health datasets. The mean difference with equal dataset weights was +2.93 percentage points. Across all six datasets, the same pipeline matched 331 of 514 references, compared with 345 without induction and 353 with all available evidence. The two restricted versions each correctly refused 68 of 86 unanswerable questions. Five refusals improved and five regressed when we removed induction. Since all unanswerable items came from schemas without external descriptions, these data cannot measure the effect of removing external definitions on refusals.
+
+\section{Planned Full-Population Evaluation}
+The following plan extends the development comparison to the full benchmark partitions.
 
 \subsection{Population and comparisons}
 The design covers 6,675 questions across 35 databases. Of these, 5,267 are answerable and 1,408 are unanswerable. The four health datasets each contribute one database. Spider contributes 20 and BIRD contributes eleven. We will separate the 600 development questions from the remaining 6,075. Prior work on these datasets and repeated question families preclude treating the remainder as an independent test set. In the three EHR datasets, 1,037 of the remaining 3,119 answerable questions share a question family with a development item in the same schema.
@@ -138,23 +169,7 @@ The design covers 6,675 questions across 35 databases. Of these, 5,267 are answe
 The protocol defines 42 conditions. Sixteen cover the five research questions. A nine-condition subset includes the dependencies for the two primary questions below. We will fix the model, database snapshot, question, evaluator and repetition within each pair. Where two procedures share a draft, we will record the shared generation explicitly. We will exclude reference SQL, evaluator outputs, item identifiers and family labels from induction, retrieval, generation and review.
 
 \subsection{RQ3. What can the agent infer without definitions?}
-For each documented dataset, we will compare H.14 with only induced descriptions against H.14 with only external descriptions. We will also compare the full pipeline with each restricted version (Table~\ref{tab:masks}). SIHRD9 supplies a data dictionary, Spider supplies normalized column labels and BIRD supplies field metadata. Question-specific hints are excluded. On SIHRD9 the authorized vocabulary tables remain searchable as data when the dictionary is removed.
-
-\begin{table}[t]
-\caption{Proposed source controls on documented databases. All retain the schema, permitted values, observed profiles and relation graph. Each review consumes a draft with the same restrictions.}
-\label{tab:masks}
-\centering
-\footnotesize
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lllc@{}}
-\toprule
-Review condition & External & Induced & Draft \\
-\midrule
-Full & Yes & Yes & H.10 \\
-No documentation & No & Yes & H.10 without dictionary \\
-No induction & Yes & No & Internal, no induction \\
-\bottomrule
-\end{tabular*}
-\end{table}
+For each documented dataset, we will compare H.14 with only induced descriptions against H.14 with only external descriptions. We will also compare the full pipeline with each restricted version under the same masks as in Table~\ref{tab:controls}. SIHRD9 supplies a data dictionary, Spider supplies normalized column labels and BIRD supplies field metadata. Question-specific hints are excluded. On SIHRD9 the authorized vocabulary tables remain searchable as data when the dictionary is removed.
 
 We will remove the disallowed source before catalog construction and indexing. A reviewer working from a full draft could inherit a field choice that depended on a hidden definition. Generating a restricted draft prevents this form of carryover. We will compare full and restricted H.10 to locate effects before review, then examine which conflicts triggered review and which proposals were rejected. The contrast measures the combined consequences of a source restriction, including changes to edit eligibility. On documented databases the design lacks a condition with both sources removed, so it cannot identify their full interaction.
 
@@ -176,23 +191,23 @@ Two reviewers will assess a stratified sample of gains, losses, stable matches a
 
 We propose a separate test on an authorized health schema and question families withheld from development. The procedure and allowed evidence will be frozen before the team inspects the schema. Independent assessors will prepare references and include questions that cannot be answered. We will time the connection from the first authorized access to the first answer and record adapter changes, human effort and every semantic mapping supplied at setup. We will compare the baseline and the pipeline without descriptions from external sources before any manual semantic mapping. If a dictionary is available, we will repeat the source comparison in isolated catalogs. Any repair informed by reference results will belong to a subsequent development phase.
 
-\balance
 \section{Discussion and Limitations}
-The development comparison suggests two competing explanations. The system may recover information that is implicit in database structure, or it may be particularly effective at exploiting an existing dictionary. On the three EHR datasets, selective review left every draft unchanged. This outcome could reflect accurate drafts, limited alternatives or a lack of admissible evidence for a change. Recording triggers, proposals and vetoes will help separate these possibilities.
+The large gain in SIHRD9 depended on access to local definitions in this sample. The smaller gains on the EHR datasets were present before review. A fresh draft accompanies each source restriction, so paired differences also reflect generation variability. The original controls came from earlier runs on the same inputs. We observed one generation per question and condition. We cannot infer that induction harms SIHRD9 performance from a two-match difference.
 
 SIHRD9 is the only documented health dataset in the design. Language, database engine, local metadata and evaluation policy vary together. Two general-domain controls can test whether an effect recurs elsewhere, but cannot establish its clinical relevance. Model variation and possible exposure to public benchmarks further limit inference. Similar EX estimates would be insufficient to establish that generated descriptions can replace local definitions. Such a claim requires an independently justified margin and an adequately powered comparison on new data.
 
 \section{Ethics and Reproducibility}
-This research concerns database queries and has no validation for patient care. The historical pipeline executed SQL locally. Depending on the condition, model requests can include questions, schema information, candidate values, profiles and definitions. Filtering cannot guarantee anonymity. Before further collection, each source requires a documented review of access, provider transfer, retention and redistribution permissions. Institutional review status and applicable consent requirements remain to be confirmed before submission.
+This research concerns database queries and has no validation for patient care. We executed SQL locally. Depending on the condition, model requests included questions, schema information, candidate values, profiles and definitions. Filtering cannot guarantee anonymity. Before further collection, each source requires a documented review of access, provider transfer, retention and redistribution permissions. Institutional review status and applicable consent requirements remain to be confirmed before submission.
 
-Revision \texttt{c2e87cd} of the \href{https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369}{General Health Agent repository} on GitHub contains the development aggregates and the protocol for varying evidence sources. The public package excludes private databases, prompts containing data, generated queries and review logs.
+Revision \texttt{c2e87cd} of the \href{https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369}{General Health Agent repository} on GitHub contains the development aggregates and the protocol for varying evidence sources. The \href{https://github.com/MaiconKevyn/general-health-agent/tree/main/experiments/ablation/v2/luna-sample}{paired source-control report} includes the new measurements and code for reconstructing the tables. The public package excludes private databases, prompts containing data, generated queries and review logs.
 
 \section{Conclusion}
-The historical comparison localizes the benefit of selective review to one documented database. Whether a system can infer a field's role and whether that role justifies a reporting decision are distinct questions. The proposed comparisons test the cost of removing each source of meaning. A first-connection study is still needed to establish how much assistance a new institution must provide.
+The historical comparison localizes the benefit of selective review to one documented database. Whether a system can infer a field's role and whether that role justifies a reporting decision are distinct questions. The restricted system retained a small advantage over the baseline across the four health datasets, while losing 17 matches on the documented admissions database relative to the full pipeline. A first-connection study is still needed to establish how much assistance a new institution must provide.
 
 \section*{Acknowledgment}
 OpenAI Codex assisted with drafting and editing the manuscript, preparing the diagram and developing consistency checks. Author review of the text and disclosures is pending.
 
+\IEEEtriggeratref{5}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

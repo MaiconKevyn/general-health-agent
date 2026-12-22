@@ -16,7 +16,15 @@ A seleção prioritária combina RQ3 e RQ5 em nove condições com suas dependê
 python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodoc h14_noind
 ```
 
+## Reprodução dos controles de fonte
+
+A [medição de desenvolvimento](../experiments/ablation/v2/luna-sample/README.md) compara os três controles com D.1, H.10 e H.14 na ordem dos pares originais. Use `python3 -S -m research.source_control_tables` para reconstruir as tabelas sem API ou banco. A [planilha de contrastes](../experiments/ablation/v2/luna-sample/contrasts.csv) usa a nova condição menos o comparador. A [tabela por pergunta científica](../experiments/ablation/v2/luna-sample/questions.csv) segue a direção de cada hipótese da v2.
+
+Para medir o efeito de retirar a documentação, filtre por SIHRD9, Spider ou BIRD. Para transferência, use as seis partições e dê peso igual a cada conjunto no resumo de saúde. Nos três EHR os resultados sem documentação de H.10 e H.14 vêm do estudo anterior. Não os trate como novas gerações. A coleta integral, a revisão independente e o teste com banco inédito continuam separados desta medição.
+
 ## Protocolos históricos e reprodução
+
+O [guia das versões anteriores](reproducao-historica.md) reúne os comandos originais, as explicações das variantes e os resultados de avaliação usados pelo primeiro artigo.
 
 [Comece pelo guia do laboratório](guia-laboratorio.md) · [Estudo de D.1](../experiments/2026-12-19-d1/README.md) · [Resultados D.1](resultado-baseline-d1.md) · [Critérios de parada](decisao-cbms.md) · [Estudo de C.3](../experiments/2026-12-19-c3/README.md) · [Sete variantes](resultado-baseline-c3.md) · [Estudo de C.2](../experiments/2026-12-19-c2/README.md) · [Seis variantes](resultado-baseline-c2.md) · [Estudo de C.1](../experiments/2026-12-19-c1/README.md) · [Cinco variantes](resultado-baseline-c1.md) · [Reprodução da ablação](../experiments/2026-12-19-b1/README.md) · [Comparação das quatro variantes](resultado-baseline-b1.md) · [Plano inicial](arquitetura-e-benchmarks.md) · [Resultados A](resultado-baseline.md) · [B](resultado-baseline-b.md) · [B.2](resultado-baseline-b2.md)
 

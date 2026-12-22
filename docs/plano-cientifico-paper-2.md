@@ -20,6 +20,16 @@ Nas [600 perguntas de desenvolvimento com Luna](../experiments/2026-12-21-h14/me
 
 H.14 ganhou 49 acertos e perdeu 23 frente a D.1. Dos 26 acertos líquidos, 20 vieram do SIHRD9. Spider ganhou um e BIRD perdeu um. Os sete acertos líquidos de H.14 sobre H.10 vieram do SIHRD9, onde H.7, com dicionário, já acertava 72/100. Isso motiva testar se a documentação explica parte do ganho. A amostra orientou escolhas de arquitetura e não serve para confirmar a hipótese.
 
+## Medição dos três controles na mesma amostra
+
+A [rodada de 22 de dezembro](../experiments/ablation/v2/luna-sample/README.md) reuniu 1.200 previsões novas e 600 reusos identificados. A [tabela de contrastes](../experiments/ablation/v2/luna-sample/questions.csv) preserva a direção dos efeitos do plano.
+
+- **RQ3.** No SIHRD9, manter apenas as descrições induzidas produziu 54 acertos contra 73 com apenas as definições externas. São dois ganhos e 21 perdas. Em Spider o saldo foi +1 e em BIRD foi zero. A documentação varia de rótulos de coluna a um dicionário local. Os ganhos dependem do conjunto.
+- **RQ4.** Sem documentação, as 95 revisões dos novos rascunhos preservaram todas as consultas. Sem indução, houve dez edições aceitas, todas no SIHRD9. A autorização para editar um campo depende da pergunta ou de apoio documental. Na próxima avaliação, distinguir a qualidade da descrição da capacidade de usá-la na validação.
+- **RQ5.** Em saúde, H.14 sem documentação ganhou 24 e perdeu 15 frente a D.1. O ganho médio por conjunto foi +2,93 pontos percentuais. A comparação nos cinco conjuntos restantes após excluir SIHRD9 e incluir os controles gerais teve 25 ganhos e 24 perdas. Nos três EHR a H.14 sem indução perdeu quatro acertos líquidos frente à completa. O total de recusas ficou igual, com cinco ganhos e cinco perdas.
+
+Os resultados sugerem testar se uma evidência observada e verificável pode apoiar uma decisão sem confundir correlação com regra institucional. A prioridade é medir em novos esquemas a cadeia com a política de revisão congelada e auditar as divergências. Qualquer mudança de política deve receber outra versão. Os números acima não substituem o teste em banco inédito.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |
@@ -59,7 +69,7 @@ Exemplo sintético. Duas datas ordenadas sugerem início e término. A ordem soz
 
 ## Plano de experimentos para o CBMS 2027
 
-**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. Os resultados acima são históricos. O [piloto de custo](../experiments/ablation/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
+**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. A amostra de desenvolvimento inclui os três controles medidos. A coleta integral segue planejada. O [piloto de custo](../experiments/ablation/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
 
 ### 1. Delimitar a população e as fontes
 

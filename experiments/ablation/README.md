@@ -4,6 +4,8 @@
 
 A v2 incorpora três controles de fonte e preserva as 39 condições de R1. Use `python -m research.paper2 plan --group core` para as 16 condições principais ou `python -m research.paper2 plan` para a matriz completa. Abaixo estão o catálogo histórico e a auditoria de dados compartilhada.
 
+[Controles de fonte com Luna em 600 perguntas](v2/luna-sample/README.md) · [Métricas por conjunto](v2/luna-sample/metrics.csv) · [Comparações pareadas](v2/luna-sample/contrasts.csv)
+
 ## Catálogo histórico v1
 
 **[Executor R1](runner-r1.md) · simulação, retomada, reuso e pontuação.** O catálogo cobre A até H.19. A [matriz](v1/matrix.csv) mostra uma linha por variante e conjunto. Em `historical_luna` e `line` ficam o arquivo e a linha da primeira medição integral encontrada com Luna. A [série histórica](../README.md) preserva as demais medições, modelos, repetições e controles auxiliares.
