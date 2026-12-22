@@ -119,3 +119,82 @@ def test_status_distinguishes_complete_questions(tmp_path):
         assert result["complete_questions"] == 2
         assert result["predictions"] == 23
         assert result["phase"] == "generating"
+
+
+@pytest.mark.parametrize("second_timeout", [True, False])
+def test_single_approved_retry(tmp_path, second_timeout):
+    cfg, _, _ = fixture(tmp_path)
+    gate = threading.Lock()
+    client = Mock()
+    create = client.chat.completions.create
+    req = dict(
+        response_format={
+            "json_schema": {"name": "test", "schema": {"properties": {"sql": {}}}}
+        }
+    )
+    with store.journal(tmp_path / "real", cfg) as log, gate:
+
+        def make():
+            stop = threading.Event()
+            return p.Meter(log, parallel_r1.Network(client, gate, stop), gate, stop)
+
+        create.side_effect = TimeoutError()
+        with pytest.raises(TimeoutError):
+            make().complete("target", req)
+        token = p.checkpoint(log)
+        with pytest.raises(ValueError, match="Changed checkpoint"):
+            p.approve_one(log, "mismatch")
+        p.approve_one(log, token)
+        p.approve_one(log, token)
+        with pytest.raises(ValueError, match="Stale"):
+            make().complete("target", dict(req, extra=1))
+        assert create.call_count == 1
+        if second_timeout:
+            with pytest.raises(TimeoutError):
+                make().complete("target", req)
+            with pytest.raises(RuntimeError, match="Uncertain retry"):
+                make()
+            assert create.call_count == 2
+        else:
+            create.side_effect = answer
+            meter = make()
+            assert meter.at_risk == Decimal("0.625")
+            meter.complete("target", req)
+            make().complete("target", req)
+            assert create.call_count == 2
+            make().complete("new", req)
+            assert create.call_count == 3 and log.count("call") == 2
+            assert log.count("attempt") == 3 and log.count("intent") == 2
+
+
+def test_parallel_recovery_keeps_history_and_seals(tmp_path):
+    cfg, inputs, hashes = fixture(tmp_path)
+    client = Mock()
+    create = client.chat.completions.create
+    args = SimpleNamespace(source=None)
+    first = threading.Event()
+
+    def timeout_once(**request):
+        if not first.is_set():
+            first.set()
+            raise TimeoutError
+        return answer(**request)
+
+    create.side_effect = timeout_once
+    folder = tmp_path / "run"
+    with store.journal(folder, cfg) as log, parallel_r1.shared(log):
+        with pytest.raises((TimeoutError, InterruptedError)):
+            p.collect(log, client, inputs, hashes, args)
+        assert log.count("attempt") == log.count("call") + 1
+        token = p.checkpoint(log)
+        original = list(log.db.execute("select * from events"))
+    create.side_effect = answer
+    with store.journal(folder, cfg) as log, parallel_r1.shared(log):
+        p.approve_one(log, token)
+        p.collect(log, client, inputs, hashes, args)
+        assert log.count("attempt") == create.call_count == 43
+        assert log.count("call") == log.count("intent") == 42
+        assert log.count("prediction") == 56
+        assert set(original) <= set(log.db.execute("select * from events"))
+        log.check_seal("generation")
+        assert log.get("complete", "generation")["uncertain_reserve"] == "0.625"

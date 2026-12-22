@@ -38,6 +38,11 @@ def snapshot(folder):
             if generation
             else "generating"
         )
+        recovery = event("recovery", "0")
+        pending = db.execute("""SELECT count(*) FROM events i WHERE i.kind='intent' AND NOT EXISTS
+                (SELECT 1 FROM events c WHERE c.kind='call' AND c.key=i.key)""").fetchone()[
+            0
+        ]
         arms = len(cfg["arms"])
         done = db.execute(
             """SELECT count(*) FROM
@@ -59,7 +64,10 @@ def snapshot(folder):
             scores=counts.get("score", 0),
             calls=calls,
             catalog_calls=prep or 0,
-            unconfirmed=counts.get("attempt", 0) - calls,
+            attempts=counts.get("attempt", 0),
+            unconfirmed=pending,
+            historical_timeouts=counts.get("attempt", 0) - calls - pending,
+            reserved_usd=float(recovery["reserve"]) if recovery else 0.0,
             usd=round(cost or 0, 8) if calls == priced else None,
             budget_usd=float(cfg["p9"]["usd"]),
         )

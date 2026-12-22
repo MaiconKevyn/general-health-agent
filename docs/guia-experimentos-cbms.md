@@ -22,7 +22,7 @@ python -m research.paper2 plan --variants c3 d1 h7 h8 h10 h10_nodoc h14 h14_nodo
 
 A [revisão dirigida](revisao-literatura-paper-2.md) compara as séries históricas e documenta as diferenças de partição, modelo, treinamento, pistas e avaliador. Identificar o denominador de cada métrica. Em MIMIC-III, por exemplo, EX exclui as irrespondíveis e a acurácia global inclui as recusas corretas. Separar esses resultados das 600 perguntas de desenvolvimento e da P9.1. A coleta integral varia as fontes e mantém fixa a regra de autorização da H.14.
 
-Para acompanhar a [coleta P9.1](../experiments/ablation/v2/luna-full/README.md), use `python3 -S -m research.priority9_status runs/luna-priority9-20261222/real`. O comando lê contadores do diário privado sem abrir o provedor. Uma pergunta só entra como completa quando todas as condições aplicáveis tiverem previsões. A pontuação começa depois do fechamento da geração.
+Para acompanhar a [coleta P9.1](../experiments/ablation/v2/luna-full/README.md), use `python3 -S -m research.priority9_status runs/luna-priority9-20261222/real`. O comando lê contadores do diário privado sem abrir o provedor. Uma pergunta só entra como completa quando todas as condições aplicáveis tiverem previsões. A pontuação começa depois do fechamento da geração. Na [retomada da P9.1](../experiments/ablation/v2/luna-full/README.md#retomada-após-timeout), o monitor distingue pedidos em aberto, tentativas históricas sem confirmação e custo das respostas disponíveis. Separe a pausa do tempo ativo ao estimar o prazo.
 
 ## Reprodução dos controles de fonte
 

@@ -76,6 +76,8 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 
 **Escopo e custo.** Uma repetição de 50.593 previsões aplicáveis, até 24 chamadas simultâneas, estimativa inicial de US$ 17,50 e limite de US$ 21 em tokens. O [protocolo](../experiments/ablation/v2/luna-full/protocol.md) fixa interrupção e retomada. Publicar os resultados após verificar a integridade dos pares e da pontuação.
 
+**Retomada operacional.** A primeira execução parou com 31.605 previsões salvas e uma única entrega incerta após 23.228 tentativas. Após autorização específica, o executor [repetiu esse pedido uma vez](../experiments/ablation/v2/luna-full/README.md#retomada-após-timeout) e recebeu a resposta. O diário preserva os registros anteriores, o evento de recuperação e a segunda tentativa. A reserva para a cobrança desconhecida da primeira tentativa é US$ 0,625 dentro do teto de US$ 21. Manter o tempo de pausa separado e reportar a diferença entre tentativas e respostas. Os contrastes e a população permanecem os mesmos.
+
 ### 22 de dezembro de 2026 · RQ3 e RQ5 · Posicionamento após a revisão da literatura
 
 **Decisão editorial.** Após o início da P9.1, revisamos o [manuscrito](../paper/generalization/main.tex) à luz da [literatura](revisao-literatura-paper-2.md) e dos [pares de desenvolvimento](../experiments/ablation/v2/luna-sample/questions.csv). Não usamos resultados parciais da coleta. Permanecem fixos os braços, a ordem dos contrastes, os desfechos e o orçamento. Custo incremental de inferência de US$ 0.

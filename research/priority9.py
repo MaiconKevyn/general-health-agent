@@ -1,5 +1,6 @@
 """P9.1. Fresh v2 collection with a shared journal and a token budget."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import ExitStack
 from decimal import Decimal
@@ -37,6 +38,66 @@ def reserve(request):
     return Decimal("0.132" if len(store.encode(request).encode()) < 100000 else "0.625")
 
 
+# The original timeout may still be billed. Reserve the long-context ceiling.
+UNCERTAIN = Decimal("0.625")
+ORIGINAL = "f0f6ddb908d9de4a668679d243db41f409714768d629a7377ed0925847121286"
+
+
+def checkpoint(log):
+    kinds = [r[0] for r in log.db.execute("SELECT DISTINCT kind FROM events")]
+    return log.contents(kinds)
+
+
+def approve_one(log, expected):
+    """Bind a single manually approved resend to one authenticated journal state."""
+    old = log.get("recovery", "0", log.identity)
+    runner = digest(Path(__file__))
+    if old:
+        if old["checkpoint"] != expected or old["runner"] != runner:
+            raise ValueError("Changed recovery")
+        return
+    if checkpoint(log) != expected:
+        raise ValueError("Changed checkpoint")
+    pending = [
+        r[0]
+        for r in log.db.execute(
+            """SELECT i.key FROM events i WHERE i.kind='intent' AND NOT EXISTS
+           (SELECT 1 FROM events c WHERE c.kind='call' AND c.key=i.key)"""
+        )
+    ]
+    if (
+        len(pending) != 1
+        or log.count("attempt") != log.count("call") + 1
+        or log.count("intent") != log.count("attempt")
+        or log.db.execute(
+            "SELECT count(DISTINCT payload) FROM events WHERE kind='attempt'"
+        ).fetchone()[0]
+        != log.count("attempt")
+    ):
+        raise ValueError("Expected one unresolved first attempt")
+    stage = pending[0]
+    if (
+        not log.get("intent", stage)
+        or not log.db.execute(
+            "SELECT 1 FROM events WHERE kind='attempt' AND payload=?",
+            (store.encode(stage),),
+        ).fetchone()
+    ):
+        raise ValueError("Missing original attempt")
+    log.put(
+        "recovery",
+        "0",
+        log.identity,
+        dict(
+            checkpoint=expected,
+            runner=runner,
+            stage=stage,
+            reserve=str(UNCERTAIN),
+            authorized_at=time.time(),
+        ),
+    )
+
+
 class Meter(parallel_r1.ParallelTransport):
     """All accounting happens under the scheduler gate, including on resume."""
 
@@ -46,7 +107,17 @@ class Meter(parallel_r1.ParallelTransport):
         self.ready = threading.Condition(gate)
         self.pending = Decimal(0)
         self.spent = Decimal(0)
-        if self.attempts != log.count("call"):
+        recovery = log.get("recovery", "0", log.identity)
+        self.target = recovery["stage"] if recovery else None
+        self.at_risk = UNCERTAIN if recovery else Decimal(0)
+        if recovery:
+            attempts = log.db.execute(
+                "SELECT count(*) FROM events WHERE kind='attempt' AND payload=?",
+                (store.encode(self.target),),
+            ).fetchone()[0]
+            if attempts != 1 + int(log.get("call", self.target) is not None):
+                raise RuntimeError("Uncertain retry. No additional resend authorized.")
+        if self.attempts != log.count("call") + int(bool(recovery)):
             raise RuntimeError("Uncertain delivery. Inspect before resuming.")
         if network:
             for (key,) in log.db.execute("SELECT key FROM events WHERE kind='call'"):
@@ -56,11 +127,19 @@ class Meter(parallel_r1.ParallelTransport):
         if self.provider is None or self.log.get("call", stage) is not None:
             return super().complete(stage, request)
         hold = reserve(request)
-        while self.spent + self.pending + hold > CAP:
+        while self.spent + self.pending + hold + self.at_risk > CAP:
             if self.stop.is_set() or not self.pending:
                 self.stop.set()
                 raise store.CallLimit("Token budget exhausted")
             self.ready.wait()
+        # The journal verifies the serialized request before writing a new attempt.
+        if self.log.get("intent", stage, [self.log.identity, request]):
+            if stage != self.target:
+                raise RuntimeError("Uncertain delivery outside authorization")
+            self.target = None
+            self.retry = True
+        else:
+            self.retry = False
         self.pending += hold
         try:
             record = super().complete(stage, request)
@@ -168,7 +247,8 @@ def collect(log, client, inputs, hashes, args):
     if (
         count != total
         or log.count("prediction") != total
-        or log.count("call") != log.count("attempt")
+        or log.count("call") != log.count("intent")
+        or log.count("call") + log.count("recovery") != log.count("attempt")
     ):
         raise ValueError("Incomplete generation")
     log.seal(
@@ -182,6 +262,7 @@ def collect(log, client, inputs, hashes, args):
             "mirror",
             "cardinality",
             "cap",
+            "recovery",
         ),
     )
     log.once(
@@ -192,13 +273,17 @@ def collect(log, client, inputs, hashes, args):
             predictions=total,
             calls=log.count("call"),
             usd=str(transport.spent),
+            uncertain_reserve=str(transport.at_risk),
             finished=time.time(),
         ),
     )
 
 
 def main():
-    args = arguments(["generate", *sys.argv[1:], "--variants", *ARMS], Paper2)
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--resume-checkpoint")
+    opts, rest = parser.parse_known_args(sys.argv[1:])
+    args = arguments(["generate", *rest, "--variants", *ARMS], Paper2)
     if (
         args.retry_uncertain
         or args.reuse_from
@@ -219,7 +304,13 @@ def main():
         plan=digest(PLAN),
     )
     print(args.model, cfg["expected"], flush=True)
+    if opts.resume_checkpoint:
+        if not (args.out / "journal.sqlite").is_file() or args.model != "gpt-6-luna":
+            raise ValueError("Recovery requires the existing Luna journal")
+        cfg["p9"]["runner"] = ORIGINAL
     with store.journal(args.out, cfg) as log:
+        if opts.resume_checkpoint:
+            approve_one(log, opts.resume_checkpoint)
         if not log.get("complete", "generation", log.identity):
             log.put("start", str(log.count("start")), log.identity, time.time())
             with parallel_r1.shared(log), provider(args.model) as client:
