@@ -120,3 +120,104 @@ def test_arms_and_seal(tmp_path):
         log.put("intent", "uncertain", 1)
         with pytest.raises(ValueError, match="Unresolved"):
             study.verify_calls(log, {}, False)
+
+
+def test_decision_is_locked_before_reference_and_replay_never_reexecutes(
+    tmp_path, monkeypatch
+):
+    from types import SimpleNamespace
+    from ablation import protection_review as review
+
+    inputs = SimpleNamespace(cases={"x": None})
+    records = []
+
+    def run(*args):
+        records.append(1)
+        return [(1,)]
+
+    monkeypatch.setattr(review.scoring, "run_candidate", run)
+    monkeypatch.setattr(
+        review, "effects", lambda *args: dict(state="candidate_check_failed")
+    )
+    with study.journal(tmp_path) as log:
+
+        def score(*args):
+            assert list(dict(log.all("decision")).values()) == [
+                "candidate_check_failed"
+            ]
+            return "correct_sql"
+
+        monkeypatch.setattr(review.scoring, "assess", score)
+        args = (log, inputs, "x", context(), answer(), PATCH, None, None)
+        result = review.evaluate(*args, False)
+        assert result == review.evaluate(*args, True)
+        assert len(records) == 1
+        from ablation.protection_results import apply
+
+        assert apply(result, False) and not apply(result, True)
+
+
+def test_result_change_respects_duplicates_and_explicit_order():
+    from ablation.protection_review import different
+
+    a, b = [(1,), (2,)], [(2,), (1,)]
+    assert not different(context(), SQL, PATCH, a, b)
+    assert different(context(), SQL, PATCH + " ORDER BY 1", a, b)
+    assert different(context(), SQL, PATCH, a, b + b)
+
+
+def test_published_cohorts_preserve_the_same_v1_and_charge_the_union_once():
+    from decimal import Decimal
+    from ablation import report
+    from ablation.protection_results import BASE
+
+    trials = {r.name: r for r in report.load()}
+    usage = report.read(report.RESULTS / "protection/usage.csv")
+    registry = [
+        r
+        for r in report.read(report.RESULTS / "runs.csv")
+        if r["run"] in ("protection-health", "protection")
+    ]
+    assert sum(int(r["truncated"]) for r in usage) == 0
+    for table in (usage, registry):
+        assert sum(int(r["calls"]) for r in table) == study.SIZE
+        assert sum(Decimal(r["usd"]) for r in table) == Decimal("0.0498458")
+    coverage = report.read(report.RESULTS / "protection/coverage.csv")
+    history = trials["investigation"]
+    for run, cohort, names, quota, switches, losses in (
+        ("protection-health", "health", report.HEALTH, 70, 11, 1),
+        ("protection", "all", report.DATASETS, 89, 15, 2),
+    ):
+        trial = trials[run]
+        assert len(trial.cells) == 4 * len(names)
+        for d in names:
+            assert trial.cells[d, BASE] == history.cells[d, BASE]
+            for q, old in history.cells[d, BASE].items():
+                for arm in (study.STRUCTURAL, study.PROTECTED):
+                    assert trial.cells[d, arm][q] == dict(old, config=arm)
+                row = trial.cells[d, study.PERMISSIVE][q]
+                assert row["refused"] == old["refused"]
+                if old["answerable"] == "0":
+                    assert row["status"] == old["status"]
+        for arm in POLICIES:
+            active = arm == study.PERMISSIVE
+            data = [r for r in coverage if r["cohort"] == cohort and r["arm"] == arm]
+            assert sum(int(r["eligible"]) for r in data) == quota
+            assert sum(int(r["applied"]) for r in data) == (switches if active else 0)
+            pairs = [
+                pair for d in names for pair in trial.pair(d, arm, BASE)[2].values()
+            ]
+            assert (
+                pairs.count((1, 0))
+                == sum(int(r["rescued"]) for r in data)
+                == (3 if active else 0)
+            )
+            assert pairs.count((0, 1)) == (losses if active else 0)
+    impact = report.read(report.RESULTS / "protection/impact.csv")
+    assert sum(int(r["n"]) for r in impact) == 15
+    for change, n, correct in (("1", 3, "0"), ("-1", 2, "2")):
+        changed = [r for r in impact if r["change"] == change]
+        assert sum(int(r["n"]) for r in changed) == n
+        assert all(
+            r["route"] == "equal" and r["originals_correct"] == correct for r in changed
+        )

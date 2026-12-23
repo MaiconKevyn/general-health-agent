@@ -72,3 +72,8 @@ reconstruction,RQ4,investigation-v2,investigation-v1,all,Permitir uma terceira c
 reconstruction,RQ4,investigation-v2,investigation-v2-control,all,Ver a observação ajuda a reconstruir a consulta?
 reconstruction,RQ4,investigation-v2-control,investigation-v1,all,O mesmo plano sem o resultado ajuda a reconstruir a consulta?
 reconstruction,RQ4,investigation-v2,d1,all,A reconstrução supera D.1 na triagem?
+protection,RQ4,investigation-v3b,investigation-v1,all,A correção protegida recupera erros sem perder acertos?
+protection,RQ4,investigation-v3b,investigation-v3b-permissive,all,A proteção melhora a escolha entre as mesmas propostas?
+protection,RQ4,investigation-v3b,investigation-v3b-structural,all,Usar observações na fila ajuda sob a mesma proteção?
+protection,RQ4,investigation-v3b-permissive,investigation-v1,all,Quanto muda ao aceitar toda proposta executável?
+protection,RQ4,investigation-v3b-structural,investigation-v1,all,A fila estrutural com proteção recupera acertos?

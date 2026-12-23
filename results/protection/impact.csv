@@ -1,0 +1,16 @@
+dataset,route,originals_correct,support,prior_check,issue,verdict,change,n
+bird,equal,2,clear,no_scope,grain,baseline_check_unavailable,0,1
+bird,equal,2,clear,ok,grain,no_effect,0,1
+ehrsql,equal,0,ambiguous,ok,filter,uncertain,1,1
+ehrsql,equal,2,clear,ok,grain,scope,-1,1
+ehrsql,review,2,clear,ok,grain,no_effect,0,1
+eicu,equal,0,missing,no_scope,time,baseline_check_unavailable,0,1
+eicu,equal,2,ambiguous,ok,grain,uncertain,0,1
+eicu,equal,2,clear,ok,time,no_effect,0,1
+mimic_iii,base_error,0,clear,unavailable,grain,scope,0,1
+mimic_iii,equal,0,ambiguous,no_scope,operation,baseline_check_unavailable,1,1
+mimic_iii,equal,0,ambiguous,no_scope,time,baseline_check_unavailable,1,1
+mimic_iii,equal,0,ambiguous,ok,output,uncertain,0,1
+sihrd9,equal,0,missing,ok,filter,uncertain,0,1
+spider,equal,2,clear,no_scope,join,baseline_check_unavailable,-1,1
+spider,equal,2,clear,ok,grain,no_effect,0,1

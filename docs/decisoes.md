@@ -2,6 +2,12 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Encerramento da correção seletiva
+
+**RQ4.** A [fase B](../results/protection/README.md) reutilizou as prioridades da fase A. Em saúde, as duas filas encaminharam exatamente as mesmas propostas executáveis. A proteção impediu todos os ganhos e todas as perdas do controle permissivo. As correções úteis e as regressões ocorreram em pares que concordavam na execução.
+
+**Decisão.** Encerrar a configuração e conservar o código para reprodução. O protegido falhou no critério de recuperação e o permissivo perdeu acertos. A fase A permanece um resultado de detecção. Nenhuma nova coleta autorizada. D.1 continua como referência e a escolha de uma fonte de saúde inédita com avaliação independente continua em planejamento para RQ5.
+
 ## 23 de dezembro de 2026 · Fase B antes das chamadas
 
 **RQ4.** [Protocolo de correção seletiva](investigation-v3b.md). Recuperar erros compartilhados por H.14 sem documentação e D.1 preservando a resposta da v1 nos demais casos. Contrastar proteção com aceitação permissiva e fila observada com fila estrutural. Nas 600 posições da H.21, usar a união das duas ordenações em saúde e no conjunto completo. Exigir recuperação, saldo médio positivo de EX, nenhuma perda de acerto em saúde e recusas corretas preservadas. Uma proposta compartilhada por posição selecionada. Estimativa de US$ 0,06 a 0,10 com Luna, teto de US$ 0,15. Somente a triagem está autorizada.

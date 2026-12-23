@@ -6,3 +6,5 @@ full-repair,2026-12-23,gpt-6-luna,full,3,3024,1.7393,3.50.4,docs/decisoes.md
 selection,2026-12-23,gpt-6-luna,full,3,3005,1.4881,3.50.4,docs/decisoes.md
 investigation,2026-12-23,gpt-6-luna,sample,5,267,0.08809065,3.50.4,docs/investigation-v1.md
 reconstruction,2026-12-23,gpt-6-luna,sample,4,178,0.08159335,3.50.4,docs/investigation-v2.md
+protection-health,2026-12-23,gpt-6-luna,sample,4,0,0,3.50.4,docs/investigation-v3b.md
+protection,2026-12-23,gpt-6-luna,sample,4,112,0.0498458,3.50.4,docs/investigation-v3b.md

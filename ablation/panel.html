@@ -1592,17 +1592,17 @@
         exit: "A v3 expôs 28 decisões corretas da v1, ante 31 na H.21. Passou na triagem. Há empates no corte e os dois braços localizaram 34 erros em 89 vagas nos seis conjuntos. O resultado motivou o teste da correção seletiva.",
       },
       {
-        status: "next",
+        status: "done",
         title: "Correção seletiva com proteção",
         technique: "protected",
-        note: "Coleta da fase B",
+        note: "Fase B encerrada · fora do agente",
         rq: 4,
         question: "É possível corrigir erros compartilhados sem perder os acertos da v1?",
-        evidence: "A auditoria confirmou 112 pedidos na união das quatro filas já seladas. Os três braços preservam a resposta anterior fora das respectivas filas.",
-        exit: "Medir o valor da seleção e as correções evitadas pela proteção, incluindo regressões e ganhos bloqueados.",
+        evidence: "Luna propôs 15 consultas executáveis em 112 chamadas por US$ 0,04985. A proteção vetou todas. Em saúde as duas filas protegidas repetiram os 204 acertos da v1 em 314 perguntas respondíveis.",
+        exit: "O permissivo recuperou três erros compartilhados e perdeu um acerto em saúde. Nos seis conjuntos perdeu outro em Spider. As 68 recusas corretas permaneceram. Nenhuma política cumpriu o critério de correção.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Transferência para um banco inédito",
         technique: "transfer",
         note: "Planejamento · sem coleta autorizada",
@@ -1620,8 +1620,8 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "D.1 continua como referência após a comparação integral com selected-v1. A v3 identificou seis erros compartilhados a mais que a H.21 em saúde. As respostas continuam inalteradas.",
-          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/reconstruction" target="_blank" rel="noopener">Terceira consulta</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/detection" target="_blank" rel="noopener">Detecção de erros</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
+          "D.1 continua como referência após a comparação integral com selected-v1. A v3 localizou mais erros em saúde, mas a proteção bloqueou as três correções úteis e uma regressão.",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/reconstruction" target="_blank" rel="noopener">Terceira consulta</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/detection" target="_blank" rel="noopener">Detecção de erros</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/protection" target="_blank" rel="noopener">Correção seletiva</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>

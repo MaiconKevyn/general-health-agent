@@ -105,6 +105,10 @@ def tables(components, effects, contrasts, runs, labels):
     ]
     for run in runs:
         name = run["run"]
+        title = {
+            "protection-health": "Fase B · 70 vagas em saúde",
+            "protection": "Fase B · 89 vagas nos seis conjuntos",
+        }.get(name, "Coleta " + name)
         rows = [r for r in effects if r["run"] == name]
         body = table(
             (
@@ -156,11 +160,11 @@ def tables(components, effects, contrasts, runs, labels):
             ],
         )
         parts.append(
-            f'<section class="panel"><div class="top"><h3>Coleta {escape(name)}</h3><p>{escape(run["date"])} · '
+            f'<section class="panel"><div class="top"><h3>{escape(title)}</h3><p>{escape(run["date"])} · '
             f"{escape(run['model'])} · {SCOPES[run['scope']]}. Média com peso igual. "
             "Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div>"
             f'{body}</section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · '
-            f"{escape(name)}</h3></div>{cells}</section>"
+            f"{escape(title)}</h3></div>{cells}</section>"
         )
     return "\n".join(parts)
 

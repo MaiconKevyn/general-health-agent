@@ -41,3 +41,13 @@ reconstruction,RQ4,health,,investigation-v2,investigation-v1,sihrd9+ehrsql+eicu+
 reconstruction,RQ4,health,,investigation-v2,investigation-v2-control,sihrd9+ehrsql+eicu+mimic_iii,-0.31,-1.35,0.50,0.00
 reconstruction,RQ4,health,,investigation-v2-control,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.00,-0.75,0.75,0.00
 reconstruction,RQ4,health,,investigation-v2,d1,sihrd9+ehrsql+eicu+mimic_iii,3.24,-0.40,6.92,1.16
+protection-health,RQ4,health,,investigation-v3b,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.00,0.00,0.00,0.00
+protection-health,RQ4,health,,investigation-v3b,investigation-v3b-permissive,sihrd9+ehrsql+eicu+mimic_iii,-0.75,-2.14,0.54,0.00
+protection-health,RQ4,health,,investigation-v3b,investigation-v3b-structural,sihrd9+ehrsql+eicu+mimic_iii,0.00,0.00,0.00,0.00
+protection-health,RQ4,health,,investigation-v3b-permissive,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.75,-0.54,2.14,0.00
+protection-health,RQ4,health,,investigation-v3b-structural,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.00,0.00,0.00,0.00
+protection,RQ4,health,,investigation-v3b,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.00,0.00,0.00,0.00
+protection,RQ4,health,,investigation-v3b,investigation-v3b-permissive,sihrd9+ehrsql+eicu+mimic_iii,-0.75,-2.14,0.54,0.00
+protection,RQ4,health,,investigation-v3b,investigation-v3b-structural,sihrd9+ehrsql+eicu+mimic_iii,0.00,0.00,0.00,0.00
+protection,RQ4,health,,investigation-v3b-permissive,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.75,-0.54,2.14,0.00
+protection,RQ4,health,,investigation-v3b-structural,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.00,0.00,0.00,0.00

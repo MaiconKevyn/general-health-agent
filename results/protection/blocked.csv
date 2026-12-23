@@ -1,0 +1,11 @@
+cohort,dataset,losses_prevented,gains_blocked,refusals_preserved,refusals_lost
+health,sihrd9,0,0,0,0
+health,ehrsql,1,1,0,0
+health,eicu,0,0,0,0
+health,mimic_iii,0,2,0,0
+all,sihrd9,0,0,0,0
+all,ehrsql,1,1,0,0
+all,eicu,0,0,0,0
+all,mimic_iii,0,2,0,0
+all,spider,1,0,0,0
+all,bird,0,0,0,0

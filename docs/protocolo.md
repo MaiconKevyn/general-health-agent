@@ -155,3 +155,24 @@ python -m ablation.detect audit "${args[@]}" &&
 python -m ablation.detect generate "${args[@]}" --max-usd 0.45 &&
 python -m ablation.detection_review score "${args[@]}"
 ~~~
+
+## Correção seletiva na fase B
+
+O [protocolo](investigation-v3b.md) e a geração ficaram fixados em `f85ba12`. A pontuação ficou fixada em `e11dcde`. A [análise dos vetos](../results/protection/impact.csv) é posterior ao fechamento das decisões. As [três políticas](../healthbench/correction/config.py) usam o mesmo pedido por posição selecionada. O [relatório](../results/protection/README.md) separa as filas de saúde das filas dos seis conjuntos.
+
+Aponte `H21_LOCAL` para o arquivo autenticado da H.21, `V1` e `V3A` para os diários da investigação inicial e da detecção, `SOURCE` e `DB` para o avaliador e a base do SIHRD9 e `OUT` para o diário concluído da fase B. A verificação usa as observações e notas já gravadas. As tabelas públicas podem ser conferidas pelo último comando sem esses diários.
+
+~~~bash
+args=(--archive "$H21_LOCAL" --phase-a "$V3A" --prior "$V1" --source "$SOURCE" --db "$DB" --out "$OUT")
+python -m ablation.protection_review verify "${args[@]}"
+python3 -S -m ablation.report
+~~~
+
+Para uma reprodução com nova autorização e pasta inédita, redefina `OUT` e reconstrua os argumentos. Apenas `generate` chama o provedor. A pontuação recusa sobrescrever tabelas divergentes. Preserve cada reprodução em espaço separado.
+
+~~~bash
+args=(--archive "$H21_LOCAL" --phase-a "$V3A" --prior "$V1" --source "$SOURCE" --db "$DB" --out "$OUT")
+python -m ablation.protect audit "${args[@]}" &&
+python -m ablation.protect generate "${args[@]}" --max-usd 0.15 &&
+python -m ablation.protection_review score "${args[@]}"
+~~~

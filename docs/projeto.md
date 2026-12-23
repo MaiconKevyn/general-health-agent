@@ -41,15 +41,13 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 | Investigação dinâmica | [Triagem encerrada](../results/investigation/README.md). Ganho incerto sobre o mesmo plano sem observação. Fora da referência |
 | Terceira consulta | [Triagem da v2 encerrada](../results/reconstruction/README.md). As perdas superaram as recuperações em saúde. Fora da referência |
 | Diagnóstico de erros compartilhados | [Fase A encerrada](../results/detection/README.md). Passou na triagem em saúde. Sem mudança de resposta |
-| Correção seletiva | Coleta da fase B com controles estrutural e permissivo |
+| Correção seletiva | [Fase B encerrada](../results/protection/README.md). A proteção vetou todas as propostas. O permissivo perdeu acertos. Ambos ficam fora da referência |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
-| Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1, a comparação conjunta e as três triagens de investigação. Falta revisão dos autores |
+| Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1, a comparação conjunta e as triagens de investigação até a fase B. Falta revisão dos autores |
 
 ## Próxima decisão
 
-**Verificar se a correção protegida recupera erros sem perder acertos.**
-
-Depois, **escolher um banco de saúde inédito e quem preparará as referências independentes.** Fixar o método antes de conhecer os resultados e registrar cada intervenção na conexão. [Proposta em planejamento](decisoes.md), sem nova coleta autorizada.
+**Escolher um banco de saúde inédito e quem preparará as referências independentes.** Fixar o método antes de conhecer os resultados e registrar cada intervenção na conexão. [Proposta em planejamento](decisoes.md), sem nova coleta autorizada.
 
 ## O que não podemos afirmar
 

@@ -1,6 +1,7 @@
 """Materialize both evaluation populations without mixing their review queues."""
 
 from collections import Counter, defaultdict
+import json
 from math import ceil
 from statistics import median
 
@@ -108,6 +109,42 @@ def usage(calls):
         )
 
 
+def impact(inputs, outcomes):
+    """Post-hoc diagnostic on the sealed permissive arm. Exclude identifiers."""
+    history = report.Run(
+        "investigation", report.read(report.RESULTS / "outcomes/investigation.csv")
+    )
+    routes = {
+        (r["dataset"], r["question"]): r["route"]
+        for r in report.read(report.RESULTS / "detection/positions.csv")
+    }
+    stats = Counter()
+    for key in inputs.queues["all", POLICIES[PERMISSIVE][0]]:
+        value = outcomes[key]
+        if not apply(value, False):
+            continue
+        ctx = json.loads(inputs.batch[key]["messages"][1]["content"])
+        d, q = key.split("/")
+        original = sum(
+            int(history.cells[d, arm][q]["correct"]) for arm in ("d1", "h14_nodoc")
+        )
+        change = int(value["status"] in CORRECT) - int(
+            history.cells[d, BASE][q]["correct"]
+        )
+        stats[
+            d,
+            routes[d, q],
+            original,
+            ctx["requirements"]["support"],
+            ctx["current"]["check"],
+            value["issue"],
+            value["verdict"],
+            change,
+        ] += 1
+    names = "dataset route originals_correct support prior_check issue verdict change".split()
+    return [dict(zip(names, key, strict=True), n=n) for key, n in sorted(stats.items())]
+
+
 def publish(inputs, outcomes, calls, verify):
     require(
         len(outcomes) == SIZE == len(calls)
@@ -143,6 +180,7 @@ def publish(inputs, outcomes, calls, verify):
             )
     outputs["protection/coverage"] = coverage
     outputs["protection/blocked"] = blocks
+    outputs["protection/impact"] = impact(inputs, outcomes)
     for name, data in outputs.items():
         path = report.RESULTS / (name + ".csv")
         content = report.dump(data)

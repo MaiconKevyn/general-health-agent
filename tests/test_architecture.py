@@ -36,7 +36,14 @@ def test_agent_has_no_benchmark_names():
 
 
 # Rejected by full evaluation or by a predefined stopping rule in screening.
-LEAVING = {"values.py", "descriptions.py", "catalog.py", "vote.py", "reconstruction.py"}
+LEAVING = {
+    "values.py",
+    "descriptions.py",
+    "catalog.py",
+    "vote.py",
+    "reconstruction.py",
+    "protection.py",
+}
 
 
 def test_components_are_registered_with_existing_modules():

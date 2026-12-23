@@ -1,0 +1,12 @@
+issue,verdict,n
+filter,uncertain,2
+grain,baseline_check_unavailable,1
+grain,no_effect,3
+grain,scope,2
+grain,uncertain,1
+join,baseline_check_unavailable,1
+none,keep,97
+operation,baseline_check_unavailable,1
+output,uncertain,1
+time,baseline_check_unavailable,2
+time,no_effect,1

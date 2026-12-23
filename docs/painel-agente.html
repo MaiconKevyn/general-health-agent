@@ -973,7 +973,7 @@
 <tr><td>Investigação dinâmica</td><td>RQ4</td><td>Investigação − Controle sem observação</td><td>aberta</td><td>Triagem encerrada. Dois ganhos e uma perda contra o mesmo plano sem observação. O intervalo inclui zero e a referência permanece D.1</td></tr>
 <tr><td>Reconstrução de SQL</td><td>RQ4</td><td>Reconstrução − Reconstrução sem observação</td><td>sai</td><td>Triagem encerrada. A terceira consulta recuperou um erro compartilhado e perdeu dois acertos em saúde frente à v1. Sem coleta integral</td></tr>
 <tr><td>Detecção de erros compartilhados</td><td>RQ4</td><td>Diagnóstico com observações − Diagnóstico estrutural</td><td>aberta</td><td>Fase A concluída. Em saúde a v3 encontrou dois erros a mais que o controle e seis a mais que a H.21. Sem correção nem promoção</td></tr>
-<tr><td>Correção seletiva protegida</td><td>RQ4</td><td>Correção protegida − Correção permissiva</td><td>aberta</td><td>Fase B. Proteção na mesma proposta com controle de seleção estrutural</td></tr>
+<tr><td>Correção seletiva protegida</td><td>RQ4</td><td>Correção protegida − Correção permissiva</td><td>sai</td><td>Em saúde a proteção evitou uma perda e impediu três ganhos. Nenhum erro recuperado</td></tr>
 </table></div></section>
 <section class="panel"><div class="top"><h3>Coleta development</h3><p>2026-12-22 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
 <tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
@@ -990,7 +990,7 @@
 <tr><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+2,93</td><td class="n">−0,81 a +6,80</td><td class="n up">+1,16</td></tr>
 <tr><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>Quatro de saúde</td><td class="n up">+1,43</td><td class="n">−2,19 a +5,13</td><td class="n up">+4,65</td></tr>
 <tr><td>RQ3</td><td>H.8 − D.1</td><td>Quatro de saúde</td><td class="n up">+1,50</td><td class="n">−2,21 a +5,17</td><td class="n down">−3,49</td></tr>
-</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · development</h3></div><div class="table"><table class="matrix">
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Coleta development</h3></div><div class="table"><table class="matrix">
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>B − A</td><td class="n up">+2,0</td><td class="n up">+8,8</td><td class="n down">−3,0</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n up">+2,0</td></tr>
 <tr><td>C.3 − B</td><td class="n down">−4,0</td><td class="n up">+18,8</td><td class="n up">+11,9</td><td class="n up">+20,9</td><td class="n up">+1,0</td><td class="n down">−4,0</td></tr>
@@ -1015,7 +1015,7 @@
 <tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
 <tr><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>Quatro de saúde</td><td class="n up">+0,37</td><td class="n">0,00 a +1,15</td><td class="n">0,00</td></tr>
 <tr><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>Quatro de saúde</td><td class="n up">+2,49</td><td class="n">−0,68 a +5,89</td><td class="n down">−4,65</td></tr>
-</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · triage</h3></div><div class="table"><table class="matrix">
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Coleta triage</h3></div><div class="table"><table class="matrix">
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>Correção − H.10 sem doc.</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
 <tr><td>H.10 sem doc. − CPT.NOVAL</td><td class="n">0,0</td><td class="n up">+2,5</td><td class="n up">+1,5</td><td class="n up">+6,0</td><td class="n up">+1,0</td><td class="n down">−4,0</td></tr>
@@ -1034,7 +1034,7 @@
 <tr><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>MIMIC-III e SIHRD9 · sai</td><td class="n up">+1,17</td><td class="n">−0,01 a +2,36</td><td class="n down">−1,36</td></tr>
 <tr><td>RQ4</td><td>Voto − D.1</td><td>MIMIC-III e SIHRD9</td><td class="n up">+1,63</td><td class="n">+0,09 a +3,19</td><td class="n up">+0,51</td></tr>
 <tr><td>RQ1</td><td>H.10 sem doc. − CPT.NOGROUND</td><td>Quatro de saúde</td><td class="n up">+1,58</td><td class="n">+0,91 a +2,34</td><td class="n">0,00</td></tr>
-</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · full</h3></div><div class="table"><table class="matrix">
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Coleta full</h3></div><div class="table"><table class="matrix">
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>D.1 − C.3</td><td class="n">0,0</td><td class="n up">+5,8</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+0,3</td><td class="n up">+1,6</td></tr>
 <tr><td>H.8 − H.7</td><td class="n down">−12,2</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,3</td><td class="n down">−3,4</td></tr>
@@ -1060,7 +1060,7 @@
 <tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
 <tr><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>Quatro de saúde</td><td class="n up">+0,36</td><td class="n">+0,16 a +0,60</td><td class="n up">+0,14</td></tr>
 <tr><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>Quatro de saúde</td><td class="n up">+1,02</td><td class="n">+0,19 a +1,88</td><td class="n down">−1,14</td></tr>
-</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · full-repair</h3></div><div class="table"><table class="matrix">
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Coleta full-repair</h3></div><div class="table"><table class="matrix">
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>Correção − H.10 sem doc.</td><td class="n up">+0,5</td><td class="n up">+0,4</td><td class="n up">+0,1</td><td class="n up">+0,4</td><td class="n up">+0,1</td><td class="n up">+0,4</td></tr>
 <tr><td>H.10 sem doc. − CPT.NOVAL</td><td class="n down">−0,2</td><td class="n up">+2,6</td><td class="n down">−0,7</td><td class="n up">+2,5</td><td class="n down">−1,5</td><td class="n up">+3,8</td></tr>
@@ -1071,7 +1071,7 @@
 <tr><td>RQ5</td><td>Seleção v1 − D.1</td><td>Três EHR</td><td class="n down">−0,23</td><td class="n">−1,32 a +0,87</td><td class="n up">+2,27</td></tr>
 <tr><td>RQ1</td><td>Rascunho sem candidatos − D.1</td><td>Quatro de saúde</td><td class="n down">−0,79</td><td class="n">−1,76 a +0,15</td><td class="n up">+2,20</td></tr>
 <tr><td>RQ4</td><td>Seleção v1 − Rascunho sem candidatos</td><td>Quatro de saúde</td><td class="n up">+0,30</td><td class="n">+0,12 a +0,52</td><td class="n up">+0,07</td></tr>
-</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · selection</h3></div><div class="table"><table class="matrix">
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Coleta selection</h3></div><div class="table"><table class="matrix">
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>Seleção v1 − D.1</td><td class="n down">−1,2</td><td class="n down">−1,2</td><td class="n up">+1,9</td><td class="n down">−1,4</td><td class="n up">+2,1</td><td class="n down">−1,8</td></tr>
 <tr><td>Rascunho sem candidatos − D.1</td><td class="n down">−1,5</td><td class="n down">−1,7</td><td class="n up">+1,7</td><td class="n down">−1,6</td><td class="n up">+2,0</td><td class="n down">−2,8</td></tr>
@@ -1083,7 +1083,7 @@
 <tr><td>RQ4</td><td>Investigação − Controle sem observação</td><td>Quatro de saúde</td><td class="n up">+0,31</td><td class="n">−0,69 a +1,44</td><td class="n">0,00</td></tr>
 <tr><td>RQ4</td><td>Investigação − H.21</td><td>Quatro de saúde</td><td class="n up">+0,31</td><td class="n">−1,13 a +1,85</td><td class="n">0,00</td></tr>
 <tr><td>RQ4</td><td>Investigação − D.1</td><td>Quatro de saúde</td><td class="n up">+3,55</td><td class="n">+0,08 a +7,15</td><td class="n up">+1,16</td></tr>
-</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · investigation</h3></div><div class="table"><table class="matrix">
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Coleta investigation</h3></div><div class="table"><table class="matrix">
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>H.14 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n down">−6,0</td></tr>
 <tr><td>Investigação − Controle sem observação</td><td class="n up">+1,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n">0,0</td></tr>
@@ -1097,13 +1097,43 @@
 <tr><td>RQ4</td><td>Reconstrução − Reconstrução sem observação</td><td>Quatro de saúde</td><td class="n down">−0,31</td><td class="n">−1,35 a +0,50</td><td class="n">0,00</td></tr>
 <tr><td>RQ4</td><td>Reconstrução sem observação − Investigação</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">−0,75 a +0,75</td><td class="n">0,00</td></tr>
 <tr><td>RQ4</td><td>Reconstrução − D.1</td><td>Quatro de saúde</td><td class="n up">+3,24</td><td class="n">−0,40 a +6,92</td><td class="n up">+1,16</td></tr>
-</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · reconstruction</h3></div><div class="table"><table class="matrix">
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Coleta reconstruction</h3></div><div class="table"><table class="matrix">
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>Investigação − D.1</td><td class="n up">+4,0</td><td class="n up">+1,2</td><td class="n up">+6,0</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
 <tr><td>Reconstrução − Investigação</td><td class="n">0,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
 <tr><td>Reconstrução − Reconstrução sem observação</td><td class="n">0,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
 <tr><td>Reconstrução sem observação − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
 <tr><td>Reconstrução − D.1</td><td class="n up">+4,0</td><td class="n">0,0</td><td class="n up">+6,0</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Fase B · 70 vagas em saúde</h3><p>2026-12-23 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ4</td><td>Correção protegida − Investigação</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">0,00 a 0,00</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Correção protegida − Correção permissiva</td><td>Quatro de saúde</td><td class="n down">−0,75</td><td class="n">−2,14 a +0,54</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Correção protegida − Fila estrutural</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">0,00 a 0,00</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Correção permissiva − Investigação</td><td>Quatro de saúde</td><td class="n up">+0,75</td><td class="n">−0,54 a +2,14</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Fila estrutural − Investigação</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">0,00 a 0,00</td><td class="n">0,00</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Fase B · 70 vagas em saúde</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>Correção protegida − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Correção protegida − Correção permissiva</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n down">−3,0</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Correção protegida − Fila estrutural</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Correção permissiva − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+3,0</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Fila estrutural − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Fase B · 89 vagas nos seis conjuntos</h3><p>2026-12-23 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ4</td><td>Correção protegida − Investigação</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">0,00 a 0,00</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Correção protegida − Correção permissiva</td><td>Quatro de saúde</td><td class="n down">−0,75</td><td class="n">−2,14 a +0,54</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Correção protegida − Fila estrutural</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">0,00 a 0,00</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Correção permissiva − Investigação</td><td>Quatro de saúde</td><td class="n up">+0,75</td><td class="n">−0,54 a +2,14</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Fila estrutural − Investigação</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">0,00 a 0,00</td><td class="n">0,00</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · Fase B · 89 vagas nos seis conjuntos</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>Correção protegida − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>Correção protegida − Correção permissiva</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n down">−3,0</td><td class="n up">+1,0</td><td class="n">0,0</td></tr>
+<tr><td>Correção protegida − Fila estrutural</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>Correção permissiva − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+3,0</td><td class="n down">−1,0</td><td class="n">0,0</td></tr>
+<tr><td>Fila estrutural − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
 </table></div></section></div></template>
   <script>
     "use strict";
@@ -1789,17 +1819,17 @@
         exit: "A v3 expôs 28 decisões corretas da v1, ante 31 na H.21. Passou na triagem. Há empates no corte e os dois braços localizaram 34 erros em 89 vagas nos seis conjuntos. O resultado motivou o teste da correção seletiva.",
       },
       {
-        status: "next",
+        status: "done",
         title: "Correção seletiva com proteção",
         technique: "protected",
-        note: "Coleta da fase B",
+        note: "Fase B encerrada · fora do agente",
         rq: 4,
         question: "É possível corrigir erros compartilhados sem perder os acertos da v1?",
-        evidence: "A auditoria confirmou 112 pedidos na união das quatro filas já seladas. Os três braços preservam a resposta anterior fora das respectivas filas.",
-        exit: "Medir o valor da seleção e as correções evitadas pela proteção, incluindo regressões e ganhos bloqueados.",
+        evidence: "Luna propôs 15 consultas executáveis em 112 chamadas por US$ 0,04985. A proteção vetou todas. Em saúde as duas filas protegidas repetiram os 204 acertos da v1 em 314 perguntas respondíveis.",
+        exit: "O permissivo recuperou três erros compartilhados e perdeu um acerto em saúde. Nos seis conjuntos perdeu outro em Spider. As 68 recusas corretas permaneceram. Nenhuma política cumpriu o critério de correção.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Transferência para um banco inédito",
         technique: "transfer",
         note: "Planejamento · sem coleta autorizada",
@@ -1817,8 +1847,8 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "D.1 continua como referência após a comparação integral com selected-v1. A v3 identificou seis erros compartilhados a mais que a H.21 em saúde. As respostas continuam inalteradas.",
-          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/reconstruction" target="_blank" rel="noopener">Terceira consulta</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/detection" target="_blank" rel="noopener">Detecção de erros</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
+          "D.1 continua como referência após a comparação integral com selected-v1. A v3 localizou mais erros em saúde, mas a proteção bloqueou as três correções úteis e uma regressão.",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/reconstruction" target="_blank" rel="noopener">Terceira consulta</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/detection" target="_blank" rel="noopener">Detecção de erros</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/protection" target="_blank" rel="noopener">Correção seletiva</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>
