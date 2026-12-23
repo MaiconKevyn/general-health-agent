@@ -12,3 +12,4 @@ Voto entre gerações,RQ4,vote,h10_nodoc,vote.py,sai,"+1,17 ponto na confirmaç�
 Reparo de compilação,RQ4,g1,d1,compiler.py,aberta,EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição
 Seleção de esquema,RQ2,focus-v1,h10_nodoc,focus.py,aberta,Exploração em SQLite sintético. Falta medir retenção de colunas e EX
 Abstenção calibrada,RQ4,confidence-v1,h10_nodoc,confidence.py,aberta,Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)
+Investigação dinâmica,RQ4,investigation-v1,investigation-control,investigation.py,aberta,Triagem pareada da H.21 com o mesmo plano e acesso variável à observação

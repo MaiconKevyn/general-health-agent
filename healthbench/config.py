@@ -75,3 +75,8 @@ PRESETS = {
 
 # Calibration and independent draws must be supplied through the Python API.
 RUNNABLE = tuple(k for k, preset in PRESETS.items() if not preset.confidence)
+
+
+# Pair selectors need two pre-existing candidates and a shared investigation plan.
+# They are not single-question generation presets.
+PAIR_SELECTORS = {"investigation-control": False, "investigation-v1": True}

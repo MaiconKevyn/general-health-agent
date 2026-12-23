@@ -65,3 +65,6 @@ candidate,RQ1,h10_nodoc,cpt_noground,all,Quanto a grafia recupera no mesmo rascu
 candidate,RQ5,selected-v1,d1,all,A combinação selecionada supera D.1 sem documentação?
 candidate,RQ1,selected-draft,d1,all,O que muda ao retirar os candidatos de D.1?
 candidate,RQ4,selected-v1,selected-draft,all,Quanto a revisão recupera no mesmo rascunho sem candidatos?
+investigation,RQ4,investigation-v1,investigation-control,all,O resultado da investigação muda o acerto sobre o mesmo plano?
+investigation,RQ4,investigation-v1,h21,all,O juiz com observação supera o seletor histórico?
+investigation,RQ4,investigation-v1,d1,all,O procedimento completo melhora D.1 na triagem?

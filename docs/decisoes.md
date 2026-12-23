@@ -2,6 +2,10 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Investigação dinâmica antes das chamadas
+
+**RQ4.** [Protocolo da triagem](investigation-v1.md). Reaproveitar as duas candidatas e a triagem da H.21 nas 600 perguntas. Comparar os julgamentos de Luna com e sem acesso ao resultado do mesmo plano. Hipótese de ganho médio em saúde sem perda superior a um ponto nas recusas corretas. Orçamento adicional previsto de US$ 0,11 a 0,17, limitado a US$ 0,25. A triagem não autoriza outra população nem substitui a referência.
+
 ## 23 de dezembro de 2026 · D.1 continua como referência
 
 **Decisão de RQ5.** A [comparação integral](../results/selection/README.md) fechou com 20.025 notas e custo adicional estimado de US$ 1,49. A seleção ganhou 121 acertos e perdeu 131 frente a D.1 nas respondíveis de saúde. A diferença média de EX foi de −0,49 ponto (IC de 95% de −1,47 a +0,46). Sem SIHRD9, foi de −0,23 ponto (−1,32 a +0,87). Os dois intervalos incluem zero. As recusas corretas aumentaram em 32, as indevidas aumentaram em dez e houve oito falhas a menos em saúde. O ganho de EX exigido pela [regra](protocolo.md#regra-de-decisão) não se confirmou. Manter D.1 como referência de pesquisa e preservar o padrão de execução `h10_nodoc`.
