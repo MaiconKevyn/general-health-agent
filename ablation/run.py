@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import random
 import sqlite3
+import threading
 
 from evaluation import datasets
 from healthbench.config import PRESETS, RUNNABLE
@@ -84,6 +85,48 @@ def provider(model):
     return OpenAI(api_key=key, timeout=120, max_retries=0)
 
 
+class Executor:
+    """Run each query once per question, and SQLite queries outside the gate.
+
+    Each worker answers one question at a time, so its memory holds that question.
+    """
+
+    def __init__(self, gate):
+        self.gate, self.local = gate, threading.local()
+
+    def reset(self):
+        self.local.known = {}
+
+    def wrap(self, db):
+        execute = db.execute
+
+        def run(sql):
+            try:
+                return execute(sql), None
+            except Exception as exc:
+                return None, exc
+
+        def once(sql):
+            known = self.local.known
+            if sql not in known:
+                # DuckDB shares one connection, so it keeps the gate.
+                if db.dialect == "SQLite":
+                    self.gate.release()
+                    try:
+                        known[sql] = run(sql)
+                    finally:
+                        self.gate.acquire()
+                else:
+                    known[sql] = run(sql)
+            rows, exc = known[sql]
+            if exc:
+                raise exc
+            return rows
+
+        db.execute = once
+        return db
+
+
 def generate(args):
     from healthbench.agent import Agent, Knowledge
 
@@ -92,11 +135,12 @@ def generate(args):
         log.freeze("config", "run", config(args, earlier))
         client = Client(log, remote, args.max_usd, earlier)
         learned = {}
+        executor = Executor(client.gate)
 
         def agent(name, case, preset):
             key = name, str(case.db)
             if key not in learned:
-                db = adapter(name, case.db, args.out)
+                db = executor.wrap(adapter(name, case.db, args.out))
                 document = datasets.dictionaries(name, args.source)(db)
                 scope = client.scope(f"catalog/{name}/{db.path.stem}", paid=not earlier)
                 learned[key] = Knowledge(db, scope, args.model, document), {}
@@ -106,6 +150,7 @@ def generate(args):
             return agents[preset]
 
         def answer(name, i, case):
+            executor.reset()
             with client.gate:
                 for preset in args.configs:
                     key = f"{name}/{i}/{preset}"

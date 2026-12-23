@@ -4,6 +4,8 @@ import json
 import sqlite3
 import subprocess
 import sys
+import threading
+from types import SimpleNamespace
 
 import pytest
 
@@ -169,6 +171,30 @@ def test_reuse_needs_the_same_request_and_question(
     with pytest.raises(ValueError, match="No earlier answer"):
         run.generate(args)
     assert len(remote.requests) == before
+
+
+def test_each_query_runs_once_per_question_and_outside_the_gate():
+    gate, ran = threading.Lock(), []
+
+    def execute(sql):
+        ran.append((sql, gate.locked()))
+        if sql == "bad":
+            raise ValueError("Failed")
+        return [(1,)]
+
+    for dialect, locked in (("SQLite", False), ("DuckDB", True)):
+        ran.clear()
+        executor = run.Executor(gate)
+        db = executor.wrap(SimpleNamespace(dialect=dialect, execute=execute))
+        for _ in range(2):
+            executor.reset()
+            with gate:
+                assert db.execute("good") == db.execute("good") == [(1,)]
+                for _ in range(2):
+                    with pytest.raises(ValueError, match="Failed"):
+                        db.execute("bad")
+                assert gate.locked()
+        assert ran == [("good", locked), ("bad", locked)] * 2
 
 
 def test_scores_wait_for_every_answer(args):
