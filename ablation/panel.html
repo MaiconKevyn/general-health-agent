@@ -1199,6 +1199,16 @@
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
         4,
       ],
+      reconstruction: [
+        "Propor uma terceira consulta",
+        "RubikSQL-HB",
+        "https://arxiv.org/pdf/2611.32772#page=14",
+        "O artigo analisa correções além das candidatas em trajetórias arquivadas.",
+        "Na adaptação local, Luna pode explicar uma falha nas duas alternativas e gerar uma terceira consulta. O controle recebe o mesmo plano sem a observação.",
+        "O agente desconhece os acertos. Só a avaliação posterior identifica quando as duas candidatas erraram.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
+        4,
+      ],
       review: [
         "Autorizar a troca de um filtro",
         "RubikSQL-HB",
@@ -1543,6 +1553,16 @@
       },
       {
         status: "next",
+        title: "Reconstrução de SQL",
+        technique: "reconstruction",
+        note: "Protocolo em preparação",
+        rq: 4,
+        question: "Uma terceira consulta recupera erros das duas candidatas sem perder os acertos anteriores?",
+        evidence: "Foram conferidas as 600 posições da H.21 e as 89 investigações da v1. Os dois braços mantêm a decisão anterior se não houver correção justificada.",
+        exit: "Medir o saldo sobre a v1 e a contribuição da observação em relação ao mesmo plano sem resultado.",
+      },
+      {
+        status: "pending",
         title: "Transferência para um banco inédito",
         technique: "transfer",
         note: "Planejamento · sem coleta autorizada",

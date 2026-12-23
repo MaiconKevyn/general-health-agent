@@ -2,6 +2,10 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Terceira consulta antes das chamadas
+
+**RQ4.** [Protocolo da v2](investigation-v2.md). Uma alternativa justificada pode recuperar os erros compartilhados com saldo positivo de EX sobre a v1. Medir separadamente a contribuição de mostrar a observação na reconstrução. Usar as 600 perguntas da H.21, 89 pares elegíveis e controle com o mesmo plano. Estimativa adicional de US$ 0,09 a 0,18 com Luna, teto de US$ 0,25. Encerrar sem saldo positivo ou com queda acima de um ponto nas recusas corretas. Triagem autorizada, sem decisão de adoção.
+
 ## 23 de dezembro de 2026 · A observação não demonstrou ganho consistente
 
 **RQ4.** [Triagem pareada com Luna](../results/investigation/README.md). O saldo foi positivo em saúde, com recusas preservadas por construção. O intervalo do efeito inclui zero. O controle com o mesmo plano já concentra quase toda a vantagem sobre D.1. Em 27 das 68 divergências respondíveis de saúde, nenhuma das duas candidatas acertava. A capacidade de reescrever uma consulta não foi avaliada.

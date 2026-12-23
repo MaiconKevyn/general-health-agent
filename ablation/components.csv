@@ -13,3 +13,4 @@ Reparo de compilação,RQ4,g1,d1,compiler.py,aberta,EXPLAIN no mesmo rascunho de
 Seleção de esquema,RQ2,focus-v1,h10_nodoc,focus.py,aberta,Exploração em SQLite sintético. Falta medir retenção de colunas e EX
 Abstenção calibrada,RQ4,confidence-v1,h10_nodoc,confidence.py,aberta,Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)
 Investigação dinâmica,RQ4,investigation-v1,investigation-control,investigation.py,aberta,Triagem encerrada. Dois ganhos e uma perda contra o mesmo plano sem observação. O intervalo inclui zero e a referência permanece D.1
+Reconstrução de SQL,RQ4,investigation-v2,investigation-v2-control,reconstruction.py,aberta,Triagem com terceira consulta sobre os pares da v1
