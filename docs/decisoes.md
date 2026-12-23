@@ -2,6 +2,10 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Fase A da v3 antes das chamadas
+
+**RQ4.** [Protocolo de detecção](investigation-v3a.md). Hipótese de que observar os dados após interpretar a pergunta independentemente aumente a cobertura de erros compartilhados frente ao controle estrutural e à H.21. Mesmas 600 perguntas e 70 vagas de revisão em saúde. Exigir mais detecções que os dois comparadores sem aumentar a exposição de decisões corretas da v1 frente à H.21. Custo previsto de US$ 0,24 a 0,36, teto de US$ 0,45 com Luna. Somente fase A autorizada.
+
 ## 23 de dezembro de 2026 · Encerrar a v2 sem ampliar a coleta
 
 **RQ4.** A [triagem da terceira consulta](../results/reconstruction/README.md) terminou. O braço com observação e o controle recuperaram o mesmo erro de SIHRD9. A v2 perdeu um acerto em SIHRD9 e outro em MIMIC-IV. No segundo caso as duas alternativas originais já acertavam. O controle também perdeu um acerto em SIHRD9 e ficou empatado com a v1 em saúde.

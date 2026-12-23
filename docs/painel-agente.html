@@ -964,6 +964,7 @@
 <tr><td>Abstenção calibrada</td><td>RQ4</td><td>Confiança − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)</td></tr>
 <tr><td>Investigação dinâmica</td><td>RQ4</td><td>Investigação − Controle sem observação</td><td>aberta</td><td>Triagem encerrada. Dois ganhos e uma perda contra o mesmo plano sem observação. O intervalo inclui zero e a referência permanece D.1</td></tr>
 <tr><td>Reconstrução de SQL</td><td>RQ4</td><td>Reconstrução − Reconstrução sem observação</td><td>sai</td><td>Triagem encerrada. A terceira consulta recuperou um erro compartilhado e perdeu dois acertos em saúde frente à v1. Sem coleta integral</td></tr>
+<tr><td>Detecção de erros compartilhados</td><td>RQ4</td><td>Diagnóstico com observações − Diagnóstico estrutural</td><td>aberta</td><td>Fase A. Priorizar pares sem acerto com requisitos independentes e observações locais</td></tr>
 </table></div></section>
 <section class="panel"><div class="top"><h3>Coleta development</h3><p>2026-12-22 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
 <tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
@@ -1396,6 +1397,16 @@
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
         4,
       ],
+      diagnosis: [
+        "Detectar erros compartilhados",
+        "RubikSQL-HB",
+        "https://arxiv.org/pdf/2611.32772#page=8",
+        "O trabalho avalia o uso de ferramentas e a escolha de consultas para revisão.",
+        "Na fase A local, Luna interpreta a pergunta antes de ver qualquer consulta. Duas regras leem os mesmos requisitos. Uma também verifica os dados.",
+        "A triagem mede a capacidade de localizar erros. Nenhuma resposta é alterada.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
+        4,
+      ],
       review: [
         "Autorizar a troca de um filtro",
         "RubikSQL-HB",
@@ -1750,6 +1761,16 @@
       },
       {
         status: "next",
+        title: "Detecção de erros compartilhados",
+        technique: "diagnosis",
+        note: "Coleta da fase A",
+        rq: 4,
+        question: "Em quais perguntas as duas alternativas falham, mesmo quando concordam?",
+        evidence: "A H.21 encaminhou 27 dos 97 erros compartilhados em saúde. A auditoria confirmou 600 pedidos distintos sem SQL ou nota no contexto de Luna.",
+        exit: "Comparar os dois diagnósticos sob o mesmo limite de revisão e verificar quantos acertos e recusas ficariam em risco.",
+      },
+      {
+        status: "pending",
         title: "Transferência para um banco inédito",
         technique: "transfer",
         note: "Planejamento · sem coleta autorizada",

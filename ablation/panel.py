@@ -24,6 +24,8 @@ NAMES = dict(
     repair="Correção",
     vote="Voto",
     **{
+        "investigation-v3": "Diagnóstico com observações",
+        "investigation-v3-control": "Diagnóstico estrutural",
         "investigation-v2": "Reconstrução",
         "investigation-v2-control": "Reconstrução sem observação",
         "investigation-v1": "Investigação",

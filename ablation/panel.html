@@ -1209,6 +1209,16 @@
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
         4,
       ],
+      diagnosis: [
+        "Detectar erros compartilhados",
+        "RubikSQL-HB",
+        "https://arxiv.org/pdf/2611.32772#page=8",
+        "O trabalho avalia o uso de ferramentas e a escolha de consultas para revisão.",
+        "Na fase A local, Luna interpreta a pergunta antes de ver qualquer consulta. Duas regras leem os mesmos requisitos. Uma também verifica os dados.",
+        "A triagem mede a capacidade de localizar erros. Nenhuma resposta é alterada.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
+        4,
+      ],
       review: [
         "Autorizar a troca de um filtro",
         "RubikSQL-HB",
@@ -1563,6 +1573,16 @@
       },
       {
         status: "next",
+        title: "Detecção de erros compartilhados",
+        technique: "diagnosis",
+        note: "Coleta da fase A",
+        rq: 4,
+        question: "Em quais perguntas as duas alternativas falham, mesmo quando concordam?",
+        evidence: "A H.21 encaminhou 27 dos 97 erros compartilhados em saúde. A auditoria confirmou 600 pedidos distintos sem SQL ou nota no contexto de Luna.",
+        exit: "Comparar os dois diagnósticos sob o mesmo limite de revisão e verificar quantos acertos e recusas ficariam em risco.",
+      },
+      {
+        status: "pending",
         title: "Transferência para um banco inédito",
         technique: "transfer",
         note: "Planejamento · sem coleta autorizada",
