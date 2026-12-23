@@ -119,3 +119,29 @@ def test_joint_selection_result_matches_paper():
             0
         ]
     )
+
+
+def test_paired_investigation_evidence_in_manuscript():
+    trial = next(r for r in report.load() if r.name == "investigation")
+    arm, control = "investigation-v1", "investigation-control"
+    effects = report.read(report.RESULTS / "effects.csv")
+    effect = next(
+        r for r in effects if r["intervention"] == arm and r["control"] == control
+    )
+    new = old = 0
+    for d in report.HEALTH:
+        pairs = trial.pair(d, arm, control)[2]
+        new += sum(a for a, b in pairs.values())
+        old += sum(b for a, b in pairs.values())
+    assert f"{new} versus {old} matches" in TEX
+    assert f"${float(effect['delta_pp']):+.2f}$ points" in TEX
+    assert f"${effect['low']}$ to ${float(effect['high']):+.2f}$" in TEX
+    coverage = report.read(report.RESULTS / "investigation/coverage.csv")
+    assert (
+        f"{sum(int(r['band']) for r in coverage)} returned at least one count range"
+        in TEX
+    )
+    assert (
+        f"{sum(int(r['suppressed']) for r in coverage)} had all counts suppressed"
+        in TEX
+    )
