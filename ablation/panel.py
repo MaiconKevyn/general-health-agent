@@ -22,6 +22,7 @@ NAMES = dict(
     repair="Correção",
     vote="Voto",
 )
+SCOPES = dict(sample="100 perguntas fixas por conjunto", full="população integral")
 STYLE = """
 :root{color-scheme:light dark;--ink:#1d2733;--dim:#5d6b7a;--line:#d9e0e7;--card:#fff;
 --page:#f4f6f8;--up:#0b6e4f;--down:#a83232}
@@ -43,14 +44,15 @@ th{color:var(--dim);font-weight:600;border-top:0}
 
 
 def label(config):
-    return NAMES.get(config, config.upper())
+    return NAMES.get(config, f"{config[0].upper()}.{config[1:]}")
 
 
 def number(value, digits=1):
     if value == "":
         return "—"
-    value = round(float(value), digits) + 0.0
-    return f"{value:+.{digits}f}".replace(".", ",")
+    value = round(float(value), digits)
+    text = f"{value:+.{digits}f}" if value else f"{0:.{digits}f}"
+    return text.replace(".", ",").replace("-", "−")
 
 
 def tone(value):
@@ -140,7 +142,7 @@ def render(components, effects, contrasts, runs, labels):
         )
         parts.append(
             f"<section><h2>Coleta {escape(name)}</h2><p>{escape(run['date'])} · "
-            f"{escape(run['model'])} · {escape(run['scope'])}. Média dos conjuntos de "
+            f"{escape(run['model'])} · {SCOPES[run['scope']]}. Média dos conjuntos de "
             "saúde com peso igual e reamostragem por família de perguntas.</p>"
             f"{body}</section><section><h2>Diferença de EX por conjunto · "
             f"{escape(name)}</h2>{cells}</section>"

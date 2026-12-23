@@ -23,48 +23,48 @@ th{color:var(--dim);font-weight:600;border-top:0}
 <tr><td>Valores candidatos</td><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>aberta</td><td>Na amostra, B − A teve +9 acertos e −11 recusas corretas em saúde. Falta retirar da candidata</td></tr>
 <tr><td>Instruções de saída</td><td>RQ1</td><td>C.3 − B</td><td>fica</td><td>+33 acertos e +5 recusas em saúde na amostra. Perde no SIHRD9 e no BIRD</td></tr>
 <tr><td>Grafia de literais</td><td>RQ1</td><td>D.1 − C.3</td><td>fica</td><td>+5 acertos em saúde na amostra, sem chamada extra</td></tr>
-<tr><td>Perfil das colunas no prompt</td><td>RQ2</td><td>H4 − D.1</td><td>sai</td><td>+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa</td></tr>
-<tr><td>Cobertura de junções</td><td>RQ2</td><td>F4 − F3</td><td>sai</td><td>Só medida no SIHRD9, com três ganhos e quatro perdas. Suspensa</td></tr>
+<tr><td>Perfil das colunas no prompt</td><td>RQ2</td><td>H.4 − D.1</td><td>sai</td><td>+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa</td></tr>
+<tr><td>Cobertura de junções</td><td>RQ2</td><td>F.4 − F.3</td><td>sai</td><td>Só medida no SIHRD9, com três ganhos e quatro perdas. Suspensa</td></tr>
 <tr><td>Descrições induzidas</td><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>aberta</td><td>Aguarda a população integral</td></tr>
 <tr><td>Catálogo com proveniência</td><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>aberta</td><td>+4 acertos em saúde na amostra, todos no MIMIC-III. Aguarda a população integral</td></tr>
 <tr><td>Revisão com citação</td><td>RQ4</td><td>H.14 sem doc. − H.10 sem doc.</td><td>sai</td><td>Nenhuma consulta alterada sem dicionário na amostra</td></tr>
 <tr><td>Correção após execução</td><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>aberta</td><td>Código e testes sintéticos. Falta medir</td></tr>
 <tr><td>Voto entre gerações</td><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>aberta</td><td>Regra congelada antes da confirmação</td></tr>
 </table></div></section>
-<section><h2>Coleta development</h2><p>2026-12-22 · gpt-6-luna · sample. Média dos conjuntos de saúde com peso igual e reamostragem por família de perguntas.</p><div class="scroll"><table>
+<section><h2>Coleta development</h2><p>2026-12-22 · gpt-6-luna · 100 perguntas fixas por conjunto. Média dos conjuntos de saúde com peso igual e reamostragem por família de perguntas.</p><div class="scroll"><table>
 <tr><th>Pergunta</th><th>Contraste</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
-<tr><td>RQ1</td><td>B − A</td><td class="n up">+2,7</td><td class="n">-0,8 a +6,1</td><td class="n down">-12,8</td></tr>
+<tr><td>RQ1</td><td>B − A</td><td class="n up">+2,7</td><td class="n">−0,8 a +6,1</td><td class="n down">−12,8</td></tr>
 <tr><td>RQ1</td><td>C.3 − B</td><td class="n up">+11,9</td><td class="n">+7,2 a +16,6</td><td class="n up">+5,8</td></tr>
-<tr><td>RQ1</td><td>D.1 − C.3</td><td class="n up">+1,6</td><td class="n">+0,0 a +3,6</td><td class="n">+0,0</td></tr>
-<tr><td>RQ2</td><td>H4 − D.1</td><td class="n up">+1,5</td><td class="n">-2,5 a +5,3</td><td class="n down">-2,3</td></tr>
-<tr><td>RQ3</td><td>H.14 − H.14 sem indução</td><td class="n up">+0,7</td><td class="n">-2,9 a +4,4</td><td class="n">+0,0</td></tr>
-<tr><td>RQ3</td><td>H.14 sem doc. − H.14 sem indução</td><td class="n down">-3,6</td><td class="n">-7,5 a +0,5</td><td class="n">+0,0</td></tr>
-<tr><td>RQ4</td><td>H.14 − H.10</td><td class="n up">+1,8</td><td class="n">+0,5 a +3,0</td><td class="n">+0,0</td></tr>
-<tr><td>RQ4</td><td>H.14 − H13</td><td class="n up">+0,5</td><td class="n">+0,0 a +1,2</td><td class="n">+0,0</td></tr>
-<tr><td>RQ5</td><td>H.14 sem doc. − D.1</td><td class="n up">+2,9</td><td class="n">-0,8 a +6,8</td><td class="n up">+1,2</td></tr>
+<tr><td>RQ1</td><td>D.1 − C.3</td><td class="n up">+1,6</td><td class="n">0,0 a +3,6</td><td class="n">0,0</td></tr>
+<tr><td>RQ2</td><td>H.4 − D.1</td><td class="n up">+1,5</td><td class="n">−2,5 a +5,3</td><td class="n down">−2,3</td></tr>
+<tr><td>RQ3</td><td>H.14 − H.14 sem indução</td><td class="n up">+0,7</td><td class="n">−2,9 a +4,4</td><td class="n">0,0</td></tr>
+<tr><td>RQ3</td><td>H.14 sem doc. − H.14 sem indução</td><td class="n down">−3,6</td><td class="n">−7,5 a +0,5</td><td class="n">0,0</td></tr>
+<tr><td>RQ4</td><td>H.14 − H.10</td><td class="n up">+1,8</td><td class="n">+0,5 a +3,0</td><td class="n">0,0</td></tr>
+<tr><td>RQ4</td><td>H.14 − H.13</td><td class="n up">+0,5</td><td class="n">0,0 a +1,2</td><td class="n">0,0</td></tr>
+<tr><td>RQ5</td><td>H.14 sem doc. − D.1</td><td class="n up">+2,9</td><td class="n">−0,8 a +6,8</td><td class="n up">+1,2</td></tr>
 <tr><td>RQ5</td><td>H.14 − D.1</td><td class="n up">+7,2</td><td class="n">+3,1 a +11,4</td><td class="n up">+1,2</td></tr>
-<tr><td>RQ3</td><td>H.10 sem doc. − D.1</td><td class="n up">+2,9</td><td class="n">-0,8 a +6,8</td><td class="n up">+1,2</td></tr>
-<tr><td>RQ3</td><td>H.10 sem doc. − H.8</td><td class="n up">+1,4</td><td class="n">-2,2 a +5,1</td><td class="n up">+4,7</td></tr>
-<tr><td>RQ3</td><td>H.8 − D.1</td><td class="n up">+1,5</td><td class="n">-2,2 a +5,2</td><td class="n down">-3,5</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − D.1</td><td class="n up">+2,9</td><td class="n">−0,8 a +6,8</td><td class="n up">+1,2</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − H.8</td><td class="n up">+1,4</td><td class="n">−2,2 a +5,1</td><td class="n up">+4,7</td></tr>
+<tr><td>RQ3</td><td>H.8 − D.1</td><td class="n up">+1,5</td><td class="n">−2,2 a +5,2</td><td class="n down">−3,5</td></tr>
 </table></div></section><section><h2>Diferença de EX por conjunto · development</h2><div class="scroll"><table>
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
-<tr><td>B − A</td><td class="n up">+2,0</td><td class="n up">+8,8</td><td class="n down">-3,0</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n up">+2,0</td></tr>
-<tr><td>C.3 − B</td><td class="n down">-4,0</td><td class="n up">+18,8</td><td class="n up">+11,9</td><td class="n up">+20,9</td><td class="n up">+1,0</td><td class="n down">-4,0</td></tr>
-<tr><td>D.1 − C.3</td><td class="n">+0,0</td><td class="n up">+6,2</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n up">+2,0</td></tr>
-<tr><td>H4 − D.1</td><td class="n up">+3,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n down">-1,0</td></tr>
-<tr><td>F4 − F3</td><td class="n down">-1,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-<tr><td>H.8 − H.7</td><td class="n down">-18,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">+0,0</td><td class="n down">-1,0</td></tr>
-<tr><td>H.10 − H.10 sem doc.</td><td class="n up">+10,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">+0,0</td><td class="n up">+5,0</td></tr>
-<tr><td>H.14 − H.14 sem doc.</td><td class="n up">+17,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">+0,0</td><td class="n up">+5,0</td></tr>
-<tr><td>H.14 − H.14 sem indução</td><td class="n down">-2,0</td><td class="n up">+6,2</td><td class="n down">-4,5</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n up">+5,0</td></tr>
-<tr><td>H.14 sem doc. − H.14 sem indução</td><td class="n down">-19,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n">+0,0</td></tr>
-<tr><td>H.14 − H.10</td><td class="n up">+7,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n">+0,0</td></tr>
-<tr><td>H.14 − H13</td><td class="n up">+2,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n">+0,0</td><td class="n">+0,0</td></tr>
-<tr><td>H.14 sem doc. − H.10 sem doc.</td><td class="n">+0,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">+0,0</td><td class="n">+0,0</td></tr>
-<tr><td>H.14 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n down">-6,0</td></tr>
-<tr><td>H.14 − D.1</td><td class="n up">+20,0</td><td class="n up">+1,2</td><td class="n up">+3,0</td><td class="n up">+4,5</td><td class="n up">+1,0</td><td class="n down">-1,0</td></tr>
-<tr><td>H.10 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n up">+1,2</td><td class="n up">+3,0</td><td class="n up">+4,5</td><td class="n up">+1,0</td><td class="n down">-6,0</td></tr>
-<tr><td>H.10 sem doc. − H.8</td><td class="n">+0,0</td><td class="n up">+1,2</td><td class="n down">-1,5</td><td class="n up">+6,0</td><td class="n up">+1,0</td><td class="n down">-1,0</td></tr>
-<tr><td>H.8 − D.1</td><td class="n up">+3,0</td><td class="n">+0,0</td><td class="n up">+4,5</td><td class="n down">-1,5</td><td class="n">+0,0</td><td class="n down">-5,0</td></tr>
+<tr><td>B − A</td><td class="n up">+2,0</td><td class="n up">+8,8</td><td class="n down">−3,0</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n up">+2,0</td></tr>
+<tr><td>C.3 − B</td><td class="n down">−4,0</td><td class="n up">+18,8</td><td class="n up">+11,9</td><td class="n up">+20,9</td><td class="n up">+1,0</td><td class="n down">−4,0</td></tr>
+<tr><td>D.1 − C.3</td><td class="n">0,0</td><td class="n up">+6,2</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+2,0</td></tr>
+<tr><td>H.4 − D.1</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n down">−1,0</td></tr>
+<tr><td>F.4 − F.3</td><td class="n down">−1,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>H.8 − H.7</td><td class="n down">−18,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
+<tr><td>H.10 − H.10 sem doc.</td><td class="n up">+10,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+5,0</td></tr>
+<tr><td>H.14 − H.14 sem doc.</td><td class="n up">+17,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+5,0</td></tr>
+<tr><td>H.14 − H.14 sem indução</td><td class="n down">−2,0</td><td class="n up">+6,2</td><td class="n down">−4,5</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n up">+5,0</td></tr>
+<tr><td>H.14 sem doc. − H.14 sem indução</td><td class="n down">−19,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 − H.10</td><td class="n up">+7,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 − H.13</td><td class="n up">+2,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − H.10 sem doc.</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n down">−6,0</td></tr>
+<tr><td>H.14 − D.1</td><td class="n up">+20,0</td><td class="n up">+1,2</td><td class="n up">+3,0</td><td class="n up">+4,5</td><td class="n up">+1,0</td><td class="n down">−1,0</td></tr>
+<tr><td>H.10 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n up">+1,2</td><td class="n up">+3,0</td><td class="n up">+4,5</td><td class="n up">+1,0</td><td class="n down">−6,0</td></tr>
+<tr><td>H.10 sem doc. − H.8</td><td class="n">0,0</td><td class="n up">+1,2</td><td class="n down">−1,5</td><td class="n up">+6,0</td><td class="n up">+1,0</td><td class="n down">−1,0</td></tr>
+<tr><td>H.8 − D.1</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n up">+4,5</td><td class="n down">−1,5</td><td class="n">0,0</td><td class="n down">−5,0</td></tr>
 </table></div></section>
 </main></body></html>
