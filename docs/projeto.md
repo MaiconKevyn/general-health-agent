@@ -39,15 +39,13 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 | Correção após execução e retirada dos valores | [Pontuação integral conferida](decisoes.md). Contrastes individuais sobre H.10 usados para montar a seleção |
 | Combinação selecionada | [Pontuação integral conferida](../results/selection/README.md). `selected-v1` não substitui D.1 |
 | Investigação dinâmica | [Triagem encerrada](../results/investigation/README.md). Ganho incerto sobre o mesmo plano sem observação. Fora da referência |
-| Terceira consulta | [Protocolo da v2](investigation-v2.md) em preparação com controle pareado |
+| Terceira consulta | [Triagem da v2 encerrada](../results/reconstruction/README.md). As perdas superaram as recuperações em saúde. Fora da referência |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
-| Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1, a correção, os valores e a comparação conjunta. Falta revisão dos autores |
+| Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1, a comparação conjunta e as duas triagens de investigação. Falta revisão dos autores |
 
 ## Próxima decisão
 
-**Conferir se uma terceira consulta recupera erros compartilhados e se mostrar a observação ajuda.** A triagem usa as mesmas perguntas da H.21.
-
-Depois, **escolher um banco de saúde inédito e quem preparará as referências independentes.** Fixar o método antes de conhecer os resultados e registrar cada intervenção na conexão. [Proposta em planejamento](decisoes.md), sem nova coleta autorizada.
+**Escolher um banco de saúde inédito e quem preparará as referências independentes.** Fixar o método antes de conhecer os resultados e registrar cada intervenção na conexão. [Proposta em planejamento](decisoes.md), sem nova coleta autorizada.
 
 ## O que não podemos afirmar
 

@@ -963,6 +963,7 @@
 <tr><td>Seleção de esquema</td><td>RQ2</td><td>Seleção − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Falta medir retenção de colunas e EX</td></tr>
 <tr><td>Abstenção calibrada</td><td>RQ4</td><td>Confiança − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)</td></tr>
 <tr><td>Investigação dinâmica</td><td>RQ4</td><td>Investigação − Controle sem observação</td><td>aberta</td><td>Triagem encerrada. Dois ganhos e uma perda contra o mesmo plano sem observação. O intervalo inclui zero e a referência permanece D.1</td></tr>
+<tr><td>Reconstrução de SQL</td><td>RQ4</td><td>Reconstrução − Reconstrução sem observação</td><td>sai</td><td>Triagem encerrada. A terceira consulta recuperou um erro compartilhado e perdeu dois acertos em saúde frente à v1. Sem coleta integral</td></tr>
 </table></div></section>
 <section class="panel"><div class="top"><h3>Coleta development</h3><p>2026-12-22 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
 <tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
@@ -1078,6 +1079,21 @@
 <tr><td>Investigação − Controle sem observação</td><td class="n up">+1,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n">0,0</td></tr>
 <tr><td>Investigação − H.21</td><td class="n up">+1,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
 <tr><td>Investigação − D.1</td><td class="n up">+4,0</td><td class="n up">+1,2</td><td class="n up">+6,0</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Coleta reconstruction</h3><p>2026-12-23 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ4</td><td>Investigação − D.1</td><td>Quatro de saúde</td><td class="n up">+3,55</td><td class="n">+0,08 a +7,15</td><td class="n up">+1,16</td></tr>
+<tr><td>RQ4</td><td>Reconstrução − Investigação</td><td>Quatro de saúde</td><td class="n down">−0,31</td><td class="n">−1,35 a +0,50</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Reconstrução − Reconstrução sem observação</td><td>Quatro de saúde</td><td class="n down">−0,31</td><td class="n">−1,35 a +0,50</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Reconstrução sem observação − Investigação</td><td>Quatro de saúde</td><td class="n">0,00</td><td class="n">−0,75 a +0,75</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Reconstrução − D.1</td><td>Quatro de saúde</td><td class="n up">+3,24</td><td class="n">−0,40 a +6,92</td><td class="n up">+1,16</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · reconstruction</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>Investigação − D.1</td><td class="n up">+4,0</td><td class="n up">+1,2</td><td class="n up">+6,0</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
+<tr><td>Reconstrução − Investigação</td><td class="n">0,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>Reconstrução − Reconstrução sem observação</td><td class="n">0,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
+<tr><td>Reconstrução sem observação − Investigação</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
+<tr><td>Reconstrução − D.1</td><td class="n up">+4,0</td><td class="n">0,0</td><td class="n up">+6,0</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
 </table></div></section></div></template>
   <script>
     "use strict";
@@ -1723,17 +1739,17 @@
         exit: "Manter D.1. A diferença média de +0,31 ponto em saúde tem intervalo de −0,69 a +1,44. A triagem custou US$ 0,0881 e não estabelece ganho consistente.",
       },
       {
-        status: "next",
+        status: "done",
         title: "Reconstrução de SQL",
         technique: "reconstruction",
-        note: "Protocolo em preparação",
+        note: "Triagem encerrada · fora do agente",
         rq: 4,
         question: "Uma terceira consulta recupera erros das duas candidatas sem perder os acertos anteriores?",
-        evidence: "Foram conferidas as 600 posições da H.21 e as 89 investigações da v1. Os dois braços mantêm a decisão anterior se não houver correção justificada.",
-        exit: "Medir o saldo sobre a v1 e a contribuição da observação em relação ao mesmo plano sem resultado.",
+        evidence: "Em saúde, a v2 recuperou um dos 27 erros compartilhados elegíveis e perdeu dois acertos da v1. Foram 203 acertos em 314, contra 204 da v1 e 204 do controle. Os três preservaram 68 recusas corretas em 86.",
+        exit: "Encerrar a v2 na triagem. A diferença média frente à v1 foi de −0,31 ponto, com intervalo de 95% de −1,35 a +0,50. As 178 chamadas custaram cerca de US$ 0,08159.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Transferência para um banco inédito",
         technique: "transfer",
         note: "Planejamento · sem coleta autorizada",
@@ -1751,8 +1767,8 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "D.1 continua como referência após a comparação integral com selected-v1. Uma nova triagem em 600 perguntas encontrou um acerto líquido a mais com investigação dinâmica em saúde.",
-          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
+          "D.1 continua como referência após a comparação integral com selected-v1. Na triagem em saúde, a terceira consulta recuperou um erro compartilhado e perdeu dois acertos anteriores.",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/reconstruction" target="_blank" rel="noopener">Terceira consulta</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>

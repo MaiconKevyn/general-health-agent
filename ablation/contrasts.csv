@@ -68,3 +68,7 @@ candidate,RQ4,selected-v1,selected-draft,all,Quanto a revisão recupera no mesmo
 investigation,RQ4,investigation-v1,investigation-control,all,O resultado da investigação muda o acerto sobre o mesmo plano?
 investigation,RQ4,investigation-v1,h21,all,O juiz com observação supera o seletor histórico?
 investigation,RQ4,investigation-v1,d1,all,O procedimento completo melhora D.1 na triagem?
+reconstruction,RQ4,investigation-v2,investigation-v1,all,Permitir uma terceira consulta recupera erros com saldo positivo?
+reconstruction,RQ4,investigation-v2,investigation-v2-control,all,Ver a observação ajuda a reconstruir a consulta?
+reconstruction,RQ4,investigation-v2-control,investigation-v1,all,O mesmo plano sem o resultado ajuda a reconstruir a consulta?
+reconstruction,RQ4,investigation-v2,d1,all,A reconstrução supera D.1 na triagem?

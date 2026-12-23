@@ -110,3 +110,22 @@ python -m ablation.investigation_review --archive "$H21_LOCAL" --paired "$H21_PA
 ~~~
 
 A exportação não sobrescreve resultados diferentes. O número da pergunta é a posição na amostra de cada conjunto. Usar o registro de coletas em `results/runs.csv` para incluir a exportação antes de reconstruir o painel com `python3 -S -m ablation.report --write`.
+
+## Terceira consulta sobre a investigação v1
+
+O [protocolo da v2](investigation-v2.md) foi congelado em `9e0842e`. As duas opções em [config.py](../healthbench/paired/config.py) operam em pares já investigados. Esse registro separado preserva o arquivo de configuração autenticado pela v1. Use o mesmo arquivo local da H.21, o diário da v1 em `V1`, a fonte do avaliador em `SOURCE`, o banco em `DB` e o diário da v2 em `OUT`. Os diários são privados.
+
+Com a coleta já encerrada, o comando abaixo confere registros, custos, decisões e tabelas sem usar a API nem repetir os SQLs propostos.
+
+```bash
+python -m ablation.reconstruction_review verify --archive "$H21_LOCAL" --prior "$V1" --source "$SOURCE" --db "$DB" --out "$OUT"
+```
+
+Somente para outra coleta autorizada em pasta inédita, a sequência abaixo confere as entradas, gera as propostas e pontua as respostas. Apenas `generate` usa a API. Cada nova coleta precisa de um destino próprio para publicar resultados diferentes.
+
+```bash
+args=(--archive "$H21_LOCAL" --prior "$V1" --source "$SOURCE" --db "$DB" --out "$OUT")
+python -m ablation.reconstruct audit "${args[@]}" &&
+python -m ablation.reconstruct generate "${args[@]}" --max-usd 0.25 &&
+python -m ablation.reconstruction_review score "${args[@]}"
+```

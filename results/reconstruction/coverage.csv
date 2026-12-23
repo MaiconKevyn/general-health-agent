@@ -1,0 +1,13 @@
+dataset,arm,eligible,unanswerable,keep,invalid,uncited,invalid_sql,duplicate,execution_error,apply,double_errors,attempted_double,rescued_double,gains,losses
+bird,investigation-v2,15,0,12,0,0,0,0,1,2,3,1,0,0,0
+bird,investigation-v2-control,15,0,13,1,0,0,0,0,1,3,1,1,1,0
+ehrsql,investigation-v2,16,1,15,0,0,0,0,0,1,2,0,0,0,1
+ehrsql,investigation-v2-control,16,1,15,0,0,0,0,0,1,2,0,0,0,0
+eicu,investigation-v2,14,1,14,0,0,0,0,0,0,6,0,0,0,0
+eicu,investigation-v2-control,14,1,14,0,0,0,0,0,0,6,0,0,0,0
+mimic_iii,investigation-v2,11,0,11,0,0,0,0,0,0,1,0,0,0,0
+mimic_iii,investigation-v2-control,11,0,10,0,0,0,0,0,1,1,0,0,0,0
+sihrd9,investigation-v2,29,0,26,0,0,0,0,0,3,18,2,1,1,1
+sihrd9,investigation-v2-control,29,0,27,0,0,0,0,0,2,18,1,1,1,1
+spider,investigation-v2,4,0,4,0,0,0,0,0,0,1,0,0,0,0
+spider,investigation-v2-control,4,0,4,0,0,0,0,0,0,1,0,0,0,0

@@ -1,0 +1,13 @@
+dataset,arm,calls,inputs,outputs,usd,median_s,p95_s
+bird,investigation-v2,15,21719,14250,0.009790825,4.358,18.436
+bird,investigation-v2-control,15,20532,12085,0.008540300,4.177,19.575
+ehrsql,investigation-v2,16,18000,9930,0.006985975,4.177,19.866
+ehrsql,investigation-v2-control,16,17065,8654,0.006247200,3.818,12.581
+eicu,investigation-v2,14,14813,7390,0.005433900,3.200,14.977
+eicu,investigation-v2-control,14,13884,5280,0.004173725,3.167,18.640
+mimic_iii,investigation-v2,11,12924,7029,0.005066825,4.737,9.877
+mimic_iii,investigation-v2-control,11,12143,7916,0.005394650,4.860,15.795
+sihrd9,investigation-v2,29,40690,19429,0.014687650,4.016,10.733
+sihrd9,investigation-v2-control,29,38732,18197,0.013782800,4.335,10.566
+spider,investigation-v2,4,3431,883,0.000784600,2.343,4.167
+spider,investigation-v2-control,4,3064,797,0.000704900,2.288,2.554

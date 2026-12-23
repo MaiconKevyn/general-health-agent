@@ -1552,17 +1552,17 @@
         exit: "Manter D.1. A diferença média de +0,31 ponto em saúde tem intervalo de −0,69 a +1,44. A triagem custou US$ 0,0881 e não estabelece ganho consistente.",
       },
       {
-        status: "next",
+        status: "done",
         title: "Reconstrução de SQL",
         technique: "reconstruction",
-        note: "Protocolo em preparação",
+        note: "Triagem encerrada · fora do agente",
         rq: 4,
         question: "Uma terceira consulta recupera erros das duas candidatas sem perder os acertos anteriores?",
-        evidence: "Foram conferidas as 600 posições da H.21 e as 89 investigações da v1. Os dois braços mantêm a decisão anterior se não houver correção justificada.",
-        exit: "Medir o saldo sobre a v1 e a contribuição da observação em relação ao mesmo plano sem resultado.",
+        evidence: "Em saúde, a v2 recuperou um dos 27 erros compartilhados elegíveis e perdeu dois acertos da v1. Foram 203 acertos em 314, contra 204 da v1 e 204 do controle. Os três preservaram 68 recusas corretas em 86.",
+        exit: "Encerrar a v2 na triagem. A diferença média frente à v1 foi de −0,31 ponto, com intervalo de 95% de −1,35 a +0,50. As 178 chamadas custaram cerca de US$ 0,08159.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Transferência para um banco inédito",
         technique: "transfer",
         note: "Planejamento · sem coleta autorizada",
@@ -1580,8 +1580,8 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "D.1 continua como referência após a comparação integral com selected-v1. Uma nova triagem em 600 perguntas encontrou um acerto líquido a mais com investigação dinâmica em saúde.",
-          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
+          "D.1 continua como referência após a comparação integral com selected-v1. Na triagem em saúde, a terceira consulta recuperou um erro compartilhado e perdeu dois acertos anteriores.",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/reconstruction" target="_blank" rel="noopener">Terceira consulta</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>

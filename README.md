@@ -16,6 +16,7 @@ componente  →  configuração  →  execução  →  resultado  →  decisão 
 | O que está ligado | [healthbench/config.py](healthbench/config.py) |
 | Execução nas mesmas perguntas | [ablation/run.py](ablation/run.py), com orçamento obrigatório e retomada |
 | Investigação entre dois SQLs | [Protocolo e reprodução](docs/protocolo.md#investigação-dinâmica-nos-pares-históricos) · [triagem nos pares da H.21](results/investigation/README.md) |
+| Terceira consulta | [Reprodução](docs/protocolo.md#terceira-consulta-sobre-a-investigação-v1) · [investigation-v2 e controle](results/reconstruction/README.md) |
 | Quem dá a nota | [evaluation/](evaluation/), que o agente nunca importa |
 | Resultados públicos | [results/](results/), de onde saem tabelas e painel |
 | Decisões | [docs/decisoes.md](docs/decisoes.md), pela regra de [docs/protocolo.md](docs/protocolo.md) |

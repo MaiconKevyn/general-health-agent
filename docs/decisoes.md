@@ -2,6 +2,12 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Encerrar a v2 sem ampliar a coleta
+
+**RQ4.** A [triagem da terceira consulta](../results/reconstruction/README.md) terminou. O braço com observação e o controle recuperaram o mesmo erro de SIHRD9. A v2 perdeu um acerto em SIHRD9 e outro em MIMIC-IV. No segundo caso as duas alternativas originais já acertavam. O controle também perdeu um acerto em SIHRD9 e ficou empatado com a v1 em saúde.
+
+**Decisão.** O saldo da v2 ficou abaixo do mínimo previsto no protocolo. Retirar esta versão da seleção, manter o código para reprodução e conservar D.1 como referência. Não há evidência de que a observação ajude na reconstrução. O intervalo ainda comporta ganhos e perdas. A próxima decisão continua sendo a fonte inédita para RQ5, com referências independentes e sem coleta autorizada.
+
 ## 23 de dezembro de 2026 · Terceira consulta antes das chamadas
 
 **RQ4.** [Protocolo da v2](investigation-v2.md). Uma alternativa justificada pode recuperar os erros compartilhados com saldo positivo de EX sobre a v1. Medir separadamente a contribuição de mostrar a observação na reconstrução. Usar as 600 perguntas da H.21, 89 pares elegíveis e controle com o mesmo plano. Estimativa adicional de US$ 0,09 a 0,18 com Luna, teto de US$ 0,25. Encerrar sem saldo positivo ou com queda acima de um ponto nas recusas corretas. Triagem autorizada, sem decisão de adoção.

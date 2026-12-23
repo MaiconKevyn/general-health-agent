@@ -36,3 +36,8 @@ investigation,RQ5,health,,h14_nodoc,d1,sihrd9+ehrsql+eicu+mimic_iii,2.93,-0.81,6
 investigation,RQ4,health,,investigation-v1,investigation-control,sihrd9+ehrsql+eicu+mimic_iii,0.31,-0.69,1.44,0.00
 investigation,RQ4,health,,investigation-v1,h21,sihrd9+ehrsql+eicu+mimic_iii,0.31,-1.13,1.85,0.00
 investigation,RQ4,health,,investigation-v1,d1,sihrd9+ehrsql+eicu+mimic_iii,3.55,0.08,7.15,1.16
+reconstruction,RQ4,health,,investigation-v1,d1,sihrd9+ehrsql+eicu+mimic_iii,3.55,0.08,7.15,1.16
+reconstruction,RQ4,health,,investigation-v2,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,-0.31,-1.35,0.50,0.00
+reconstruction,RQ4,health,,investigation-v2,investigation-v2-control,sihrd9+ehrsql+eicu+mimic_iii,-0.31,-1.35,0.50,0.00
+reconstruction,RQ4,health,,investigation-v2-control,investigation-v1,sihrd9+ehrsql+eicu+mimic_iii,0.00,-0.75,0.75,0.00
+reconstruction,RQ4,health,,investigation-v2,d1,sihrd9+ehrsql+eicu+mimic_iii,3.24,-0.40,6.92,1.16
