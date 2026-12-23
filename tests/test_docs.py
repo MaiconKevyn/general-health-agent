@@ -145,3 +145,46 @@ def test_paired_investigation_evidence_in_manuscript():
         f"{sum(int(r['suppressed']) for r in coverage)} had all counts suppressed"
         in TEX
     )
+
+
+def test_third_query_screen_matches_public_outcomes():
+    trial = next(r for r in report.load() if r.name == "reconstruction")
+    new, base, control = (
+        "investigation-v2",
+        "investigation-v1",
+        "investigation-v2-control",
+    )
+    data = report.read(report.RESULTS / "reconstruction/coverage.csv")
+    active = [
+        row for row in data if row["arm"] == new and row["dataset"] in report.HEALTH
+    ]
+    pairs = [
+        pair for d in report.HEALTH for pair in trial.pair(d, new, base)[2].values()
+    ]
+    successes = [
+        (d, q)
+        for d in report.HEALTH
+        for q, pair in trial.pair(d, new, base)[2].items()
+        if pair == (1, 0)
+    ]
+    assert successes == [
+        (d, q)
+        for d in report.HEALTH
+        for q, pair in trial.pair(d, control, base)[2].items()
+        if pair == (1, 0)
+    ]
+    assert len(successes) == 1 and successes[0][0] == "sihrd9"
+    assert sum(int(row["apply"]) for row in active) == 4
+    assert pairs.count((0, 1)) == 2
+    assert (
+        f"one of {sum(int(row['double_errors']) for row in active)} shared errors"
+        in TEX
+    )
+    assert f"leaving {sum(a for a, b in pairs)} of {len(pairs)}" in TEX
+    effect = next(
+        r
+        for r in report.read(report.RESULTS / "effects.csv")
+        if r["intervention"] == new and r["control"] == base
+    )
+    assert "$" + effect["delta_pp"] + "$ points versus the previous choice" in TEX
+    assert f"${effect['low']}$ to ${float(effect['high']):+.2f}$" in TEX
