@@ -38,9 +38,13 @@ Sem dicionário, H.14 não mudou nenhum acerto em relação a H.10. Com dicioná
 
 H.20 (sondas locais) não alterou nenhuma previsão em 40 revisões. H.21 (escolha entre duas consultas) somou um acerto em 314. Nenhuma entra na candidata.
 
-## Coletas propostas, sem autorização
+## Coleta proposta, sem autorização
 
-| Medição | Pergunta | Critério | Chamadas | Custo estimado |
-|---|---|---|---:|---:|
-| Correção após execução, `repair` contra `h10_nodoc` | Erro, vazio ou nulo ajudam a corrigir? | Mais acertos sem perder recusas na amostra | até 600 | até US$ 0,30 |
-| Sem valores, `cpt_noval` contra `h10_nodoc` | Os valores compensam as recusas perdidas? | Regra de decisão | 600 | US$ 0,30 |
+Uma só coleta na amostra de 600 perguntas, com três configurações: `h10_nodoc`, `repair` e `cpt_noval`. As duas primeiras partem do mesmo rascunho.
+
+| Contraste | Pergunta | Critério |
+|---|---|---|
+| `repair` − `h10_nodoc` | Erro, resultado vazio ou nulo ajudam a corrigir? | Mais acertos sem perder recusas |
+| `h10_nodoc` − `cpt_noval` | Os valores compensam as recusas perdidas? | Triagem. Só a população integral decide |
+
+**Custo.** 1.200 rascunhos, cerca de 60 induções e até 600 revisões. No máximo 1.860 chamadas, cerca de US$ 0,95 pelo gasto médio da P9.1. O plano estimava US$ 0,60 sem contar os rascunhos da candidata, que o executor novo precisa gerar de novo.
