@@ -38,6 +38,7 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 | [Seleção de esquema e confiança](exploracao.md) | Verificadas em SQLite sintético. Sem medida de ganho real |
 | Correção após execução e retirada dos valores | [Pontuação integral conferida](decisoes.md). Contrastes individuais sobre H.10 usados para montar a seleção |
 | Combinação selecionada | [Pontuação integral conferida](../results/selection/README.md). `selected-v1` não substitui D.1 |
+| Investigação dinâmica | [Triagem encerrada](../results/investigation/README.md). Ganho incerto sobre o mesmo plano sem observação. Fora da referência |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
 | Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1, a correção, os valores e a comparação conjunta. Falta revisão dos autores |
 

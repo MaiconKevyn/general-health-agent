@@ -2,6 +2,12 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · A observação não demonstrou ganho consistente
+
+**RQ4.** [Triagem pareada com Luna](../results/investigation/README.md). O saldo foi positivo em saúde, com recusas preservadas por construção. O intervalo do efeito inclui zero. O controle com o mesmo plano já concentra quase toda a vantagem sobre D.1. Em 27 das 68 divergências respondíveis de saúde, nenhuma das duas candidatas acertava. A capacidade de reescrever uma consulta não foi avaliada.
+
+**Decisão.** Encerrar a triagem sem adoção ou extensão automática. A hipótese permanece aberta. A investigação só seleciona entre dois SQLs e fica disponível para reprodução. Manter D.1 como referência, o padrão de execução e a próxima decisão de RQ5 sobre um banco inédito.
+
 ## 23 de dezembro de 2026 · Investigação dinâmica antes das chamadas
 
 **RQ4.** [Protocolo da triagem](investigation-v1.md). Reaproveitar as duas candidatas e a triagem da H.21 nas 600 perguntas. Comparar os julgamentos de Luna com e sem acesso ao resultado do mesmo plano. Hipótese de ganho médio em saúde sem perda superior a um ponto nas recusas corretas. Orçamento adicional previsto de US$ 0,11 a 0,17, limitado a US$ 0,25. A triagem não autoriza outra população nem substitui a referência.

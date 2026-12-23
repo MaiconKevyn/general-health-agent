@@ -95,3 +95,96 @@ def test_no_observation_or_decision_reaches_control():
     )
     assert inv.decide(context, dict(choice="tie"), True) == "tie"
     assert inv.decide(context, None, False) == "invalid"
+
+
+def test_failure_still_yields_paired_judgments():
+    from ablation.investigate import observe
+
+    class Limited:
+        dialect = "SQLite"
+
+        def execute(self, query, timeout):
+            assert timeout == 30
+            raise TimeoutError("no sensitive diagnostics")
+
+    plan = dict(tool="inspect_column", A="x", B="x", hypothesis="test")
+    sql = "SELECT x FROM t"
+    value = observe(Limited(), [sql] * 2, plan)
+    assert value["status"] == "unavailable" and "sensitive" not in str(value)
+    context = dict(
+        question="How many?",
+        A={"sql": sql},
+        B={"sql": sql},
+        differences=["projection"],
+        dialect="SQLite",
+    )
+    seen = {}
+
+    def ask(stage, req):
+        seen[stage] = json.loads(req["messages"][1]["content"])
+        if stage == "plan":
+            return plan
+        return None
+
+    result = decisions("test", context, False, ask, lambda p: value)
+    assert set(result.values()) == {"invalid"}
+    assert seen["investigation-v1"] == dict(
+        seen["investigation-control"], observation={"status": "unavailable"}
+    )
+
+
+def test_decode_rejects_fields_outside_scope(provider):
+    req = inv.request("test", "plan", {}, dict(field=["x", "y"]))
+    assert inv.decode(provider(dict(field="y")).create(**req), req) == dict(field="y")
+    for bad in (dict(field="z"), dict(field="x", extra="y"), "not json"):
+        assert inv.decode(provider(bad).create(**req), req) is None
+
+
+def test_public_pairs_coverage_and_usage():
+    from decimal import Decimal
+    from ablation import report
+    from ablation.investigation_review import BASE, CONTROL, ACTIVE
+
+    runs = {r.name: r for r in report.load()}
+    old, trial = runs["development"], runs["investigation"]
+    coverage = report.read(report.RESULTS / "investigation/coverage.csv")
+    probes = report.read(report.RESULTS / "investigation/probes.csv")
+    for d in report.DATASETS:
+        for arm in (BASE, "d1", "h21"):
+            assert trial.cells[d, arm] == old.cells[d, arm]
+        for arm in (ACTIVE, CONTROL):
+            assert len(trial.cells[d, arm]) == 100
+            for q, r in trial.cells[d, arm].items():
+                assert any(
+                    dict(r, config=k) == old.cells[d, k][q] for k in (BASE, "d1")
+                )
+        _, _, ex, refused = trial.pair(d, ACTIVE, CONTROL)
+        assert all(a == b for a, b in refused.values())
+        row = next(r for r in coverage if r["dataset"] == d)
+        count = next(r for r in probes if r["dataset"] == d and r["tool"] == "all")
+        assert (
+            int(count["pairs"])
+            == int(row["eligible"])
+            == sum(int(row[k]) for k in ("unavailable", "suppressed", "band"))
+        )
+        assert int(row["only_one"]) == int(row["eligible"]) - sum(
+            int(row[k]) for k in ("both_right", "both_wrong", "unanswerable")
+        )
+        assert int(count["gains"]) == list(ex.values()).count((1, 0))
+        assert int(count["losses"]) == list(ex.values()).count((0, 1))
+        assert int(row["active_on_unique"]) - int(row["control_on_unique"]) == int(
+            count["gains"]
+        ) - int(count["losses"])
+    assert sum(int(r["eligible"]) for r in coverage) == 89
+    cost = report.read(report.RESULTS / "investigation/usage.csv")
+    assert sum(int(r["calls"]) for r in cost) == 267
+    registration = next(
+        r
+        for r in report.read(report.RESULTS / "runs.csv")
+        if r["run"] == "investigation"
+    )
+    assert (
+        sum(Decimal(r["usd"]) for r in cost)
+        == Decimal(registration["usd"])
+        < Decimal("0.25")
+    )

@@ -962,6 +962,7 @@
 <tr><td>Reparo de compilação</td><td>RQ4</td><td>G.1 − D.1</td><td>aberta</td><td>EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição</td></tr>
 <tr><td>Seleção de esquema</td><td>RQ2</td><td>Seleção − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Falta medir retenção de colunas e EX</td></tr>
 <tr><td>Abstenção calibrada</td><td>RQ4</td><td>Confiança − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)</td></tr>
+<tr><td>Investigação dinâmica</td><td>RQ4</td><td>Investigação − Controle sem observação</td><td>aberta</td><td>Triagem encerrada. Dois ganhos e uma perda contra o mesmo plano sem observação. O intervalo inclui zero e a referência permanece D.1</td></tr>
 </table></div></section>
 <section class="panel"><div class="top"><h3>Coleta development</h3><p>2026-12-22 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
 <tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
@@ -1064,6 +1065,19 @@
 <tr><td>Seleção v1 − D.1</td><td class="n down">−1,2</td><td class="n down">−1,2</td><td class="n up">+1,9</td><td class="n down">−1,4</td><td class="n up">+2,1</td><td class="n down">−1,8</td></tr>
 <tr><td>Rascunho sem candidatos − D.1</td><td class="n down">−1,5</td><td class="n down">−1,7</td><td class="n up">+1,7</td><td class="n down">−1,6</td><td class="n up">+2,0</td><td class="n down">−2,8</td></tr>
 <tr><td>Seleção v1 − Rascunho sem candidatos</td><td class="n up">+0,2</td><td class="n up">+0,5</td><td class="n up">+0,2</td><td class="n up">+0,2</td><td class="n up">+0,1</td><td class="n up">+1,0</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Coleta investigation</h3><p>2026-12-23 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ5</td><td>H.14 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+2,93</td><td class="n">−0,81 a +6,80</td><td class="n up">+1,16</td></tr>
+<tr><td>RQ4</td><td>Investigação − Controle sem observação</td><td>Quatro de saúde</td><td class="n up">+0,31</td><td class="n">−0,69 a +1,44</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Investigação − H.21</td><td>Quatro de saúde</td><td class="n up">+0,31</td><td class="n">−1,13 a +1,85</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>Investigação − D.1</td><td>Quatro de saúde</td><td class="n up">+3,55</td><td class="n">+0,08 a +7,15</td><td class="n up">+1,16</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · investigation</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>H.14 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n down">−6,0</td></tr>
+<tr><td>Investigação − Controle sem observação</td><td class="n up">+1,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>Investigação − H.21</td><td class="n up">+1,0</td><td class="n down">−1,2</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
+<tr><td>Investigação − D.1</td><td class="n up">+4,0</td><td class="n up">+1,2</td><td class="n up">+6,0</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
 </table></div></section></div></template>
   <script>
     "use strict";
@@ -1345,6 +1359,16 @@
         "A amostra de 600 permite comparações pareadas em desenvolvimento. A transferência para um banco novo continua em aberto.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Design and outcomes",
         1,
+      ],
+      investigation: [
+        "Investigar uma divergência",
+        "RubikSQL-HB",
+        "https://arxiv.org/pdf/2611.32772#page=8",
+        "O juiz pode buscar evidências para distinguir interpretações de duas consultas.",
+        "Na adaptação local, duas decisões sobre os pares da H.21 compartilham um plano. Só uma recebe a observação agregada.",
+        "Em 27 das 68 divergências respondíveis de saúde, nenhuma opção acertava. O teste não permite redigir outra consulta.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
+        4,
       ],
       review: [
         "Autorizar a troca de um filtro",
@@ -1679,6 +1703,16 @@
         exit: "Manter D.1 como referência. A diferença média de EX foi de −0,49 ponto, com intervalo de 95% de −1,47 a +0,46. Apenas eICU melhorou em EX entre os quatro conjuntos de saúde.",
       },
       {
+        status: "done",
+        title: "Investigação dinâmica",
+        technique: "investigation",
+        note: "Triagem encerrada · efeito incerto",
+        rq: 4,
+        question: "Uma observação escolhida por Luna ajuda a resolver divergências entre consultas?",
+        evidence: "Em 89 divergências, o juiz mudou oito escolhas. Na saúde, a observação produziu 204 acertos contra 203 do controle, com duas recuperações e uma perda. Ambos recusaram corretamente 68 de 86.",
+        exit: "Manter D.1. A diferença média de +0,31 ponto em saúde tem intervalo de −0,69 a +1,44. A triagem custou US$ 0,0881 e não estabelece ganho consistente.",
+      },
+      {
         status: "next",
         title: "Transferência para um banco inédito",
         technique: "transfer",
@@ -1697,8 +1731,8 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "D.1 continua como referência. Nos quatro conjuntos de saúde, selected-v1 ganhou 32 recusas corretas e perdeu 10 acertos líquidos. A comparação integral custou US$ 1,49.",
-          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
+          "D.1 continua como referência após a comparação integral com selected-v1. Uma nova triagem em 600 perguntas encontrou um acerto líquido a mais com investigação dinâmica em saúde.",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>

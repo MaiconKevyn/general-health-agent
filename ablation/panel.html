@@ -1189,6 +1189,16 @@
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Design and outcomes",
         1,
       ],
+      investigation: [
+        "Investigar uma divergência",
+        "RubikSQL-HB",
+        "https://arxiv.org/pdf/2611.32772#page=8",
+        "O juiz pode buscar evidências para distinguir interpretações de duas consultas.",
+        "Na adaptação local, duas decisões sobre os pares da H.21 compartilham um plano. Só uma recebe a observação agregada.",
+        "Em 27 das 68 divergências respondíveis de saúde, nenhuma opção acertava. O teste não permite redigir outra consulta.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Exploratory checks",
+        4,
+      ],
       review: [
         "Autorizar a troca de um filtro",
         "RubikSQL-HB",
@@ -1522,6 +1532,16 @@
         exit: "Manter D.1 como referência. A diferença média de EX foi de −0,49 ponto, com intervalo de 95% de −1,47 a +0,46. Apenas eICU melhorou em EX entre os quatro conjuntos de saúde.",
       },
       {
+        status: "done",
+        title: "Investigação dinâmica",
+        technique: "investigation",
+        note: "Triagem encerrada · efeito incerto",
+        rq: 4,
+        question: "Uma observação escolhida por Luna ajuda a resolver divergências entre consultas?",
+        evidence: "Em 89 divergências, o juiz mudou oito escolhas. Na saúde, a observação produziu 204 acertos contra 203 do controle, com duas recuperações e uma perda. Ambos recusaram corretamente 68 de 86.",
+        exit: "Manter D.1. A diferença média de +0,31 ponto em saúde tem intervalo de −0,69 a +1,44. A triagem custou US$ 0,0881 e não estabelece ganho consistente.",
+      },
+      {
         status: "next",
         title: "Transferência para um banco inédito",
         technique: "transfer",
@@ -1540,8 +1560,8 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "D.1 continua como referência. Nos quatro conjuntos de saúde, selected-v1 ganhou 32 recusas corretas e perdeu 10 acertos líquidos. A comparação integral custou US$ 1,49.",
-          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
+          "D.1 continua como referência após a comparação integral com selected-v1. Uma nova triagem em 600 perguntas encontrou um acerto líquido a mais com investigação dinâmica em saúde.",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><a class="btn" href="https://github.com/MaiconKevyn/general-health-agent/tree/main/results/investigation" target="_blank" rel="noopener">Investigação dinâmica</a><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>

@@ -90,3 +90,23 @@ A publicação lê as famílias dos três EHR no histórico congelado por posiç
 A [regra pré-registrada](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/ablation/vote/protocol.md) prevalece sobre a regra geral. A decisão compara o voto com H.10 sem documentação pela média de EX de MIMIC-III e SIHRD9, com peso igual. Exige limite inferior do intervalo acima de zero e perda de no máximo 1 p.p. nas recusas corretas do MIMIC-III. D.1 é um segundo comparador. Spider é secundário. BIRD, MIMIC-IV e eICU são exploratórios. O voto consome três a cinco gerações por pergunta, já pagas nesta rodada.
 
 Após o fechamento integral, `python -m ablation.p91` exige a pasta do diário, `--inventory` (diretório com as máscaras por conjunto), `--votes`, `--source`, `--db` e `--part`. Usar SQLite 3.50.4 e uma pasta privada de partes. O verificador congelado confere protocolo, população, máscaras, chamadas, selos e relatório. Os três arquivos obrigatórios de voto devem corresponder aos hashes gravados antes da confirmação, à regra e ao diário. A exportação pode pontuar controles locais inéditos. Nenhum resultado parcial entra no painel. As partes precisam pertencer à mesma auditoria. Preservar o arquivo integral e registrar a coleta em `results/runs.csv` antes de reconstruir o painel.
+
+## Investigação dinâmica nos pares históricos
+
+[Protocolo congelado](investigation-v1.md) em `5f4e9dd`. Este estudo usa o diário local autenticado da H.21 anterior à seleção e as posições de desenvolvimento. Os registros da P9.1 nas mesmas posições são outras gerações. Os nomes `investigation-control` e `investigation-v1` em `PAIR_SELECTORS` exigem dois candidatos prontos. Não se aplicam a uma chamada de geração individual.
+
+Sem chave, a conferência pública geral reconstrói os contrastes dos arquivos em `results/outcomes/`. Com os arquivos privados, defina `H21_LOCAL` como a pasta do diário H.21 local, `H21_PAIRED` como o CSV histórico `paired.csv`, e `OUT` como o diretório da coleta. A auditoria abaixo abre a coleta em leitura, verifica o selo, reconstrói os pedidos pelos hashes e as escolhas pelas respostas e compara os arquivos públicos. Não consulta um provedor nem executa SQL nos bancos do estudo.
+
+~~~bash
+python -m ablation.investigation_review --archive "$H21_LOCAL" --paired "$H21_PAIRED" --out "$OUT"
+~~~
+
+Na coleta original, com caminho novo em `OUT`, projeto de origem em `SOURCE` e banco DuckDB em `DB`, foram usados os passos abaixo. Somente `generate` faz inferência paga. Outra coleta exige autorização independente. O diário dá continuidade à mesma rodada sem repetir respostas salvas.
+
+~~~bash
+python -m ablation.investigate audit --archive "$H21_LOCAL" --source "$SOURCE" --db "$DB" --out "$OUT"
+python -m ablation.investigate generate --archive "$H21_LOCAL" --source "$SOURCE" --db "$DB" --out "$OUT" --max-usd 0.25
+python -m ablation.investigation_review --archive "$H21_LOCAL" --paired "$H21_PAIRED" --out "$OUT" --write
+~~~
+
+A exportação não sobrescreve resultados diferentes. O número da pergunta é a posição na amostra de cada conjunto. Usar o registro de coletas em `results/runs.csv` para incluir a exportação antes de reconstruir o painel com `python3 -S -m ablation.report --write`.

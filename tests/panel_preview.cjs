@@ -10,7 +10,7 @@ const sections = {
   trace: "Projeto", scores: "Placar", map: "Arquitetura",
   plan: "Ablacao", book: "Tecnicas", explore: "Exploracao",
 };
-const topics = ["protocol", "review", "descriptions", "values", "relations", "compiler", "transfer", "transfer"];
+const topics = ["protocol", "review", "descriptions", "values", "relations", "compiler", "transfer", "investigation", "transfer"];
 async function verify(browser, width) {
   const page = await browser.newPage({ viewport: {width, height: 950} });
   const errors = [];
@@ -101,7 +101,7 @@ async function verify(browser, width) {
   const browser = await chromium.launch({channel: process.env.CHROME_CHANNEL || undefined});
   try {
     for (const width of [1400, 1024, 768, 390, 320]) await verify(browser, width);
-    console.log("Six views, selection results and eight stage links verified across five widths.");
+    console.log("Six views, selection results and nine stage links verified across five widths.");
   } finally {
     await browser.close();
   }
