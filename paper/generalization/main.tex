@@ -188,9 +188,15 @@ Of 89 reviews, 37 ended in ties and 24 selected D.1. H.21 gained ten matches and
 
 \section{Component Ablations}
 \subsection{Single-pass development protocol}
-We retain the same 100 questions per dataset and one run per applicable condition. Of 78 dataset comparisons specified by 17 contrasts, we reconstructed 64 from paired development outcomes. The remaining gaps concern candidate retrieval, output instructions and literal validation on SIHRD9, join coverage on five datasets and compilation repair on all six. A missing pair contributes no estimate. Historical runs can differ in generation date. We require the same original SQL to isolate a post-generation check.
+One pass on 100 questions per dataset covered 67 of 78 comparisons across 17 contrasts. Join coverage on five datasets and compilation repair on six remain open.
 
-We retained H.10 without external descriptions as a development candidate. On 314 answerable health questions, it matched 202 references, compared with 198 for H.8 and 193 for D.1. Against H.8, 18 gains and 14 losses yielded four net matches. MIMIC-III accounted for all four net matches, with opposing changes of one in MIMIC-IV and eICU. Correct refusals were 68, 64 and 67 of 86, respectively. H.10 also lost six net matches against D.1 on BIRD. This exploratory comparison varies retrieval and context together. We will remove individual components from a fixed configuration to assess their contribution.
+\subsection{RQ1. Values and output instructions}
+Adding candidate values to the schema gained 21 matches and lost 12 in health. Correct refusals fell from 74 to 63 of 86. We completed these arms on SIHRD9 with 200 Luna calls (US\$0.087 estimated). Only 23 questions retrieved values. One of two net gains came from independent calls with identical prompts.
+
+Output instructions gained 46 matches and lost 13 in health. All three EHR datasets improved. SIHRD9 fell from 55 to 51 matches (52 to 51 under strict projection). D.1 checked its own C.3 input, a separate draw on MIMIC-IV, Spider and BIRD. Its six gains and one loss in health all came from MIMIC-IV. It edited no SIHRD9 queries. The eICU and MIMIC-III evaluator lowercases SQL. Preserving case in checked literals yielded one and eight net gains, respectively, versus zero under standard scoring.
+
+\subsection{Choice of development candidate}
+We retained H.10 without external descriptions. On 314 answerable health questions, it matched 202 references, compared with 198 for H.8 and 193 for D.1. Against H.8, 18 gains and 14 losses yielded four net matches. MIMIC-III accounted for all four net matches, with opposing changes of one in MIMIC-IV and eICU. Correct refusals were 68, 64 and 67 of 86, respectively. H.10 also lost six net matches against D.1 on BIRD. This exploratory comparison varies retrieval and context together. We will remove individual components from a fixed configuration to assess their contribution.
 
 \subsection{Separate full-population protocol}
 An earlier protocol covers 6,675 questions across 35 databases. Of these, 5,267 are answerable and 1,408 are unanswerable. The four health datasets each contribute one database. Spider contributes 20 and BIRD contributes eleven. We keep its outputs separate from the component analysis. The 600 development questions overlap this population and leave 6,075 other questions. Prior work on these datasets and repeated question families preclude treating the remainder as an independent test set. In the three EHR datasets, 1,037 of the remaining 3,119 answerable questions share a question family with a development item in the same schema.
@@ -211,7 +217,7 @@ For dataset $s$, let $G_s$ and $L_s$ count gains and losses of the pipeline with
 We will use H.14 directly on the three EHR schemas and its restricted version elsewhere. We will report individual effects, the mean without SIHRD9 and the two general-domain comparisons. No documented dataset contains unanswerable questions.
 
 \subsection{Supporting questions, uncertainty and cost}
-The broader design examines value retrieval and literal validation (RQ1), the impact of profiles and relationships on field selection and joins (RQ2), and corrections and regressions after selective review (RQ4). We will report coverage, execution failures, attempts on unanswerable items and structural SQL agreement separately from EX. We will retain the original scoring conventions and report strict projection as a sensitivity analysis on SIHRD9.
+We examine field selection and joins (RQ2) and selective review (RQ4). We report coverage, failures, attempts on unanswerable items and structural SQL agreement separately from EX.
 
 We plan paired 95\% intervals by resampling question families where identifiable and databases in multi-database datasets. Shared families will be resampled together across schemas. Where clusters cannot be identified in a single database, interpretation will remain descriptive. We will report preparation costs per database, marginal cost per question, additional reviews, median and 95th percentile latency, and human setup time. A shared draft contributes once to the cost of a joint run.
 

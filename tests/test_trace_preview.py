@@ -51,9 +51,9 @@ def test_preview_cells_match_registered_contrasts():
 
 def test_project_plan_and_decision_evidence():
     assert "const cases=" not in HTML and "tokens" not in HTML.lower()
-    assert HTML.count('status: "done"') == 3
+    assert HTML.count('status: "done"') == 4
     assert HTML.count('status: "next"') == 1
-    assert HTML.count('status: "pending"') == 3
+    assert HTML.count('status: "pending"') == 2
     matrix = rows(STUDY / "matrix.csv")
     health = {"sihrd9", "ehrsql", "eicu", "mimic_iii"}
     comparisons = [
@@ -130,3 +130,31 @@ def test_sync_retains_local_capture_and_blocks_edits(tmp_path):
     assert f.read_text() == local + "manual"
     with pytest.raises(ValueError, match="non-public"):
         panel_sync.publish(local, f, HTML, state)
+
+
+def test_rq1_dialog_and_pending_counts():
+    by_key = {(r["dataset"], r["variant"]): r for r in rows(STUDY / "rq1.csv")}
+    values = embedded("rq1Rows")
+    labels = [
+        "sihrd9",
+        "ehrsql",
+        "eicu",
+        "mimic_iii",
+        "health",
+        "spider",
+        "bird",
+        "refused",
+    ]
+    for key, (_, n, *values_row) in zip(labels, values, strict=True):
+        datasets = labels[:4] if key in ("health", "refused") else [key]
+        status = "correct_refusals" if key == "refused" else "hits"
+        total = sum(int(by_key[d, "a"]["n"]) for d in datasets)
+        assert n == (100 * len(datasets) - total if key == "refused" else total)
+        assert values_row == [
+            sum(
+                int(by_key.get((d, arm), by_key[d, "c3"])[status] or 0)
+                for d in datasets
+            )
+            for arm in ("a", "b", "c3", "c3r", "d1")
+        ]
+    assert "67 de 78 pares" in HTML and "11 pendências" in HTML

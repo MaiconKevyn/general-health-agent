@@ -1,6 +1,6 @@
 # Ablação por componente · Paper 2
 
-[Decisão do catálogo · H.10 sem documentação](catalog.md) · [Comparação direta](catalog.csv)
+[Valores e saída · RQ1](rq1.md) · [Decisão do catálogo · H.10 sem documentação](catalog.md) · [Comparação direta](catalog.csv)
 
 **Combinação final em aberto** — Qual combinação comum aos bancos melhora o SQL em saúde com pouca configuração local? Primeiro medir a contribuição de cada mecanismo. Depois retirar um componente por vez da combinação escolhida.
 
@@ -24,13 +24,13 @@ Os cinco últimos conjuntos usam SQLite. SIHRD9, Spider e BIRD têm documentaç�
 
 ## O que conseguimos medir
 
-Das **17 comparações v2**, 12 têm todos os conjuntos aplicáveis, quatro têm parte e uma aguarda Luna. Cada célula é um contraste em um conjunto. Há **64 de 78** células com desfechos históricos pareados. A direção é sempre intervenção menos controle. Uma comparação de sistemas pode mudar vários mecanismos juntos.
+Das **17 comparações v2**, 15 têm todos os conjuntos aplicáveis, uma tem parte e uma aguarda Luna. Cada célula é um contraste em um conjunto. Há **67 de 78** células com desfechos pareados. A direção é sempre intervenção menos controle. Uma comparação de sistemas pode mudar vários mecanismos juntos.
 
 | RQ e componente | Intervenção − controle | Disponíveis | Interpretação ou lacuna |
 |---|---|---:|---|
-| 1 · Valores | B − A | 5/6 | Busca de candidatos. Faltam A e B no SIHRD9 |
-| 1 · Saída | C.3 − B | 5/6 | Instruções em conjunto. Faltam B e C.3 bruto no SIHRD9 |
-| 1 · Grafia | D.1 − C.3 | 5/6 | Mesmo SQL antes e depois da validação. Falta o bruto no SIHRD9 |
+| 1 · Valores | B − A | 6/6 | +9 acertos em saúde, −11 recusas corretas |
+| 1 · Saída | C.3 − B | 6/6 | +33 acertos em saúde, −4 no SIHRD9 |
+| 1 · Grafia | D.1 − C.3 | 6/6 | +5 acertos em saúde no mesmo SQL de entrada. Nenhuma edição no SIHRD9 |
 | 2 · Perfil | H.4 − D.1 | 6/6 | Mantém candidatos. H.4 repete a intervenção E.1 no SIHRD9 com outra geração |
 | 2 · Relações | F.4 − F.3 | 1/6 | Cobertura e multiplicação nos joins. Só medido no SIHRD9 |
 | 3 · Descrições simples | H.8 − H.7 | 3/3 | Induzidas contra externas em bases documentadas |
@@ -59,15 +59,15 @@ Os [contrastes registrados](../v2/contrasts.csv) têm `family=v2`. As **154 cél
 
 | Ordem | Já existe? | Trabalho na amostra | Custo incremental em chamadas ao modelo |
 |---|---|---|---|
-| 0 · Integridade | Resultados históricos | Conferir os recibos abaixo. Criar importador restrito às posições fixas para pares completos de P9.1 após fechamento e auditoria. Priorizar C.3 bruto e D.1 do SIHRD9 | 0 se disponíveis |
-| 1 · Valores e saída | A e B no executor | Validar o adaptador DuckDB e rodar somente A e B no SIHRD9. Associar B ao C.3 bruto compatível | 200 gerações |
+| 0 · Integridade | Resultados históricos | Concluída pelo lote original de C.3 e D.1 do SIHRD9, sem P9.1 | 0 |
+| 1 · Valores e saída | A e B no executor | [Concluída](rq1.md) com 100 posições no SIHRD9 | 200 gerações, US$ 0,087 estimados |
 | 2 · Relacionamentos | F.4 no executor | Rodar F.4 nas cinco amostras SQLite, conferindo que perfil, candidatos, relógio e instruções base coincidem com F.3 | 500 gerações se F.3 for reutilizável |
 | 3 · Compilação | G.1 no executor | Aplicar ao mesmo C.3 bruto de D.1 nos seis conjuntos. Validar dialeto, erro de compilação e limite de um reparo | 600 verificações locais, 0–600 reparos |
 | 4 · Indução antes de revisar | **CPT.NI a implementar** | Expor e avaliar o estágio interno `h14_noind/draft` como H.10 sem indução, preservando a validação de literais. Examinar os seis conjuntos | 0 se os rascunhos e contratos forem recuperáveis |
 | 5 · Interação das fontes | **CPT.NONE a implementar** | Retirar documentação e indução antes do catálogo. Salvar rascunho e revisão do mesmo SQL em SIHRD9, Spider e BIRD. Nos EHR reutilizar CPT.NI e H.14 sem indução | 300 gerações e até 300 revisões |
 | 6 · Combinação final | **Controles a implementar** | Fixar a configuração e retirar um componente por vez. CPT.NOVAL retira candidatos do rascunho sem documentação, mantendo as outras fontes. CPT.NOGROUND desliga só o ajuste local no mesmo SQL. Manter o restante da cadeia e medir o resultado final | Até 600 rascunhos por mudança de entrada, mais revisões acionadas. Pós-processamento final local custa zero chamadas |
 
-Os quatro controles CPT fazem parte do escopo fechado. A implementação continua pendente. A primeira etapa de coleta cobre as ordens 1–3, **700 gerações e até 600 reparos** se todos os controles coincidirem. O custo em dólares depende dos tokens e do cache. Se faltar o SQL original ou mudar o contrato, bloquear o par, registrar a lacuna e reorçar antes da coleta. A revisão pode ficar sem edição admissível na ausência de definições. Esse comportamento faz parte da intervenção.
+Os quatro controles CPT fazem parte do escopo fechado. A implementação continua pendente. Restam nas ordens 2 e 3 **500 gerações e até 600 reparos** se todos os controles coincidirem. O custo em dólares depende dos tokens e do cache. Se faltar o SQL original ou mudar o contrato, bloquear o par, registrar a lacuna e reorçar antes da coleta. A revisão pode ficar sem edição admissível na ausência de definições. Esse comportamento faz parte da intervenção.
 
 **Fatorial de fontes.** Em cada etapa (rascunho e resultado final) calcular ambas − só documentação − só indução + nenhuma. O contraste usa a mesma base do catálogo. D.1 muda o contexto e não substitui a célula sem fontes. O agente nunca recebe gabaritos, IDs, estratos, decisões anteriores do avaliador ou regras específicas de um banco.
 
@@ -81,6 +81,6 @@ Critério de seleção para desenvolvimento. Comparar a configuração comum a D
 
 Na raiz do projeto, execute `python3 -S -m research.component_ablation`. O [verificador](../../../research/component_ablation.py) confere os recibos e reconstrói o painel de efeitos e os dois CSV em memória. Use `--write` apenas para atualizá-los após revisão das entradas. Ele não acessa bancos, APIs ou previsões privadas.
 
-O [registro por pergunta](../v2/luna-sample/paired.csv) e a [cadeia histórica](../h21/paired.csv) remontam aos [controles originais](../../2026-12-21-h456/controls.csv). `observed_control` registra C.3r quando D.1 usou essa geração e `draft` identifica o rascunho de H.3. No SIHRD9 o [importador antigo](../../../research/h456_controls.py) atribuiu a saída de D.1 a C.3. Essa cópia não mede a validação. Células pendentes ficam sem números. Recusas ficam vazias onde não há irrespondíveis. Os pares são históricos e podem envolver lotes de datas diferentes. A amostra não estima a variabilidade entre gerações.
+O [registro por pergunta](../v2/luna-sample/paired.csv) e a [cadeia histórica](../h21/paired.csv) remontam aos [controles originais](../../2026-12-21-h456/controls.csv). `observed_control` registra C.3r quando D.1 usou essa geração e `draft` identifica o rascunho de H.3. No SIHRD9 o [importador antigo](../../../research/h456_controls.py) atribuiu a saída de D.1 a C.3. O [importador da RQ1](../../../research/rq1_sihrd9.py) recupera a geração original e confere os pares antes da inclusão na matriz. Células pendentes ficam sem números. Recusas ficam vazias onde não há irrespondíveis. Os pares são históricos e podem envolver lotes de datas diferentes. A amostra não estima a variabilidade entre gerações.
 
 Para importar novos pares, exigir identidade de posição, fotografia, pergunta, modelo, instruções comuns, adaptador, avaliação, fontes autorizadas e geração compartilhada quando exigida. Registrar origem e hashes. Não completar com outra repetição, misturar Qwen com Luna ou acrescentar novamente os 600 casos de P9.1. Preservar o relatório histórico separadamente.

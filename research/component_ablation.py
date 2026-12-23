@@ -71,14 +71,29 @@ EXTRA = (
     ("RQ2", "h6", "d1", "all", "Declaração e verificação da projeção"),
     ("RQ2", "h9", "d1", "all", "Planejamento e sondagens antes do SQL"),
 )
-# These gaps apply to the archived Luna samples, not to future runner coverage.
+# Remaining gaps in the fixed Luna sample.
 GAPS = {
-    ("b", "a", "sihrd9"): "rodar_a_b",
-    ("c3", "b", "sihrd9"): "rodar_b",
-    ("d1", "c3", "sihrd9"): "extrair_p9_apos_validacao",
     **{("f4", "f3", d): "rodar_f4" for d in EXPECTED if d != "sihrd9"},
     **{("g1", "d1", d): "rodar_g1_luna" for d in EXPECTED},
 }
+
+
+def merge_sihrd9(group, outcomes):
+    # The legacy C.3 column was a copy of D.1. Require independently audited scores.
+    for item, observed in zip(group, outcomes, strict=True):
+        if (
+            item["pair"] != observed["pair"]
+            or item["d1"] != observed["d1"]
+            or observed["c3"] != observed["d1"]
+            or observed["validation"] not in {"skipped", "unchanged"}
+            or observed["candidates"] not in {"0", "1"}
+            or not observed["a"]
+            or not observed["b"]
+        ):
+            raise ValueError("SIHRD9 outcome drift")
+        item.update(
+            {k: observed[k] for k in ("a", "b", "c3", "candidates", "validation")}
+        )
 
 
 def sample():
@@ -100,6 +115,13 @@ def sample():
             {"1": EXPECTED[d], "0": 100 - EXPECTED[d]}
         ):
             raise ValueError(f"Wrong strata: {d}")
+    path = STUDY / "sihrd9.csv"
+    if (
+        sha256(path.read_bytes()).hexdigest()
+        != "ec5ba3723441532ee7c9786a9c11ac92382666fa831670e078a7e3dcc0a259f4"
+    ):
+        raise ValueError("SIHRD9 receipt drift")
+    merge_sihrd9(grouped["sihrd9"], rows(path))
     return grouped
 
 
@@ -127,7 +149,6 @@ def compare(grouped):
                 continue
             gap = GAPS.get((arm, control, d))
             # The historical D.1 validator acted on C.3r in three SQLite datasets.
-            # SIHRD9's historical "c3" column copies the final D.1 status.
             raw = (
                 "c3r" if arm == "d1" and d in {"ehrsql", "spider", "bird"} else control
             )
@@ -228,7 +249,7 @@ def overview(matrix):
         "O traço indica que a comparação está fora do recorte da linha. "
         "Zero pode esconder ganhos e perdas de mesma magnitude.",
         "",
-        "Uma passagem por condição histórica, 100 perguntas por conjunto. "
+        "Uma passagem por condição, 100 perguntas por conjunto. A e B no SIHRD9 completam os pares históricos. "
         "N indica as respondíveis. A coluna de controle mostra a condição de referência. "
         "Para D.1, usamos a geração C.3 que de fato originou a previsão. "
         "“Com doc.” identifica os conjuntos onde existe documentação, mesmo quando o braço a omite. Nos três EHR, H.14 já opera sem documentação. "

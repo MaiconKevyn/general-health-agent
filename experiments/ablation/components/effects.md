@@ -4,15 +4,15 @@
 
 Cada número é a diferença de EX em pontos percentuais, intervenção menos controle. Valores positivos indicam melhora. **Pendente** indica um par ausente. O traço indica que a comparação está fora do recorte da linha. Zero pode esconder ganhos e perdas de mesma magnitude.
 
-Uma passagem por condição histórica, 100 perguntas por conjunto. N indica as respondíveis. A coluna de controle mostra a condição de referência. Para D.1, usamos a geração C.3 que de fato originou a previsão. “Com doc.” identifica os conjuntos onde existe documentação, mesmo quando o braço a omite. Nos três EHR, H.14 já opera sem documentação. As linhas que trocam uma cadeia inteira medem um efeito conjunto.
+Uma passagem por condição, 100 perguntas por conjunto. A e B no SIHRD9 completam os pares históricos. N indica as respondíveis. A coluna de controle mostra a condição de referência. Para D.1, usamos a geração C.3 que de fato originou a previsão. “Com doc.” identifica os conjuntos onde existe documentação, mesmo quando o braço a omite. Nos três EHR, H.14 já opera sem documentação. As linhas que trocam uma cadeia inteira medem um efeito conjunto.
 
 ## Contrastes da v2
 
 | RQ | Intervenção | Controle | SIHRD9 (N=100) | MIMIC-IV (N=80) | eICU (N=67) | MIMIC-III (N=67) | Spider (N=100) | BIRD (N=100) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| RQ1 | b | a | **Pendente** | +8,75 | -2,99 | +2,99 | +1,00 | +2,00 |
-| RQ1 | c3 | b | **Pendente** | +18,75 | +11,94 | +20,90 | +1,00 | -4,00 |
-| RQ1 | d1 | c3 | **Pendente** | +6,25 | 0,00 | 0,00 | 0,00 | +2,00 |
+| RQ1 | b | a | +2,00 | +8,75 | -2,99 | +2,99 | +1,00 | +2,00 |
+| RQ1 | c3 | b | -4,00 | +18,75 | +11,94 | +20,90 | +1,00 | -4,00 |
+| RQ1 | d1 | c3 | 0,00 | +6,25 | 0,00 | 0,00 | 0,00 | +2,00 |
 | RQ2 | h4 | d1 | +3,00 | 0,00 | 0,00 | +2,99 | +1,00 | -1,00 |
 | RQ2 | f4 | f3 | -1,00 | **Pendente** | **Pendente** | **Pendente** | **Pendente** | **Pendente** |
 | RQ3 · com doc. | h8 | h7 | -18,00 | — | — | — | 0,00 | -1,00 |

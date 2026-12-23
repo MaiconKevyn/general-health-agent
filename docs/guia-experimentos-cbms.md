@@ -6,6 +6,8 @@
 
 A aba Projeto organiza sete etapas. A aba Técnicas liga os artigos a cada etapa. Atualize o [painel no Solaris](../AGENTS.md#painel-do-projeto-durante-o-desenvolvimento) em cada marco com `python3 -S -m research.panel_sync` e verifique com `--check`. Confira a [decisão do catálogo](../experiments/ablation/components/catalog.md) com `python3 -S -m research.catalog_decision`. Para fechar uma etapa, registre a conclusão e o limite no diário, atualize o estado em `stages` no HTML e indique uma única próxima decisão até a última etapa. Arquitetura e Ablação mostram a H.14 e as comparações v2. Confira a correspondência com os derivados públicos usando `python -m pytest -q tests/test_trace_preview.py`. A fase de uma captura é histórica. A existência de código, a conclusão de uma rodada e o efeito medido têm significados diferentes.
 
+Para conferir [valores e saída](../experiments/ablation/components/rq1.md), execute `python3 -S -m research.rq1_tables`. Use C.3r como entrada de D.1 em MIMIC-IV, Spider e BIRD. No SIHRD9 use o par auditado do lote original. Separe o efeito das instruções de saída e a análise de sensibilidade à caixa.
+
 ## Prioridade científica
 
 O objetivo é combinar mecanismos de Text-to-SQL que melhorem a resposta em vários bancos de saúde com pouca configuração humana. O contraste principal usa a mesma política sem documentação contra D.1 em SIHRD9, MIMIC-IV, eICU e MIMIC-III. Spider e BIRD testam a extensão a outros domínios. Distinguir os efeitos da documentação, da indução e da revisão. Não personalizar o agente após identificar o banco.

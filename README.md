@@ -4,7 +4,7 @@ Agente experimental de Text-to-SQL para bancos de saúde. Dada uma pergunta e um
 
 **[Andamento do Paper 2 em HTML](docs/painel-agente.html)** · [Como acompanhar o agente](docs/acompanhamento-agente.md)
 
-O escopo está fechado em **17 contrastes e quatro controles**. [H.10 sem documentação](experiments/ablation/components/catalog.md) é a candidata de desenvolvimento. A próxima decisão trata de valores e instruções de saída. Projeto acompanha o andamento, Técnicas liga os trabalhos originais à implementação e Ablação detalha os pares.
+O escopo está fechado em **17 contrastes e quatro controles**. [H.10 sem documentação](experiments/ablation/components/catalog.md) é a candidata de desenvolvimento. A [análise de valores e saída](experiments/ablation/components/rq1.md) concluiu os 18 pares de RQ1. A próxima decisão trata de perfis e relacionamentos. Projeto acompanha o andamento, Técnicas liga os trabalhos originais à implementação e Ablação detalha os pares.
 
 **[Matriz de ablação por componente](experiments/ablation/components/README.md)** · [Efeitos por conjunto](experiments/ablation/components/effects.md) · [Interações](experiments/ablation/components/interactions.csv) · [Início rápido](#início-rápido)
 
@@ -14,7 +14,7 @@ Qual evidência melhora o rascunho? Quando revisar o SQL compensa? Quanto do gan
 
 | Decisão | Evidência de desenvolvimento | O que falta |
 |---|---|---|
-| Recuperar valores, perfis e relações | 22 de 30 comparações de RQ1 e RQ2 | A, B e C.3 bruto no SIHRD9, F.4 nos cinco conjuntos SQLite |
+| Recuperar valores, perfis e relações | 25 de 30 comparações de RQ1 e RQ2 | F.4 nos cinco conjuntos SQLite |
 | Escolher a fonte de conhecimento | 18 de 18 em RQ3 | Completar o cruzamento entre indução e documentação, incluindo a ausência de ambas |
 | Revisar uma consulta | 15 de 21 em RQ4 | G.1 com Luna nos seis conjuntos |
 | Escolher a cadeia completa | 9 de 9 em RQ5 | Confrontar uma combinação comum com alternativas simples e retirar um componente por vez |
@@ -25,10 +25,11 @@ Na amostra de saúde sem documentação, H.14 obteve 202 acertos em 314 pergunta
 
 ## Início rápido
 
-Para conferir as 64 comparações disponíveis entre as 78 aplicáveis, os pares exploratórios e os dois desenhos fatoriais, use Python 3.12 ou superior na raiz. O verificador lê somente artefatos públicos.
+Para conferir as 67 comparações disponíveis entre as 78 aplicáveis, os pares exploratórios e os dois desenhos fatoriais, use Python 3.12 ou superior na raiz. O verificador lê somente artefatos públicos.
 
 ```bash
 python3 -S -m research.component_ablation
+python3 -S -m research.rq1_tables
 ```
 
 ### Testar o agente sem consumir créditos

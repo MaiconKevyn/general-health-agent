@@ -838,9 +838,9 @@
   <script>
     "use strict";
     // prettier-ignore
-    const pairs={"RQ1 b a all": {"sihrd9": "rodar_a_b", "spider": [2, 1, 100], "bird": [9, 7, 100], "ehrsql": [11, 4, 80, 0, 2], "eicu": [1, 3, 67, 1, 4], "mimic_iii": [5, 3, 67, 0, 6]},
-"RQ1 c3 b all": {"sihrd9": "rodar_b", "spider": [2, 1, 100], "bird": [3, 7, 100], "ehrsql": [16, 1, 80, 2, 0], "eicu": [12, 4, 67, 2, 1], "mimic_iii": [14, 0, 67, 2, 0]},
-"RQ1 d1 c3 all": {"sihrd9": "extrair_p9_apos_validacao", "spider": [0, 0, 100], "bird": [2, 0, 100], "ehrsql": [6, 1, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
+    const pairs={"RQ1 b a all": {"sihrd9": [4, 2, 100], "spider": [2, 1, 100], "bird": [9, 7, 100], "ehrsql": [11, 4, 80, 0, 2], "eicu": [1, 3, 67, 1, 4], "mimic_iii": [5, 3, 67, 0, 6]},
+"RQ1 c3 b all": {"sihrd9": [4, 8, 100], "spider": [2, 1, 100], "bird": [3, 7, 100], "ehrsql": [16, 1, 80, 2, 0], "eicu": [12, 4, 67, 2, 1], "mimic_iii": [14, 0, 67, 2, 0]},
+"RQ1 d1 c3 all": {"sihrd9": [0, 0, 100], "spider": [0, 0, 100], "bird": [2, 0, 100], "ehrsql": [6, 1, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
 "RQ2 h4 d1 all": {"sihrd9": [6, 3, 100], "spider": [1, 0, 100], "bird": [10, 11, 100], "ehrsql": [3, 3, 80, 1, 1], "eicu": [5, 5, 67, 1, 2], "mimic_iii": [6, 4, 67, 1, 2]},
 "RQ2 f4 f3 all": {"sihrd9": [3, 4, 100], "spider": "rodar_f4", "bird": "rodar_f4", "ehrsql": "rodar_f4", "eicu": "rodar_f4", "mimic_iii": "rodar_f4"},
 "RQ3 h8 h7 documented": {"sihrd9": [3, 21, 100], "spider": [0, 0, 100], "bird": [7, 8, 100]},
@@ -859,7 +859,7 @@
     const capture=null;
     const $ = (s) => document.querySelector(s);
     const root =
-      "https://github.com/MaiconKevyn/general-health-agent/blob/64bca5f8c120d9083491ee74c07620ddf7cdd9c6/";
+      "https://github.com/MaiconKevyn/general-health-agent/blob/main/";
     const ds = {
       sihrd9: "SIHRD9",
       ehrsql: "MIMIC-IV",
@@ -1111,7 +1111,7 @@
         "https://aclanthology.org/2020.findings-emnlp.438/",
         "Associa valores mencionados na pergunta a campos do esquema.",
         "B recupera candidatos antes da geração. D.1 confere a grafia de literais no SQL bruto de C.3. São intervenções em momentos diferentes.",
-        "Faltam três pares no SIHRD9. CPT.NOVAL e CPT.NOGROUND serão controles na finalista quando aplicáveis.",
+        "18 pares medidos. No SIHRD9 apenas 23 perguntas receberam candidatos. A validação local não mudou o SQL. CPT.NOVAL e CPT.NOGROUND serão controles na finalista quando aplicáveis.",
         "What Execution Accuracy Hides in Clinical Text-to-SQL · Single-call ablations",
       ],
       [
@@ -1165,6 +1165,27 @@
       <div class="detail"><h3>Como adaptamos</h3><p>${adapt}</p></div><div class="callout"><strong>O que podemos concluir</strong><p>${result}</p></div>
       <small>Solaris / Papers<br>${local}</small><button class="link push" onclick="goPlan(${techniqueRQ[i]})">Ver RQ${techniqueRQ[i]} na ablação ${icon("arrow")}</button>`;
       if (jump && innerWidth <= 940) $("#tech").scrollIntoView({ block: "nearest" });
+    }
+    // prettier-ignore
+    const rq1Rows=[
+        ["SIHRD9",100,53,55,51,51,51],
+        ["MIMIC-IV",80,36,43,58,58,63],
+        ["eICU",67,34,32,40,40,40],
+        ["MIMIC-III",67,23,25,39,39,39],
+        ["Saúde",314,146,155,188,188,193],
+        ["Spider",100,78,79,80,79,79],
+        ["BIRD",100,47,49,45,53,55],
+        ["Recusas",86,74,63,68,67,67]
+    ];
+    function valuesReport() {
+      modal("Valores e instruções de saída",
+        `<p>Acertos nas respondíveis. A última linha mostra recusas corretas. Compare A e B para candidatos, B e C.3 para instruções, bruto e D.1 para grafia.</p>
+        <div class="table"><table class="matrix"><thead><tr><th>Conjunto</th><th>N</th><th>A</th><th>B</th><th>C.3</th><th>Bruto</th><th>D.1</th></tr></thead>
+        <tbody>${rq1Rows.map(row => "<tr>" + row.map(v => "<td>"+v+"</td>").join("")+"</tr>").join("")}</tbody></table></div>
+        <p>Bruto é o SQL de C.3 que D.1 realmente validou. Em MIMIC-IV, Spider e BIRD veio de outra geração, C.3r. Os efeitos das etapas não se somam.</p>
+        <div class="callout">Manter instruções e validação na candidata<p>Em saúde, as instruções tiveram 46 ganhos e 13 perdas. A grafia teve 6 ganhos e 1 perda, todos em MIMIC-IV. Os candidatos somaram 9 acertos, mas reduziram as recusas corretas de 74 para 63.</p></div>
+        <h3>SIHRD9 · O que explica o empate?</h3><p>D.1 pulou 72 casos e manteve 28, sem editar SQL. Pela projeção estrita, A acertou 50, B acertou 52 e C.3 e D.1 acertaram 51. B ganhou um acerto líquido nos 23 itens com candidatos e outro nos 77 com pedidos idênticos a A.</p>
+        <a href="https://github.com/MaiconKevyn/general-health-agent/blob/main/experiments/ablation/components/rq1.md" target="_blank" rel="noopener noreferrer">Ver análise e limites da RQ1</a>`);
     }
     function catalog() {
       const table = [
@@ -1220,17 +1241,17 @@
         exit: "Manter H.10 sem documentação como candidata. O saldo de quatro acertos sobre H.8 veio do MIMIC-III. A atribuição às fontes segue aberta em CPT.NI e CPT.NONE.",
       },
       {
-        status: "next",
+        status: "done",
         title: "Valores e instruções de saída",
-        note: "3 comparações em aberto · SIHRD9",
+        note: "18 de 18 pares · 6 conjuntos",
         rq: 1,
         question: "Quais instruções e validações justificam permanecer?",
         evidence:
-          "Há 15 de 18 pares. No SIHRD9 ainda faltam B − A, C.3 − B e D.1 − C.3. A antiga coluna C.3 contém a saída de D.1.",
-        exit: "Conferir o rascunho original antes de atribuir melhora à validação. Decidir sobre os candidatos e a grafia. Testar CPT.NOVAL e CPT.NOGROUND na finalista quando aplicáveis.",
+          "Em saúde, as instruções renderam 33 acertos líquidos e a validação de grafia, 5. No SIHRD9, B acertou 55 e C.3 e D.1 acertaram 51. A validação não editou o SQL.",
+        exit: "Manter instruções e validação na candidata. A busca de valores perdeu 11 recusas corretas líquidas. Decisão inconclusiva até CPT.NOVAL. Conferir a grafia na finalista com CPT.NOGROUND.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Perfis e relacionamentos",
         note: "5 comparações em aberto · SQLite",
         rq: 2,
@@ -1268,7 +1289,7 @@
         intro(
           "O que falta para fechar o Paper 2?",
           "Escolher um único agente que entenda bancos de saúde sem regras por hospital.",
-          '<button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button>",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Escopo fechado · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>
@@ -1292,7 +1313,7 @@
         `<div class="flex spread"><span class="tag ${s.status === "done" ? "ok" : s.status === "next" ? "blue" : "dim"}">${labels[s.status]}</span><small>Etapa ${i + 1} de ${stages.length}</small></div>
         <h2>${s.question}</h2><div class="detail"><h3>O que já sabemos</h3><p>${s.evidence}</p></div>
         <div class="callout"><strong>${s.status === "done" ? "Conclusão" : "Como encerrar"}</strong><p>${s.exit}</p></div>
-        <div class="push stack"><button class="link" onclick="topicIndex=${i};location.hash='#book'">Técnica · ${reading[i][1]} ${icon("arrow")}</button><button class="link" onclick="goPlan(${s.rq})">Ver comparações da RQ${s.rq} ${icon("arrow")}</button>
+        <div class="push stack">${s.rq === 1 ? '<button class="link" onclick="valuesReport()">Ver resultados da RQ1 ' + icon("arrow") + '</button>' : ''}<button class="link" onclick="topicIndex=${i};location.hash='#book'">Técnica · ${reading[i][1]} ${icon("arrow")}</button><button class="link" onclick="goPlan(${s.rq})">Ver comparações da RQ${s.rq} ${icon("arrow")}</button>
         <button class="link" onclick="rules()">Critérios de parada ${icon("arrow")}</button></div>`;
       if (jump && innerWidth <= 940) $("#decision").scrollIntoView({ block: "nearest" });
     }
@@ -1325,10 +1346,6 @@
       "Cadeia completa",
     ];
     const gaps = {
-      rodar_a_b: "A e B existem. Validar o adaptador e medir as duas condições no SIHRD9.",
-      rodar_b: "Medir B e recuperar C.3 bruto com contrato compatível no SIHRD9.",
-      extrair_p9_apos_validacao:
-        "A coluna histórica de C.3 contém a saída de D.1. Recuperar o SQL original e seu par após auditar P9.1.",
       rodar_f4: "F.4 existe. Conferir compatibilidade com F.3 antes de medir em SQLite.",
       rodar_g1_luna:
         "G.1 existe. Reutilizar o rascunho de C.3 e medir reparos com Luna. O histórico com Qwen pertence a outra condição.",
@@ -1420,7 +1437,7 @@
         intro(
           "O que já conseguimos medir?",
           "Cada célula compara duas variantes nas mesmas perguntas. Clique para ver ganhos e perdas.",
-          seg(["Matriz", "14 pendências", "Próximos controles"], filter, "filterBy"),
+          seg(["Matriz", "11 pendências", "Próximos controles"], filter, "filterBy"),
         ) +
         `<div class="layout"><section class="panel" id="matrixBody">${
           filter === 2
@@ -1431,7 +1448,7 @@
                     `<button class="item" onclick="proposal(${i})"><b class="amber">${icon("wait")} ${id}</b> &nbsp; ${t}<small>${x}</small></button>`,
                 )
                 .join("")
-            : `<div class="top flex spread"><span class="tag ok">${icon("ok")} 64 de 78 pares disponíveis</span><label class="small dim">Pergunta &nbsp; <select onchange="rq=Number(this.value);drawPlan()">${["Todas", "RQ1 · Valores", "RQ2 · Relações", "RQ3 · Fontes", "RQ4 · Revisão", "RQ5 · Transferência"].map((n, i) => `<option value="${i}" ${rq === i ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+            : `<div class="top flex spread"><span class="tag ok">${icon("ok")} 67 de 78 pares disponíveis</span><label class="small dim">Pergunta &nbsp; <select onchange="rq=Number(this.value);drawPlan()">${["Todas", "RQ1 · Valores", "RQ2 · Relações", "RQ3 · Fontes", "RQ4 · Revisão", "RQ5 · Transferência"].map((n, i) => `<option value="${i}" ${rq === i ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
  <div class="table"><table class="matrix"><thead><tr><th>Componente</th>${Object.values(ds)
    .map((n) => `<th>${n}</th>`)
    .join("")}</tr></thead><tbody>${table}</tbody></table></div>
@@ -1550,7 +1567,7 @@
     $("#sources").onclick = () =>
       modal(
         "Fontes e limites",
-        `<p>Dados históricos de desenvolvimento na revisão 64bca5f. Os seis conjuntos já orientaram decisões. A transferência para um novo hospital continua em aberto.</p>
+        `<p>Amostra de desenvolvimento com A e B medidos no SIHRD9 e pares históricos auditados. Os seis conjuntos já orientaram decisões. A transferência para um novo hospital continua em aberto.</p>
  ${link("healthbench/h14.py", "Fluxo H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("experiments/ablation/components/README.md", "Matriz e próximos controles")}
  <p>O escopo do Paper 2 está fechado. O painel não acessa bancos ou APIs. A captura da P9.1 tem escopo próprio.</p>`,
       );

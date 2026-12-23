@@ -4,7 +4,7 @@
 
 [Abrir o protótipo HTML](painel-agente.html) · [Matriz de ablação](../experiments/ablation/components/README.md) · [Diário do Paper 2](plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2)
 
-Abra o HTML localmente no navegador. No GitHub, baixe o arquivo primeiro. Funciona sem servidor, SDK, banco ou chave. Os links para o código abrem o GitHub. Os dados científicos da prévia estão fixados na revisão `64bca5f`.
+Abra o HTML localmente no navegador. No GitHub, baixe o arquivo primeiro. Funciona sem servidor, SDK, banco ou chave. Os links para o código abrem o GitHub. As tabelas da prévia são verificadas contra os derivados públicos da mesma revisão.
 
 ## Quando terminamos?
 
@@ -15,8 +15,8 @@ O [painel](painel-agente.html) abre em **Projeto**. A sequência definida fecha 
 | Esquema e protocolo | Concluída | Adaptadores, amostra e separação do gabarito definidos |
 | Revisão sem documentação | Comparação concluída | H.14 e H.10 empataram sem ganhos ou perdas nos seis conjuntos. Priorizar a cadeia mais curta nesse cenário |
 | Catálogo e origem das evidências | Escolha concluída | [H.10 sem documentação](../experiments/ablation/components/catalog.md) segue como candidata. Atribuição parcial, com CPT.NI e CPT.NONE pendentes |
-| Valores e saída | Próxima decisão | Resolver as três lacunas do SIHRD9 e verificar a contribuição final de candidatos e validação quando aplicável |
-| Perfis e relacionamentos | Pendente | Decidir sobre perfil e cobertura de junções, distinguindo os cinco pares de F.4 ainda ausentes |
+| Valores e saída | Comparação concluída | [18 pares](../experiments/ablation/components/rq1.md). Manter instruções e grafia na candidata. Candidatos inconclusivos pela queda nas recusas |
+| Perfis e relacionamentos | Próxima decisão | Decidir sobre perfil e cobertura de junções, distinguindo os cinco pares de F.4 ainda ausentes |
 | Reparo de compilação | Pendente | Julgar os seis pares G.1 contra D.1 com Luna por EX, perdas e recusas |
 | Combinação e congelamento | Pendente | Comparar com os controles simples, retirar uma vez cada componente elegível e publicar uma única escolha |
 
@@ -30,7 +30,7 @@ As formas de combinar técnicas são abertas. A informação disponível em cada
 
 A aba Técnicas liga cada etapa a um artigo, à adaptação local e à seção relacionada dos manuscritos do Solaris. Os trabalhos externos são precedentes. A [revisão dirigida](revisao-literatura-paper-2.md#componentes-que-podemos-isolar) explica as diferenças de desenho.
 
-Em Projeto, abra **Decisão do catálogo** para comparar os seis conjuntos. O link **Atualizar projeto a cada 60 s** no rodapé recarrega o HTML visível nessa aba enquanto não houver diálogo ou texto selecionado. Volta à próxima decisão a cada recarga. A opção de pausa mantém a tela para leitura. Os estados mudam quando uma atualização é publicada conforme o [procedimento](../AGENTS.md#painel-do-projeto-durante-o-desenvolvimento). Nenhuma inferência é iniciada.
+Em Projeto, abra **Valores e saída** ou **Decisão do catálogo** para comparar os seis conjuntos. O link **Atualizar projeto a cada 60 s** no rodapé recarrega o HTML visível nessa aba enquanto não houver diálogo ou texto selecionado. Volta à próxima decisão a cada recarga. A opção de pausa mantém a tela para leitura. Os estados mudam quando uma atualização é publicada conforme o [procedimento](../AGENTS.md#painel-do-projeto-durante-o-desenvolvimento). Nenhuma inferência é iniciada.
 
 ## O agente atual
 

@@ -6,13 +6,14 @@
 
 **Rascunho científico.** A Tabela I recupera os resultados históricos e a Tabela II apresenta os três controles medidos no mesmo conjunto de 600 perguntas. A [coleta integral de nove condições](../../experiments/ablation/v2/luna-full/README.md) foi iniciada. O texto documenta o desenho e aguarda os resultados. A adjudicação independente e o teste em banco inédito são prospectivos. O texto permanece em preparação para revisão pelos autores.
 
-O protocolo ativo usa 100 itens por conjunto e uma passagem por condição. A P9.1 é um estudo separado. Para conferir os 64 pares de condição e conjunto disponíveis entre 78 aplicáveis, rode `python3 -S -m research.component_ablation` na raiz.
+O protocolo ativo usa 100 itens por conjunto e uma passagem por condição. A P9.1 é um estudo separado. Para conferir os 67 pares de condição e conjunto disponíveis entre 78 aplicáveis, rode `python3 -S -m research.component_ablation
+python3 -S -m research.rq1_tables` na raiz.
 
 ## Origem das afirmações
 
 | Parte | Base verificável | Limite |
 |---|---|---|
-| Ablação por componente | [Matriz](../../experiments/ablation/components/matrix.csv) e [interações](../../experiments/ablation/components/interactions.csv) | Pares históricos de desenvolvimento, sem inferência nova ou replicações |
+| Ablação por componente | [Matriz](../../experiments/ablation/components/matrix.csv) e [interações](../../experiments/ablation/components/interactions.csv) | Pares históricos e [200 gerações de A e B no SIHRD9](../../experiments/ablation/components/rq1.md), sem replicações |
 | Trabalhos relacionados e comparação externa | [Revisão dirigida e links para as tabelas originais](../../docs/revisao-literatura-paper-2.md) e [BibTeX](references.bib) | Resultados publicados em protocolos diferentes. Os autores deste projeto não reexecutaram esses sistemas. |
 | Discussão, séries históricas integrais | [D.1 em MIMIC-IV](../../experiments/2026-12-19-d1/metrics.csv), [D.1 em MIMIC-III](../../experiments/2026-12-19-d1-transfer/metrics.csv), [F.3 e F.6 no SIHRD9](../../experiments/2026-12-21-semantics/metrics.csv) e [pares](../../experiments/2026-12-21-semantics/contrasts.csv) | Resultados anteriores à P9.1. Separar acurácia global e EX, aceitação e projeção estrita. |
 | Agente e Figura 1 | [Catálogo](../../healthbench/linking/semantic_catalog.py), [relações](../../healthbench/linking/relations.py), [geração](../../healthbench/h10.py), [revisão](../../healthbench/h14.py) e [restrições v2](../../research/paper2.py) | Exemplo de datas sintético. Uma ordem observada não estabelece a regra de um indicador. |

@@ -1,6 +1,6 @@
 # CBMS 2027 · Quanto um agente de Text-to-SQL consegue inferir de um banco de saúde?
 
-**Escopo fechado · 17 contrastes e 4 controles.** [Decisão do catálogo](../experiments/ablation/components/catalog.md) · [Painel](painel-agente.html)
+**Escopo fechado · 17 contrastes e 4 controles.** [Valores e saída](../experiments/ablation/components/rq1.md) · [Decisão do catálogo](../experiments/ablation/components/catalog.md) · [Painel](painel-agente.html)
 
 **Protocolo ativo** · [Matriz por componente](../experiments/ablation/components/README.md) · [Resultados disponíveis e pendentes](../experiments/ablation/components/matrix.csv) · [Interações](../experiments/ablation/components/interactions.csv)
 
@@ -165,6 +165,14 @@ Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver re
 **Hipótese e comparação.** O catálogo com proveniência pode melhorar a resposta frente à indução simples. A [comparação direta verificada](../experiments/ablation/components/catalog.md) reutiliza 600 perguntas, uma passagem por condição e conjunto. Na saúde, os 202 acertos contra 198 de H.8 e 193 de D.1 vêm acompanhados de 68 recusas corretas contra 64 e 67. O ganho médio de EX contra H.8 foi +1,43 ponto e +1,91 sem SIHRD9. Os quatro acertos líquidos vieram de MIMIC-III. Reportar também o recuo em eICU contra H.8 e em BIRD contra D.1. Custo adicional de análise de US$ 0 em API. Seleção exploratória, sem afirmar superioridade em esquemas inéditos.
 
 **Próxima decisão · RQ1.** Verificar se os candidatos, as instruções e a validação acrescentam acertos no SIHRD9. Conferir primeiro a origem de C.3 e D.1 e a compatibilidade das 100 posições. Avaliar B − A, C.3 − B e D.1 − C.3 com projeção estrita, ganhos e perdas. Auditoria pendente sem chamada ao modelo. Para as lacunas A e B estão previstas 200 gerações sob reuso compatível, sujeitas a orçamento e autorização próprios.
+
+### 22 de dezembro de 2026 · RQ1 · Valores e instruções de saída
+
+**Hipótese e comparação.** Recuperar valores, especificar a saída e conferir a grafia podem elevar a EX sem sacrificar recusas. Os [18 contrastes por conjunto](../experiments/ablation/components/rq1.md) cobrem as 600 posições. Recuperamos o SQL de entrada de D.1 no SIHRD9 pelo lote histórico original. Medimos apenas A e B com Luna no SIHRD9, 200 chamadas confirmadas e US$ 0,08691 estimados sob o teto autorizado de US$ 0,25. O painel passa a 67 de 78 células.
+
+**Decisão.** Manter na candidata o pacote de instruções (+33 acertos em saúde e +5 recusas) e a validação local (+5 acertos em saúde, recusas constantes). A queda de quatro em SIHRD9 com instruções cai para um acerto em projeção estrita. D.1 não editou o SQL nesse conjunto. A contribuição dos candidatos é inconclusiva (+9 acertos, −11 recusas). Examinar CPT.NOVAL e CPT.NOGROUND na finalista, sem regras por conjunto. Uma passagem limita a atribuição de diferenças entre gerações.
+
+**Próxima decisão · RQ2.** Testar se perfis e cobertura de relações melhoram a seleção de campos e as junções. Comparar H.4 − D.1 nos seis conjuntos e F.4 − F.3 no SIHRD9, conferindo o contrato de F.3 nos cinco SQLite antes de completar as lacunas. Usar a mesma amostra, EX média em saúde com e sem SIHRD9, ganhos, perdas, falhas e recusas por conjunto. Conferir mecanismos sem usar os desfechos na geração. Auditoria pendente a US$ 0 em API. Cinco amostras de F.4 exigem 500 gerações se F.3 for compatível. Reorçar antes da coleta, ainda sem autorização.
 
 ## Perguntas e decisões científicas
 
