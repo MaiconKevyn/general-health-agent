@@ -2,6 +2,14 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · D.1 continua como referência
+
+**Decisão de RQ5.** A [comparação integral](../results/selection/README.md) fechou com 20.025 notas e custo adicional estimado de US$ 1,49. A seleção ganhou 121 acertos e perdeu 131 frente a D.1 nas respondíveis de saúde. A diferença média de EX foi de −0,49 ponto (IC de 95% de −1,47 a +0,46). Sem SIHRD9, foi de −0,23 ponto (−1,32 a +0,87). Os dois intervalos incluem zero. As recusas corretas aumentaram em 32, as indevidas aumentaram em dez e houve oito falhas a menos em saúde. O ganho de EX exigido pela [regra](protocolo.md#regra-de-decisão) não se confirmou. Manter D.1 como referência de pesquisa e preservar o padrão de execução `h10_nodoc`.
+
+**O que explica o saldo.** O rascunho sem candidatos perdeu 21 acertos líquidos em saúde. A revisão recuperou 11 e uma recusa correta, sem perdas. Apenas eICU ganhou em EX entre os quatro conjuntos de saúde. As decisões individuais no contexto de H.10 não demonstraram vantagem conjunta sobre D.1. Os candidatos continuam na D.1 congelada. A correção sobre D.1 com candidatos não foi medida.
+
+**Próxima decisão de RQ5, em planejamento.** Escolher uma fonte de saúde inédita e responsáveis independentes pelas referências. A hipótese é que D.1 se transfere sem regras locais. Congelar a versão, o comparador, as famílias e os limiares antes de acessar os resultados. Registrar acertos, recusas, falhas e esforço humano de conexão. Custo a estimar após definir população, permissões e modelo. Nenhuma coleta adicional autorizada.
+
 ## 23 de dezembro de 2026 · Protocolo da seleção integral, antes das notas
 
 **RQ5.** A combinação sem catálogo supera D.1 em bancos conhecidos sem documentação externa? Comparar `selected-v1` com `d1` nas 6.675 perguntas da P9.1, incluindo as 600 de desenvolvimento. Uma passagem com `gpt-6-luna` nos seis conjuntos, autorizada pelo autor com teto de US$ 2,00. Estimativa de US$ 1,50 a 1,60. Configuração do agente congelada em `a01b16d`.
@@ -28,7 +36,7 @@ Os [pares por conjunto](../results/contrasts.csv) e os [efeitos em saúde](../re
 
 **Seleção.** A opção explícita [`selected-v1`](../healthbench/config.py) mantém instruções de saída, grafia local de literais e uma correção após execução. A evidência das instruções vem da amostra. Os contrastes integrais de correção e valores usaram H.10 com catálogo. Não se pode somar os efeitos nem inferir o desempenho conjunto. O padrão `h10_nodoc` e as condições históricas permanecem inalterados.
 
-**Próxima decisão (RQ5), sem coleta autorizada.** Testar se `selected-v1` supera D.1 nas mesmas 6.675 perguntas com Luna pela [regra de decisão](protocolo.md#regra-de-decisão). A estimativa inicial de US$ 1,75 (cerca de 2.650 rascunhos e 370 revisões) pressupõe reaproveitar D.1 e os pedidos de C.3 idênticos por pergunta. É preciso verificar esse reuso e o orçamento antes de coletar. Hoje `--reuse` busca a candidata H.10.
+**Estimativa anterior à autorização de RQ5.** Testar se `selected-v1` supera D.1 nas mesmas 6.675 perguntas com Luna pela [regra de decisão](protocolo.md#regra-de-decisão). A estimativa inicial de US$ 1,75 (cerca de 2.650 rascunhos e 370 revisões) pressupõe reaproveitar D.1 e os pedidos de C.3 idênticos por pergunta. É preciso verificar esse reuso e o orçamento antes de coletar. Naquela versão, `--reuse` buscava apenas a candidata H.10. A [medição concluída](../results/selection/README.md) usou o reuso ampliado.
 
 ## 23 de dezembro de 2026 · Resultados integrais da P9.1
 

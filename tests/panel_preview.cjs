@@ -10,7 +10,7 @@ const sections = {
   trace: "Projeto", scores: "Placar", map: "Arquitetura",
   plan: "Ablacao", book: "Tecnicas", explore: "Exploracao",
 };
-const topics = ["protocol", "review", "descriptions", "values", "relations", "compiler", "transfer"];
+const topics = ["protocol", "review", "descriptions", "values", "relations", "compiler", "transfer", "transfer"];
 async function verify(browser, width) {
   const page = await browser.newPage({ viewport: {width, height: 950} });
   const errors = [];
@@ -37,6 +37,16 @@ async function verify(browser, width) {
   await nav("trace");
   assert.ok(await page.locator(".reports table").count() >= 3);
   assert.match(await page.locator(".reports").innerText(), /Abstenção calibrada/);
+  assert.equal(await page.locator(".milestone").count(), topics.length);
+  await page.getByRole("button", {name:"Ver seleção", exact:true}).click();
+  await page.waitForSelector(".scores.selection");
+  assert.equal(await page.locator(".scores.selection tbody tr").count(), 6);
+  assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
+  assert.match(await page.locator(".scores.selection").innerText(), /725\/1204/);
+  assert.match(await page.locator(".scores.selection").innerText(), /463\/588/);
+  assert.doesNotMatch(await page.locator("#view").innerText(), /NaN|undefined/);
+  await preview("Selecao");
+  await page.getByRole("button", {name:"Integral", exact:true}).click();
   await nav("scores");
   assert.equal(await page.locator(".scores tbody tr").count(), 6);
   assert.match(await page.locator(".scores").innerText(), /772\/1198/);
@@ -91,7 +101,7 @@ async function verify(browser, width) {
   const browser = await chromium.launch({channel: process.env.CHROME_CHANNEL || undefined});
   try {
     for (const width of [1400, 1024, 768, 390, 320]) await verify(browser, width);
-    console.log("Six views and seven stage links verified across five widths.");
+    console.log("Six views, selection results and eight stage links verified across five widths.");
   } finally {
     await browser.close();
   }

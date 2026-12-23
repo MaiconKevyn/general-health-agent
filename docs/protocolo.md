@@ -62,6 +62,16 @@ python3 -S -m ablation.report --write
 
 As pastas em `runs/` guardam perguntas e SQL e nunca vão para o Git.
 
+## Comparação integral da seleção
+
+O [protocolo registrado antes das notas](https://github.com/MaiconKevyn/general-health-agent/blob/07819f4b2feb1756339e6533265104d2bc93590f/docs/decisoes.md) fixa a regra para `selected-v1` contra `d1`. O diagnóstico `selected-draft` guarda a versão anterior à correção, com o mesmo pedido e a mesma execução local do primeiro SQL. D.1 é a referência arquivada na P9.1.
+
+O executor usa `--scope full --configs d1 selected-draft selected-v1 --model gpt-6-luna` com `--reuse` para a P9.1, `--reuse-repair` para a coleta integral anterior e uma única pasta privada de destino. Verificar primeiro os selos da P9.1, os dados e as versões. A ação `audit` funciona sem provedor. Reconstrói cada pedido de D.1 e verifica o SQL após a grafia. Registra também o hash do pedido da seleção e sua origem por posição. Uma mudança no pedido ou a ausência de uma resposta prevista para reuso interrompe a geração.
+
+A ação `generate` exige autorização e orçamento. Reaproveita respostas por posição e pedido idêntico, com prioridade para o sorteio C.3 que originou D.1. Nas revisões, a identidade inclui o SQL e o sinal de execução. O teto é cumulativo na pasta e inclui reservas para pedidos em trânsito. Não repetir uma intenção sem resposta confirmada. Só após o fechamento da geração, usar `score` e então `publish`. Uma mesma consulta na mesma pergunta e com a mesma marca de invalidez mantém uma única nota.
+
+Com os três diários completos, `python -m ablation.selection_review PASTA --reuse P91 --reuse-repair ANTERIOR` confere o reuso e emite os agregados de custo. O custo incremental inclui apenas as chamadas novas. A latência por chamada inclui a espera até o registro local. O percentil 95 usa a posição inteira imediatamente superior a 95% do total de chamadas ordenadas, ou a própria posição quando inteira.
+
 ## Populações e controles
 
 O [arquivo de contrastes](../ablation/contrasts.csv) distingue as 17 comparações do artigo, as explorações históricas e os controles da candidata. O relatório compara perguntas dentro da mesma coleta. Usa o identificador exato de H.10 sem documentação e só recorre a H.10 quando o primeiro estiver ausente nos EHR históricos. Para D.1 usa a geração C.3 efetivamente validada, inclusive C.3r quando indicada.

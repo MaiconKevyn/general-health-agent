@@ -2,7 +2,7 @@
 
 Agente experimental de Text-to-SQL para bancos de saúde. Recebe um banco desconhecido, aprende esquema, valores e relações sem regras escritas para aquele hospital, e responde em SQL ou se abstém. Não foi validado para decisões assistenciais.
 
-**Comece por [docs/projeto.md](docs/projeto.md)**, que traz a pergunta de pesquisa, o estado e a próxima decisão. O [painel](docs/painel-agente.html) separa a amostra da [P9.1 integral](results/p91/README.md). Consulte também a [medição da correção e dos valores](docs/decisoes.md).
+**Comece por [docs/projeto.md](docs/projeto.md)**, que traz a pergunta de pesquisa, o estado e a próxima decisão. O [painel](docs/painel-agente.html) separa a amostra da [P9.1 integral](results/p91/README.md). A [comparação integral de selected-v1 com D.1](results/selection/README.md) explica por que D.1 permanece como referência.
 
 ## Como o repositório funciona
 
@@ -46,7 +46,7 @@ Chama o provedor e gera custo. Configure `OPENAI_API_KEY` no ambiente ou em `.en
 .venv/bin/python -m healthbench caminho/banco.sqlite "Quantas internações em 2020?"
 ```
 
-Use `--config selected-v1` para ativar a [seleção de componentes](docs/decisoes.md). Ela inclui instruções de saída, validação local da grafia e até uma revisão com o SQL anterior e o sinal de execução, sem enviar linhas do resultado. O pedido inicial dispensa valores candidatos e descrições. Falta medir o desempenho conjunto frente à referência `--config d1`. As configurações com indução guardam as descrições em `runs/catalogs`.
+Use `--config selected-v1` para ativar a [seleção de componentes](docs/decisoes.md). Ela inclui instruções de saída, validação local da grafia e até uma revisão com o SQL anterior e o sinal de execução, sem enviar linhas do resultado. O pedido inicial dispensa valores candidatos e descrições. A [medição conjunta](results/selection/README.md) mostrou mais recusas corretas e ganho de EX insuficiente para substituir a referência `--config d1`. As configurações com indução guardam as descrições em `runs/catalogs`.
 
 ## Medir um componente
 

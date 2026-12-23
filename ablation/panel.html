@@ -902,6 +902,8 @@
       .scores td:nth-child(3)::before { content: "H.8"; }
       .scores td:nth-child(4)::before { content: "H.10"; }
       .scores td:nth-child(5)::before { content: "vs. D.1"; }
+      .scores.selection td:nth-child(3)::before { content: "Antes"; }
+      .scores.selection td:nth-child(4)::before { content: "Final"; }
       .scores td.published { display: block; border: 0; max-width: none; padding: 13px; }
       .historical td:first-child, .historical th:first-child {
         max-width: 135px;
@@ -933,7 +935,7 @@
   <section class="wrap panel bottom flex spread" id="snapshot"></section>
   <footer class="wrap flex spread">
     <span
-      >Paper 2 · Protótipo local &nbsp; / &nbsp; Luna · 6 conjuntos × 100 perguntas · 1 passagem por
+      >Paper 2 · Protótipo local &nbsp; / &nbsp; Luna · 6 conjuntos · amostra de 600 e população integral de 6.675 perguntas · 1 passagem por
       condição</span
     ><a class="link" id="live" href="?live=1#trace">Atualizar projeto a cada 60 s</a
     ><button class="link" id="sources">Fontes e limites</button>
@@ -953,6 +955,7 @@
     // prettier-ignore
     const scoreboard=@@scoreboard@@;
     const integral=@@integral@@;
+    const selection=@@selection@@;
     const explored=@@explored@@;
     const capture=null;
     const $ = (s) => document.querySelector(s);
@@ -1242,7 +1245,7 @@
         "https://www.nature.com/articles/s44401-026-00149-1",
         "Explora tabelas clínicas, descreve seu conteúdo e recupera contexto para responder perguntas.",
         "Manter uma política entre esquemas. Ao receber um banco novo, reconstruir o catálogo autorizado e registrar cada intervenção humana.",
-        "Comparar a finalista com D.1 e H.8. Confirmar transferência requer esquema e famílias inéditos.",
+        "A comparação integral com D.1 foi concluída. Confirmar transferência requer esquema e famílias inéditos.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Independent assessment and first connection",
         5,
       ],
@@ -1272,7 +1275,7 @@
         "https://arxiv.org/abs/2502.00675",
         "ReFoRCE combina refinamento iterativo, consenso e exploração de colunas com retorno da execução.",
         "repair permite uma revisão após erro SQL, conjunto vazio ou saída inteiramente nula. O modelo recebe a categoria do sinal, sem linhas.",
-        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. Na população integral houve 12 ganhos em saúde e nenhuma perda.",
+        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. Em saúde, houve 12 ganhos sobre H.10 e 11 sobre o rascunho de selected-v1, sem perdas em ambos.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · From field descriptions to corrections",
         4,
       ],
@@ -1349,28 +1352,50 @@
     };
     const deltaText = (v) => `<span class="${v < 0 ? "rose" : v > 0 ? "teal" : "dim"}">${v>0?"+":""}${dec(v)}</span>`;
     let scoreMode = 0;
+    function openSelection() {
+      scoreMode = 2;
+      location.hash = "scores";
+    }
     function selectScores(i) {
       scoreMode = i;
       scores();
       document.querySelectorAll(".segment button")[i].focus();
     }
     function scores() {
+      const comparing = scoreMode === 2;
+      const modes = selection ? ["Integral", "Amostra", "Seleção"] : ["Integral", "Amostra"];
+      const controls = seg(modes, scoreMode, "selectScores");
       const fraction = (x,n) => n ? `${x}/${n} · ${dec(100*x/n)}%` : "—";
       const row = (key, name) => {
-        const board = (scoreMode ? scoreboard : integral)[key];
+        const board = (comparing ? selection.data : scoreMode ? scoreboard : integral)[key];
         const [label, limit, url] = reference[key];
-        const [n, hits] = board.h10;
-        return `<tr><th scope="row">${name}<small>EX<br>Recusas</small></th>${["d1","h8","h10"].map((id)=>{
+        const [n, hits] = comparing ? board.final : board.h10;
+        const arms = comparing ? ["d1", "draft", "final"] : ["d1","h8","h10"];
+        return `<tr><th scope="row">${name}<small>EX<br>Recusas</small></th>${arms.map((id)=>{
           const [a,x,u,y] = board[id];
           return `<td><strong>${fraction(x,a)}</strong><small>${fraction(y,u)}</small></td>`;
         }).join("")}
         <td>${deltaText(100*(hits-board.d1[1])/n)}<small>p.p. de EX</small></td>
-        <td class="published"><a class="link" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon("out")}</a><small>${limit}</small></td></tr>`;
+        ${comparing ? "" : `<td class="published"><a class="link" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon("out")}</a><small>${limit}</small></td>`}</tr>`;
       };
+      if (comparing) {
+        const e = selection.effect;
+        $("#view").innerHTML = intro("Seleção contra D.1",
+          "Cada célula mostra os acertos nas respondíveis e as recusas corretas nas irrespondíveis. O traço indica que não há irrespondíveis.", controls) +
+          `<section class="panel"><div class="top flex spread"><h3>Luna · mesmos seis conjuntos</h3>
+          ${link("results/contrasts.csv","Ganhos e perdas")}</div>
+          <div class="table"><table class="matrix scores selection"><thead><tr><th>Conjunto</th><th>D.1</th><th>Antes da revisão</th><th class="teal">Final · selected-v1</th><th>Final − D.1</th></tr></thead>
+          <tbody>${Object.entries(ds).map(([k,name])=>row(k,name)).join("")}</tbody></table></div>
+          <p class="tableinfo">O rascunho retira os candidatos de D.1 e mantém a grafia local. A versão final pode revisar esse rascunho uma vez após erro SQL, resultado vazio ou só nulos.</p></section>
+          <div class="finish flex">${icon("find","teal")}<div><h3>EX em saúde · ${deltaText(+e.delta_pp)} p.p. frente a D.1</h3>
+          <p>IC de 95% de ${dec(+e.low)} a ${dec(+e.high)} pontos, com peso igual por conjunto. A variação das recusas corretas foi de ${deltaText(+e.refusal_pp)} p.p. nas perguntas sem resposta.</p>
+          ${link("docs/decisoes.md","Decisão e limites da comparação")}</div></div>`;
+        return;
+      }
       $("#view").innerHTML = intro("Placar por conjunto",
         (scoreMode ? "Amostra histórica de 600 perguntas." : "P9.1 completa, com as 600 posições de desenvolvimento entre as 6.675 perguntas.") +
         " EX nas respondíveis e recusas corretas nas irrespondíveis.",
-        seg(["Integral", "Amostra"], scoreMode, "selectScores")) +
+        controls) +
         `<section class="panel"><div class="top flex spread"><h3>Luna · ${scoreMode ? "desenvolvimento" : "P9.1"} sem documentação externa</h3>
         ${link("results/contrasts.csv","Pares por conjunto")}</div>
         <div class="table"><table class="matrix scores"><thead><tr><th>Conjunto</th><th>D.1</th><th>H.8</th><th class="teal">H.10</th><th>H.10 − D.1</th><th class="published">Literatura · protocolos distintos</th></tr></thead>
@@ -1486,15 +1511,26 @@
         exit: "Os rascunhos da P9.1 estão completos. A comparação com G.1 permanece pendente. A triagem de revisão por execução usa H.10 e não encerra G.1.",
       },
       {
-        status: "next",
-        title: "Combinação final e congelamento",
+        status: "done",
+        title: "Seleção contra D.1",
         technique: "transfer",
-        note: "selected-v1 · conferência do reuso",
+        note: "D.1 mantida · 6 conjuntos pontuados",
         rq: 5,
-        question: "Qual versão podemos defender e congelar?",
+        question: "A combinação selecionada superou D.1?",
         evidence:
-          "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na população integral, a correção ganhou 12 acertos em saúde sem perdas e fica. Os valores passaram em acertos, mas perderam 16 recusas corretas em 1.408 e saem.",
-        exit: "Comparar selected-v1 com D.1 nas mesmas perguntas antes de substituir o padrão. A coleta foi autorizada nos seis conjuntos. O ganho da correção foi medido sobre H.10.",
+          "Em saúde, o rascunho sem candidatos perdeu 21 acertos líquidos. A revisão recuperou 11 sem perdas. A versão final teve 32 recusas corretas a mais e 10 recusas indevidas a mais.",
+        exit: "Manter D.1 como referência. A diferença média de EX foi de −0,49 ponto, com intervalo de 95% de −1,47 a +0,46. Apenas eICU melhorou em EX entre os quatro conjuntos de saúde.",
+      },
+      {
+        status: "next",
+        title: "Transferência para um banco inédito",
+        technique: "transfer",
+        note: "Planejamento · sem coleta autorizada",
+        rq: 5,
+        question: "Em qual banco testar a primeira conexão?",
+        evidence:
+          "Os seis conjuntos já orientaram o desenvolvimento. A comparação pareada manteve D.1 como referência. Ainda não sabemos como ela se comporta em um banco de saúde desconhecido.",
+        exit: "Escolher uma fonte inédita com famílias novas e referências independentes. Fixar o protocolo antes de ver os resultados e registrar as intervenções humanas na conexão.",
       },
     ];
     const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
@@ -1504,8 +1540,8 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "A seleção mantém instruções de saída, grafia local e uma correção após execução. A combinação está implementada como selected-v1. A comparação integral com D.1 está em preparação.",
-          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
+          "D.1 continua como referência. Nos quatro conjuntos de saúde, selected-v1 ganhou 32 recusas corretas e perdeu 10 acertos líquidos. A comparação integral custou US$ 1,49.",
+          '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="openSelection()">Ver seleção</button><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
       <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>
@@ -1587,7 +1623,7 @@
       [
         "Seleção",
         "Congelar uma combinação",
-        "Comparar selected-v1 com D.1 antes de trocar o padrão. A verificação dos pedidos reutilizáveis está em andamento.",
+        "A seleção não demonstrou ganho médio de EX em saúde. D.1 permanece como referência.",
       ],
       [
         "Transferência",
@@ -1780,7 +1816,7 @@
         "O agente e o Paper 2",
         `<p>Escolher uma combinação que funcione em bancos de saúde diferentes, com mínima configuração humana e sem regras por instituição.</p>
  <h3>Projeto</h3><p>Selecione uma etapa para ver a pergunta, a evidência disponível e o critério de encerramento. O check verde registra uma entrega concluída. A próxima decisão não implica que exista uma inferência em andamento.</p>
- <h3>Placar e Exploração</h3><p>Compare EX e recusas na P9.1 e na amostra. Consulte hipóteses e resultados históricos fora da matriz do artigo.</p><h3>Arquitetura</h3><p>H.10 e H.14 mostram as configurações avaliadas com e sem revisão. O check indica implementação.</p>
+ <h3>Placar e Exploração</h3><p>Compare EX e recusas na P9.1, na amostra e na seleção contra D.1. Consulte hipóteses e resultados históricos fora da matriz do artigo.</p><h3>Arquitetura</h3><p>H.10 e H.14 mostram as configurações avaliadas com e sem revisão. O check indica implementação.</p>
  <h3>Técnicas</h3><p>Consulte o trabalho original, sua adaptação no agente e o manuscrito relacionado no Solaris.</p><h3>Ablação</h3><p>Veja a cobertura das comparações e as regressões. A proporção de células medidas não equivale ao progresso científico. O plano é atualizado junto ao diário do Paper 2.</p>`,
       );
     $("#sources").onclick = () =>

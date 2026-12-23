@@ -246,11 +246,46 @@ def aggregates(development, full, definitions, scopes, contrasts, labels):
     )
 
 
+def selection_board(contrasts, effects, labels):
+    """Build the three columns from paired counts, never from a partial run."""
+    rows = [r for r in contrasts if r["run"] == "selection"]
+    if not rows:
+        return None
+    main = {
+        r["dataset"]: r
+        for r in rows
+        if r["intervention"] == "selected-v1" and r["control"] == "d1"
+    }
+    before = {r["dataset"]: r for r in rows if r["intervention"] == "selected-draft"}
+    if main.keys() != labels.keys() or before.keys() != labels.keys():
+        raise ValueError("Incomplete selection board")
+    (effect,) = [
+        r
+        for r in effects
+        if r["run"] == "selection" and r["rq"] == "RQ5" and r["population"] == "health"
+    ]
+    data = {}
+    for name, row in main.items():
+        draft = before[name]
+        if any(row[k] != draft[k] for k in ("n", "old", "refusal_n", "refusal_old")):
+            raise ValueError("Different reference for selection")
+        data[name] = {
+            k: [r["n"], r[arm], r["refusal_n"] or 0, r["refusal_" + arm] or 0]
+            for k, r, arm in (
+                ("d1", row, "old"),
+                ("draft", draft, "new"),
+                ("final", row, "new"),
+            )
+        }
+    return dict(data=data, effect=effect)
+
+
 def render(
     components, effects, contrasts, runs, labels, development, full, definitions, scopes
 ):
     page = Path(__file__).with_name("panel.html").read_text()
     data = aggregates(development, full, definitions, scopes, contrasts, labels)
+    data["selection"] = selection_board(contrasts, effects, labels)
     for key, value in data.items():
         literal = json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
         page = page.replace(f"@@{key}@@", literal.replace('}, "', '},\n"'))
