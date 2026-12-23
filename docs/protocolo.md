@@ -40,6 +40,7 @@ O avaliador de SIHRD9 aceita colunas extras. O tempo limite é 60 s em eICU e MI
 
 - **SQLite 3.50.4.** A versão muda o resultado. Uma consulta do BIRD termina em 1 s na 3.53.4 e passa de 30 s na 3.50.4. O executor grava a versão e não mistura coletas de versões diferentes.
 - `python -m ablation.replay` compara os pedidos do agente atual com os da P9.1, sem chamar o modelo.
+- `--reuse <pasta>` aproveita, sem custo, as respostas da candidata em uma coleta já terminada. O pedido e a pergunta precisam ser os mesmos.
 - Duas gerações do mesmo pedido divergem. Na C.3 do BIRD foram 45 e 53 acertos em 100.
 
 ## Como rodar

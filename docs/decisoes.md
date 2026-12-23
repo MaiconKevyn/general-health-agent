@@ -23,14 +23,15 @@ Coleta autorizada com teto de US$ 1,20. Três configurações nas 600 perguntas 
 
 Uma consulta do SIHRD9 levou 20 s em uma execução e passou de 30 s na outra, o que criava uma perda falsa para a correção, que nem tinha sido acionada. O executor passa a dar uma única nota por consulta e pergunta. A regra foi criada depois de ver o resultado e mudou só essa nota: sem ela, a correção teria +0,12 ponto (−0,75 a 1,09). Nos três conjuntos já fechados da P9.1 o problema não ocorre em 13.547 consultas.
 
-### Próximas medições, sem autorização
+### Coleta integral da correção e dos valores, registrada antes dos resultados
 
-As duas dependem de reaproveitar os rascunhos da P9.1, o que ainda precisa ser implementado.
+Autorizada pelo autor com teto de US$ 2,30, com `gpt-6-luna`, nas 6.675 perguntas dos seis conjuntos.
 
-| Medição na população integral | Chamadas | Custo estimado |
-|---|---:|---:|
-| Sem valores | cerca de 2.700 | US$ 1,55 |
-| Correção após execução | cerca de 460 | US$ 0,26 |
+- **Condições.** `h10_nodoc`, `repair` e `cpt_noval`. O rascunho da candidata e as descrições induzidas vêm da P9.1. São pagos só os pedidos novos: as revisões e as perguntas em que retirar os valores muda o pedido.
+- **Reaproveitamento.** Uma resposta só é reaproveitada se o pedido for idêntico e da mesma pergunta. Se um rascunho da candidata não for encontrado, o executor para em vez de pagar.
+- **Pontuação.** Só depois que a P9.1 fechar. A consulta da candidata recebe a nota da P9.1, para não haver duas notas para a mesma consulta.
+- **Critério.** A [regra de decisão](protocolo.md#regra-de-decisão), sem mudança. A correção fica se o intervalo do ganho médio em saúde ficar acima de zero e as recusas não caírem mais de 1 ponto. Os valores ficam sob o mesmo critério, com `h10_nodoc` contra `cpt_noval`. Se o intervalo incluir zero, o componente sai.
+- **Limites.** A população inclui as 600 perguntas da triagem, então não é confirmação independente. Os pedidos novos são sorteios próprios e não reaproveitam a triagem.
 
 ## 23 de dezembro de 2026 · Revisão da reorganização
 

@@ -34,7 +34,7 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 | Regra de voto | Três arquivos de escolhas conferidos. [Confirmação](protocolo.md#voto-congelado) depende da P9.1 |
 | G.1 | Implementado nos dois adaptadores. Aguardando os seis pares com Luna |
 | [Seleção de esquema e confiança](exploracao.md) | Verificadas em SQLite sintético. Sem medida de ganho real |
-| Correção após execução e retirada dos valores | Triagem medida. As duas seguem abertas até a população integral |
+| Correção após execução e retirada dos valores | Triagem medida. Coleta integral autorizada. A pontuação espera a P9.1 |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
 | Artigo | Espera os resultados integrais |
 

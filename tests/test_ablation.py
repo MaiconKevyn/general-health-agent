@@ -1,13 +1,14 @@
 from argparse import Namespace
 from collections import Counter
 import json
+import sqlite3
 import subprocess
 import sys
 
 import pytest
 
 from ablation import report, run
-from ablation.journal import Budget, Client, journal, price
+from ablation.journal import Budget, Client, fingerprint, journal, price
 from evaluation import datasets
 from evaluation.datasets import Case
 
@@ -102,6 +103,72 @@ def test_identical_queries_share_one_score(
     run.publish(args)
     rows = report.read(tmp_path / "outcomes/demo.csv")
     assert len(rows) == 6 and all(r["correct"] == "1" for r in rows)
+
+
+def test_reuse_needs_the_same_request_and_question(
+    args, table, provider, monkeypatch, tmp_path
+):
+    """Only the identical candidate draft is free. A changed request is paid again."""
+    args.configs = ["d1"]
+    sql = {"sql": f"SELECT COUNT(*) FROM {table}"}
+    remote = provider(sql)
+    monkeypatch.setattr(run, "provider", lambda model: run.nullcontext(remote))
+    run.generate(args)
+    old = tmp_path / "old"
+    old.mkdir()
+    db = sqlite3.connect(old / "journal.sqlite")
+    db.execute(
+        "CREATE TABLE events(kind, key, context, payload, PRIMARY KEY(kind,key))"
+    )
+
+    def put(kind, key, payload, context=""):
+        db.execute(
+            "INSERT INTO events VALUES (?,?,?,?)",
+            (kind, key, context, json.dumps(payload)),
+        )
+
+    put("config", "r1", {"arms": ["h10"]})
+    identity = fingerprint({"arms": ["h10"]})
+    with journal(args.out) as log:
+        answers = {k.split("/")[1]: r for k, r in log.all("call")}
+    status = dict(answerable=True, correct=True, status="correct_sql")
+    for request in remote.requests:
+        n = next(n for n in "012" if f"How many {n}?" in json.dumps(request))
+        changed = dict(request, seed=1) if n == "2" else request
+        put("intent", f"bird/{n}/h10/0", 0, fingerprint([identity, changed]))
+        put("call", f"bird/{n}/h10/0", answers[n])
+        put("prediction", f"bird/{n}/h10", {"final": sql | {"invalid": False}})
+        if n != "1":
+            put("score", f"bird/{n}/h10", status | {"kept": True})
+    db.commit()
+    before = len(remote.requests)
+    args.reuse, args.out = old, tmp_path / "new"
+    run.generate(args)
+    assert len(remote.requests) == before + 1
+    with journal(args.out) as log:
+        assert {r["source"] for _, r in log.all("reused")} == {
+            "bird/0/h10/0",
+            "bird/1/h10/0",
+        }
+    with pytest.raises(SystemExit, match="no score: bird/1"):
+        run.score(args)
+    put("score", "bird/1/h10", status)
+    db.commit()
+    run.score(args)
+    with journal(args.out) as log:
+        assert log.get("score", "bird/0/d1")["kept"]
+        assert log.get("score", "bird/0/d1")["refused"] is False
+    args.reuse = None
+    with pytest.raises(ValueError, match="Changed config"):
+        run.generate(args)
+    # Descriptions must also come from the earlier run. Never pay for them again.
+    args.reuse, args.out = old, tmp_path / "strict"
+    args.configs, args.model = ["h10_nodoc"], "simulation"
+    before = len(remote.requests)
+    monkeypatch.setattr(run, "provider", lambda model: run.nullcontext())
+    with pytest.raises(ValueError, match="No earlier answer"):
+        run.generate(args)
+    assert len(remote.requests) == before
 
 
 def test_scores_wait_for_every_answer(args):

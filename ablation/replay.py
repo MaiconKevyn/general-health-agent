@@ -33,11 +33,17 @@ ARMS = {
     "cpt_ni": ("h14_noind_draft", None),  # Its final query also passed a review.
 }
 
+# The EHR never had a dictionary, so H.10 is already the candidate there.
+CANDIDATE = ("h10_nodoc", "h10")
+REFUSED = {"abstained", "missed", "correct_abstention"}
+
 
 class Journal:
     def __init__(self, folder):
         path = (Path(folder) / "journal.sqlite").resolve()
-        self.db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+        self.db = sqlite3.connect(
+            path.as_uri() + "?mode=ro", uri=True, check_same_thread=False
+        )
         self.identity = fingerprint(self.payload("config", "r1"))
 
     def payload(self, kind, key):
@@ -51,6 +57,37 @@ class Journal:
             "SELECT context FROM events WHERE kind='intent' AND key=?", (stage,)
         ).fetchone()
         return bool(row) and row[0] == fingerprint([self.identity, request])
+
+    def answered(self, scope, request):
+        """The candidate's answer to this exact request for the same question."""
+        if scope.startswith("catalog/"):
+            prefix = scope.rsplit("/", 1)[0]
+            stages = [
+                key
+                for (key,) in self.db.execute(
+                    "SELECT key FROM events WHERE kind='intent' AND key>? AND key<?",
+                    (f"{prefix}/", f"{prefix}0"),
+                )
+            ]
+        else:
+            stages = [f"{scope}/{arm}/0" for arm in CANDIDATE]
+        for stage in stages:
+            if self.matches(stage, request):
+                record = self.payload("call", stage)
+                if record:
+                    return stage, record
+
+    def scored(self, scope):
+        """Scores already given to the candidate's query, by query."""
+        for arm in CANDIDATE:
+            final = self.payload("prediction", f"{scope}/{arm}")
+            score = self.payload("score", f"{scope}/{arm}")
+            if final and score:
+                final = final["final"]
+                refused = score["status"] in REFUSED
+                query = final["sql"], bool(final["invalid"])
+                return {query: dict(score, refused=refused)}
+        return {}
 
 
 class Recorded:

@@ -21,6 +21,7 @@ from healthbench.config import PRESETS, RUNNABLE
 from . import report
 from .families import family_for
 from .journal import Client, journal
+from .replay import Journal as Earlier
 
 MODEL = "gpt-6-luna"
 SEED = 20261222
@@ -35,8 +36,9 @@ def settings(preset):
     return values
 
 
-def config(args):
-    return dict(
+def config(args, earlier=None):
+    reuse = dict(reuse=earlier.identity) if earlier else {}
+    return reuse | dict(
         model=args.model,
         scope=args.scope,
         datasets=args.datasets,
@@ -44,6 +46,10 @@ def config(args):
         sqlite=sqlite3.sqlite_version,
         configs={name: settings(PRESETS[name]) for name in args.configs},
     )
+
+
+def reusable(args):
+    return Earlier(args.reuse) if getattr(args, "reuse", None) else None
 
 
 def population(name, args):
@@ -82,8 +88,9 @@ def generate(args):
     from healthbench.agent import Agent, Knowledge
 
     with journal(args.out) as log, provider(args.model) as remote:
-        log.freeze("config", "run", config(args))
-        client = Client(log, remote, args.max_usd)
+        earlier = reusable(args)
+        log.freeze("config", "run", config(args, earlier))
+        client = Client(log, remote, args.max_usd, earlier)
         learned = {}
 
         def agent(name, case, preset):
@@ -91,7 +98,7 @@ def generate(args):
             if key not in learned:
                 db = adapter(name, case.db, args.out)
                 document = datasets.dictionaries(name, args.source)(db)
-                scope = client.scope(f"catalog/{name}/{db.path.stem}")
+                scope = client.scope(f"catalog/{name}/{db.path.stem}", paid=not earlier)
                 learned[key] = Knowledge(db, scope, args.model, document), {}
             knowledge, agents = learned[key]
             if preset not in agents:
@@ -107,7 +114,10 @@ def generate(args):
                     result = agent(name, case, preset).ask(
                         case.question,
                         case.reference_time,
-                        client=client.scope(f"{name}/{i}"),
+                        # The candidate itself was already paid for.
+                        client=client.scope(
+                            f"{name}/{i}", paid=not (earlier and preset == "h10_nodoc")
+                        ),
                     )
                     kept = ("status", "sql", "raw_sql", "signal", "first_signal")
                     log.put(
@@ -132,6 +142,7 @@ def generate(args):
                 pool.shutdown(cancel_futures=True)
                 raise
         print(log.count("prediction"), "answers", log.count("call"), "calls")
+        print(log.count("reused"), "answers reused from the earlier collection")
         print(f"US$ {client.spent:.4f}")
 
 
@@ -139,7 +150,8 @@ def score(args):
     from evaluation.scorers import Scorer
 
     with journal(args.out) as log:
-        settings = log.freeze("config", "run", config(args))
+        earlier = reusable(args)
+        settings = log.freeze("config", "run", config(args, earlier))
         for name in args.datasets:
             items = population(name, args)
             keys = [f"{name}/{i}/{p}" for i, _ in items for p in settings["configs"]]
@@ -150,7 +162,9 @@ def score(args):
             db = adapter(name, args.db, args.out) if duck else None
             scorer = Scorer(db, args.source if duck else None)
             for i, case in population(name, args):
-                known = {}
+                known = earlier.scored(f"{name}/{i}") if earlier else {}
+                if earlier and not known:
+                    raise SystemExit(f"The earlier collection has no score: {name}/{i}")
                 for preset in settings["configs"]:
                     key = f"{name}/{i}/{preset}"
                     p, s = log.get("prediction", key), log.get("score", key)
@@ -167,7 +181,7 @@ def publish(args):
     if path.exists():
         raise SystemExit(f"{path} already exists")
     with journal(args.out) as log:
-        settings = log.freeze("config", "run", config(args))
+        settings = log.freeze("config", "run", config(args, reusable(args)))
         if settings["model"] == "simulation":
             raise SystemExit("Never publish a simulation")
         scores = dict(log.all("score"))
@@ -242,6 +256,9 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, help="Private folder in runs/")
     parser.add_argument("--source", type=Path, help="SIHRD9 project")
     parser.add_argument("--db", type=Path, help="SIHRD9 database")
+    parser.add_argument(
+        "--reuse", type=Path, help="Finished collection with the same candidate drafts"
+    )
     parser.add_argument("--name", help="Public name of the run")
     parser.add_argument("--protocol", help="Decision entry registered before the run")
     args = parser.parse_args(argv)

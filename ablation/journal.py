@@ -134,26 +134,35 @@ class Client:
 
     RESERVE = 0.05  # USD held for each request in transit.
 
-    def __init__(self, log, provider, cap):
+    def __init__(self, log, provider, cap, earlier=None):
         self.log, self.provider, self.cap = log, provider, cap
+        self.earlier = earlier  # A finished collection that may hold the same request.
         self.gate = threading.Lock()
         self.spent = sum(r["usd"] or 0 for _, r in log.all("call"))
         self.transit = 0
 
-    def scope(self, key):
+    def scope(self, key, paid=True):
         return SimpleNamespace(
             chat=SimpleNamespace(
                 completions=SimpleNamespace(
-                    create=lambda **request: self.create(key, request)
+                    create=lambda **request: self.create(key, request, paid)
                 )
             )
         )
 
-    def create(self, scope, request):
+    def create(self, scope, request, paid=True):
         if request["store"] is not False:
             raise ValueError("Unexpected request options")
         key = f"{scope}/{fingerprint(request)}"
-        saved = self.log.get("call", key)
+        saved = self.log.get("call", key) or self.log.get("reused", key)
+        if saved is None and self.earlier:
+            # A rehearsal must find the same answers as the real run.
+            real = request if self.provider else dict(request, model="gpt-6-luna")
+            found = self.earlier.answered(scope, real)
+            if found:
+                saved = self.log.put("reused", key, dict(found[1], source=found[0]))
+        if saved is None and not paid:
+            raise ValueError(f"No earlier answer to this request: {scope}")
         if saved is None:
             saved = self.send(key, request)
         return response(saved)

@@ -19,11 +19,10 @@ from healthbench.adapters.sqlite import SQLite
 from healthbench.components import prompt, spelling
 from . import frozen, report
 from .journal import fingerprint, response
-from .replay import Journal
+from .replay import REFUSED, Journal
 from .families import family_for
 
 SQLITE = "3.50.4"
-REFUSED = {"abstained", "missed", "correct_abstention"}
 
 
 def drafts(log, name, i, lookup):
