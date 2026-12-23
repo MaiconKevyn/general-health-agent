@@ -2,6 +2,29 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Resultados integrais da P9.1
+
+A P9.1 fechou com 50.593 notas, 37.191 chamadas e US$ 15,04. A tabela publicada tem 12 configurações nas 6.675 perguntas e bate com o relatório congelado nas 48 células comparáveis. Efeito médio nos quatro conjuntos de saúde, com intervalo de 95%:
+
+| Componente | Contraste | EX, pontos | Recusas corretas, pontos | Decisão |
+|---|---|---:|---:|---|
+| Grafia de literais | D.1 − C.3 | +1,45 (0,81 a 2,15) | 0,00 | Fica |
+| Descrições induzidas | H.10 sem doc. − D.1 | +0,55 (−0,61 a 1,71) | +3,34 | Sai |
+| Catálogo com proveniência | H.10 sem doc. − H.8 | +0,26 (−0,82 a 1,37) | +2,27 | Sai |
+| Voto, em MIMIC-III e SIHRD9 | voto − H.10 sem doc. | +1,17 (−0,01 a 2,36) | −1,36 | Sai |
+
+- **Grafia.** Todo o ganho em saúde vem do MIMIC-IV, com 58 ganhos e 4 perdas. No SIHRD9, no eICU e no MIMIC-III a regra não mudou nenhuma nota.
+- **Descrições e catálogo.** O ganho em acertos tem o tamanho do ruído. No SIHRD9 há 5 acertos a menos. As recusas corretas melhoram: 47 a mais em 1.408, acima do ruído. A regra registrada não conta esse ganho, e não foi alterada depois do resultado. Se a recusa correta for prioridade, é preciso uma hipótese nova, com critério escrito antes de medir.
+- **Voto.** Falha nos dois critérios da [regra congelada](protocolo.md#voto-congelado). No Spider, 7 ganhos e 8 perdas.
+- **Dicionário externo.** No SIHRD9, com o dicionário e sem indução são 312 acertos em 400. Com indução e sem o dicionário são 256, e sem nenhum dos dois, 261. As descrições induzidas não substituem o dicionário.
+- **Revisão com citação.** Sem dicionário não mudou nenhuma nota. Com dicionário, no SIHRD9, foi de 304 para 311. Continua fora do agente sem dicionário.
+
+**Ruído.** Nos três EHR, D.1, H.7 e o rascunho sem indução enviam o mesmo pedido. Entre esses três sorteios a média variou até 0,8 ponto em acertos e 0,85 ponto em recusas. Diferenças desse tamanho não indicam efeito.
+
+**Código.** Os três componentes recusados continuam no agente até o fim da pontuação da correção e dos valores, que usa a mesma configuração. O padrão do agente só muda depois disso.
+
+**Limite.** Todos os conjuntos já foram usados no desenvolvimento e há uma geração por condição. A correção e os valores foram medidos sobre a candidata com catálogo, e levar essas decisões para D.1 é uma suposição.
+
 ## 23 de dezembro de 2026 · Triagem medida
 
 ### Triagem da correção e dos valores

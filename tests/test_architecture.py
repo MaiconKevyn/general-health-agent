@@ -35,6 +35,10 @@ def test_agent_has_no_benchmark_names():
         assert not [n for n in names if n in text], path
 
 
+# Rejected by the full population. The collection still being scored needs them.
+LEAVING = {"descriptions.py", "catalog.py", "vote.py"}
+
+
 def test_components_are_registered_with_existing_modules():
     rows = read(ROOT / "ablation/components.csv")
     folder = ROOT / "healthbench/components"
@@ -43,7 +47,8 @@ def test_components_are_registered_with_existing_modules():
         if row["module"] == "histórico":
             assert row["decision"] == "sai"
         else:
-            assert (folder / row["module"]).exists() and row["decision"] != "sai"
+            assert (folder / row["module"]).exists()
+            assert (row["decision"] == "sai") == (row["module"] in LEAVING), row
     support = {"__init__.py", "prompt.py", "profile.py"}
     assert {p.name for p in folder.glob("*.py")} - support == {
         r["module"] for r in rows

@@ -30,17 +30,17 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 |---|---|
 | Código reorganizado, com pedidos idênticos aos já medidos | Feito |
 | Resultados da amostra de 600 em uma só tabela | Feito |
-| Coleta integral P9.1, 50.593 respostas | Geração completa, pontuação em andamento |
-| Regra de voto | Três arquivos de escolhas conferidos. [Confirmação](protocolo.md#voto-congelado) depende da P9.1 |
+| Coleta integral P9.1, 50.593 respostas | Fechada, conferida e publicada |
+| Regra de voto | Não confirmada. [O voto sai](decisoes.md) |
 | G.1 | Implementado nos dois adaptadores. Aguardando os seis pares com Luna |
 | [Seleção de esquema e confiança](exploracao.md) | Verificadas em SQLite sintético. Sem medida de ganho real |
-| Correção após execução e retirada dos valores | Triagem medida. Coleta integral concluída. A pontuação espera a P9.1 |
+| Correção após execução e retirada dos valores | Coleta integral concluída. Pontuação em andamento |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
 | Artigo | Espera os resultados integrais |
 
 ## Próxima decisão
 
-**Fechar a P9.1.** Após o relatório final, verificar os selos e as escolhas congeladas, separar a confirmação do voto e aplicar a [regra de decisão](protocolo.md#regra-de-decisão) às descrições induzidas e ao catálogo.
+**Definir o agente final.** As descrições induzidas, o catálogo e o voto saíram. Falta pontuar a coleta integral da correção e da retirada dos valores e aplicar a [regra de decisão](protocolo.md#regra-de-decisão). Depois, escolher o banco de saúde inédito e reescrever o artigo.
 
 ## O que não podemos afirmar
 

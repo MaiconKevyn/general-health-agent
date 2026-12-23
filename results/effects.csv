@@ -14,3 +14,15 @@ development,RQ3,health,,h10_nodoc,h8,sihrd9+ehrsql+eicu+mimic_iii,1.43,-2.19,5.1
 development,RQ3,health,,h8,d1,sihrd9+ehrsql+eicu+mimic_iii,1.50,-2.21,5.17,-3.49
 triage,RQ4,health,,repair,h10_nodoc,sihrd9+ehrsql+eicu+mimic_iii,0.37,0.00,1.15,0.00
 triage,RQ1,health,,h10_nodoc,cpt_noval,sihrd9+ehrsql+eicu+mimic_iii,2.49,-0.68,5.89,-4.65
+full,RQ1,health,,d1,c3,sihrd9+ehrsql+eicu+mimic_iii,1.45,0.81,2.15,0.00
+full,RQ3,health,,h14,h14_noind,sihrd9+ehrsql+eicu+mimic_iii,0.22,-0.85,1.27,3.34
+full,RQ4,health,,h14,h10,sihrd9+ehrsql+eicu+mimic_iii,0.44,0.12,0.81,0.00
+full,RQ5,health,,h14_nodoc,d1,sihrd9+ehrsql+eicu+mimic_iii,0.55,-0.61,1.71,3.34
+full,RQ5,ehr,,h14,d1,ehrsql+eicu+mimic_iii,1.15,0.06,2.29,3.34
+full,RQ5,health,,h14,d1,sihrd9+ehrsql+eicu+mimic_iii,3.99,2.65,5.32,3.34
+full,RQ3,health,,h10_nodoc,d1,sihrd9+ehrsql+eicu+mimic_iii,0.55,-0.61,1.71,3.34
+full,RQ3,health,,h10_nodoc,h8,sihrd9+ehrsql+eicu+mimic_iii,0.26,-0.82,1.37,2.27
+full,RQ3,health,,h8,d1,sihrd9+ehrsql+eicu+mimic_iii,0.29,-0.87,1.41,1.07
+full,RQ4,confirmation,sai,vote,h10_nodoc,mimic_iii+sihrd9,1.17,-0.01,2.36,-1.36
+full,RQ4,confirmation,,vote,d1,mimic_iii+sihrd9,1.63,0.09,3.19,0.51
+full,RQ1,health,,h10_nodoc,cpt_noground,sihrd9+ehrsql+eicu+mimic_iii,1.58,0.91,2.34,0.00

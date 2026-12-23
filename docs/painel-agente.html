@@ -949,14 +949,14 @@
 <tr><th>Componente</th><th>Pergunta</th><th>Contraste</th><th>Decisão</th><th>Evidência</th></tr>
 <tr><td>Valores candidatos</td><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>aberta</td><td>Na amostra, retirar da candidata custa 7 acertos e devolve 4 recusas corretas em saúde. Falta a população integral</td></tr>
 <tr><td>Instruções de saída</td><td>RQ1</td><td>C.3 − B</td><td>fica</td><td>+33 acertos e +5 recusas em saúde na amostra. Perde no SIHRD9 e no BIRD</td></tr>
-<tr><td>Grafia de literais</td><td>RQ1</td><td>D.1 − C.3</td><td>fica</td><td>+5 acertos em saúde na amostra, sem chamada extra</td></tr>
+<tr><td>Grafia de literais</td><td>RQ1</td><td>D.1 − C.3</td><td>fica</td><td>+1,45 ponto em saúde na população integral, todo no MIMIC-IV, sem chamada extra</td></tr>
 <tr><td>Perfil das colunas no prompt</td><td>RQ2</td><td>H.4 − D.1</td><td>sai</td><td>+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa</td></tr>
 <tr><td>Cobertura de junções</td><td>RQ2</td><td>F.4 − F.3</td><td>sai</td><td>Só medida no SIHRD9, com três ganhos e quatro perdas. Suspensa</td></tr>
-<tr><td>Descrições induzidas</td><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>aberta</td><td>Aguarda a população integral</td></tr>
-<tr><td>Catálogo com proveniência</td><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>aberta</td><td>+4 acertos em saúde na amostra, todos no MIMIC-III. Aguarda a população integral</td></tr>
+<tr><td>Descrições induzidas</td><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>sai</td><td>+0,55 ponto em saúde na população integral, no tamanho do ruído. Recusas corretas +3,34 pontos</td></tr>
+<tr><td>Catálogo com proveniência</td><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>sai</td><td>+0,26 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +2,27 pontos</td></tr>
 <tr><td>Revisão com citação</td><td>RQ4</td><td>H.14 sem doc. − H.10 sem doc.</td><td>sai</td><td>Nenhuma consulta alterada sem dicionário na amostra</td></tr>
 <tr><td>Correção após execução</td><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>aberta</td><td>+1 acerto em saúde na amostra, sem perdas, em 23 revisões. Falta a população integral</td></tr>
-<tr><td>Voto entre gerações</td><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>aberta</td><td>Regra congelada antes da confirmação</td></tr>
+<tr><td>Voto entre gerações</td><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>sai</td><td>+1,17 ponto na confirmação, com intervalo de −0,01 a 2,36. Recusas corretas −1,36 ponto</td></tr>
 <tr><td>Reparo de compilação</td><td>RQ4</td><td>G.1 − D.1</td><td>aberta</td><td>EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição</td></tr>
 <tr><td>Seleção de esquema</td><td>RQ2</td><td>Seleção − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Falta medir retenção de colunas e EX</td></tr>
 <tr><td>Abstenção calibrada</td><td>RQ4</td><td>Confiança − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)</td></tr>
@@ -1005,6 +1005,42 @@
 <tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
 <tr><td>Correção − H.10 sem doc.</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
 <tr><td>H.10 sem doc. − CPT.NOVAL</td><td class="n">0,0</td><td class="n up">+2,5</td><td class="n up">+1,5</td><td class="n up">+6,0</td><td class="n up">+1,0</td><td class="n down">−4,0</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Coleta full</h3><p>2026-12-23 · gpt-6-luna · população integral. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ1</td><td>D.1 − C.3</td><td>Quatro de saúde</td><td class="n up">+1,45</td><td class="n">+0,81 a +2,15</td><td class="n">0,00</td></tr>
+<tr><td>RQ3</td><td>H.14 − H.14 sem indução</td><td>Quatro de saúde</td><td class="n up">+0,22</td><td class="n">−0,85 a +1,27</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ4</td><td>H.14 − H.10</td><td>Quatro de saúde</td><td class="n up">+0,44</td><td class="n">+0,12 a +0,81</td><td class="n">0,00</td></tr>
+<tr><td>RQ5</td><td>H.14 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+0,55</td><td class="n">−0,61 a +1,71</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ5</td><td>H.14 − D.1</td><td>Três EHR</td><td class="n up">+1,15</td><td class="n">+0,06 a +2,29</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ5</td><td>H.14 − D.1</td><td>Quatro de saúde</td><td class="n up">+3,99</td><td class="n">+2,65 a +5,32</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+0,55</td><td class="n">−0,61 a +1,71</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>Quatro de saúde</td><td class="n up">+0,26</td><td class="n">−0,82 a +1,37</td><td class="n up">+2,27</td></tr>
+<tr><td>RQ3</td><td>H.8 − D.1</td><td>Quatro de saúde</td><td class="n up">+0,29</td><td class="n">−0,87 a +1,41</td><td class="n up">+1,07</td></tr>
+<tr><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>MIMIC-III e SIHRD9 · sai</td><td class="n up">+1,17</td><td class="n">−0,01 a +2,36</td><td class="n down">−1,36</td></tr>
+<tr><td>RQ4</td><td>Voto − D.1</td><td>MIMIC-III e SIHRD9</td><td class="n up">+1,63</td><td class="n">+0,09 a +3,19</td><td class="n up">+0,51</td></tr>
+<tr><td>RQ1</td><td>H.10 sem doc. − CPT.NOGROUND</td><td>Quatro de saúde</td><td class="n up">+1,58</td><td class="n">+0,91 a +2,34</td><td class="n">0,00</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · full</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>D.1 − C.3</td><td class="n">0,0</td><td class="n up">+5,8</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+0,3</td><td class="n up">+1,6</td></tr>
+<tr><td>H.8 − H.7</td><td class="n down">−12,2</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,3</td><td class="n down">−3,4</td></tr>
+<tr><td>H.10 − H.10 sem doc.</td><td class="n up">+12,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
+<tr><td>H.14 − H.14 sem doc.</td><td class="n up">+13,8</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
+<tr><td>H.14 − H.14 sem indução</td><td class="n down">−0,2</td><td class="n up">+0,9</td><td class="n down">−1,2</td><td class="n up">+1,5</td><td class="n down">−0,1</td><td class="n up">+0,6</td></tr>
+<tr><td>H.14 sem doc. − H.14 sem indução</td><td class="n down">−14,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,1</td><td class="n down">−0,4</td></tr>
+<tr><td>H.14 − H.10</td><td class="n up">+1,8</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − H.10 sem doc.</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − D.1</td><td class="n down">−1,2</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+0,9</td><td class="n up">+0,4</td></tr>
+<tr><td>H.14 − D.1</td><td class="n up">+12,5</td><td class="n up">+1,3</td><td class="n">0,0</td><td class="n up">+2,2</td><td class="n up">+0,9</td><td class="n up">+1,4</td></tr>
+<tr><td>H.10 sem doc. − D.1</td><td class="n down">−1,2</td><td class="n up">+1,3</td><td class="n">0,0</td><td class="n up">+2,2</td><td class="n up">+0,9</td><td class="n up">+0,4</td></tr>
+<tr><td>H.10 sem doc. − H.8</td><td class="n down">−0,2</td><td class="n up">+1,0</td><td class="n down">−1,2</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n down">−0,2</td></tr>
+<tr><td>H.8 − D.1</td><td class="n down">−1,0</td><td class="n up">+0,3</td><td class="n up">+1,2</td><td class="n up">+0,7</td><td class="n up">+0,9</td><td class="n up">+0,6</td></tr>
+<tr><td>H.10 sem doc. − CPT.NI</td><td class="n down">−12,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,1</td><td class="n down">−0,4</td></tr>
+<tr><td>Voto − H.10 sem doc. · confirmação</td><td class="n up">+2,0</td><td class="n">—</td><td class="n">—</td><td class="n up">+0,3</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Voto − H.10 sem doc. · secundário</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,1</td><td class="n">—</td></tr>
+<tr><td>Voto − D.1 · confirmação</td><td class="n up">+0,8</td><td class="n">—</td><td class="n">—</td><td class="n up">+2,5</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Voto − D.1 · secundário</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+0,8</td><td class="n">—</td></tr>
+<tr><td>H.10 sem doc. − CPT.NOGROUND</td><td class="n">0,0</td><td class="n up">+6,3</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+0,4</td><td class="n up">+1,4</td></tr>
 </table></div></section></div></template>
   <script>
     "use strict";
