@@ -2,6 +2,10 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Fase B antes das chamadas
+
+**RQ4.** [Protocolo de correção seletiva](investigation-v3b.md). Recuperar erros compartilhados por H.14 sem documentação e D.1 preservando a resposta da v1 nos demais casos. Contrastar proteção com aceitação permissiva e fila observada com fila estrutural. Nas 600 posições da H.21, usar a união das duas ordenações em saúde e no conjunto completo. Exigir recuperação, saldo médio positivo de EX, nenhuma perda de acerto em saúde e recusas corretas preservadas. Uma proposta compartilhada por posição selecionada. Estimativa de US$ 0,06 a 0,10 com Luna, teto de US$ 0,15. Somente a triagem está autorizada.
+
 ## 23 de dezembro de 2026 · V3 atende ao critério de detecção em saúde
 
 **RQ4.** A [fase A com Luna](../results/detection/README.md) encontrou mais erros compartilhados que os dois comparadores em saúde, expondo menos acertos da v1 que a H.21. O controle estrutural já recuperava a maioria dos casos novos. A diferença depende do desempate. A fila conjunta dos seis conjuntos mostrou empate com o controle e maior exposição de acertos que a H.21.
