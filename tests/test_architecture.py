@@ -35,8 +35,8 @@ def test_agent_has_no_benchmark_names():
         assert not [n for n in names if n in text], path
 
 
-# Rejected by the full population. The collection still being scored needs them.
-LEAVING = {"descriptions.py", "catalog.py", "vote.py"}
+# Rejected by the full population. They leave once the remaining set is measured.
+LEAVING = {"values.py", "descriptions.py", "catalog.py", "vote.py"}
 
 
 def test_components_are_registered_with_existing_modules():

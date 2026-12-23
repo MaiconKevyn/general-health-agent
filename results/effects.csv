@@ -26,3 +26,5 @@ full,RQ3,health,,h8,d1,sihrd9+ehrsql+eicu+mimic_iii,0.29,-0.87,1.41,1.07
 full,RQ4,confirmation,sai,vote,h10_nodoc,mimic_iii+sihrd9,1.17,-0.01,2.36,-1.36
 full,RQ4,confirmation,,vote,d1,mimic_iii+sihrd9,1.63,0.09,3.19,0.51
 full,RQ1,health,,h10_nodoc,cpt_noground,sihrd9+ehrsql+eicu+mimic_iii,1.58,0.91,2.34,0.00
+full-repair,RQ4,health,,repair,h10_nodoc,sihrd9+ehrsql+eicu+mimic_iii,0.36,0.16,0.60,0.14
+full-repair,RQ1,health,,h10_nodoc,cpt_noval,sihrd9+ehrsql+eicu+mimic_iii,1.02,0.19,1.88,-1.14

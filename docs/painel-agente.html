@@ -947,7 +947,7 @@
   </dialog>
   <template id="reports"><div class="reports"><section class="panel"><div class="top"><h3>Decisões por componente</h3></div><div class="table"><table class="matrix">
 <tr><th>Componente</th><th>Pergunta</th><th>Contraste</th><th>Decisão</th><th>Evidência</th></tr>
-<tr><td>Valores candidatos</td><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>aberta</td><td>Na amostra, retirar da candidata custa 7 acertos e devolve 4 recusas corretas em saúde. Falta a população integral</td></tr>
+<tr><td>Valores candidatos</td><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>sai</td><td>+1,02 ponto em saúde na população integral, mas −1,14 ponto em recusas corretas, além do limite de 1 ponto</td></tr>
 <tr><td>Instruções de saída</td><td>RQ1</td><td>C.3 − B</td><td>fica</td><td>+33 acertos e +5 recusas em saúde na amostra. Perde no SIHRD9 e no BIRD</td></tr>
 <tr><td>Grafia de literais</td><td>RQ1</td><td>D.1 − C.3</td><td>fica</td><td>+1,45 ponto em saúde na população integral, todo no MIMIC-IV, sem chamada extra</td></tr>
 <tr><td>Perfil das colunas no prompt</td><td>RQ2</td><td>H.4 − D.1</td><td>sai</td><td>+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa</td></tr>
@@ -955,7 +955,7 @@
 <tr><td>Descrições induzidas</td><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>sai</td><td>+0,55 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +3,34 pontos</td></tr>
 <tr><td>Catálogo com proveniência</td><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>sai</td><td>+0,26 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +2,27 pontos</td></tr>
 <tr><td>Revisão com citação</td><td>RQ4</td><td>H.14 sem doc. − H.10 sem doc.</td><td>sai</td><td>Sem mudança de EX na P9.1 sem documentação. Com dicionário houve sete ganhos no SIHRD9</td></tr>
-<tr><td>Correção após execução</td><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>aberta</td><td>+1 acerto em saúde na amostra, sem perdas, em 23 revisões. Falta a população integral</td></tr>
+<tr><td>Correção após execução</td><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>fica</td><td>+0,36 ponto em saúde na população integral, sem perdas. Uma chamada a mais em 5,6% das perguntas</td></tr>
 <tr><td>Voto entre gerações</td><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>sai</td><td>+1,17 ponto na confirmação, com intervalo de −0,01 a 2,36. Recusas corretas −1,36 ponto</td></tr>
 <tr><td>Reparo de compilação</td><td>RQ4</td><td>G.1 − D.1</td><td>aberta</td><td>EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição</td></tr>
 <tr><td>Seleção de esquema</td><td>RQ2</td><td>Seleção − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Falta medir retenção de colunas e EX</td></tr>
@@ -1041,6 +1041,15 @@
 <tr><td>Voto − D.1 · confirmação</td><td class="n up">+0,8</td><td class="n">—</td><td class="n">—</td><td class="n up">+2,5</td><td class="n">—</td><td class="n">—</td></tr>
 <tr><td>Voto − D.1 · secundário</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+0,8</td><td class="n">—</td></tr>
 <tr><td>H.10 sem doc. − CPT.NOGROUND</td><td class="n">0,0</td><td class="n up">+6,3</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+0,4</td><td class="n up">+1,4</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Coleta full-repair</h3><p>2026-12-23 · gpt-6-luna · população integral. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>Quatro de saúde</td><td class="n up">+0,36</td><td class="n">+0,16 a +0,60</td><td class="n up">+0,14</td></tr>
+<tr><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>Quatro de saúde</td><td class="n up">+1,02</td><td class="n">+0,19 a +1,88</td><td class="n down">−1,14</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · full-repair</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>Correção − H.10 sem doc.</td><td class="n up">+0,5</td><td class="n up">+0,4</td><td class="n up">+0,1</td><td class="n up">+0,4</td><td class="n up">+0,1</td><td class="n up">+0,4</td></tr>
+<tr><td>H.10 sem doc. − CPT.NOVAL</td><td class="n down">−0,2</td><td class="n up">+2,6</td><td class="n down">−0,7</td><td class="n up">+2,5</td><td class="n down">−1,5</td><td class="n up">+3,8</td></tr>
 </table></div></section></div></template>
   <script>
     "use strict";

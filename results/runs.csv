@@ -2,3 +2,4 @@ run,date,model,scope,configs,calls,usd,sqlite,protocol
 development,2026-12-22,gpt-6-luna,sample,45,,,3.50.4,docs/decisoes.md
 triage,2026-12-23,gpt-6-luna,sample,3,947,0.5393,3.50.4,docs/decisoes.md
 full,2026-12-23,gpt-6-luna,full,12,37191,15.0422,3.50.4,docs/decisoes.md
+full-repair,2026-12-23,gpt-6-luna,full,3,3024,1.7393,3.50.4,docs/decisoes.md

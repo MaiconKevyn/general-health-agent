@@ -2,6 +2,22 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Correção e valores na população integral
+
+Efeito médio nos quatro conjuntos de saúde, com intervalo de 95%, pelo [critério registrado antes das notas](#coleta-integral-da-correção-e-dos-valores-registrada-antes-dos-resultados):
+
+| Componente | Contraste | EX, pontos | Recusas corretas, pontos | Decisão |
+|---|---|---:|---:|---|
+| Correção após execução | `repair` − `h10_nodoc` | +0,36 (0,16 a 0,60) | +0,14 | Fica |
+| Valores candidatos | `h10_nodoc` − `cpt_noval` | +1,02 (0,19 a 1,88) | −1,14 | Sai |
+
+- **Correção.** 12 acertos e 2 recusas corretas a mais em saúde, sem nenhuma perda nos seis conjuntos. O rascunho é o mesmo nos dois braços, então o contraste não carrega ruído de geração. O ganho é pequeno: das 349 revisões de respostas erradas, 17 corrigiram o resultado. Custa uma chamada a mais em 5,6% das perguntas.
+- **Valores.** Passam no critério de acertos e falham no de recusas por pouco: 16 recusas corretas a menos em 1.408, quando o limite de 1 ponto equivale a 14. A diferença tem o tamanho do ruído entre sorteios. O efeito também não é uniforme: ganha no MIMIC-IV, no MIMIC-III e no BIRD, e perde no eICU, no Spider e, por um acerto, no SIHRD9.
+
+**Agente resultante, ainda não medido.** Pela regra sobram as instruções de saída, a grafia de literais e a correção após execução. Cada componente foi testado ao ser retirado ou acrescentado sozinho, quase sempre sobre a candidata com catálogo. A combinação que sobra nunca foi medida. O padrão do agente e o código não mudam antes dessa medição.
+
+**Próxima medição, sem autorização.** Agente resultante contra D.1 na população integral. Aproveita os rascunhos de C.3 nas perguntas em que nenhum valor foi encontrado. São cerca de 2.650 rascunhos e 370 revisões, por volta de US$ 1,75.
+
 ## 23 de dezembro de 2026 · Resultados integrais da P9.1
 
 O [registro do protocolo e da auditoria](https://github.com/MaiconKevyn/general-health-agent/blob/a2df9aac5ed7ea9b7911e19c12899955a020c825/docs/plano-cientifico-paper-2.md) preserva a decisão da coleta integral. A [P9.1](../results/p91/README.md) fechou com 50.593 notas em nove condições e 48 células aplicáveis. As 37.191 chamadas confirmadas custaram US$ 15,04 estimados. Duas tentativas anteriores expiraram e o custo delas é desconhecido. As seis máscaras de desenvolvimento, os selos de geração e pontuação e os 42 contrastes coincidiram com o protocolo congelado. Os 25.589 pares distintos de pergunta e consulta não apresentaram notas conflitantes.
@@ -23,7 +39,7 @@ A [exportação](../results/outcomes/full.csv) tem 67.163 desfechos. Inclui mais
 
 **Ruído.** Nos três EHR, D.1, H.7 e o rascunho sem indução enviam o mesmo pedido. Entre esses três sorteios a média variou até 0,8 ponto em acertos e 0,85 ponto em recusas. Essas variações ilustram a incerteza entre gerações. Três sorteios não estabelecem um limite de significância.
 
-**Código.** Os três componentes recusados continuam no agente até o fim da pontuação da correção e dos valores, que usa a mesma configuração. O padrão do agente só muda depois disso.
+**Código.** Os componentes recusados continuam no agente até a medição da combinação que sobra.
 
 **Limite.** Todos os conjuntos já foram usados no desenvolvimento e há uma geração por condição. A correção e os valores foram medidos sobre a candidata com catálogo, e levar essas decisões para D.1 é uma suposição.
 
