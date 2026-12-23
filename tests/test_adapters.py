@@ -95,3 +95,20 @@ def test_duckdb_scope(duck):
     ):
         with pytest.raises((ValueError, duckdb.Error)):
             duck.execute(sql)
+
+
+def test_g1_duckdb_authorization_and_diagnostic(duck, provider):
+    from healthbench.agent import prepare
+    from healthbench.config import PRESETS
+
+    assert duck.compile("SELECT * FROM staging").status == "blocked"
+    assert duck.compile("SELECT * FROM events").status == "ok"
+    bad = "SELECT unknown_column FROM colors"
+    client = provider({"sql": bad}, {"sql": "SELECT hue FROM colors"})
+    result = prepare(duck, PRESETS["g1"], client, "m")("Color?")
+    assert result["rows"] == [("BLUE",)] and len(client.requests) == 2
+    assert "DuckDB" in client.requests[-1]["messages"][0]["content"]
+    assert client.body()["previous_sql"] == bad and "hidden" not in str(client.requests)
+    for preset in ("focus-v1", "confidence-v1"):
+        with pytest.raises(ValueError, match="SQLite"):
+            prepare(duck, PRESETS[preset], client, "m")

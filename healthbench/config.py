@@ -13,8 +13,13 @@ class Config:
     descriptions: str = "induced"
     retrieval: str = "catalog"
     repair: bool = False
+    compiler: bool = False
+    focus: bool = False
+    confidence: bool = False
 
     def __post_init__(self):
+        if sum((self.repair, self.compiler, self.focus, self.confidence)) > 1:
+            raise ValueError("Test each intervention separately")
         if self.descriptions not in SOURCES or self.retrieval not in (
             "simple",
             "catalog",
@@ -49,6 +54,7 @@ PRESETS = {
     "b": replace(_A, values=True),
     "c3": _C3,
     "d1": _D1,
+    "g1": replace(_D1, compiler=True),
     "h7": replace(_D1, descriptions="external"),
     "h8": replace(_D1, descriptions="induced"),
     "h10_nodoc": CANDIDATE,
@@ -59,4 +65,10 @@ PRESETS = {
     "cpt_noval": replace(CANDIDATE, values=False),
     "cpt_noground": replace(CANDIDATE, spelling=False),
     "repair": replace(CANDIDATE, repair=True),
+    "focus-v1": replace(CANDIDATE, focus=True),
+    "confidence-v1": replace(CANDIDATE, confidence=True),
 }
+
+
+# Calibration and independent draws must be supplied through the Python API.
+RUNNABLE = tuple(k for k, preset in PRESETS.items() if not preset.confidence)

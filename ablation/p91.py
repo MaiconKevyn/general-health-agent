@@ -7,45 +7,23 @@ were not scored yet are scored here, so use the SQLite version of the original r
 
 import argparse
 from collections import Counter
-import csv
-from io import StringIO
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
-import subprocess
 from time import monotonic
 
 from evaluation import datasets
 from evaluation.scorers import Scorer
 from healthbench.adapters.sqlite import SQLite
 from healthbench.components import prompt, spelling
-from . import report
-from .journal import response
+from . import frozen, report
+from .journal import fingerprint, response
 from .replay import Journal
+from .families import family_for
 
-TAG = "paper2-pre-reorganizacao"
 SQLITE = "3.50.4"
-FAMILIES = dict(
-    ehrsql=("mimic_iv", "experiments/2026-12-19-d1/trace.csv"),
-    eicu=("eicu", "experiments/2026-12-19-transfer/outcomes.csv"),
-    mimic_iii=("mimic_iii", "experiments/2026-12-19-transfer/outcomes.csv"),
-)
 REFUSED = {"abstained", "missed", "correct_abstention"}
-
-
-def families(name):
-    """Published question families by zero-based position."""
-    if name not in FAMILIES:
-        return {}
-    label, path = FAMILIES[name]
-    text = subprocess.check_output(
-        ["git", "show", f"{TAG}:{path}"], cwd=report.ROOT, text=True
-    )
-    return {
-        int(r["ordinal"]) - 1: r["family"]
-        for r in csv.DictReader(StringIO(text))
-        if r["dataset"] in (name, label) and r["family"] not in ("", "0")
-    }
 
 
 def drafts(log, name, i, lookup):
@@ -71,8 +49,11 @@ def outcome(name, i, config, score, family):
 
 
 def export(log, name, items, scorer, database=None, winners=None, limit=None):
-    groups, lookups = families(name), {}
+    lookups = {}
     counts = Counter()
+    expected = set(log.payload("config", "r1")["arms"])
+    if name in report.EHR:
+        expected -= {"h10_nodoc", "h14_nodoc"}
     for i, case in enumerate(items[:limit]):
         scores, known = {}, {}
         for key, payload in log.db.execute(
@@ -83,8 +64,8 @@ def export(log, name, items, scorer, database=None, winners=None, limit=None):
             scores[arm] = json.loads(payload)
             final = log.payload("prediction", key)["final"]
             known[final["sql"], bool(final["invalid"])] = scores[arm]
-        if not scores:
-            raise SystemExit(f"{name}/{i} has no score")
+        if scores.keys() != expected:
+            raise ValueError(f"Incomplete arms for {name}/{i}")
         if winners:
             scores["vote"] = scores[winners[i]["winner"]]
         db = database or lookups.setdefault(case.db, SQLite(case.db))
@@ -95,13 +76,16 @@ def export(log, name, items, scorer, database=None, winners=None, limit=None):
                 known[query] = scorer(case, *query)
             scores[config] = known[query]
         for config, score in scores.items():
-            yield outcome(name, i, config, score, groups.get(i, ""))
+            yield outcome(
+                name, i, config, score, family_for(name, i, score["answerable"])
+            )
     print(name, len(items[:limit]), "questions,", counts["scored"], "queries scored")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("journal", type=Path)
+    parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--votes", type=Path, required=True)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--db", type=Path, required=True)
@@ -110,26 +94,53 @@ def main():
     args = parser.parse_args()
     if sqlite3.sqlite_version != SQLITE:
         raise SystemExit(f"Use SQLite {SQLITE}, found {sqlite3.sqlite_version}")
-    if not (args.journal / "summary.json").exists():
-        raise SystemExit("P9.1 is not finished")
+    audit = frozen.verify(args.journal, args.inventory)
     log = Journal(args.journal)
+    with closing(log.db):
+        log.db.execute("BEGIN")
+        if log.identity != audit["identity"]:
+            raise ValueError("Journal identity changed")
+        positions = log.payload("config", "r1")["positions"]
+        votes = frozen.load_votes(args.votes, audit, positions)
+        publish(args, log, positions, votes, audit)
+
+
+def publish(args, log, positions, votes, audit):
     args.part.mkdir(parents=True, exist_ok=True, mode=0o700)
+    target = report.RESULTS / "outcomes/full.csv"
+    if target.exists():
+        raise ValueError("P9.1 already published")
+    identity = fingerprint([audit, votes, SQLITE])
+
+    def receipt(name, text):
+        return fingerprint([identity, name, text])
+
     for name in args.datasets or datasets.NAMES:
         database = None
         if name == "sihrd9":
             from evaluation import sihrd9
 
             database = sihrd9.database(args.db, args.part / "sihrd9")
-        votes = args.votes / f"{name}.json"
-        winners = json.loads(votes.read_text())["rows"] if votes.exists() else None
-        scorer = Scorer(database, args.source if database else None)
-        items = datasets.load(name, args.source, args.db)
-        rows = list(export(log, name, items, scorer, database, winners))
-        (args.part / f"{name}.csv").write_text(report.dump(rows))
+        try:
+            scorer = Scorer(database, args.source if database else None)
+            items = datasets.load(name, args.source, args.db)
+            if len(items) != len(positions[name]):
+                raise ValueError("Unexpected population")
+            rows = list(export(log, name, items, scorer, database, votes.get(name)))
+        finally:
+            if database:
+                database.close()
+        text = report.dump(rows)
+        (args.part / f"{name}.csv").write_text(text)
+        (args.part / f"{name}.sha256").write_text(receipt(name, text))
     parts = [args.part / f"{name}.csv" for name in datasets.NAMES]
     if all(p.exists() for p in parts):
+        for p in parts:
+            if p.with_suffix(".sha256").read_text() != receipt(p.stem, p.read_text()):
+                raise ValueError(f"Stale or changed part: {p.name}")
         rows = [r for p in parts for r in report.read(p)]
-        (report.RESULTS / "outcomes/full.csv").write_text(report.dump(rows))
+        with target.open("x") as out:
+            out.write(report.dump(rows))
         print(len(rows), "outcomes. Add the run to results/runs.csv")
 
 

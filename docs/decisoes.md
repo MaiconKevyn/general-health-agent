@@ -2,6 +2,14 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Revisão da reorganização
+
+A triagem e a P9.1 seguem separadas. Preservar os pedidos e as pastas das coletas. Conferir, sem novas chamadas, os seis pares de cada contraste da triagem, as populações da RQ3 e os selos da P9.1. A média que misturava três EHR sem dicionário ao contraste de origem foi retirada. Nesse contraste, SIHRD9 é o único conjunto de saúde aplicável. A conclusão científica sobre a origem continua em aberto.
+
+A [confirmação do voto](protocolo.md#voto-congelado) tem três arquivos de escolhas verificados antes da análise. O controle secundário e as populações exploratórias permanecem separados da decisão. As famílias das perguntas respondíveis são obrigatórias nos três EHR. A exportação só prossegue com o diário íntegro e os resultados completos.
+
+A [trilha de exploração](exploracao.md) recupera seleção de esquema e abstenção calibrada. G.1 usa o rascunho de D.1. A revisão após execução da triagem usa H.10. A próxima decisão científica aguarda o fechamento da P9.1. Nenhuma coleta adicional foi iniciada para esta revisão.
+
 ## 22 de dezembro de 2026
 
 ### Repositório reorganizado

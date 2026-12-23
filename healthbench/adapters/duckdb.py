@@ -9,6 +9,7 @@ import sqlite3
 import threading
 import time
 
+from ..components import compiler
 from ..components.values import quote
 from . import QueryError, columns, digest
 
@@ -89,6 +90,29 @@ def execute(db, sql, allowed, timeout=30):
         timer.join()
 
 
+def check(db, sql, allowed):
+    import duckdb
+
+    deadline = time.monotonic() + 5
+    timer = threading.Timer(5, db.interrupt)
+    timer.start()
+    try:
+        validate(db, sql, allowed)
+        db.execute("EXPLAIN " + sql).fetchone()
+    except (
+        duckdb.BinderException,
+        duckdb.ParserException,
+        duckdb.CatalogException,
+    ) as exc:
+        return compiler.error(exc)
+    except (duckdb.Error, ValueError):
+        return compiler.Check("blocked")
+    finally:
+        timer.cancel()
+        timer.join()
+    return compiler.Check("ok" if time.monotonic() <= deadline else "blocked")
+
+
 class DuckDB:
     """Values leave the database only from `public` lookup tables."""
 
@@ -158,6 +182,9 @@ class DuckDB:
     @property
     def lookup(self):
         return self._mirror[1]
+
+    def compile(self, sql):
+        return check(self.db, sql, self.tables)
 
     def execute(self, sql, timeout=30):
         import duckdb

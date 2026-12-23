@@ -61,3 +61,9 @@ O roteiro completo está em [docs/protocolo.md](docs/protocolo.md#como-rodar).
 ## Histórico
 
 Os estudos de dezembro de 2026, com código, protocolos e relatórios, estão na tag [`paper2-pre-reorganizacao`](https://github.com/MaiconKevyn/general-health-agent/tree/paper2-pre-reorganizacao). O primeiro artigo está em `cbms-2027-famous-final`.
+
+## Desenvolvimento e auditoria
+
+A [trilha exploratória](docs/exploracao.md) mantém seleção de esquema e abstenção calibrada separadas do voto. O [protocolo](docs/protocolo.md#populações-e-controles) distingue G.1 de revisão após execução e explica as populações de cada controle. A [matriz](ablation/contrasts.csv) e os desfechos públicos alimentam o [painel interativo](docs/painel-agente.html). Para reconstruí-lo, execute `python3 -S -m ablation.report --write` e confira com `python3 -S -m ablation.report`. O teste `node tests/panel_preview.cjs` usa Playwright com Chromium e aceita `CHROME_CHANNEL=chrome` para o Chrome instalado.
+
+A prévia da branch usa uma pasta própria no Solaris. `python3 -S -m ablation.panel_sync --previews` valida o relatório, confere a navegação e exporta o painel público, o objetivo e as imagens. Confira os documentos com `python3 -S -m ablation.panel_sync --check`. O painel ativo da `main` e a captura privada permanecem intactos.

@@ -1,6 +1,6 @@
 # Plano de implementação · organizar o projeto em torno da pesquisa
 
-**Estado em 22 de dezembro de 2026:** fases 0, 2, 3 e 4 feitas. A fase 1 espera a pontuação da P9.1. As fases 5 e 6 dependem do autor. O texto abaixo é o plano aprovado, sem edição. O estado corrente está em [projeto.md](projeto.md) e as mudanças em relação ao plano em [decisoes.md](decisoes.md).
+**Atualização de 23 de dezembro de 2026.** A reorganização segue na branch separada. A fase 1 e a consolidação integral da fase 3 aguardam a P9.1. A triagem de revisão e retirada de valores recebeu autorização específica. A fase 6 permanece em aberto. O texto abaixo registra o plano inicial. O estado corrente está em [projeto.md](projeto.md) e as mudanças em relação ao plano em [decisoes.md](decisoes.md).
 
 **Prazo que limita tudo:** submissão ao CBMS em 20 de janeiro de 2027, artigo de seis páginas ([cronograma](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#5-preparar-resultados-e-decidir-o-formato)).
 

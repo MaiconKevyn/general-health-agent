@@ -11,7 +11,7 @@
 | Spider (dev) | 1.034 | 1.034 | Controle geral |
 | BIRD Mini-Dev | 500 | 500 | Controle geral |
 
-A amostra de triagem tem 100 perguntas fixas por conjunto, sorteadas por resumo criptográfico antes das medições. Tudo já foi usado no desenvolvimento.
+A amostra de triagem tem 100 perguntas fixas por conjunto. O SIHRD9 preserva um prefixo de 50 perguntas. As demais posições seguem amostragem estratificada por resumo criptográfico. Tudo já foi usado no desenvolvimento.
 
 ## Medidas
 
@@ -60,3 +60,21 @@ python3 -S -m ablation.report --write
 ```
 
 As pastas em `runs/` guardam perguntas e SQL e nunca vão para o Git.
+
+## Populações e controles
+
+O [arquivo de contrastes](../ablation/contrasts.csv) distingue as 17 comparações do artigo, as explorações históricas e os controles da candidata. O relatório compara perguntas dentro da mesma coleta. Usa o identificador exato de H.10 sem documentação e só recorre a H.10 quando o primeiro estiver ausente nos EHR históricos. Para D.1 usa a geração C.3 efetivamente validada, inclusive C.3r quando indicada.
+
+- **RQ3.** A troca de fontes entre H.14 sem documentação e H.14 sem indução é aplicável a SIHRD9, Spider e BIRD. Mostrar os três resultados individuais. Só o primeiro é de saúde.
+- **RQ5.** A média de saúde sem documentação junta o braço restrito do SIHRD9 ao H.14 dos três EHR. A sensibilidade usa apenas os EHR. A configuração completa usa H.14 em todos os quatro.
+- **CPT.NI e CPT.NONE.** Recuperar o rascunho sem indução antes da revisão. Sem ambas as fontes, o pedido inicial foi idêntico ao de D.1. A equivalência do rascunho não estabelece o resultado de uma revisão.
+- **CPT.NOVAL e CPT.NOGROUND.** Retirar os candidatos na triagem. Retirar a grafia no mesmo SQL bruto de H.10 sem documentação para isolar o pós-processamento.
+- **G.1.** Na mesma coleta, `c3 d1 g1` compartilham a geração. Após a grafia, só um erro de compilação admite uma revisão. Validar novamente antes de executar. Os seis pares com Luna continuam pendentes. A coleta de `repair` usa outro rascunho e outro gatilho.
+
+A publicação lê as famílias dos três EHR no histórico congelado por posição original. É preciso dispor da tag `paper2-pre-reorganizacao` no Git. Uma família ausente em pergunta respondível bloqueia o cálculo. SIHRD9 usa a pergunta como unidade. A amostra histórica numera as perguntas dentro da seleção. As novas coletas usam a posição original mais um. Não juntar as duas numerações.
+
+## Voto congelado
+
+A [regra pré-registrada](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/ablation/vote/protocol.md) prevalece sobre a regra geral. A decisão compara o voto com H.10 sem documentação pela média de EX de MIMIC-III e SIHRD9, com peso igual. Exige limite inferior do intervalo acima de zero e perda de no máximo 1 p.p. nas recusas corretas do MIMIC-III. D.1 é um segundo comparador. Spider é secundário. BIRD, MIMIC-IV e eICU são exploratórios. O voto consome três a cinco gerações por pergunta, já pagas nesta rodada.
+
+Após o fechamento integral, `python -m ablation.p91` exige a pasta do diário, `--inventory` (diretório com as máscaras por conjunto), `--votes`, `--source`, `--db` e `--part`. Usar SQLite 3.50.4 e uma pasta privada de partes. O verificador congelado confere protocolo, população, máscaras, chamadas, selos e relatório. Os três arquivos obrigatórios de voto devem corresponder aos hashes gravados antes da confirmação, à regra e ao diário. A exportação pode pontuar controles locais inéditos. Nenhum resultado parcial entra no painel. As partes precisam pertencer à mesma auditoria. Preservar o arquivo integral e registrar a coleta em `results/runs.csv` antes de reconstruir o painel.

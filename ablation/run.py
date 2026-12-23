@@ -17,12 +17,22 @@ import random
 import sqlite3
 
 from evaluation import datasets
-from healthbench.config import PRESETS
+from healthbench.config import PRESETS, RUNNABLE
 from . import report
+from .families import family_for
 from .journal import Client, journal
 
 MODEL = "gpt-6-luna"
 SEED = 20261222
+
+
+def settings(preset):
+    # Keep the original journal encoding for presets already being collected.
+    values = asdict(preset)
+    for field in ("compiler", "focus", "confidence"):
+        if not values[field]:
+            del values[field]
+    return values
 
 
 def config(args):
@@ -32,7 +42,7 @@ def config(args):
         datasets=args.datasets,
         # Slow queries may finish in one version and time out in another.
         sqlite=sqlite3.sqlite_version,
-        configs={name: asdict(PRESETS[name]) for name in args.configs},
+        configs={name: settings(PRESETS[name]) for name in args.configs},
     )
 
 
@@ -158,7 +168,17 @@ def publish(args):
         if settings["model"] == "simulation":
             raise SystemExit("Never publish a simulation")
         scores = dict(log.all("score"))
-        if len(scores) != log.count("prediction"):
+        expected = {
+            f"{name}/{i}/{preset}"
+            for name in args.datasets
+            for i, _ in population(name, args)
+            for preset in settings["configs"]
+        }
+        if (
+            not expected
+            or scores.keys() != expected
+            or {k for k, _ in log.all("prediction")} != expected
+        ):
             raise SystemExit("Score the complete run first")
         rows = []
         for key, s in scores.items():
@@ -172,7 +192,7 @@ def publish(args):
                     status=s["status"],
                     correct=int(s["correct"]),
                     refused=int(s["refused"]),
-                    family="",
+                    family=family_for(name, int(i), s["answerable"]),
                 )
             )
         rows.sort(key=lambda r: (r["dataset"], r["question"], r["config"]))
@@ -201,7 +221,7 @@ def main(argv=None):
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("action", choices=("plan", "generate", "score", "publish"))
-    parser.add_argument("--configs", nargs="+", choices=PRESETS, required=True)
+    parser.add_argument("--configs", nargs="+", choices=RUNNABLE, required=True)
     parser.add_argument(
         "--datasets", nargs="+", choices=datasets.NAMES, default=list(datasets.NAMES)
     )
@@ -215,6 +235,8 @@ def main(argv=None):
     parser.add_argument("--name", help="Public name of the run")
     parser.add_argument("--protocol", help="Decision entry registered before the run")
     args = parser.parse_args(argv)
+    if "focus-v1" in args.configs and "sihrd9" in args.datasets:
+        parser.error("focus-v1 requires SQLite datasets")
     if args.action == "plan":
         n = sum(
             100 if args.scope == "sample" else sum(datasets.SIZES[d])

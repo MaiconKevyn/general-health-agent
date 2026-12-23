@@ -61,14 +61,22 @@ class Run:
             if r["question"] in cell:
                 raise ValueError("Duplicate outcome")
             cell[r["question"]] = r
-            self.families[r["dataset"]][r["question"]] = r.get("family") or ""
+            family = r.get("family") or ""
+            if self.families[r["dataset"]].setdefault(r["question"], family) != family:
+                raise ValueError("Inconsistent question family")
 
     def resolve(self, dataset, config, partner=None):
         """Find the observed condition that plays a role in one dataset."""
         if config == "c3" and partner == "d1" and self.cells.get((dataset, "c3r")):
             return "c3r"  # D.1 validated this second draw of C.3.
         if dataset in EHR and config.endswith("_nodoc"):
-            return config.removesuffix("_nodoc")  # The EHR never had a dictionary.
+            alternate = config.removesuffix("_nodoc")
+            if not self.cells.get((dataset, config)):
+                return alternate
+            # development.csv materialized two labels for a single observation.
+            # Preserve its historical provenance without renaming new runs.
+            if self.name == "development" and (dataset, alternate) in self.cells:
+                return alternate
         return config
 
     def pair(self, dataset, intervention, control):
@@ -87,11 +95,15 @@ class Run:
             group[q] = (int(r["correct"]), int(old[q]["correct"]))
         return a, b, ex, refusals
 
-    def blocks(self, dataset, pairs):
+    def blocks(self, dataset, pairs, *, frozen_vote=False):
         """Net change per question family. A question alone when it has none."""
         totals = defaultdict(lambda: [0, 0])
         for q, (new, old) in pairs.items():
-            block = totals[self.families[dataset][q] or f"q{q}"]
+            family = self.families[dataset][q]
+            if dataset in EHR and not family:
+                raise ValueError(f"Missing answerable family: {dataset} {q}")
+            # The frozen vote implementation sorts zero-based source positions as strings.
+            block = totals[family or (str(int(q) - 1) if frozen_vote else f"q{q}")]
             block[0] += new - old
             block[1] += 1
         return [tuple(totals[k]) for k in sorted(totals)]
@@ -138,6 +150,9 @@ def contrasts(runs, definitions):
                 row = dict(
                     run=run.name,
                     family=item["family"],
+                    population=vote_population(dataset)
+                    if item["intervention"] == "vote"
+                    else item["scope"],
                     rq=item["rq"],
                     dataset=dataset,
                     intervention=item["intervention"],
@@ -151,49 +166,72 @@ def contrasts(runs, definitions):
                 yield row | tally(refusals, "refusal_")
 
 
+VOTE_HEALTH = ("mimic_iii", "sihrd9")
+VOTE_REQUIRED = (*VOTE_HEALTH, "spider")
+
+
+def vote_population(dataset):
+    if dataset in VOTE_HEALTH:
+        return "confirmation"
+    return "secondary" if dataset == "spider" else "exploratory"
+
+
+def populations(item):
+    """Choose populations by the registered contrast, before resolving aliases."""
+    if item["intervention"] == "vote":
+        yield "confirmation", VOTE_HEALTH
+    elif item["rq"] == "RQ5" and item["control"] == "d1":
+        # The two H.14 roles coincide on the undocumented EHR. Include them
+        # once in each combined estimate and report their sensitivity once.
+        if item["scope"] == "undocumented":
+            yield "ehr", EHR
+        else:
+            yield "health", HEALTH
+    elif item["scope"] == "all":
+        yield "health", HEALTH
+    # The documented scope has just one health set. Retain the individual
+    # contrasts, never augment it with aliases from a different comparison.
+
+
 def effects(runs, definitions):
-    """Health mean of each main contrast, over at least two datasets."""
-    main = [d for d in definitions if d["family"] != "exploratory"]
     for run in runs:
-        # A role may be observed under another name, so compare resolved pairs.
-        registered = {
-            (d, run.resolve(d, i["intervention"]), i["control"])
-            for i in main
-            for d in SCOPES[i["scope"]]
-        }
-        seen = set()
-        for item in main:
+        for item in definitions:
+            if item["family"] == "exploratory":
+                continue
             key = item["intervention"], item["control"]
-            if key in seen:
-                continue
-            seen.add(key)
-            blocks, refusal, names = [], [0, 0], []
-            for dataset in HEALTH:
-                found = run.pair(dataset, *key)
-                if (
-                    not found
-                    or found[0] == found[1]
-                    or (dataset, found[0], key[1]) not in registered
-                ):
-                    continue
-                names.append(dataset)
-                blocks.append(run.blocks(dataset, found[2]))
-                refusal[0] += sum(a - b for a, b in found[3].values())
-                refusal[1] += len(found[3])
-            if len(blocks) < 2:
-                continue
-            point, low, high = mean_effect(blocks)
-            yield dict(
-                run=run.name,
-                rq=item["rq"],
-                intervention=key[0],
-                control=key[1],
-                datasets="+".join(names),
-                delta_pp=f"{point:.2f}",
-                low=f"{low:.2f}",
-                high=f"{high:.2f}",
-                refusal_pp=f"{100 * refusal[0] / refusal[1]:.2f}" if refusal[1] else "",
-            )
+            for population, names in populations(item):
+                yield from estimate(run, item["rq"], key, population, names)
+
+
+def estimate(run, rq, key, population, names):
+    blocks, refusal = [], [0, 0]
+    for dataset in names:
+        found = run.pair(dataset, *key)
+        if not found or found[0] == found[1]:
+            return
+        blocks.append(run.blocks(dataset, found[2], frozen_vote=key[0] == "vote"))
+        refusal[0] += sum(a - b for a, b in found[3].values())
+        refusal[1] += len(found[3])
+    point, low, high = mean_effect(blocks)
+    decision = ""
+    if key == ("vote", "h10_nodoc"):
+        if not refusal[1]:
+            raise ValueError("Missing MIMIC-III refusals for confirmation")
+        # Compare before rounding. D.1 is a secondary comparator.
+        decision = "fica" if low > 0 and 100 * refusal[0] >= -refusal[1] else "sai"
+    yield dict(
+        run=run.name,
+        rq=rq,
+        population=population,
+        vote_decision=decision,
+        intervention=key[0],
+        control=key[1],
+        datasets="+".join(names),
+        delta_pp=f"{point:.2f}",
+        low=f"{low:.2f}",
+        high=f"{high:.2f}",
+        refusal_pp=f"{100 * refusal[0] / refusal[1]:.2f}" if refusal[1] else "",
+    )
 
 
 def load():
@@ -215,6 +253,9 @@ def build():
         pairs,
         read(RESULTS / "runs.csv"),
         LABELS,
+        next(run for run in runs if run.name == "development"),
+        definitions,
+        SCOPES,
     )
     yield ROOT / "docs/painel-agente.html", page
 

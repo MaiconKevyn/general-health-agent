@@ -1,5 +1,5 @@
 component,rq,on,off,module,decision,evidence
-Valores candidatos,RQ1,h10_nodoc,cpt_noval,values.py,aberta,"Na amostra, B − A teve +9 acertos e −11 recusas corretas em saúde. Falta retirar da candidata"
+Valores candidatos,RQ1,h10_nodoc,cpt_noval,values.py,aberta,"Na amostra, B − A teve +9 acertos e −11 recusas corretas em saúde. Retirada em triagem autorizada"
 Instruções de saída,RQ1,c3,b,output_rules.py,fica,"+33 acertos e +5 recusas em saúde na amostra. Perde no SIHRD9 e no BIRD"
 Grafia de literais,RQ1,d1,c3,spelling.py,fica,"+5 acertos em saúde na amostra, sem chamada extra"
 Perfil das colunas no prompt,RQ2,h4,d1,histórico,sai,"+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa"
@@ -7,5 +7,8 @@ Cobertura de junções,RQ2,f4,f3,histórico,sai,"Só medida no SIHRD9, com três
 Descrições induzidas,RQ3,h10_nodoc,d1,descriptions.py,aberta,"Aguarda a população integral"
 Catálogo com proveniência,RQ3,h10_nodoc,h8,catalog.py,aberta,"+4 acertos em saúde na amostra, todos no MIMIC-III. Aguarda a população integral"
 Revisão com citação,RQ4,h14_nodoc,h10_nodoc,histórico,sai,"Nenhuma consulta alterada sem dicionário na amostra"
-Correção após execução,RQ4,repair,h10_nodoc,repair.py,aberta,"Código e testes sintéticos. Falta medir"
+Correção após execução,RQ4,repair,h10_nodoc,repair.py,aberta,"Triagem autorizada com o rascunho de H.10. Aguardar resultados auditados"
 Voto entre gerações,RQ4,vote,h10_nodoc,vote.py,aberta,"Regra congelada antes da confirmação"
+Reparo de compilação,RQ4,g1,d1,compiler.py,aberta,EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição
+Seleção de esquema,RQ2,focus-v1,h10_nodoc,focus.py,aberta,Exploração em SQLite sintético. Falta medir retenção de colunas e EX
+Abstenção calibrada,RQ4,confidence-v1,h10_nodoc,confidence.py,aberta,Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)

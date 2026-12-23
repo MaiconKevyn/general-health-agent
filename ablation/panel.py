@@ -2,6 +2,8 @@
 
 from collections import defaultdict
 from html import escape
+import json
+from pathlib import Path
 
 NAMES = dict(
     a="A",
@@ -21,26 +23,14 @@ NAMES = dict(
     cpt_noground="CPT.NOGROUND",
     repair="Correção",
     vote="Voto",
+    **{"focus-v1": "Seleção", "confidence-v1": "Confiança"},
 )
 SCOPES = dict(sample="100 perguntas fixas por conjunto", full="população integral")
-STYLE = """
-:root{color-scheme:light dark;--ink:#1d2733;--dim:#5d6b7a;--line:#d9e0e7;--card:#fff;
---page:#f4f6f8;--up:#0b6e4f;--down:#a83232}
-@media(prefers-color-scheme:dark){:root{--ink:#e6ebf0;--dim:#9aa8b6;--line:#2d3742;
---card:#1a2129;--page:#12171d;--up:#5fd0a5;--down:#f09a9a}}
-*{box-sizing:border-box}
-body{margin:0;padding:32px 20px;background:var(--page);color:var(--ink);
-font:16px/1.5 system-ui,sans-serif}
-main{max-width:1100px;margin:auto;display:grid;gap:24px}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-h1,h2{margin:0 0 8px;line-height:1.2}h1{font-size:28px}h2{font-size:19px}
-p{margin:0 0 12px;color:var(--dim);max-width:75ch}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--dim);font-weight:600;border-top:0}
-.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.up{color:var(--up)}.down{color:var(--down)}a{color:inherit}
-"""
+POPULATIONS = {
+    "health": "Quatro de saúde",
+    "ehr": "Três EHR",
+    "confirmation": "MIMIC-III e SIHRD9",
+}
 
 
 def label(config):
@@ -70,22 +60,20 @@ def table(head, rows):
 
     lines = ["<tr>" + "".join(cell("th", v) for v in head) + "</tr>"]
     lines += ["<tr>" + "".join(cell("td", v) for v in r) + "</tr>" for r in rows]
-    return '<div class="scroll"><table>\n' + "\n".join(lines) + "\n</table></div>"
+    return (
+        '<div class="table"><table class="matrix">\n'
+        + "\n".join(lines)
+        + "\n</table></div>"
+    )
 
 
 def signed(value, digits=1):
     return number(value, digits), f"n {tone(value)}".strip()
 
 
-def render(components, effects, contrasts, runs, labels):
+def tables(components, effects, contrasts, runs, labels):
     parts = [
-        "<section><h1>General Health Agent</h1><p>O que o agente aprende do próprio "
-        "banco, o que só a documentação resolve e quais componentes ainda ajudam. "
-        "Objetivo, estado e próxima decisão em <a href='projeto.md'>projeto.md</a>."
-        "</p></section>",
-        "<section><h2>Componentes</h2><p>Cada um é um campo da configuração. Fica se "
-        "o intervalo do ganho médio em saúde estiver acima de zero e as recusas "
-        "corretas não caírem mais de 1 ponto, na população integral.</p>"
+        '<section class="panel"><div class="top"><h3>Decisões por componente</h3></div>'
         + table(
             ("Componente", "Pergunta", "Contraste", "Decisão", "Evidência"),
             [
@@ -108,6 +96,7 @@ def render(components, effects, contrasts, runs, labels):
             (
                 "Pergunta",
                 "Contraste",
+                "População",
                 ("EX, pontos", "n"),
                 ("IC 95%", "n"),
                 ("Recusas", "n"),
@@ -116,9 +105,11 @@ def render(components, effects, contrasts, runs, labels):
                 (
                     r["rq"],
                     f"{label(r['intervention'])} − {label(r['control'])}",
-                    signed(r["delta_pp"]),
-                    (f"{number(r['low'])} a {number(r['high'])}", "n"),
-                    signed(r["refusal_pp"]),
+                    POPULATIONS[r["population"]]
+                    + (" · " + r["vote_decision"] if r["vote_decision"] else ""),
+                    signed(r["delta_pp"], 2),
+                    (f"{number(r['low'], 2)} a {number(r['high'], 2)}", "n"),
+                    signed(r["refusal_pp"], 2),
                 )
                 for r in rows
             ],
@@ -126,31 +117,129 @@ def render(components, effects, contrasts, runs, labels):
         grid = defaultdict(dict)
         for r in contrasts:
             if r["run"] == name and r["family"] != "exploratory":
-                grid[r["intervention"], r["control"]][r["dataset"]] = r
+                grid[
+                    r["intervention"],
+                    r["control"],
+                    r["population"] if r["intervention"] == "vote" else "",
+                ][r["dataset"]] = r
+        vote_label = {
+            "": "",
+            "confirmation": " · confirmação",
+            "secondary": " · secundário",
+            "exploratory": " · exploratório",
+        }
         cells = table(
             ("Contraste", *((v, "n") for v in labels.values())),
             [
                 (
-                    f"{label(a)} − {label(b)}",
+                    f"{label(a)} − {label(b)}" + vote_label[population],
                     *(
                         signed(found[d]["delta_pp"]) if d in found else ("—", "n")
                         for d in labels
                     ),
                 )
-                for (a, b), found in grid.items()
+                for (a, b, population), found in grid.items()
             ],
         )
         parts.append(
-            f"<section><h2>Coleta {escape(name)}</h2><p>{escape(run['date'])} · "
-            f"{escape(run['model'])} · {SCOPES[run['scope']]}. Média dos conjuntos de "
-            "saúde com peso igual e reamostragem por família de perguntas.</p>"
-            f"{body}</section><section><h2>Diferença de EX por conjunto · "
-            f"{escape(name)}</h2>{cells}</section>"
+            f'<section class="panel"><div class="top"><h3>Coleta {escape(name)}</h3><p>{escape(run["date"])} · '
+            f"{escape(run['model'])} · {SCOPES[run['scope']]}. Média com peso igual. "
+            "Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div>"
+            f'{body}</section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · '
+            f"{escape(name)}</h3></div>{cells}</section>"
         )
-    return (
-        '<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>Painel do agente</title><style>{STYLE}</style></head><body><main>\n"
-        + "\n".join(parts)
-        + "\n</main></body></html>\n"
-    )
+    return "\n".join(parts)
+
+
+def aggregates(development, definitions, scopes, contrasts, labels):
+    """Only anonymous counts from the fixed sample go into the interactive views."""
+    pairs = {}
+    history = {
+        key: {} for key in ("f5", "f6", "h15", "h16", "h17", "h18", "h19", "h20", "h21")
+    }
+    for d in definitions:
+        if d["family"] == "paper":
+            key = " ".join(d[k] for k in ("rq", "intervention", "control", "scope"))
+            pending = {"g1": "rodar_g1_luna", "f4": "rodar_f4"}.get(d["intervention"])
+            pairs[key] = dict.fromkeys(scopes[d["scope"]], pending)
+    for r in contrasts:
+        if r["run"] != development.name:
+            continue
+        dataset, arm = r["dataset"], r["intervention"]
+        values = [
+            int(r[k])
+            for k in ("gains", "losses", "n", "refusal_gains", "refusal_losses")
+            if r[k] != ""
+        ]
+        if r["family"] == "paper":
+            key = " ".join(
+                r[k] for k in ("rq", "intervention", "control", "population")
+            )
+            pairs[key][dataset] = values
+        elif arm in history:
+            history[arm][dataset] = [r["observed"].split("-")[1], *values[:3]]
+    if len(pairs) != 17 or any(None in row.values() for row in pairs.values()):
+        raise ValueError("Incomplete development matrix")
+
+    def counts(name, arm):
+        config = development.resolve(name, arm)
+        if arm == "c3r":
+            config = development.resolve(name, "c3", "d1")
+        rows = list(development.cells[name, config].values())
+        if len(rows) != 100:
+            raise ValueError(f"Incomplete development cell: {name} {arm}")
+        totals = []
+        for flag in ("1", "0"):
+            subset = [int(r["correct"]) for r in rows if r["answerable"] == flag]
+            totals.extend([len(subset), sum(subset)])
+        return totals
+
+    scoreboard = {
+        name: dict(
+            h10=counts(name, "h10_nodoc"), d1=counts(name, "d1"), h8=counts(name, "h8")
+        )
+        for name in labels
+    }
+    rq1 = []
+    order = [
+        *scopes["sih"],
+        *scopes["undocumented"],
+        "health",
+        "spider",
+        "bird",
+        "refused",
+    ]
+    for key in order:
+        title = (labels | {"health": "Saúde", "refused": "Recusas"})[key]
+        sets = [key] if key in labels else scopes["sih"] + scopes["undocumented"]
+        i = 2 if key == "refused" else 0
+        denom = sum(scoreboard[n]["d1"][i] for n in sets)
+        rq1.append(
+            [
+                title,
+                denom,
+                *[
+                    sum(counts(n, arm)[i + 1] for n in sets)
+                    for arm in ("a", "b", "c3", "c3r", "d1")
+                ],
+            ]
+        )
+    return dict(pairs=pairs, scoreboard=scoreboard, explored=history, rq1Rows=rq1)
+
+
+def render(
+    components, effects, contrasts, runs, labels, development, definitions, scopes
+):
+    page = Path(__file__).with_name("panel.html").read_text()
+    data = aggregates(development, definitions, scopes, contrasts, labels)
+    for key, value in data.items():
+        literal = json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
+        page = page.replace(f"@@{key}@@", literal.replace('}, "', '},\n"'))
+    sections = tables(components, effects, contrasts, runs, labels)
+    if (
+        "@@" in page.replace("@@reports@@", "")
+        or page.count("@@reports@@") != 1
+        or page.count("const capture=null;") != 1
+    ):
+        raise ValueError("Invalid public panel template")
+    return page.replace("@@reports@@", '<div class="reports">' + sections + "</div>")

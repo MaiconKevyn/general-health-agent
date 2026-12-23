@@ -78,6 +78,10 @@ def generate(
     prompt = messages(ddl, question, reference_time, evidence)
     system = prompt[0]["content"] + instructions
     prompt[0]["content"] = system.replace("SQLite", dialect)
+    return send(client, model, prompt)
+
+
+def send(client, model, prompt):
     start = time.monotonic()
     response = client.chat.completions.create(
         model=model, messages=prompt, response_format=FORMAT, store=False

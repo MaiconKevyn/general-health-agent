@@ -7,6 +7,7 @@ import re
 import sqlite3
 import time
 
+from ..components import compiler
 from . import QueryError, columns, digest
 
 
@@ -65,6 +66,29 @@ def execute(path, sql, timeout=30):
         return rows
 
 
+def check_sqlite(path, sql):
+    if len(sql.encode()) > 100_000 or not re.match(r"\s*(SELECT|WITH)\b", sql, re.I):
+        return compiler.Check("blocked")
+    with closing(connect(path)) as db:
+        db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 8_000_000)
+        db.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, 100_000)
+        db.set_authorizer(authorize)
+        deadline = time.monotonic() + 5
+        db.set_progress_handler(lambda: time.monotonic() > deadline, 1000)
+        try:
+            db.execute("EXPLAIN QUERY PLAN " + sql).fetchone()
+        except sqlite3.OperationalError as exc:
+            if (
+                getattr(exc, "sqlite_errorcode", None) == sqlite3.SQLITE_ERROR
+                and "not authorized" not in str(exc).lower()
+            ):
+                return compiler.error(exc)
+            return compiler.Check("blocked")
+        except (sqlite3.Error, ValueError):
+            return compiler.Check("blocked")
+    return compiler.Check("ok")
+
+
 class SQLite:
     dialect = "SQLite"
     public = frozenset()
@@ -97,6 +121,9 @@ class SQLite:
     def names(self):
         with self.connect() as db:
             return columns(db)
+
+    def compile(self, sql):
+        return check_sqlite(self.path, sql)
 
     def execute(self, sql, timeout=30):
         if not re.match(r"\s*(SELECT|WITH)\b", sql, re.I):

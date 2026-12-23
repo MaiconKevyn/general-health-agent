@@ -10,7 +10,7 @@ from openai import OpenAI
 
 from .adapters.sqlite import SQLite
 from .agent import prepare
-from .config import PRESETS
+from .config import PRESETS, RUNNABLE
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(prog="python -m healthbench", description=__doc__)
     parser.add_argument("db", type=Path)
     parser.add_argument("question")
-    parser.add_argument("--config", choices=PRESETS, default="h10_nodoc")
+    parser.add_argument("--config", choices=RUNNABLE, default="h10_nodoc")
     parser.add_argument("--cache", type=Path, default=ROOT / "runs/catalogs")
     parser.add_argument("--dictionary", type=Path, help="Authorized JSON definitions")
     parser.add_argument("--reference-time")

@@ -8,7 +8,10 @@ from tempfile import NamedTemporaryFile
 
 from .components import (
     catalog,
+    compiler,
+    confidence,
     descriptions,
+    focus,
     output_rules,
     profile,
     prompt,
@@ -81,9 +84,16 @@ class Knowledge:
 
 
 class Agent:
-    def __init__(self, knowledge, config, confirmed=None):
+    def __init__(self, knowledge, config, confirmed=None, *, calibration=None):
         self.k, self.config = knowledge, config
         self.db = knowledge.database
+        if (config.focus or config.confidence) and self.db.dialect != "SQLite":
+            raise ValueError("Exploratory preset requires SQLite")
+        self.calibration = calibration
+        self.schema = None
+        if config.focus:
+            with self.db.connect() as conn:
+                self.schema = focus.inspect(conn, self.db.names)
         self.index = knowledge.index(config, confirmed)
 
     def evidence(self, question):
@@ -96,12 +106,14 @@ class Agent:
             result |= descriptions.evidence(found, c.induced) or {}
         return result or None, found
 
-    def generate(self, question, reference_time, evidence, extra="", client=None):
+    def generate(
+        self, question, reference_time, evidence, extra="", client=None, *, ddl=None
+    ):
         rules = output_rules.INSTRUCTIONS if self.config.output_rules else ""
         return prompt.generate(
             client or self.k.client,
             self.k.model,
-            ddl=self.db.ddl,
+            ddl=ddl or self.db.ddl,
             question=question,
             reference_time=reference_time,
             evidence=evidence,
@@ -115,13 +127,78 @@ class Agent:
             return spelling.apply(self.db.lookup, record)
         return dict(record, raw_sql=record.get("sql"), grounding=None)
 
-    def ask(self, question, reference_time=None, client=None):
-        evidence, found = self.evidence(question)
-        draft = self.finish(
-            self.generate(question, reference_time, evidence, client=client)
+    def compile_draft(self, draft, question, reference_time, evidence, client, calls):
+        first = last = compiler.check(self.db, draft)
+        final = draft
+        if first.status == "error":
+            messages = prompt.messages(self.db.ddl, question, reference_time, evidence)
+            rules = output_rules.INSTRUCTIONS if self.config.output_rules else ""
+            messages[0]["content"] = (messages[0]["content"] + rules).replace(
+                "SQLite", self.db.dialect
+            )
+            revised = compiler.revision_prompt(
+                messages, draft["sql"], first.diagnostic, self.db.lookup
+            )
+            final = self.finish(
+                prompt.send(client or self.k.client, self.k.model, revised)
+            )
+            calls.append(final)
+            last = compiler.check(self.db, final)
+        # G.1 exposes SQL only if it passed the final compilation check.
+        if last.status != "ok":
+            final = dict(final, sql=None)
+        return final, dict(initial_check=first.status, final_check=last.status)
+
+    def assess(self, draft, signal, rows, generate, calls):
+        checks = []
+        if signal == "ok":
+            for _ in range(2):
+                record = generate()
+                calls.append(record)
+                state, result = self.observe(record)
+                checks.append(confidence.Trial(record.get("sql"), result, state))
+        support = confidence.agreement(
+            confidence.Trial(draft["sql"], rows, signal), checks
         )
-        final, calls = draft, [draft]
-        signal, rows = self.observe(draft)
+        decision = (
+            self.calibration.decide(support)
+            if self.calibration and signal == "ok"
+            else None
+        )
+        return dict(agreement=support, calibration=decision)
+
+    def ask(self, question, reference_time=None, client=None, *, audit=False):
+        if self.config.confidence and self.calibration is None and not audit:
+            raise ValueError(
+                "Supply independent calibration or collect audit data explicitly"
+            )
+        evidence, found = self.evidence(question)
+        ddl = self.db.ddl
+        extra = {}
+        if self.config.focus:
+            projected = focus.select(self.schema, question, evidence, found)
+            if projected and len(projected.encode()) < len(ddl.encode()):
+                ddl = projected
+            extra.update(
+                focused=ddl != self.db.ddl,
+                schema_bytes=len(ddl.encode()),
+                full_bytes=len(self.db.ddl.encode()),
+            )
+
+        def generate():
+            return self.finish(
+                self.generate(
+                    question, reference_time, evidence, client=client, ddl=ddl
+                )
+            )
+
+        draft = final = generate()
+        calls = [draft]
+        if self.config.compiler:
+            final, extra = self.compile_draft(
+                draft, question, reference_time, evidence, client, calls
+            )
+        signal, rows = self.observe(final)
         first = signal
         if self.config.repair and signal in repair.TRIGGERS:
             info = repair.evidence(evidence, draft["sql"], signal)
@@ -132,6 +209,12 @@ class Agent:
             )
             calls.append(final)
             signal, rows = self.observe(final)
+        if self.config.confidence and signal in ("ok", "empty", "all_null"):
+            extra = self.assess(draft, signal, rows, generate, calls)
+            if not (extra["calibration"] or {}).get("accept"):
+                final, signal, rows = dict(draft, sql=None), "abstained", []
+        if audit:
+            extra["initial_sql"] = draft.get("sql")
         if self.k.stamp != self.db.stamp():
             raise ValueError("The database changed during the session")
         if signal == "abstained":
@@ -151,6 +234,7 @@ class Agent:
             raw_sql=final["raw_sql"],
             grounding=final["grounding"],
             provenance=found,
+            **extra,
             calls=[{k: c[k] for k in ("model", "usage", "elapsed_s")} for c in calls],
         )
 
@@ -160,7 +244,9 @@ class Agent:
         return repair.observe(self.db.execute, record["sql"])
 
 
-def prepare(database, config, client, model, *, dictionary=None, cache=None):
+def prepare(
+    database, config, client, model, *, dictionary=None, cache=None, calibration=None
+):
     """Connect a database and return a function that answers questions about it."""
     knowledge = Knowledge(database, client, model, dictionary, cache)
-    return Agent(knowledge, config).ask
+    return Agent(knowledge, config, calibration=calibration).ask
