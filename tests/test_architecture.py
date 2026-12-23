@@ -65,3 +65,21 @@ def test_each_control_changes_one_field():
             if getattr(base, f.name) != getattr(PRESETS[name], f.name)
         ]
         assert len(changed) == 1, name
+
+
+def test_selected_v1_contains_only_the_retained_components():
+    selected = PRESETS["selected-v1"]
+    assert selected == Config(
+        values=False,
+        output_rules=True,
+        spelling=True,
+        descriptions="none",
+        retrieval="simple",
+        repair=True,
+    )
+    retained = {
+        r["module"]
+        for r in read(ROOT / "ablation/components.csv")
+        if r["decision"] == "fica"
+    }
+    assert retained == {"output_rules.py", "spelling.py", "repair.py"}

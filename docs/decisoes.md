@@ -4,19 +4,22 @@ Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, c
 
 ## 23 de dezembro de 2026 · Correção e valores na população integral
 
-Efeito médio nos quatro conjuntos de saúde, com intervalo de 95%, pelo [critério registrado antes das notas](#coleta-integral-da-correção-e-dos-valores-registrada-antes-dos-resultados):
+A pontuação terminou. Reconstruímos os [20.025 desfechos](../results/outcomes/full-repair.csv) do diário local sem divergência de conteúdo. Cada uma das 6.675 perguntas recebeu uma nota em cada uma das três condições. A referência H.10 sem documentação coincidiu com a P9.1 em todas as perguntas. A coleta consumiu 3.024 chamadas novas de Luna, com custo estimado de US$ 1,74 ante o teto de US$ 2,30. A conferência não chamou o modelo.
+
+Os [pares por conjunto](../results/contrasts.csv) e os [efeitos em saúde](../results/effects.csv) seguem o [critério registrado antes das notas](#coleta-integral-da-correção-e-dos-valores-registrada-antes-dos-resultados). EX é a média das diferenças nos quatro conjuntos de saúde com pesos iguais e intervalo de 95%. As recusas corretas usam as 1.408 perguntas sem resposta.
 
 | Componente | Contraste | EX, pontos | Recusas corretas, pontos | Decisão |
 |---|---|---:|---:|---|
 | Correção após execução | `repair` − `h10_nodoc` | +0,36 (0,16 a 0,60) | +0,14 | Fica |
 | Valores candidatos | `h10_nodoc` − `cpt_noval` | +1,02 (0,19 a 1,88) | −1,14 | Sai |
 
-- **Correção.** 12 acertos e 2 recusas corretas a mais em saúde, sem nenhuma perda nos seis conjuntos. O rascunho é o mesmo nos dois braços, então o contraste não carrega ruído de geração. O ganho é pequeno: das 349 revisões de respostas erradas, 17 corrigiram o resultado. Custa uma chamada a mais em 5,6% das perguntas.
-- **Valores.** Passam no critério de acertos e falham no de recusas por pouco: 16 recusas corretas a menos em 1.408, quando o limite de 1 ponto equivale a 14. A diferença tem o tamanho do ruído entre sorteios. O efeito também não é uniforme: ganha no MIMIC-IV, no MIMIC-III e no BIRD, e perde no eICU, no Spider e, por um acerto, no SIHRD9.
+- **Correção.** Com o mesmo rascunho, os acertos em saúde passaram de 2.454 para 2.466 em 3.733 perguntas. Foram dois ganhos no SIHRD9, quatro no MIMIC-IV, um no eICU e cinco no MIMIC-III. As recusas corretas passaram de 1.137 para 1.139 e as indevidas de 121 para 122. Nenhum acerto anterior se perdeu. Nos seis conjuntos, 372 perguntas (5,6%) exigiram uma chamada extra. Das 349 decisões iniciais erradas revisadas, 17 passaram a corretas, incluindo duas recusas.
+- **Valores candidatos.** Enviar os candidatos ganhou 126 acertos e perdeu 82 em saúde. O saldo foi positivo no MIMIC-IV e no MIMIC-III, negativo no eICU e no SIHRD9. Nas recusas corretas foram 18 ganhos e 34 perdas. A perda líquida de 16 excedeu o máximo de 14. Retirar os candidatos recuperou essas 16 recusas, mas custou 44 acertos líquidos e elevou as recusas indevidas de 121 para 150. A retirada segue a regra apesar desse custo.
+- **Falhas.** Em saúde, H.10 sem documentação teve 53 erros de execução ou avaliação, contra 37 com correção e 64 sem candidatos. As falhas nas respondíveis contam como erro em EX. Não houve falha de geração.
 
-**Agente resultante, ainda não medido.** Pela regra sobram as instruções de saída, a grafia de literais e a correção após execução. Cada componente foi testado ao ser retirado ou acrescentado sozinho, quase sempre sobre a candidata com catálogo. A combinação que sobra nunca foi medida. O padrão do agente e o código não mudam antes dessa medição.
+**Seleção.** A opção explícita [`selected-v1`](../healthbench/config.py) mantém instruções de saída, grafia local de literais e uma correção após execução. A evidência das instruções vem da amostra. Os contrastes integrais de correção e valores usaram H.10 com catálogo. Não se pode somar os efeitos nem inferir o desempenho conjunto. O padrão `h10_nodoc` e as condições históricas permanecem inalterados.
 
-**Próxima medição, sem autorização.** Agente resultante contra D.1 na população integral. Aproveita os rascunhos de C.3 nas perguntas em que nenhum valor foi encontrado. São cerca de 2.650 rascunhos e 370 revisões, por volta de US$ 1,75.
+**Próxima decisão (RQ5), sem coleta autorizada.** Testar se `selected-v1` supera D.1 nas mesmas 6.675 perguntas com Luna pela [regra de decisão](protocolo.md#regra-de-decisão). A estimativa inicial de US$ 1,75 (cerca de 2.650 rascunhos e 370 revisões) pressupõe reaproveitar D.1 e os pedidos de C.3 idênticos por pergunta. É preciso verificar esse reuso e o orçamento antes de coletar. Hoje `--reuse` busca a candidata H.10.
 
 ## 23 de dezembro de 2026 · Resultados integrais da P9.1
 
@@ -74,7 +77,7 @@ Autorizada pelo autor com teto de US$ 2,30, com `gpt-6-luna`, nas 6.675 pergunta
 - **Critério.** A [regra de decisão](protocolo.md#regra-de-decisão), sem mudança. A correção fica se o intervalo do ganho médio em saúde ficar acima de zero e as recusas não caírem mais de 1 ponto. Os valores ficam sob o mesmo critério, com `h10_nodoc` contra `cpt_noval`. Se o intervalo incluir zero, o componente sai.
 - **Limites.** A população inclui as 600 perguntas da triagem, então não é confirmação independente. Os pedidos novos são sorteios próprios e não reaproveitam a triagem.
 
-**Coleta concluída em 23 de dezembro, sem notas.** 20.025 respostas, 3.024 chamadas pagas, US$ 1,74 e nenhuma falha. 6.735 respostas vieram da P9.1: 6.675 rascunhos e 60 induções. As consultas da candidata são iguais às da P9.1 nas 6.675 perguntas. A correção foi acionada em 372 perguntas e mudou a consulta em 74. Retirar os valores mudou a consulta final em 2.081. A pontuação aguarda a P9.1.
+**Registro anterior à pontuação, em 23 de dezembro.** 20.025 respostas, 3.024 chamadas pagas, US$ 1,74 e nenhuma falha de geração. A P9.1 forneceu 6.675 rascunhos e 60 induções. As consultas da candidata são iguais às da P9.1 nas 6.675 perguntas. A correção foi acionada em 372 perguntas e mudou a consulta em 74. Retirar os valores mudou a consulta final em 2.081. A [decisão após a pontuação](#23-de-dezembro-de-2026--correção-e-valores-na-população-integral) está no início deste diário.
 
 ## 23 de dezembro de 2026 · Revisão da reorganização
 

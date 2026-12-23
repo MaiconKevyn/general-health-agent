@@ -5,8 +5,10 @@ import pytest
 from healthbench.adapters import QueryError
 from healthbench.adapters.duckdb import DuckDB
 from healthbench.adapters.sqlite import SQLite
+from healthbench.agent import prepare
 from healthbench.components import spelling
 from healthbench.components.values import ValueLinker, vocabulary
+from healthbench.config import PRESETS
 
 
 def test_sqlite_is_read_only_and_bounded(path, table):
@@ -74,6 +76,19 @@ def test_duckdb_exposes_values_only_from_public_tables(duck):
     assert (duck.folder / "lookup.sqlite").stat().st_size
     with pytest.raises(ValueError):
         DuckDB(duck.path, {"events"}, {"colors"}, duck.folder)
+
+
+def test_selected_v1_validates_the_revised_query_in_duckdb(duck, provider):
+    first = "SELECT hue FROM colors WHERE 1=0"
+    fixed = "SELECT hue FROM colors WHERE hue='blue'"
+    client = provider({"sql": first}, {"sql": fixed})
+    result = prepare(duck, PRESETS["selected-v1"], client, "m")("Which blue hue?")
+    assert result["rows"] == [("BLUE",)]
+    assert len(client.requests) == 2 and "evidence" not in client.body(0)
+    assert client.body()["evidence"] == dict(
+        previous_sql=first, execution_signal="empty"
+    )
+    assert result["raw_sql"] == fixed and result["sql"] == fixed.replace("blue", "BLUE")
 
 
 def test_duckdb_scope(duck):

@@ -59,8 +59,12 @@ async function verify(browser, width) {
     assert.equal(await page.evaluate(i => stages[i].rq === reading[stages[i].technique][7], i), true);
   }
   await nav("trace");
+  assert.match(await page.locator("#view").innerText(), /selected-v1/);
   await page.getByText("Valores e saída", {exact:true}).first().click();
   await page.waitForSelector("dialog[open]");
+  const values = await page.locator("dialog[open]").innerText();
+  assert.match(values, /Decisão integral · retirar os candidatos/i);
+  assert.match(values, /Amostra de desenvolvimento/i);
   await preview("Valores");
   await page.keyboard.press("Escape");
   await page.getByText("Decisão do catálogo").click();

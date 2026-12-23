@@ -40,13 +40,13 @@ Nenhum teste chama o modelo. Para conferir as tabelas publicadas sem instalar na
 
 ## Perguntar a um banco
 
-Chama o provedor e gera custo. Configure `OPENAI_API_KEY` no ambiente ou em `.env`. A pergunta, o esquema, formas agregadas das colunas e valores candidatos saem do computador. Use só dados autorizados.
+Chama o provedor e gera custo. Configure `OPENAI_API_KEY` no ambiente ou em `.env`. A pergunta e o esquema saem do computador. O padrão `h10_nodoc` também pode enviar perfis de colunas e valores candidatos. Use só dados autorizados.
 
 ```bash
 .venv/bin/python -m healthbench caminho/banco.sqlite "Quantas internações em 2020?"
 ```
 
-`--config` escolhe outra configuração, por exemplo `d1`, a base sem descrições. As descrições induzidas ficam guardadas em `runs/catalogs`.
+Use `--config selected-v1` para ativar a [seleção de componentes](docs/decisoes.md). Ela inclui instruções de saída, validação local da grafia e até uma revisão com o SQL anterior e o sinal de execução, sem enviar linhas do resultado. O pedido inicial dispensa valores candidatos e descrições. Falta medir o desempenho conjunto frente à referência `--config d1`. As configurações com indução guardam as descrições em `runs/catalogs`.
 
 ## Medir um componente
 

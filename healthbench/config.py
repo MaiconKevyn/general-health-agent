@@ -65,6 +65,8 @@ PRESETS = {
     "cpt_noval": replace(CANDIDATE, values=False),
     "cpt_noground": replace(CANDIDATE, spelling=False),
     "repair": replace(CANDIDATE, repair=True),
+    # Selected components together. The measured "repair" arm used H.10.
+    "selected-v1": replace(_D1, values=False, repair=True),
     "focus-v1": replace(CANDIDATE, focus=True),
     "confidence-v1": replace(CANDIDATE, confidence=True),
 }

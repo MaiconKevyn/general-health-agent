@@ -1329,11 +1329,13 @@
     const rq1Rows=@@rq1Rows@@;
     function valuesReport() {
       modal("Valores e instruções de saída",
-        `<p>Acertos nas respondíveis. A última linha mostra recusas corretas. Compare A e B para candidatos, B e C.3 para instruções, bruto e D.1 para grafia.</p>
+        `<div class="callout"><strong>Decisão integral · retirar os candidatos</strong><p>Em H.10 sem documentação, enviar candidatos somou 44 acertos em saúde, mas custou 16 recusas corretas. O limite era 14. A grafia dos literais continua sendo verificada localmente.</p></div>
+        <h3>Amostra de desenvolvimento · 100 perguntas por conjunto</h3>
+        <p>Acertos nas respondíveis. A última linha mostra recusas corretas. Compare A e B para candidatos, B e C.3 para instruções, bruto e D.1 para grafia.</p>
         <div class="table"><table class="matrix"><thead><tr><th>Conjunto</th><th>N</th><th>A</th><th>B</th><th>C.3</th><th>Bruto</th><th>D.1</th></tr></thead>
         <tbody>${rq1Rows.map(row => "<tr>" + row.map(v => "<td>"+v+"</td>").join("")+"</tr>").join("")}</tbody></table></div>
         <p>Bruto é o SQL de C.3 que D.1 realmente validou. Em MIMIC-IV, Spider e BIRD veio de outra geração, C.3r. Os efeitos das etapas não se somam.</p>
-        <div class="callout">Manter instruções e validação na candidata<p>Em saúde, as instruções tiveram 46 ganhos e 13 perdas. A grafia teve 6 ganhos e 1 perda, todos em MIMIC-IV. Os candidatos somaram 9 acertos, mas reduziram as recusas corretas de 74 para 63.</p></div>
+        <p>Na amostra de saúde, as instruções tiveram 46 ganhos e 13 perdas. A grafia teve 6 ganhos e 1 perda, todos em MIMIC-IV. Os candidatos somaram 9 acertos, mas reduziram as recusas corretas de 74 para 63.</p>
         <h3>SIHRD9 · O que explica o empate?</h3><p>D.1 pulou 72 casos e manteve 28, sem editar SQL. Pela projeção estrita, A acertou 50, B acertou 52 e C.3 e D.1 acertaram 51. B ganhou um acerto líquido nos 23 itens com candidatos e outro nos 77 com pedidos idênticos a A.</p>
         ${link("experiments/ablation/components/rq1.md","Ver análise e limites da RQ1")}`);
     }
@@ -1458,8 +1460,8 @@
         rq: 1,
         question: "Quais instruções e validações justificam permanecer?",
         evidence:
-          "Em saúde, as instruções renderam 33 acertos líquidos e a validação de grafia, 5. No SIHRD9, B acertou 55 e C.3 e D.1 acertaram 51. A validação não editou o SQL.",
-        exit: "Manter instruções e grafia. Na P9.1, a grafia ganhou 58 e perdeu 4 sobre C.3 em saúde. Em H.10 foram 61 ganhos e 2 perdas. Os valores seguem em análise separada.",
+          "Na amostra de saúde, as instruções renderam 33 acertos líquidos. Na P9.1 integral, a grafia ganhou 58 acertos e perdeu 4 sobre C.3, todos no MIMIC-IV.",
+        exit: "Manter as instruções e a grafia local. Retirar os candidatos enviados na geração. Em H.10, eles somaram 44 acertos em saúde, mas custaram 16 recusas corretas. O limite permitia perder até 14.",
       },
       {
         status: "done",
@@ -1487,12 +1489,12 @@
         status: "next",
         title: "Combinação final e congelamento",
         technique: "transfer",
-        note: "Uma configuração para todos os bancos",
+        note: "selected-v1 · ainda sem medição conjunta",
         rq: 5,
         question: "Qual versão podemos defender e congelar?",
         evidence:
           "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na população integral, a correção ganhou 12 acertos em saúde sem perdas e fica. Os valores passaram em acertos, mas perderam 16 recusas corretas em 1.408 e saem.",
-        exit: "Medir a combinação que sobrou, com instruções de saída, grafia e correção, contra D.1. Ela nunca foi medida e a coleta ainda precisa de autorização.",
+        exit: "Comparar selected-v1 com D.1 nas mesmas perguntas antes de substituir o padrão. A coleta ainda precisa de autorização. O ganho da correção foi medido sobre H.10.",
       },
     ];
     const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
@@ -1502,7 +1504,7 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "P9.1, correção e valores medidos. A grafia e a correção ficam. Valores, descrições induzidas, catálogo e voto saem da seleção autônoma.",
+          "A seleção mantém instruções de saída, grafia local e uma correção após execução. A combinação está implementada como selected-v1. Falta medir o conjunto.",
           '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
@@ -1585,7 +1587,7 @@
       [
         "Seleção",
         "Congelar uma combinação",
-        "Confrontar a finalista com D.1 e uma opção simples. Retirar cada mecanismo por vez e examinar perdas.",
+        "Comparar selected-v1 com D.1 antes de trocar o padrão. A medição conjunta ainda precisa de autorização.",
       ],
       [
         "Transferência",

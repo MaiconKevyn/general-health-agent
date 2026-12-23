@@ -6,9 +6,38 @@ import pytest
 
 from healthbench.adapters.sqlite import SQLite
 from healthbench.agent import Agent, Knowledge, prepare
+from healthbench.components import output_rules
 from healthbench.config import PRESETS, Config
 
 GLOSSARY = {"c0": "Sales territory", "c1": "Registration date", "c2": None}
+
+
+def test_selected_v1_checks_spelling_without_prompting_with_values(
+    path, table, provider
+):
+    raw = f"SELECT COUNT(*) FROM {table} WHERE region='ALBERTA'"
+    client = provider({"sql": raw})
+    ask = prepare(SQLite(path), PRESETS["selected-v1"], client, "m")
+    result = ask("How many in Alberta?")
+    assert len(client.requests) == 1
+    assert "evidence" not in client.body() and result["provenance"] == {}
+    assert output_rules.INSTRUCTIONS in client.requests[0]["messages"][0]["content"]
+    assert result["rows"] == [(2,)] and result["sql"] == raw.replace(
+        "ALBERTA", "Alberta"
+    )
+
+
+@pytest.mark.parametrize("repair_sql", [None, "SELECT 1 WHERE 0"])
+def test_selected_v1_reviews_only_once(path, table, provider, repair_sql):
+    first = f"SELECT amount FROM {table}"
+    client = provider({"sql": first}, {"sql": repair_sql})
+    result = prepare(SQLite(path), PRESETS["selected-v1"], client, "m")("Amounts?")
+    assert len(client.requests) == 2
+    assert "evidence" not in client.body(0)
+    assert client.body()["evidence"] == dict(
+        previous_sql=first, execution_signal="all_null"
+    )
+    assert result["signal"] == ("abstained" if repair_sql is None else "empty")
 
 
 def test_one_call_and_local_spelling(path, table, provider):

@@ -58,6 +58,49 @@ def test_p91_population_and_diagnostics():
     assert sum(Decimal(r["usd"]) for r in usage) == Decimal("15.04222203")
 
 
+def test_full_repair_reuses_every_p91_outcome_and_position():
+    runs = {r.name: r for r in report.load()}
+    full, trial = runs["full"], runs["full-repair"]
+    base = "h10_nodoc"
+    assert sum(map(len, trial.cells.values())) == 20025
+    for dataset in report.DATASETS:
+        source = full.resolve(dataset, base)
+        expected = full.cells[dataset, source]
+        assert trial.cells[dataset, base] == {
+            q: dict(row, config=base) for q, row in expected.items()
+        }
+        for arm in ("repair", "cpt_noval"):
+            _, _, ex, refusals = trial.pair(dataset, arm, base)
+            assert ex.keys() | refusals.keys() == expected.keys()
+            if arm == "repair":
+                assert (0, 1) not in [*ex.values(), *refusals.values()]
+
+
+@pytest.mark.parametrize(
+    "module,changes,refusal_changes",
+    [("repair.py", (12, 0), (2, 0)), ("values.py", (126, 82), (18, 34))],
+)
+def test_full_repair_decisions_use_both_health_criteria(
+    module, changes, refusal_changes
+):
+    components = report.read(report.ROOT / "ablation/components.csv")
+    (row,) = [r for r in components if r["module"] == module]
+    (trial,) = [r for r in report.load() if r.name == "full-repair"]
+    blocks, answers, refusals = [], [], []
+    for dataset in report.HEALTH:
+        _, _, ex, declined = trial.pair(dataset, row["on"], row["off"])
+        blocks.append(trial.blocks(dataset, ex))
+        answers.extend(ex.values())
+        refusals.extend(declined.values())
+    assert (len(answers), len(refusals)) == (3733, 1408)
+    assert (answers.count((1, 0)), answers.count((0, 1))) == changes
+    assert (refusals.count((1, 0)), refusals.count((0, 1))) == refusal_changes
+    _, low, _ = report.mean_effect(blocks)
+    delta = sum(a - b for a, b in refusals)
+    assert low > 0
+    assert row["decision"] == ("fica" if 100 * delta >= -len(refusals) else "sai")
+
+
 def test_disjoint_p91_pairs_and_frozen_estimates():
     rows = report.read(report.RESULTS / "p91/contrasts.csv")
     assert len(rows) == 3 * 42

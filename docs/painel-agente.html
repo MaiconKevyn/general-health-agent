@@ -947,7 +947,7 @@
   </dialog>
   <template id="reports"><div class="reports"><section class="panel"><div class="top"><h3>Decisões por componente</h3></div><div class="table"><table class="matrix">
 <tr><th>Componente</th><th>Pergunta</th><th>Contraste</th><th>Decisão</th><th>Evidência</th></tr>
-<tr><td>Valores candidatos</td><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>sai</td><td>+1,02 ponto em saúde na população integral, mas −1,14 ponto em recusas corretas, além do limite de 1 ponto</td></tr>
+<tr><td>Valores candidatos</td><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>sai</td><td>+1,02 ponto em saúde (126 ganhos e 82 perdas). Perde 16 recusas corretas em 1.408, além do máximo de 14</td></tr>
 <tr><td>Instruções de saída</td><td>RQ1</td><td>C.3 − B</td><td>fica</td><td>+33 acertos e +5 recusas em saúde na amostra. Perde no SIHRD9 e no BIRD</td></tr>
 <tr><td>Grafia de literais</td><td>RQ1</td><td>D.1 − C.3</td><td>fica</td><td>+1,45 ponto em saúde na população integral, todo no MIMIC-IV, sem chamada extra</td></tr>
 <tr><td>Perfil das colunas no prompt</td><td>RQ2</td><td>H.4 − D.1</td><td>sai</td><td>+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa</td></tr>
@@ -955,7 +955,7 @@
 <tr><td>Descrições induzidas</td><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>sai</td><td>+0,55 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +3,34 pontos</td></tr>
 <tr><td>Catálogo com proveniência</td><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>sai</td><td>+0,26 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +2,27 pontos</td></tr>
 <tr><td>Revisão com citação</td><td>RQ4</td><td>H.14 sem doc. − H.10 sem doc.</td><td>sai</td><td>Sem mudança de EX na P9.1 sem documentação. Com dicionário houve sete ganhos no SIHRD9</td></tr>
-<tr><td>Correção após execução</td><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>fica</td><td>+0,36 ponto em saúde na população integral, sem perdas. Uma chamada a mais em 5,6% das perguntas</td></tr>
+<tr><td>Correção após execução</td><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>fica</td><td>+0,36 ponto em saúde (12 ganhos e nenhuma perda), mais 2 recusas corretas e 1 indevida. Uma chamada extra em 5,6% das perguntas</td></tr>
 <tr><td>Voto entre gerações</td><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>sai</td><td>+1,17 ponto na confirmação, com intervalo de −0,01 a 2,36. Recusas corretas −1,36 ponto</td></tr>
 <tr><td>Reparo de compilação</td><td>RQ4</td><td>G.1 − D.1</td><td>aberta</td><td>EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição</td></tr>
 <tr><td>Seleção de esquema</td><td>RQ2</td><td>Seleção − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Falta medir retenção de colunas e EX</td></tr>
@@ -1468,11 +1468,13 @@
     const rq1Rows=[["SIHRD9", 100, 53, 55, 51, 51, 51], ["MIMIC-IV", 80, 36, 43, 58, 58, 63], ["eICU", 67, 34, 32, 40, 40, 40], ["MIMIC-III", 67, 23, 25, 39, 39, 39], ["Saúde", 314, 146, 155, 188, 188, 193], ["Spider", 100, 78, 79, 80, 79, 79], ["BIRD", 100, 47, 49, 45, 53, 55], ["Recusas", 86, 74, 63, 68, 67, 67]];
     function valuesReport() {
       modal("Valores e instruções de saída",
-        `<p>Acertos nas respondíveis. A última linha mostra recusas corretas. Compare A e B para candidatos, B e C.3 para instruções, bruto e D.1 para grafia.</p>
+        `<div class="callout"><strong>Decisão integral · retirar os candidatos</strong><p>Em H.10 sem documentação, enviar candidatos somou 44 acertos em saúde, mas custou 16 recusas corretas. O limite era 14. A grafia dos literais continua sendo verificada localmente.</p></div>
+        <h3>Amostra de desenvolvimento · 100 perguntas por conjunto</h3>
+        <p>Acertos nas respondíveis. A última linha mostra recusas corretas. Compare A e B para candidatos, B e C.3 para instruções, bruto e D.1 para grafia.</p>
         <div class="table"><table class="matrix"><thead><tr><th>Conjunto</th><th>N</th><th>A</th><th>B</th><th>C.3</th><th>Bruto</th><th>D.1</th></tr></thead>
         <tbody>${rq1Rows.map(row => "<tr>" + row.map(v => "<td>"+v+"</td>").join("")+"</tr>").join("")}</tbody></table></div>
         <p>Bruto é o SQL de C.3 que D.1 realmente validou. Em MIMIC-IV, Spider e BIRD veio de outra geração, C.3r. Os efeitos das etapas não se somam.</p>
-        <div class="callout">Manter instruções e validação na candidata<p>Em saúde, as instruções tiveram 46 ganhos e 13 perdas. A grafia teve 6 ganhos e 1 perda, todos em MIMIC-IV. Os candidatos somaram 9 acertos, mas reduziram as recusas corretas de 74 para 63.</p></div>
+        <p>Na amostra de saúde, as instruções tiveram 46 ganhos e 13 perdas. A grafia teve 6 ganhos e 1 perda, todos em MIMIC-IV. Os candidatos somaram 9 acertos, mas reduziram as recusas corretas de 74 para 63.</p>
         <h3>SIHRD9 · O que explica o empate?</h3><p>D.1 pulou 72 casos e manteve 28, sem editar SQL. Pela projeção estrita, A acertou 50, B acertou 52 e C.3 e D.1 acertaram 51. B ganhou um acerto líquido nos 23 itens com candidatos e outro nos 77 com pedidos idênticos a A.</p>
         ${link("experiments/ablation/components/rq1.md","Ver análise e limites da RQ1")}`);
     }
@@ -1597,8 +1599,8 @@
         rq: 1,
         question: "Quais instruções e validações justificam permanecer?",
         evidence:
-          "Em saúde, as instruções renderam 33 acertos líquidos e a validação de grafia, 5. No SIHRD9, B acertou 55 e C.3 e D.1 acertaram 51. A validação não editou o SQL.",
-        exit: "Manter instruções e grafia. Na P9.1, a grafia ganhou 58 e perdeu 4 sobre C.3 em saúde. Em H.10 foram 61 ganhos e 2 perdas. Os valores seguem em análise separada.",
+          "Na amostra de saúde, as instruções renderam 33 acertos líquidos. Na P9.1 integral, a grafia ganhou 58 acertos e perdeu 4 sobre C.3, todos no MIMIC-IV.",
+        exit: "Manter as instruções e a grafia local. Retirar os candidatos enviados na geração. Em H.10, eles somaram 44 acertos em saúde, mas custaram 16 recusas corretas. O limite permitia perder até 14.",
       },
       {
         status: "done",
@@ -1626,12 +1628,12 @@
         status: "next",
         title: "Combinação final e congelamento",
         technique: "transfer",
-        note: "Uma configuração para todos os bancos",
+        note: "selected-v1 · ainda sem medição conjunta",
         rq: 5,
         question: "Qual versão podemos defender e congelar?",
         evidence:
           "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na população integral, a correção ganhou 12 acertos em saúde sem perdas e fica. Os valores passaram em acertos, mas perderam 16 recusas corretas em 1.408 e saem.",
-        exit: "Medir a combinação que sobrou, com instruções de saída, grafia e correção, contra D.1. Ela nunca foi medida e a coleta ainda precisa de autorização.",
+        exit: "Comparar selected-v1 com D.1 nas mesmas perguntas antes de substituir o padrão. A coleta ainda precisa de autorização. O ganho da correção foi medido sobre H.10.",
       },
     ];
     const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
@@ -1641,7 +1643,7 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "P9.1, correção e valores medidos. A grafia e a correção ficam. Valores, descrições induzidas, catálogo e voto saem da seleção autônoma.",
+          "A seleção mantém instruções de saída, grafia local e uma correção após execução. A combinação está implementada como selected-v1. Falta medir o conjunto.",
           '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
@@ -1724,7 +1726,7 @@
       [
         "Seleção",
         "Congelar uma combinação",
-        "Confrontar a finalista com D.1 e uma opção simples. Retirar cada mecanismo por vez e examinar perdas.",
+        "Comparar selected-v1 com D.1 antes de trocar o padrão. A medição conjunta ainda precisa de autorização.",
       ],
       [
         "Transferência",

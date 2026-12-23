@@ -31,6 +31,6 @@ python3 paper/build.py
 
 ## Antes de submeter
 
-- Conferir a decisão restante sobre correção e valores e detalhar as instruções ajustadas ao EHRSQL.
+- Distinguir os efeitos medidos em H.10 do desempenho ainda desconhecido de `selected-v1` e detalhar as instruções ajustadas ao EHRSQL.
 - Confirmar autores, afiliações, revisão humana, uso de IA, permissões de dados e aprovação ética.
 - Rever formato e prazo na [chamada](https://2027.cbms-conference.org/call-for-papers).
