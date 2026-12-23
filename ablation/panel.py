@@ -151,8 +151,8 @@ def tables(components, effects, contrasts, runs, labels):
     return "\n".join(parts)
 
 
-def aggregates(development, definitions, scopes, contrasts, labels):
-    """Only anonymous counts from the fixed sample go into the interactive views."""
+def aggregates(development, full, definitions, scopes, contrasts, labels):
+    """Keep the historical sample separate from the full run."""
     pairs = {}
     history = {
         key: {} for key in ("f5", "f6", "h15", "h16", "h17", "h18", "h19", "h20", "h21")
@@ -181,12 +181,12 @@ def aggregates(development, definitions, scopes, contrasts, labels):
     if len(pairs) != 17 or any(None in row.values() for row in pairs.values()):
         raise ValueError("Incomplete development matrix")
 
-    def counts(name, arm):
-        config = development.resolve(name, arm)
+    def counts(name, arm, run=development):
+        config = run.resolve(name, arm)
         if arm == "c3r":
-            config = development.resolve(name, "c3", "d1")
-        rows = list(development.cells[name, config].values())
-        if len(rows) != 100:
+            config = run.resolve(name, "c3", "d1")
+        rows = list(run.cells[name, config].values())
+        if run is development and len(rows) != 100:
             raise ValueError(f"Incomplete development cell: {name} {arm}")
         totals = []
         for flag in ("1", "0"):
@@ -197,6 +197,14 @@ def aggregates(development, definitions, scopes, contrasts, labels):
     scoreboard = {
         name: dict(
             h10=counts(name, "h10_nodoc"), d1=counts(name, "d1"), h8=counts(name, "h8")
+        )
+        for name in labels
+    }
+    integral = {
+        name: dict(
+            h10=counts(name, "h10_nodoc", full),
+            d1=counts(name, "d1", full),
+            h8=counts(name, "h8", full),
         )
         for name in labels
     }
@@ -224,14 +232,20 @@ def aggregates(development, definitions, scopes, contrasts, labels):
                 ],
             ]
         )
-    return dict(pairs=pairs, scoreboard=scoreboard, explored=history, rq1Rows=rq1)
+    return dict(
+        pairs=pairs,
+        scoreboard=scoreboard,
+        integral=integral,
+        explored=history,
+        rq1Rows=rq1,
+    )
 
 
 def render(
-    components, effects, contrasts, runs, labels, development, definitions, scopes
+    components, effects, contrasts, runs, labels, development, full, definitions, scopes
 ):
     page = Path(__file__).with_name("panel.html").read_text()
-    data = aggregates(development, definitions, scopes, contrasts, labels)
+    data = aggregates(development, full, definitions, scopes, contrasts, labels)
     for key, value in data.items():
         literal = json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
         page = page.replace(f"@@{key}@@", literal.replace('}, "', '},\n"'))

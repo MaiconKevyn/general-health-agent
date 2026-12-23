@@ -8,7 +8,7 @@
 
 ## O agente hoje
 
-A candidata é `h10_nodoc`: busca valores do banco citados na pergunta, induz descrições dos campos a partir do esquema, recupera as relevantes com a origem de cada uma, gera um SQL e ajusta a grafia dos literais. Uma chamada por pergunta. A base de comparação é `d1`, sem descrições.
+A P9.1 favorece a referência simples `d1` para uso sem documentação. Ela recupera valores, gera SQL e verifica a grafia dos literais. O catálogo com descrições induzidas de `h10_nodoc` melhorou as recusas corretas, mas o intervalo do ganho de EX incluiu zero. A configuração continua disponível para reproduzir os estudos.
 
 A documentação externa não é um componente. É uma condição de acesso, e o agente autônomo é sempre avaliado sem ela.
 
@@ -30,17 +30,17 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 |---|---|
 | Código reorganizado, com pedidos idênticos aos já medidos | Feito |
 | Resultados da amostra de 600 em uma só tabela | Feito |
-| Coleta integral P9.1, 50.593 respostas | Fechada, conferida e publicada |
+| Coleta integral P9.1, 50.593 respostas | [Relatório conferido](../results/p91/README.md), incluindo os dois recortes e as 48 células |
 | Regra de voto | Não confirmada. [O voto sai](decisoes.md) |
 | G.1 | Implementado nos dois adaptadores. Aguardando os seis pares com Luna |
 | [Seleção de esquema e confiança](exploracao.md) | Verificadas em SQLite sintético. Sem medida de ganho real |
-| Correção após execução e retirada dos valores | Coleta integral concluída. Pontuação em andamento |
+| Correção após execução e retirada dos valores | Triagem encerrada. A pontuação integral é separada |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
-| Artigo | Espera os resultados integrais |
+| Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1 e a triagem. Falta revisão dos autores |
 
 ## Próxima decisão
 
-**Definir o agente final.** As descrições induzidas, o catálogo e o voto saíram. Falta pontuar a coleta integral da correção e da retirada dos valores e aplicar a [regra de decisão](protocolo.md#regra-de-decisão). Depois, escolher o banco de saúde inédito e reescrever o artigo.
+**Decidir sobre a correção e os valores.** Aplicar a [regra de decisão](protocolo.md#regra-de-decisão) à coleta integral própria. O efeito medido sobre H.10 não estima diretamente uma mudança em D.1.
 
 ## O que não podemos afirmar
 

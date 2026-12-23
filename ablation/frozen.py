@@ -1,5 +1,7 @@
 """Audit P9.1 with the published verifier, without changing the active checkout."""
 
+import argparse
+from contextlib import contextmanager
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -21,21 +23,17 @@ VOTE_HASHES = {
 }
 
 
-def verify(folder, inventory):
-    """Use the pinned protocol's seals, population, masks and summary checks.
+# The closing report was published on main after the vote protocol was frozen.
+CLOSING = "a2df9aac5ed7ea9b7911e19c12899955a020c825"
 
-    Run the historical code in a separate interpreter. No preparation, generation
-    or scoring. The historical reader opens the journal in read-only mode.
-    """
-    if not (folder / "summary.json").is_file():
-        raise ValueError("P9.1 incomplete")
-    if inventory.name == "inventory.json" and inventory.is_file():
-        inventory = inventory.parent
+
+@contextmanager
+def historical(revision):
     archive = subprocess.check_output(
         [
             "git",
             "archive",
-            FROZEN,
+            revision,
             "healthbench_lab",
             "healthbench",
             "research",
@@ -46,6 +44,20 @@ def verify(folder, inventory):
     with tempfile.TemporaryDirectory() as work:
         with tarfile.open(fileobj=BytesIO(archive)) as tree:
             tree.extractall(work, filter="data")
+        yield Path(work)
+
+
+def verify(folder, inventory):
+    """Use the pinned protocol's seals, population, masks and summary checks.
+
+    Run the historical code in a separate interpreter. No preparation, generation
+    or scoring. The historical reader opens the journal in read-only mode.
+    """
+    if not (folder / "summary.json").is_file():
+        raise ValueError("P9.1 incomplete")
+    if inventory.name == "inventory.json" and inventory.is_file():
+        inventory = inventory.parent
+    with historical(FROZEN) as work:
         checked = subprocess.run(
             [
                 sys.executable,
@@ -109,3 +121,38 @@ def load_votes(directory: Path, audit, positions):
             raise ValueError(f"Invalid frozen vote: {name}")
         votes[name] = rows
     return votes
+
+
+def check_report(folder, inventory):
+    """Rebuild the four original exports, using the original shared-family design."""
+    with historical(CLOSING) as work:
+        (work / "data").symlink_to(report.ROOT / "data", target_is_directory=True)
+        output = work / "published"
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-c",
+                "import runpy, sys; sys.path.insert(0, '.'); runpy.run_module('research.priority9_export', run_name='__main__')",
+                str(folder.resolve()),
+                str(inventory.resolve()),
+                str(output),
+            ],
+            cwd=work,
+            check=True,
+        )
+        for name in ("metrics.csv", "contrasts.csv", "costs.csv", "rq5.csv"):
+            if (output / name).read_bytes() != (
+                report.RESULTS / "p91" / name
+            ).read_bytes():
+                raise ValueError(f"Changed P9.1 export: {name}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=check_report.__doc__)
+    parser.add_argument("journal", type=Path)
+    parser.add_argument("--inventory", type=Path, required=True)
+    args = parser.parse_args()
+    check_report(args.journal, args.inventory)
+    print("P9.1 conferida")

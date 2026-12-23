@@ -254,6 +254,7 @@ def build():
         read(RESULTS / "runs.csv"),
         LABELS,
         next(run for run in runs if run.name == "development"),
+        next(run for run in runs if run.name == "full"),
         definitions,
         SCOPES,
     )

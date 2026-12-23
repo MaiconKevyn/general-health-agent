@@ -952,11 +952,12 @@
     const pairs=@@pairs@@;
     // prettier-ignore
     const scoreboard=@@scoreboard@@;
+    const integral=@@integral@@;
     const explored=@@explored@@;
     const capture=null;
     const $ = (s) => document.querySelector(s);
     const root =
-      "https://github.com/MaiconKevyn/general-health-agent/blob/reorganizacao/";
+      "https://github.com/MaiconKevyn/general-health-agent/blob/main/";
     const ds = {
       sihrd9: "SIHRD9",
       ehrsql: "MIMIC-IV",
@@ -990,7 +991,7 @@
     const icon = (k, c = "") =>
       `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
     const repo = path => /^(experiments|research)\//.test(path) || path === "healthbench/h14.py"
-      ? root.replace("/reorganizacao/", "/paper2-pre-reorganizacao/") : root;
+      ? root.replace("/main/", "/paper2-pre-reorganizacao/") : root;
     const link = (path, text) =>
       `<a href="${repo(path) + path}" class="link" target="_blank" rel="noopener noreferrer">${text} ${icon("out")}</a>`;
     const num = (n) => n.toLocaleString("pt-BR");
@@ -1047,7 +1048,7 @@
         "Buscar evidências",
         "Valores e campos",
         "O agente recupera candidatos de valores e até 12 entradas do catálogo relevantes à pergunta, priorizando datas quando necessário.",
-        "B − A mede valores na base simples. CPT.NOVAL vai medir o mesmo mecanismo na cadeia com catálogo.",
+        "B − A mede valores na base simples. CPT.NOVAL retira os candidatos na cadeia com catálogo.",
         external + "values.py",
       ],
       [
@@ -1055,7 +1056,7 @@
         "Gerar rascunho",
         "H.10 · SQL ou abstenção",
         "O modelo combina pergunta, esquema, valores e descrições recuperadas para propor SQL. Pode se abster quando faltam evidências.",
-        "Na candidata sem documentação, o rascunho segue para validação local. São 202 de 314 acertos em saúde. A revisão sem documentação não alterou a EX.",
+        "Em H.10 sem documentação, o rascunho segue para validação local. Na P9.1, foram 2.454 de 3.733 acertos em saúde. A revisão sem documentação não alterou a EX.",
         "healthbench/agent.py",
       ],
       [
@@ -1098,7 +1099,7 @@
           "O agente usa pergunta, esquema e dados para gerar SQL sem regras específicas por hospital.",
           seg(["H.10 sem documentação", "H.14 com documentação"], mode, "access"),
         ) +
-        `<div class="layout"><section class="panel"><div class="top flex spread"><h3>${mode ? "Controle · H.14" : "Candidata · H.10"}</h3><div class="legend">${tag("ok", "Implementado")}<button class="tag amber" onclick="goPending()">${icon("wait")}${missing} pares pendentes ${icon("arrow")}</button></div></div>
+        `<div class="layout"><section class="panel"><div class="top flex spread"><h3>${mode ? "Controle · H.14" : "Avaliada · H.10"}</h3><div class="legend">${tag("ok", "Implementado")}<button class="tag amber" onclick="goPending()">${icon("wait")}${missing} pares pendentes ${icon("arrow")}</button></div></div>
  <div class="canvas"><div class="graph"><svg class="wires" aria-hidden="true"></svg>
  ${flow
    .map(
@@ -1201,7 +1202,7 @@
         "https://arxiv.org/abs/2408.04691",
         "Compara descrições originais, curadas e sintéticas em BIRD.",
         "H.8 usa descrições induzidas. H.10 organiza descrições, tipos e padrões observados com indicação de origem. Para a escolha autônoma, retiramos a documentação antes de indexar.",
-        "H.10 é candidata. CPT.NI depende dos rascunhos congelados. CPT.NONE coincide com D.1 na geração inicial.",
+        "Sem dicionário, o catálogo não passou no critério de EX. CPT.NI recupera o rascunho sem indução. CPT.NONE coincide com D.1 na geração inicial.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Removing a source of field descriptions",
         3,
       ],
@@ -1211,7 +1212,7 @@
         "https://aclanthology.org/2020.findings-emnlp.438/",
         "Associa valores mencionados na pergunta a campos do esquema.",
         "B recupera candidatos antes da geração. D.1 confere a grafia de literais no SQL bruto de C.3. São intervenções em momentos diferentes.",
-        "18 pares medidos. No SIHRD9 apenas 23 perguntas receberam candidatos. A validação local não mudou o SQL. CPT.NOVAL e CPT.NOGROUND serão controles na finalista quando aplicáveis.",
+        "18 pares medidos. No SIHRD9 apenas 23 perguntas receberam candidatos. A validação local não mudou o SQL. Na P9.1, o ganho da grafia sobre o rascunho de H.10 foi de 1,58 ponto em saúde.",
         "What Execution Accuracy Hides in Clinical Text-to-SQL · Single-call ablations",
         1,
       ],
@@ -1271,7 +1272,7 @@
         "https://arxiv.org/abs/2502.00675",
         "ReFoRCE combina refinamento iterativo, consenso e exploração de colunas com retorno da execução.",
         "repair permite uma revisão após erro SQL, conjunto vazio ou saída inteiramente nula. O modelo recebe a categoria do sinal, sem linhas.",
-        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. Falta medir regressões.",
+        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. A triagem teve um ganho em saúde, com intervalo que inclui zero.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · From field descriptions to corrections",
         4,
       ],
@@ -1345,10 +1346,16 @@
       bird: ["ROSE · EX de 52,20% com GPT-4o", "Mini-Dev SQLite. D.1 integral 47,80% sem pistas por pergunta.", "https://aclanthology.org/2026.acl-long.257/"],
     };
     const deltaText = (v) => `<span class="${v < 0 ? "rose" : v > 0 ? "teal" : "dim"}">${v>0?"+":""}${dec(v)}</span>`;
+    let scoreMode = 0;
+    function selectScores(i) {
+      scoreMode = i;
+      scores();
+      document.querySelectorAll(".segment button")[i].focus();
+    }
     function scores() {
       const fraction = (x,n) => n ? `${x}/${n} · ${dec(100*x/n)}%` : "—";
       const row = (key, name) => {
-        const board = scoreboard[key];
+        const board = (scoreMode ? scoreboard : integral)[key];
         const [label, limit, url] = reference[key];
         const [n, hits] = board.h10;
         return `<tr><th scope="row">${name}<small>EX<br>Recusas</small></th>${["d1","h8","h10"].map((id)=>{
@@ -1358,15 +1365,20 @@
         <td>${deltaText(100*(hits-board.d1[1])/n)}<small>p.p. de EX</small></td>
         <td class="published"><a class="link" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon("out")}</a><small>${limit}</small></td></tr>`;
       };
-      $("#view").innerHTML = intro("Placar por conjunto", "100 perguntas por conjunto. Cada coluna mostra a EX nas respondíveis e as recusas corretas nas irrespondíveis.",
-        '<button class="btn" onclick="catalog()">Decisão do catálogo '+icon("arrow")+'</button>') +
-        `<section class="panel"><div class="top flex spread"><h3>Luna · desenvolvimento sem documentação externa</h3>
+      $("#view").innerHTML = intro("Placar por conjunto",
+        (scoreMode ? "Amostra histórica de 600 perguntas." : "P9.1 completa, com as 600 posições de desenvolvimento entre as 6.675 perguntas.") +
+        " EX nas respondíveis e recusas corretas nas irrespondíveis.",
+        seg(["Integral", "Amostra"], scoreMode, "selectScores")) +
+        `<section class="panel"><div class="top flex spread"><h3>Luna · ${scoreMode ? "desenvolvimento" : "P9.1"} sem documentação externa</h3>
         ${link("results/contrasts.csv","Pares por conjunto")}</div>
         <div class="table"><table class="matrix scores"><thead><tr><th>Conjunto</th><th>D.1</th><th>H.8</th><th class="teal">H.10</th><th>H.10 − D.1</th><th class="published">Literatura · protocolos distintos</th></tr></thead>
         <tbody>${Object.entries(ds).map(([k,name])=>row(k,name)).join("")}</tbody></table></div>
         <p class="tableinfo">O traço indica que não há irrespondíveis. Cada referência externa usa sua própria partição, modelo e métrica. A última coluna contextualiza os resultados e fica fora do cálculo dos deltas.</p></section>
-        <div class="finish flex">${icon("find","teal")}<div><h3>Em saúde, H.10 acerta 202 de 314 e recusa corretamente 68 de 86.</h3>
-        <p>Na média dos quatro conjuntos, +2,93 p.p. frente a D.1 e +1,43 frente a H.8. O saldo sobre H.8 vem do MIMIC-III. A perda de seis acertos no BIRD ainda não tem causa demonstrada.</p>
+        <div class="finish flex">${icon("find","teal")}<div>${scoreMode ? `<h3>Em saúde, H.10 acerta 202 de 314 e recusa corretamente 68 de 86.</h3>
+        <p>Na média dos quatro conjuntos, +2,93 p.p. frente a D.1 e +1,43 frente a H.8. O saldo sobre H.8 vem do MIMIC-III. A perda de seis acertos no BIRD ainda não tem causa demonstrada.</p>` :
+        `<h3>H.10 acerta 2.454 de 3.733 em saúde e recusa corretamente 1.137 de 1.408.</h3>
+        <p>Frente a D.1, 204 ganhos e 171 perdas. A média de EX por conjunto aumenta 0,55 ponto (IC 95% de −0,61 a +1,71). Há 47 recusas corretas a mais e 44 recusas indevidas a mais.</p>`}
+        <button class="btn" onclick="catalog()">Decisão do catálogo ${icon("arrow")}</button>
         ${link("docs/literatura.md","Partições, métricas e fontes originais")}</div></div>`;
     }
     function explore() {
@@ -1385,7 +1397,7 @@
       }).join("");
       $("#view").innerHTML = intro("Trilha exploratória", "O desenvolvimento do agente segue em paralelo. Os testes desta trilha ficam fora dos 17 contrastes do Paper 2.",
         link("docs/exploracao.md","Protocolo e código")) +
-        `<section class="panel"><div class="top flex spread"><h3>Hipóteses em teste</h3><span class="tag blue">Triagem de revisão autorizada</span></div>
+        `<section class="panel"><div class="top flex spread"><h3>Hipóteses em teste</h3><span class="tag blue">Triagem concluída</span></div>
         ${["chess","reforce","consensus"].map(id=>`<button class="milestone" onclick="openTopic('${id}')">
         ${icon("code","blue")}<span><strong>${reading[id][0]}</strong><small>${reading[id][4]}</small></span><span class="tag blue">${reading[id][1]} ${icon("arrow")}</span></button>`).join("")}
         </section><section class="panel historical"><div class="top flex spread"><h3>Experimentos medidos · desenvolvimento</h3>
@@ -1397,9 +1409,9 @@
       modal(
         "Catálogo sem documentação",
         `<p>D.1 valida literais. H.8 acrescenta descrições induzidas. H.10 recupera entradas de um catálogo com origem declarada, observada ou induzida.</p>
-        <div class="callout">Manter H.10 como candidata<p>Em saúde, 24 ganhos e 15 perdas contra D.1. Frente a H.8, 18 ganhos e 14 perdas. O saldo de quatro se concentra no MIMIC-III. Em BIRD há seis perdas líquidas frente a D.1.</p></div>
-        <p>Sem SIHRD9, a média dos três deltas de EX favorece H.10 em 2,90 pontos sobre D.1 e 1,91 sobre H.8. Uma rodada por condição não confirma superioridade.</p>
-        <p>CPT.NI depende da auditoria integral. O pedido de CPT.NONE equivale ao de D.1. O efeito isolado da indução e da persistência continua em aberto.</p>
+        <div class="callout">O catálogo sai da seleção autônoma<p>Na P9.1, H.10 sem documentação ganhou 0,55 ponto de EX sobre D.1 e 0,26 sobre H.8 em saúde. Ambos os intervalos incluem zero. Houve 47 recusas corretas a mais que em D.1.</p></div>
+        <p>No SIHRD9, o rascunho sem indução com dicionário acertou 304 de 400 (CPT.NI). Com indução e sem dicionário, acertou 256. Sem ambas as fontes, o pedido é o de D.1, que acertou 261.</p>
+        <p>O voto ficou fora. Em MIMIC-III e SIHRD9, +1,17 ponto sobre H.10 (−0,01 a +2,36). Perdeu oito recusas corretas no MIMIC-III.</p>
         <a class="link" href="#scores" onclick="this.closest('dialog').close()">Abrir placar ${icon("arrow")}</a>
         ${link("results/contrasts.csv","Ver os pares por conjunto")}`,
       );
@@ -1425,18 +1437,18 @@
         question: "Revisar conflitos melhora o rascunho sem dicionário?",
         evidence:
           "Nenhum ganho ou perda de EX nos seis conjuntos e nenhuma mudança de recusa correta nos três EHR. Com documentação houve sete ganhos no SIHRD9, uma condição diferente.",
-        exit: "A comparação está encerrada nesta amostra. Priorizar H.10 como candidata autônoma. Manter H.14 como comparação documentada. O resultado não prova equivalência universal.",
+        exit: "A P9.1 confirmou o saldo nulo sem documentação. Retirar a revisão da seleção autônoma. Com dicionário, H.14 acertou 311 de 400 no SIHRD9, frente a 304 do rascunho.",
       },
       {
         status: "done",
         title: "Catálogo e origem das evidências",
         technique: "descriptions",
-        note: "H.10 sem documentação · candidata",
+        note: "H.10 sem documentação · P9.1",
         rq: 3,
         question: "O catálogo acrescenta algo à descrição simples?",
         evidence:
-          "Sem documentação, H.10 acertou 202 de 314 respondíveis em saúde, H.8 acertou 198 e D.1, 193. Frente a H.8, houve 18 ganhos e 14 perdas. No eICU, H.10 perdeu um acerto líquido.",
-        exit: "Manter H.10 sem documentação como candidata. O saldo de quatro acertos sobre H.8 veio do MIMIC-III. A atribuição às fontes segue aberta em CPT.NI e CPT.NONE.",
+          "Na P9.1, H.10 ganhou 187 respostas e perdeu 175 frente a H.8 nos quatro conjuntos de saúde. A média foi +0,26 ponto (−0,82 a +1,37).",
+        exit: "Retirar catálogo e descrições induzidas da seleção autônoma. O ganho médio de H.10 sobre D.1 também inclui zero no intervalo. A vantagem em recusas corretas merece registro separado.",
       },
       {
         status: "done",
@@ -1447,7 +1459,7 @@
         question: "Quais instruções e validações justificam permanecer?",
         evidence:
           "Em saúde, as instruções renderam 33 acertos líquidos e a validação de grafia, 5. No SIHRD9, B acertou 55 e C.3 e D.1 acertaram 51. A validação não editou o SQL.",
-        exit: "Manter instruções e validação na candidata. A busca de valores perdeu 11 recusas corretas líquidas. Decisão inconclusiva até CPT.NOVAL. Conferir a grafia na finalista com CPT.NOGROUND.",
+        exit: "Manter instruções e grafia. Na P9.1, a grafia ganhou 58 e perdeu 4 sobre C.3 em saúde. Em H.10 foram 61 ganhos e 2 perdas. Os valores seguem em análise separada.",
       },
       {
         status: "done",
@@ -1461,7 +1473,7 @@
         exit: "Não acrescentar uma etapa de perfil à candidata com base nesse saldo. Suspender as 500 gerações de F.4. O efeito dos vínculos nos cinco conjuntos SQLite permanece desconhecido.",
       },
       {
-        status: "next",
+        status: "pending",
         title: "Reparo de compilação",
         technique: "compiler",
         note: "6 comparações em aberto · G.1 com Luna",
@@ -1469,18 +1481,18 @@
         question: "O reparo recupera respostas ou só faz o SQL compilar?",
         evidence:
           "O reparo com EXPLAIN existe. Falta a comparação com D.1 nos seis conjuntos com Luna sobre o mesmo C.3. A medição com Qwen pertence a outro estudo.",
-        exit: "Aguardar a auditoria da P9.1 antes de decidir sobre os rascunhos de C.3. A triagem de revisão por execução usa H.10 e não encerra G.1.",
+        exit: "Os rascunhos da P9.1 estão completos. A comparação com G.1 permanece pendente. A triagem de revisão por execução usa H.10 e não encerra G.1.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Combinação final e congelamento",
         technique: "transfer",
         note: "Uma configuração para todos os bancos",
         rq: 5,
         question: "Qual versão podemos defender e congelar?",
         evidence:
-          "A combinação final ainda não foi definida. Uma única política precisa funcionar nos quatro conjuntos de saúde, com Spider e BIRD como controles.",
-        exit: "Confrontar a finalista com D.1 e H.8. Retirar cada componente elegível uma vez. Registrar limites, congelar uma versão e encerrar o ciclo, mesmo se a opção simples vencer.",
+          "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na triagem, a correção ganhou um acerto em saúde e os valores somaram sete, com quatro recusas corretas a menos.",
+        exit: "Aplicar a regra à coleta integral da correção e dos valores sobre H.10. Os efeitos nessa configuração não medem a mudança em D.1.",
       },
     ];
     const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
@@ -1490,7 +1502,7 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "H.10 sem documentação é a candidata. A próxima decisão depende da auditoria da P9.1, após a pontuação.",
+          "P9.1 e triagem conferidas. A grafia fica. Descrições induzidas, catálogo e voto saem da seleção autônoma.",
           '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
@@ -1505,7 +1517,7 @@
         .join("")}
       </section><aside class="panel stack pad" id="decision" aria-live="polite"></aside></div>
       <div class="finish flex"><div>${icon("check", "teal")}</div><div><h3>Trilha exploratória</h3>
-      <p>A triagem autorizada compara a candidata com a revisão após execução e a retirada dos valores. A seleção de esquema e a confiança calibrada têm apenas testes sintéticos. <a href="#explore" class="blue">Ver protótipos e experimentos anteriores</a> · <a href="#scores" class="blue">Comparar os seis conjuntos</a></p></div></div>`;
+      <p>A triagem da correção e dos valores terminou. A coleta integral dessas duas condições tem pontuação própria. A seleção de esquema e a confiança calibrada têm apenas testes sintéticos. <a href="#explore" class="blue">Ver protótipos e experimentos anteriores</a> · <a href="#scores" class="blue">Comparar os seis conjuntos</a></p></div></div>`;
       $("#view").append($("#reports").content.cloneNode(true));
       focusStage(nextStage < 0 ? stages.length - 1 : nextStage);
     }
@@ -1557,7 +1569,7 @@
       [
         "CPT.NI",
         "Indução no rascunho",
-        "Expor e avaliar o rascunho de H.14 sem indução. Reaproveitar o estágio salvo se for compatível.",
+        "Rascunho recuperado. No SIHRD9, 304 acertos com o dicionário e sem indução. Após a revisão, 312.",
       ],
       [
         "CPT.NONE",
@@ -1569,7 +1581,7 @@
         "Retirar candidatos",
         "Manter as demais fontes em H.10 sem documentação, retirando apenas candidatos de valores.",
       ],
-      ["CPT.NOGROUND", "Retirar validação", "Comparar o mesmo SQL com e sem validação local de grafia."],
+      ["CPT.NOGROUND", "Retirar validação", "No mesmo rascunho de H.10, a grafia ganhou 1,58 ponto em saúde, concentrado no MIMIC-IV."],
       [
         "Seleção",
         "Congelar uma combinação",
@@ -1710,23 +1722,22 @@
     };
     let snap = capture;
     function statusBar() {
-      const s = snap;
       $("#snapshot").innerHTML =
-        `<div class="flex">${icon("pulse", "blue")}<div><h3>P9.1 · Rodada integral</h3><small>Separada da amostra de desenvolvimento</small></div></div>
- ${s ? `<div class="grow"><div class="flex spread small"><b class="blue">${phases[s.phase]} · ${dec((100 * s.scores) / s.total_predictions)}%</b><span>${num(s.scores)} / ${num(s.total_predictions)} pontuadas</span></div><div class="meter" style="margin-top:8px"><i style="width:${(100 * s.scores) / s.total_predictions}%"></i></div></div><small>Captura estática<br>${s.stamp}</small>` : '<p class="small">Sem conexão ao executor · Importe uma captura local</p>'}
- <button class="btn" onclick="showRun()">Ver execução ${icon("arrow")}</button>`;
+        `<div class="flex">${icon("ok", "teal")}<div><h3>P9.1 · Rodada integral concluída</h3><small>50.593 notas conferidas nos seis conjuntos</small></div></div>
+        ${link("results/p91/rq5.csv","Conferir as médias")}
+        <button class="btn" onclick="showRun()">Ver execução ${icon("arrow")}</button>`;
     }
     function showRun() {
       modal(
         "Rodada integral P9.1",
-        `<p>Execução anterior de nove condições em 6.675 perguntas. Acompanhamento por captura. O estado pode ter mudado desde a leitura.</p>
+        `<p>Relatório final conferido nas 6.675 perguntas. A captura local abaixo pode ser anterior ao encerramento.</p>
  ${
    snap
      ? `<div class="evidence"><div>Previsões salvas<strong>${num(snap.predictions)}</strong></div><div>Pontuações salvas<strong>${num(snap.scores)}</strong></div></div>
  <div class="flex spread"><span class="blue">${phases[snap.phase]}</span><small>${snap.stamp}</small></div>`
      : ""
  }
- <p>Para atualizar, gere apenas os contadores no ambiente do repositório e escolha o arquivo JSON resultante. O navegador lê o arquivo localmente.</p>
+ <p>Para consultar o histórico, gere apenas os contadores na versão paper2-pre-reorganizacao e escolha o JSON resultante. O navegador lê o arquivo localmente.</p>
  <code>python3 -S -m research.priority9_status runs/luna-priority9-20261222/real &gt; runs/p9-status.json</code>
  <input id="file" type="file" accept=".json" aria-label="Importar captura JSON de P9.1"><p id="error" role="alert" class="rose"></p>
  <small>Não selecione o diário SQLite, prompts, consultas ou relatórios clínicos. O protótipo não liga, interrompe nem reinicia uma execução.</small>`,
@@ -1767,14 +1778,14 @@
         "O agente e o Paper 2",
         `<p>Escolher uma combinação que funcione em bancos de saúde diferentes, com mínima configuração humana e sem regras por instituição.</p>
  <h3>Projeto</h3><p>Selecione uma etapa para ver a pergunta, a evidência disponível e o critério de encerramento. O check verde registra uma entrega concluída. A próxima decisão não implica que exista uma inferência em andamento.</p>
- <h3>Placar e Exploração</h3><p>Compare EX e recusas na amostra. Consulte hipóteses e resultados históricos fora da matriz do artigo.</p><h3>Arquitetura</h3><p>H.10 sem documentação é a candidata. H.14 com documentação é o controle. O check indica implementação.</p>
+ <h3>Placar e Exploração</h3><p>Compare EX e recusas na P9.1 e na amostra. Consulte hipóteses e resultados históricos fora da matriz do artigo.</p><h3>Arquitetura</h3><p>H.10 e H.14 mostram as configurações avaliadas com e sem revisão. O check indica implementação.</p>
  <h3>Técnicas</h3><p>Consulte o trabalho original, sua adaptação no agente e o manuscrito relacionado no Solaris.</p><h3>Ablação</h3><p>Veja a cobertura das comparações e as regressões. A proporção de células medidas não equivale ao progresso científico. O plano é atualizado junto ao diário do Paper 2.</p>`,
       );
     $("#sources").onclick = () =>
       modal(
         "Fontes e limites",
         `<p>Amostra de desenvolvimento com A e B medidos no SIHRD9 e pares históricos auditados. Os seis conjuntos já orientaram decisões. A transferência para um novo hospital continua em aberto.</p>
- ${link("healthbench/agent.py", "Candidata H.10")}${link("healthbench/h14.py", "Controle H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("docs/protocolo.md", "Matriz e próximos controles")}
+ ${link("healthbench/agent.py", "Configuração H.10")}${link("healthbench/h14.py", "Controle H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("docs/protocolo.md", "Matriz e próximos controles")}
  <p>O escopo do Paper 2 está fechado. O painel não acessa bancos ou APIs. A captura da P9.1 tem escopo próprio.</p>`,
       );
     function render() {

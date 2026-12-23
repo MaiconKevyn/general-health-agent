@@ -17,7 +17,7 @@ A amostra de triagem tem 100 perguntas fixas por conjunto. O SIHRD9 preserva um 
 
 - **EX.** Respostas aceitas sobre as perguntas respondíveis. Falhas e recusas indevidas contam como erro. Cada conjunto usa o avaliador publicado.
 - **Recusas corretas.** Sobre as perguntas sem resposta, sempre relatadas à parte.
-- **Efeito em saúde.** Média das diferenças nos quatro conjuntos com peso igual. O intervalo de 95% reamostra famílias de perguntas inteiras, 10.000 vezes.
+- **Efeito em saúde.** Média das diferenças nos quatro conjuntos com peso igual. Para as decisões em [effects.csv](../results/effects.csv), as 10.000 reamostragens de famílias são independentes por conjunto. O [relatório da P9.1](../results/p91/README.md) inclui a análise complementar dos três EHR com famílias compartilhadas entre esquemas.
 
 O avaliador de SIHRD9 aceita colunas extras. O tempo limite é 60 s em eICU e MIMIC-III e 30 s nos demais.
 

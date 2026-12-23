@@ -39,7 +39,11 @@ async function verify(browser, width) {
   assert.match(await page.locator(".reports").innerText(), /Abstenção calibrada/);
   await nav("scores");
   assert.equal(await page.locator(".scores tbody tr").count(), 6);
+  assert.match(await page.locator(".scores").innerText(), /772\/1198/);
+  await page.getByRole("button", {name:"Amostra", exact:true}).click();
   assert.match(await page.locator(".scores").innerText(), /26\/33/);
+  await page.getByRole("button", {name:"Integral", exact:true}).click();
+  assert.match(await page.locator(".scores").innerText(), /466\/588/);
   await nav("explore");
   assert.equal(await page.locator(".historical tbody tr").count(), 9);
   for (const [i, id] of ["chess","reforce","consensus"].entries()) {

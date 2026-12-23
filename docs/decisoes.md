@@ -4,7 +4,9 @@ Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, c
 
 ## 23 de dezembro de 2026 · Resultados integrais da P9.1
 
-A P9.1 fechou com 50.593 notas, 37.191 chamadas e US$ 15,04. A tabela publicada tem 12 configurações nas 6.675 perguntas e bate com o relatório congelado nas 48 células comparáveis. Efeito médio nos quatro conjuntos de saúde, com intervalo de 95%:
+O [registro do protocolo e da auditoria](https://github.com/MaiconKevyn/general-health-agent/blob/a2df9aac5ed7ea9b7911e19c12899955a020c825/docs/plano-cientifico-paper-2.md) preserva a decisão da coleta integral. A [P9.1](../results/p91/README.md) fechou com 50.593 notas em nove condições e 48 células aplicáveis. As 37.191 chamadas confirmadas custaram US$ 15,04 estimados. Duas tentativas anteriores expiraram e o custo delas é desconhecido. As seis máscaras de desenvolvimento, os selos de geração e pontuação e os 42 contrastes coincidiram com o protocolo congelado. Os 25.589 pares distintos de pergunta e consulta não apresentaram notas conflitantes.
+
+A [exportação](../results/outcomes/full.csv) tem 67.163 desfechos. Inclui mais 13.350 notas dos controles locais CPT.NI e CPT.NOGROUND e 3.220 votos verificados pelos três hashes. A reconstrução independente com SQLite 3.50.4, 312 avaliações locais de consultas sem nota e nenhuma chamada ao modelo reproduziu o arquivo integral byte a byte. As 1.800 linhas da [triagem](../results/outcomes/triage.csv) também foram reproduzidas com a regra de desempate descrita abaixo. Os intervalos de 95% a seguir usam a média dos quatro conjuntos de saúde, exceto no voto.
 
 | Componente | Contraste | EX, pontos | Recusas corretas, pontos | Decisão |
 |---|---|---:|---:|---|
@@ -14,12 +16,12 @@ A P9.1 fechou com 50.593 notas, 37.191 chamadas e US$ 15,04. A tabela publicada 
 | Voto, em MIMIC-III e SIHRD9 | voto − H.10 sem doc. | +1,17 (−0,01 a 2,36) | −1,36 | Sai |
 
 - **Grafia.** Todo o ganho em saúde vem do MIMIC-IV, com 58 ganhos e 4 perdas. No SIHRD9, no eICU e no MIMIC-III a regra não mudou nenhuma nota.
-- **Descrições e catálogo.** O ganho em acertos tem o tamanho do ruído. No SIHRD9 há 5 acertos a menos. As recusas corretas melhoram: 47 a mais em 1.408, acima do ruído. A regra registrada não conta esse ganho, e não foi alterada depois do resultado. Se a recusa correta for prioridade, é preciso uma hipótese nova, com critério escrito antes de medir.
-- **Voto.** Falha nos dois critérios da [regra congelada](protocolo.md#voto-congelado). No Spider, 7 ganhos e 8 perdas.
+- **Descrições e catálogo.** Os dois intervalos de EX incluem zero. Em saúde, H.10 sem documentação ganhou 204 e perdeu 171 frente a D.1. Houve 47 recusas corretas a mais em 1.408, mas as recusas indevidas passaram de 77 para 121 em 3.733. O critério exige benefício em EX. Se a recusa correta for prioridade, é preciso uma hipótese nova, com critério escrito antes de medir.
+- **Voto.** Falha nos dois critérios da [regra congelada](protocolo.md#voto-congelado). No MIMIC-III, 33 ganhos e 29 perdas, com 458 recusas corretas contra 466 de 588. No SIHRD9, 12 ganhos e 4 perdas. No Spider, 7 ganhos e 8 perdas. Contra D.1, a média de confirmação foi +1,63 ponto (0,09 a 3,19). Esse comparador é secundário.
 - **Dicionário externo.** No SIHRD9, com o dicionário e sem indução são 312 acertos em 400. Com indução e sem o dicionário são 256, e sem nenhum dos dois, 261. As descrições induzidas não substituem o dicionário.
 - **Revisão com citação.** Sem dicionário não mudou nenhuma nota. Com dicionário, no SIHRD9, foi de 304 para 311. Continua fora do agente sem dicionário.
 
-**Ruído.** Nos três EHR, D.1, H.7 e o rascunho sem indução enviam o mesmo pedido. Entre esses três sorteios a média variou até 0,8 ponto em acertos e 0,85 ponto em recusas. Diferenças desse tamanho não indicam efeito.
+**Ruído.** Nos três EHR, D.1, H.7 e o rascunho sem indução enviam o mesmo pedido. Entre esses três sorteios a média variou até 0,8 ponto em acertos e 0,85 ponto em recusas. Essas variações ilustram a incerteza entre gerações. Três sorteios não estabelecem um limite de significância.
 
 **Código.** Os três componentes recusados continuam no agente até o fim da pontuação da correção e dos valores, que usa a mesma configuração. O padrão do agente só muda depois disso.
 
@@ -44,7 +46,7 @@ Coleta autorizada com teto de US$ 1,20. Três configurações nas 600 perguntas 
 
 ### Consultas idênticas recebem uma nota só
 
-Uma consulta do SIHRD9 levou 20 s em uma execução e passou de 30 s na outra, o que criava uma perda falsa para a correção, que nem tinha sido acionada. O executor passa a dar uma única nota por consulta e pergunta. A regra foi criada depois de ver o resultado e mudou só essa nota: sem ela, a correção teria +0,12 ponto (−0,75 a 1,09). Nos três conjuntos já fechados da P9.1 o problema não ocorre em 13.547 consultas.
+Uma consulta do SIHRD9 levou 20 s em uma execução e passou de 30 s na outra, o que criava uma perda falsa para a correção, que nem tinha sido acionada. O executor passa a dar uma única nota por consulta e pergunta. A regra foi criada depois de ver o resultado e mudou só essa nota: sem ela, a correção teria +0,12 ponto (−0,75 a 1,09). A verificação final da P9.1 está registrada acima.
 
 ### Coleta integral da correção e dos valores, registrada antes dos resultados
 

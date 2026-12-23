@@ -1,8 +1,9 @@
-"""Preview the branch in a separate Solaris folder, leaving the live capture alone."""
+"""Sync the public preview or the active Solaris panel, preserving its private capture."""
 
 import argparse
 from hashlib import sha256
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -15,9 +16,41 @@ PREVIEW = (
 TITLE = "04 - Painel do agente.html"
 
 
-def publish(path, data, *, check):
+CAPTURE = re.compile(rb"^    const capture=(?:null|\{[^\n]*\});$", re.M)
+EMPTY = b"    const capture=null;"
+BEGIN = b"<!-- healthbench:project -->"
+END = b"<!-- /healthbench:project -->"
+
+
+def live_panel(source, before):
+    if CAPTURE.findall(source) != [EMPTY]:
+        raise ValueError("Non-public source")
+    if before is None:
+        return source
+    saved = CAPTURE.findall(before)
+    if len(saved) != 1:
+        raise ValueError("Unexpected local capture")
+    return source.replace(EMPTY, saved[0])
+
+
+def live_goal(source, before):
+    section = BEGIN + b"\n" + source + b"\n" + END
+    if before is None:
+        return section + b"\n"
+    if (
+        before.count(BEGIN) != 1
+        or before.count(END) != 1
+        or before.index(BEGIN) >= before.index(END)
+    ):
+        raise ValueError("Reconcile the existing GOAL before linking the project")
+    return before.split(BEGIN)[0] + section + before.split(END)[1]
+
+
+def publish(path, data, *, check, transform=None):
     previous = path.with_name(f".{path.name}.sha256")
     before = path.read_bytes() if path.exists() else None
+    if transform:
+        data = transform(data, before)
     if before == data:
         return
     if check:
@@ -43,7 +76,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--previews", action="store_true")
+    parser.add_argument(
+        "--active",
+        action="store_true",
+        help="Update Solaris instead of the isolated preview",
+    )
     args = parser.parse_args()
+    target = PREVIEW.parent if args.active else PREVIEW
     for path, text in report.build():
         if path.read_text() != text:
             raise ValueError("Rebuild the public report before previewing")
@@ -54,14 +93,25 @@ def main():
         .read_text()
         .replace("(painel-agente.html)", "(04%20-%20Painel%20do%20agente.html)")
     )
-    url = "https://github.com/MaiconKevyn/general-health-agent/blob/reorganizacao/"
+    url = "https://github.com/MaiconKevyn/general-health-agent/blob/main/"
     goal = (
         goal.replace("](../", "](" + url)
+        .replace("](decisoes.md", "](" + url + "docs/decisoes.md")
         .replace("](exploracao.md", "](" + url + "docs/exploracao.md")
         .replace("](protocolo.md", "](" + url + "docs/protocolo.md")
     )
-    publish(PREVIEW / TITLE, data, check=args.check)
-    publish(PREVIEW / "00 - GOAL.md", goal.encode(), check=args.check)
+    publish(
+        target / TITLE,
+        data,
+        check=args.check,
+        transform=live_panel if args.active else None,
+    )
+    publish(
+        target / "00 - GOAL.md",
+        goal.encode(),
+        check=args.check,
+        transform=live_goal if args.active else None,
+    )
     if args.previews:
         with tempfile.TemporaryDirectory() as folder:
             subprocess.run(
@@ -71,11 +121,11 @@ def main():
                 raise ValueError("Panel changed during preview")
             for image in Path(folder).glob("Painel - *.png"):
                 publish(
-                    PREVIEW / "Diagramas" / image.name,
+                    target / "Diagramas" / image.name,
                     image.read_bytes(),
                     check=args.check,
                 )
-    print(PREVIEW)
+    print(target)
 
 
 if __name__ == "__main__":

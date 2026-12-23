@@ -2,7 +2,7 @@
 
 Agente experimental de Text-to-SQL para bancos de saúde. Recebe um banco desconhecido, aprende esquema, valores e relações sem regras escritas para aquele hospital, e responde em SQL ou se abstém. Não foi validado para decisões assistenciais.
 
-**Comece por [docs/projeto.md](docs/projeto.md)**, que traz a pergunta de pesquisa, o estado e a próxima decisão. Os números estão no [painel](docs/painel-agente.html).
+**Comece por [docs/projeto.md](docs/projeto.md)**, que traz a pergunta de pesquisa, o estado e a próxima decisão. O [painel](docs/painel-agente.html) separa a amostra da [P9.1 integral](results/p91/README.md). Consulte também a [triagem](docs/decisoes.md#triagem-da-correção-e-dos-valores).
 
 ## Como o repositório funciona
 
@@ -60,10 +60,10 @@ O roteiro completo está em [docs/protocolo.md](docs/protocolo.md#como-rodar).
 
 ## Histórico
 
-Os estudos de dezembro de 2026, com código, protocolos e relatórios, estão na tag [`paper2-pre-reorganizacao`](https://github.com/MaiconKevyn/general-health-agent/tree/paper2-pre-reorganizacao). O primeiro artigo está em `cbms-2027-famous-final`.
+Os estudos de dezembro de 2026, com código, protocolos e relatórios, estão na tag [`paper2-pre-reorganizacao`](https://github.com/MaiconKevyn/general-health-agent/tree/paper2-pre-reorganizacao). O [guia anterior com o fechamento da P9.1](https://github.com/MaiconKevyn/general-health-agent/blob/a2df9aac5ed7ea9b7911e19c12899955a020c825/docs/guia-experimentos-cbms.md) documenta o ambiente da execução integral. O primeiro artigo está em `cbms-2027-famous-final`.
 
 ## Desenvolvimento e auditoria
 
 A [trilha exploratória](docs/exploracao.md) mantém seleção de esquema e abstenção calibrada separadas do voto. O [protocolo](docs/protocolo.md#populações-e-controles) distingue G.1 de revisão após execução e explica as populações de cada controle. A [matriz](ablation/contrasts.csv) e os desfechos públicos alimentam o [painel interativo](docs/painel-agente.html). Para reconstruí-lo, execute `python3 -S -m ablation.report --write` e confira com `python3 -S -m ablation.report`. O teste `node tests/panel_preview.cjs` usa Playwright com Chromium e aceita `CHROME_CHANNEL=chrome` para o Chrome instalado.
 
-A prévia da branch usa uma pasta própria no Solaris. `python3 -S -m ablation.panel_sync --previews` valida o relatório, confere a navegação e exporta o painel público, o objetivo e as imagens. Confira os documentos com `python3 -S -m ablation.panel_sync --check`. O painel ativo da `main` e a captura privada permanecem intactos.
+A prévia usa uma pasta própria no Solaris. `python3 -S -m ablation.panel_sync --previews` valida o relatório, confere a navegação e exporta o painel público, o objetivo e as imagens. Confira os documentos com `python3 -S -m ablation.panel_sync --check`. Para publicar a versão da `main` no painel ativo, use `python3 -S -m ablation.panel_sync --active --previews` e confira com `python3 -S -m ablation.panel_sync --active --check`. A sincronização conserva a captura local e as notas ao redor da seção automática do GOAL. A primeira migração de documentos existentes exige conciliar as edições locais.

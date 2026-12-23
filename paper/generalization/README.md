@@ -4,7 +4,7 @@
 
 [Manuscrito](main.tex) · [Referências](references.bib) · [Projeto](../../docs/projeto.md) · [Regras de edição](../../AGENTS.md#artigo)
 
-**Rascunho.** O texto atual descreve a amostra de desenvolvimento de 600 perguntas. As tabelas integrais entram quando a pontuação da P9.1 fechar.
+**Rascunho.** O texto distingue o desenvolvimento, a P9.1 integral e a triagem de correção e valores. A seleção dos componentes usa os quatro conjuntos de saúde. A confirmação do voto segue a regra própria.
 
 O original fica em `Solaris/Papers/Towards Self-Adapting Text-to-SQL Agents for Healthcare — Autonomous Schema Discovery, Semantic Grounding and Cross-Database Generalization`. A pasta mantém o título antigo para não quebrar vínculos.
 
@@ -13,6 +13,8 @@ O original fica em `Solaris/Papers/Towards Self-Adapting Text-to-SQL Agents for 
 | Parte | Fonte |
 |---|---|
 | Tabela de desenvolvimento, controles de fonte, RQ1 e RQ2 | [results/outcomes/development.csv](../../results/outcomes/development.csv) e [results/contrasts.csv](../../results/contrasts.csv) |
+| Tabela III, resumo e RQ3/RQ5 | [Métricas](../../results/p91/metrics.csv), [contrastes](../../results/p91/contrasts.csv), [médias](../../results/p91/rq5.csv), [custos](../../results/p91/costs.csv) e [métodos dos intervalos](../../results/p91/README.md) |
+| Critério de seleção, voto e triagem | [Efeitos](../../results/effects.csv), [comparações pareadas](../../results/contrasts.csv), [desfechos da triagem](../../results/outcomes/triage.csv) e [diário](../../docs/decisoes.md) |
 | Decisões da revisão H.14 | [decisions.csv](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/2026-12-21-h14/decisions.csv) |
 | Séries integrais anteriores de D.1 | [MIMIC-IV](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/2026-12-19-d1/metrics.csv) e [MIMIC-III](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/2026-12-19-d1-transfer/metrics.csv) |
 | Planejador com e sem dicionário, 400 perguntas do SIHRD9 | [metrics.csv](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/2026-12-21-semantics/metrics.csv) |
@@ -29,7 +31,6 @@ python3 paper/build.py
 
 ## Antes de submeter
 
-- Trocar a amostra pela população integral e reescrever a escolha da candidata.
-- Declarar a versão do SQLite, o ruído entre gerações, o reuso dos conjuntos e as instruções ajustadas ao EHRSQL.
+- Conferir a decisão restante sobre correção e valores e detalhar as instruções ajustadas ao EHRSQL.
 - Confirmar autores, afiliações, revisão humana, uso de IA, permissões de dados e aprovação ética.
 - Rever formato e prazo na [chamada](https://2027.cbms-conference.org/call-for-papers).
