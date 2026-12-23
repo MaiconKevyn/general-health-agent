@@ -3,7 +3,7 @@
 from pathlib import Path
 import json
 
-from research.component_ablation import STUDY, V2, rows
+from research.component_ablation import STUDY, rows
 
 BASE = Path(__file__).resolve().parents[1]
 HTML = (BASE / "docs/painel-agente.html").read_text()
@@ -46,38 +46,36 @@ def test_preview_cells_match_registered_contrasts():
     assert list(embedded("pairs").items()) == list(expected.items())
 
 
-def test_preview_cases_use_only_paired_public_fields():
-    def by_key(path, arm=None):
-        return {
-            (row["dataset"], int(row["pair"])): row
-            for row in rows(path / "paired.csv")
-            if not arm or row["arm"] == arm
-        }
-
-    draft = by_key(BASE / "experiments/2026-12-21-h10")
-    review = by_key(BASE / "experiments/2026-12-21-h14")
-    without = by_key(V2 / "luna-sample", "h14_nodoc")
-    examples = embedded("cases")
-    assert len(examples) == 8
-    assert len({x["d"] for x in examples}) == 6
-    for item in examples:
-        key = item["d"], item["id"]
-        first, second = draft[key], review[key]
-        limited = without[key] if key[0] in {"bird", "spider", "sihrd9"} else second
-        assert item == dict(
-            d=key[0],
-            id=key[1],
-            draft=first["status"],
-            final=second["status"],
-            sources=[
-                int(first[k])
-                for k in ("declared", "observed", "inferred", "documented")
-            ],
-            route=second["route"],
-            decision=second["decision"],
-            source=second["source"],
-            ts=[float(r["elapsed_s"]) for r in (first, second)],
-            tokens=[int(r["input"]) + int(r["output"]) for r in (first, second)],
-            nodoc=limited["status"],
-            nd=limited["decision"],
-        )
+def test_project_plan_and_decision_evidence():
+    assert "const cases=" not in HTML and "tokens" not in HTML.lower()
+    assert HTML.count('status: "done"') == 2
+    assert HTML.count('status: "next"') == 1
+    assert HTML.count('status: "pending"') == 4
+    matrix = rows(STUDY / "matrix.csv")
+    health = {"sihrd9", "ehrsql", "eicu", "mimic_iii"}
+    comparisons = [
+        r
+        for r in matrix
+        if r["dataset"] in health
+        and r["arm"] == ("h14_nodoc" if r["dataset"] == "sihrd9" else "h14")
+    ]
+    # H.10 and H.14 agree on every paired EX and refusal outcome without documentation.
+    review = [r for r in comparisons if r["control"] in ("h10", "h10_nodoc")]
+    assert len(review) == 4
+    assert all(
+        int(r[k] or 0) == 0
+        for r in review
+        for k in ("gains", "losses", "refusal_gains", "refusal_losses")
+    )
+    refs = [r for r in comparisons if r["control"] == "h8"]
+    assert len(refs) == 4
+    for key, count in {
+        "hits": 202,
+        "control_hits": 198,
+        "gains": 18,
+        "losses": 14,
+        "refused": 68,
+        "control_refused": 64,
+    }.items():
+        assert sum(int(r[key] or 0) for r in refs) == count
+    assert "202 de 314" in HTML and "18 ganhos e 14 perdas" in HTML

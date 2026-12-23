@@ -6,15 +6,25 @@
 
 Abra o HTML localmente no navegador. No GitHub, baixe o arquivo primeiro. Funciona sem servidor, SDK, banco ou chave. Os links para o código abrem o GitHub. Os dados científicos da prévia estão fixados na revisão `64bca5f`.
 
-## Três formas de acompanhar
+## Quando terminamos?
 
-| Visualização | Quando usar | O que experimentar |
+O [painel](painel-agente.html) abre em **Projeto**. A sequência proposta fecha o desenvolvimento na amostra ao congelar uma configuração comum, justificar quais mecanismos ficam e registrar as limitações. **Arquitetura** explica o que já existe no código. **Ablação** mostra a evidência para decidir. A pontuação de uma execução anterior não marca uma etapa de pesquisa como concluída.
+
+| Etapa | Estado | Condição de encerramento |
 |---|---|---|
-| A · Arquitetura | Reunião de projeto ou início de uma sessão | Clique em **Revisar conflitos** e alterne o acesso à documentação. Abra a pergunta de pesquisa associada. |
-| B · Rastreamento | Investigar uma mudança ou falha | Compare os casos 17 e 14 do SIHRD9. Ambos tiveram uma alteração aceita. Só o primeiro recuperou o acerto. Veja também a abstenção no MIMIC-IV. |
-| C · Ablação | Escolher a próxima medição | Abra as 14 pendências, selecione uma célula e confira as dependências. Em **Próximos controles**, consulte os quatro controles propostos e os critérios para a finalista. |
+| Esquema e protocolo | Concluída | Adaptadores, amostra e separação do gabarito definidos |
+| Revisão sem documentação | Comparação concluída | H.14 e H.10 empataram sem ganhos ou perdas nos seis conjuntos. Priorizar a cadeia mais curta nesse cenário |
+| Catálogo e origem das evidências | Próxima decisão | Comparar D.1, H.8 e H.10. Usar CPT.NI e CPT.NONE para isolar fontes ou explicitar o limite de atribuição |
+| Valores e saída | Pendente | Resolver as três lacunas do SIHRD9 e verificar a contribuição final de candidatos e validação quando aplicável |
+| Perfis e relacionamentos | Pendente | Decidir sobre perfil e cobertura de junções, distinguindo os cinco pares de F.4 ainda ausentes |
+| Reparo de compilação | Pendente | Julgar os seis pares G.1 contra D.1 com Luna por EX, perdas e recusas |
+| Combinação e congelamento | Pendente | Comparar com os controles simples, retirar uma vez cada componente elegível e publicar uma única escolha |
 
-Recomendo abrir em **Arquitetura**, manter o resumo da rodada visível e entrar nas outras visões pelo componente. O mapa explica o método. O histórico de uma execução ajuda a explicar o comportamento observado. A matriz indica se ele se repete entre conjuntos.
+**Regra de parada proposta.** Limitar o ciclo aos 17 contrastes previstos e aos quatro controles CPT já propostos. Congelar a lista da finalista antes da avaliação conjunta. Uma rodada de remoção por componente elegível, sem busca recursiva de combinações. Para cada decisão, registrar manter, retirar ou inconclusivo, com evidência, consequência e justificativa. Células ausentes seguem marcadas na matriz. Fechar uma questão como inconclusiva exige registrar o impedimento e retirar a alegação correspondente. Só reabrir por falha de avaliação, vazamento ou quebra de comparabilidade. Outras ideias ficam em um ciclo futuro.
+
+**Critério de escolha.** Priorizar ganho médio de EX nos quatro conjuntos de saúde e conferir o ganho nos três EHR sem SIHRD9. Investigar quedas nas recusas corretas. Diante de benefício incerto, preferir a opção mais simples. Se a configuração mais complexa perder, o estudo também termina. Um esquema e famílias inéditos são necessários para confirmar transferência.
+
+As formas de combinar técnicas são abertas. A informação disponível em cada condição é delimitada. Por exemplo, observar que a admissão precede a alta não revela qual das duas datas rege o relatório mensal. Registrar essa ambiguidade evita transformar uma convenção ausente em mais uma rodada de engenharia.
 
 ## O agente atual
 
@@ -57,7 +67,7 @@ O diagrama mostra o caminho lógico. Um rascunho que se abstém não dispara exe
 
 ## O que já funciona
 
-A [matriz pública](../experiments/ablation/components/matrix.csv) fornece 78 células aplicáveis de 17 contrastes e seis conjuntos. A amostra fixa contém 100 perguntas por conjunto, uma passagem por condição aplicável, com 514 respondíveis e 86 irrespondíveis. O tempo do rastreamento soma as chamadas de rascunho e revisão registradas para o exemplo. Não se conhecem todos os horários de início e fim. Os oito exemplos foram escolhidos para ilustrar comportamentos diferentes.
+A [matriz pública](../experiments/ablation/components/matrix.csv) fornece 78 células aplicáveis de 17 contrastes e seis conjuntos. A amostra fixa contém 100 perguntas por conjunto, uma passagem por condição aplicável, com 514 respondíveis e 86 irrespondíveis. A aba Projeto é atualizada manualmente junto ao diário. A captura de execução fica nas abas técnicas.
 
 No botão **Ver execução**, o HTML aceita manualmente o JSON de contadores da P9.1. Na máquina que contém o diário, uma captura pode ser obtida na raiz com o comando abaixo. O [leitor](../research/priority9_status.py) abre o diário em leitura. Não inicia coleta, nova avaliação ou chamadas ao modelo.
 
@@ -67,14 +77,6 @@ python3 -S -m research.priority9_status runs/luna-priority9-20261222/real > runs
 
 O navegador exibe a data de modificação do arquivo importado. Não confundir essa data com o último evento. A versão pública começa desconectada. O protótipo só mantém os contadores carregados enquanto a página está aberta.
 
-## Proposta para a versão ao vivo
+## Como manter o foco
 
-1. **Ler o que já existe.** Implementar um leitor local separado do executor, limitado a pastas de rodadas registradas. Ler os contadores em modo somente leitura e publicar um resumo atômico com horário, fase, cobertura, último progresso e condição. Usar um leitor por protocolo. A P9.1 e a amostra de 600 têm denominadores diferentes.
-2. **Atualizar o painel.** Servir HTML e resumo na mesma origem local, restrita a `127.0.0.1`. Consultar o resumo a cada 15 segundos com a página aberta. Evitar varrer o diário inteiro nesse intervalo. Atualizar incrementalmente contadores leves e obter agregações caras sob demanda. Não habilitar inicialização, reinício ou cancelamento de coletas.
-3. **Distinguir fase de atividade.** Exibir “em execução” só com avanço recente ou sinal explícito do processo. Como ponto inicial, após 90 segundos sem sinal indicar “atividade não confirmada” e mostrar a última mudança. O fim da geração difere do fim da pontuação. Exigir marca de conclusão e recibos válidos para considerar o relatório concluído. Falha de leitura não zera o progresso.
-4. **Ligar componente, execução e evidência.** Relacionar versão, conjunto, condição, etapa, origem, reuso e resultado verificado. Manter o controle de acesso antes da indexação. Registrar a intervenção humana e distinguir evidência disponível, recuperada e citada. Quando faltarem tempos de etapas, mostrar “indisponível”. Se for necessário instrumentar o executor, versionar a mudança separadamente.
-5. **Validar a interface.** Testar retomada, contador sem avanço, arquivo ausente, duplicação de resultados, conclusão sem relatório e falha de validação. Conferir que o caso de um EHR sem dicionário aparece apenas uma vez. Comparar os totais do painel com os verificadores de origem.
-
-**Limite de privacidade.** Trabalhar com uma lista explícita de campos agregados e metadados permitidos. Não servir o diretório do repositório, o SQLite, perguntas, SQL, linhas clínicas, prompts, gabaritos ou chaves. Não enviar rastros a um serviço externo. Manter resultados parciais separados das conclusões. O uso da interface não adiciona chamadas de inferência.
-
-**Decisão pendente.** Escolher a tela inicial e o nível de detalhe desejado para o acompanhamento. Esta proposta não instala servidor nem modifica o agente ou o executor.
+Ao encerrar cada etapa, atualizar o [diário](plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) e o estado versionado no painel na mesma alteração. A lista de decisões é a referência. A atualização automática de contadores fica fora do escopo atual. O painel não inicia coletas nem envia dados.

@@ -148,6 +148,14 @@ Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver re
 
 **Critério e estado.** Manter contagens idênticas às fontes, distinguir código disponível, medição válida e decisão de adoção e mostrar pendências sem preencher efeitos fictícios. Conferir a rastreabilidade por pergunta sem enviar conteúdo do banco. Prévia navegável concluída, leitura automática pendente da escolha da visualização. Custo adicional previsto de US$ 0 em inferência. Sem coleta nova ou alteração nas variantes.
 
+### 22 de dezembro de 2026 · RQ1–RQ5 · Critério de encerramento do desenvolvimento
+
+**Direção.** A [sequência proposta de sete etapas](acompanhamento-agente.md#quando-terminamos) substitui a prioridade anterior de rastrear chamadas. Fechar uma questão requer registrar a evidência, a decisão e seus limites. O painel acompanha a conclusão do protocolo e da comparação de revisão sem documentação. A próxima decisão é a do catálogo.
+
+**Hipótese e comparação.** O catálogo H.10 pode melhorar a descrição simples H.8 sem regras institucionais. Na mesma amostra de seis conjuntos, os [pares registrados](../experiments/ablation/components/matrix.csv) permitem conferir a comparação em saúde. Sem documentação, H.10 e H.14 têm zero mudanças pareadas de EX e recusas. Logo, os pares de H.14 sem documentação contra H.8 também descrevem H.10 nesses desfechos. Foram 18 ganhos e 14 perdas em 314 respondíveis e 68 contra 64 recusas corretas em 86 irrespondíveis. A vantagem é exploratória. A H.14 documentada permanece uma condição distinta.
+
+**Critério, custo e estado.** Proposta de limitar o ciclo aos 17 contrastes registrados e quatro controles CPT, com uma única rodada de remoção dos componentes elegíveis da finalista. Julgar a configuração comum contra D.1 e H.8 por EX média em saúde, sensibilidade sem SIHRD9, recusas e simplicidade. Encerrar mesmo com resultado negativo. Confirmação externa em estudo separado. US$ 0 de API para a revisão de evidência existente. Custos das lacunas permanecem os da fila anterior e nenhuma coleta nova foi iniciada.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |

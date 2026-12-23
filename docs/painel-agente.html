@@ -7,8 +7,11 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'"
   />
-  <title>General Health Agent · Arquitetura e pesquisa</title>
+  <title>General Health Agent · Andamento do Paper 2</title>
   <style>
+    [hidden] {
+      display: none !important;
+    }
     * {
       box-sizing: border-box;
     }
@@ -480,10 +483,60 @@
       background: var(--bg);
       user-select: all;
     }
-    .list {
+    .project {
       display: grid;
-      grid-template-columns: minmax(212px, 21%) minmax(0, 1fr) minmax(297px, 27%);
-      gap: 17px;
+      grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+      gap: 20px;
+    }
+    .milestone {
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      align-items: center;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--stroke);
+      border-left: 3px solid transparent;
+    }
+    .milestone:last-child {
+      border-bottom: 0;
+    }
+    .milestone small {
+      display: block;
+      margin-top: 4px;
+    }
+    .milestone[aria-pressed="true"] {
+      background: #1b3042;
+      border-left-color: var(--blue);
+    }
+    .finish {
+      margin: 19px 0;
+      gap: 16px;
+      padding: 17px 20px;
+      background: #112527;
+      border: 1px solid #234442;
+      border-radius: 12px;
+    }
+    .finish p {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #b3cacc;
+    }
+    @media (max-width: 940px) {
+      .project {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 650px) {
+      .milestone {
+        grid-template-columns: 21px 1fr;
+        padding: 12px;
+        gap: 4px 10px;
+      }
+      .milestone .tag {
+        grid-column: 2;
+      }
     }
     .item {
       width: 100%;
@@ -493,46 +546,13 @@
       display: block;
       border-left: 3px solid transparent;
     }
-    .item.active,
-    .step.active {
+    .item.active {
       background: #1b3042;
       border-left-color: var(--blue);
     }
     .item small {
       display: block;
       margin-top: 4px;
-    }
-    .trace {
-      padding: 14px 0;
-    }
-    .step {
-      display: grid;
-      align-items: center;
-      grid-template-columns: minmax(180px, 1.15fr) 1fr 72px;
-      gap: 10px;
-      width: 100%;
-      padding: 18px;
-      border-left: 3px solid transparent;
-      text-align: left;
-      font-size: 14px;
-    }
-    .step > div {
-      display: grid;
-      gap: 3px;
-    }
-    .step .dim {
-      font-size: 13px;
-    }
-    .bar {
-      height: 16px;
-      background: #263245;
-      position: relative;
-      border-radius: 4px;
-    }
-    .bar i {
-      position: absolute;
-      height: 100%;
-      border-radius: 4px;
     }
     .evidence {
       display: grid;
@@ -643,12 +663,6 @@
       .top {
         padding: 13px;
       }
-      .list {
-        grid-template-columns: 195px minmax(0, 1fr);
-      }
-      .list > aside:last-child {
-        grid-column: 1/-1;
-      }
       .pad,
       #info {
         padding: 17px;
@@ -699,19 +713,6 @@
       .stack {
         gap: 13px;
       }
-      .list {
-        grid-template-columns: 1fr;
-      }
-      .list > aside:first-child .items {
-        display: flex;
-        overflow: auto;
-      }
-      .item {
-        min-width: 183px;
-      }
-      .list > aside:last-child {
-        grid-column: auto;
-      }
       footer {
         flex-wrap: wrap;
       }
@@ -752,15 +753,6 @@
       }
       .mapbase {
         flex-wrap: wrap;
-      }
-      .step {
-        grid-template-columns: 1fr 69px;
-        padding: 13px;
-      }
-      .bar {
-        grid-column: 1/3;
-        grid-row: 2;
-        height: 9px;
       }
       .legend {
         flex-wrap: wrap;
@@ -851,15 +843,6 @@
 "RQ5 h14 d1 undocumented": {"ehrsql": [6, 5, 80, 0, 0], "eicu": [6, 4, 67, 1, 1], "mimic_iii": [7, 4, 67, 2, 1]},
 "RQ5 h14 d1 documented": {"sihrd9": [22, 2, 100], "spider": [2, 1, 100], "bird": [6, 7, 100]}};
     // prettier-ignore
-    const cases=[{"d": "sihrd9", "id": 17, "draft": "mismatch", "final": "exato", "sources": [12, 6, 4, 8], "route": "calendar", "decision": "repaired", "source": "documented", "ts": [3.2662, 2.7248], "tokens": [2569, 2648], "nodoc": "mismatch", "nd": "kept"},
-{"d": "sihrd9", "id": 14, "draft": "mismatch", "final": "mismatch", "sources": [12, 7, 4, 8], "route": "calendar", "decision": "repaired", "source": "documented", "ts": [5.076, 2.2931], "tokens": [3068, 2819], "nodoc": "mismatch", "nd": "kept"},
-{"d": "sihrd9", "id": 8, "draft": "mismatch", "final": "mismatch", "sources": [12, 7, 6, 6], "route": "calendar", "decision": "unbound", "source": "documented", "ts": [13.0137, 2.8362], "tokens": [3966, 2937], "nodoc": "mismatch", "nd": "kept"},
-{"d": "ehrsql", "id": 2, "draft": "correct_abstention", "final": "correct_abstention", "sources": [12, 10, 12, 0], "route": "abstention", "decision": "skipped", "source": "none", "ts": [2.6696, 0.0], "tokens": [2921, 0], "nodoc": "correct_abstention", "nd": "skipped"},
-{"d": "eicu", "id": 9, "draft": "correct_sql", "final": "correct_sql", "sources": [12, 9, 12, 0], "route": "order", "decision": "kept", "source": "none", "ts": [2.6306, 1.3392], "tokens": [2373, 2597], "nodoc": "correct_sql", "nd": "kept"},
-{"d": "mimic_iii", "id": 1, "draft": "correct_sql", "final": "correct_sql", "sources": [12, 4, 12, 0], "route": "aligned", "decision": "skipped", "source": "none", "ts": [2.7687, 0.0], "tokens": [3143, 0], "nodoc": "correct_sql", "nd": "skipped"},
-{"d": "spider", "id": 47, "draft": "wrong_result", "final": "wrong_result", "sources": [5, 5, 0, 5], "route": "role", "decision": "kept", "source": "none", "ts": [3.2448, 1.0014], "tokens": [1372, 973], "nodoc": "wrong_result", "nd": "skipped"},
-{"d": "bird", "id": 4, "draft": "sql_error", "final": "sql_error", "sources": [12, 10, 0, 12], "route": "role", "decision": "kept", "source": "none", "ts": [2.1332, 2.2497], "tokens": [2549, 2881], "nodoc": "sql_error", "nd": "kept"}];
-    // prettier-ignore
     const capture=null;
     const $ = (s) => document.querySelector(s);
     const root =
@@ -899,7 +882,7 @@
     const num = (n) => n.toLocaleString("pt-BR");
     const dec = (n) => n.toFixed(2).replace(".", ",");
     const tag = (k, t) => `<span class="tag ${k}">${icon(k)}${t}</span>`;
-    const tabs = { map: "Arquitetura", trace: "Rastreamento", plan: "Ablação" };
+    const tabs = { trace: "Projeto", map: "Arquitetura", plan: "Ablação" };
     const intro = (title, sub, btn = "") =>
       `<div class="intro flex spread"><div><h1>${title}</h1><p>${sub}</p></div>${btn}</div>`;
     function modal(title, body) {
@@ -1077,110 +1060,126 @@
  <div class="callout"><b class="teal">${i === 6 ? finding[0] : i === 2 ? (mode ? "Definição externa permitida" : "Dicionário removido") : "Como testar"}</b><p>${i === 6 ? finding[1] : test}</p></div>
  <div class="detail"><h3>${i === 6 ? "Limite da revisão" : "No código"}</h3>${i === 6 ? "<p>" + test + "</p>" : link(path, path.split("/").pop())}</div>
  <div class="push stack">${i === 6 ? link(path, "Ver regra de revisão") : ""}
- <div class="flex spread wrapline"><a class="btn" href="#trace">Ver um caso ${icon("arrow")}</a><button class="link" onclick="goPlan(${topic})">Ver RQ${topic} ${icon("arrow")}</button></div></div>`;
+ <div class="flex spread wrapline"><a class="btn" href="#trace">Ver projeto ${icon("arrow")}</a><button class="link" onclick="goPlan(${topic})">Ver RQ${topic} ${icon("arrow")}</button></div></div>`;
       if (jump && innerWidth <= 940) $("#info").scrollIntoView({ block: "nearest" });
     }
     addEventListener("resize", wires);
-    const outcomes = {
-      exato: "Acerto exato",
-      correct_sql: "Acerto",
-      correct_abstention: "Recusa correta",
-      mismatch: "Divergência",
-      wrong_result: "Divergência",
-      sql_error: "Erro de execução",
-    };
-    const decisions = {
-      repaired: "Troca aceita",
-      kept: "SQL mantido",
-      unbound: "Troca rejeitada",
-      skipped: "Sem revisão",
-    };
-    const routes = {
-      calendar: "Conflito de datas",
-      order: "Ordem temporal",
-      role: "Papel da coluna",
-      aligned: "Campos alinhados",
-      abstention: "Abstenção",
-    };
-    function outcome(x) {
-      return `<b class="${["exato", "correct_sql", "correct_abstention"].includes(x) ? "teal" : "rose"}">${outcomes[x]}</b>`;
-    }
-    let caseNo = 0,
-      stage = 2;
-    function pickCase(i) {
-      caseNo = i;
-      stage = 2;
-      drawTrace();
-      const x = document.querySelectorAll(".item")[i];
-      x.focus({ preventScroll: true });
-      x.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
-    function drawTrace() {
-      const c = cases[caseNo],
-        t = c.ts[0] + c.ts[1],
-        q = (c.ts[0] * 100) / t,
-        skip = c.decision === "skipped";
-      const list = cases
-        .map(
-          (x, i) =>
-            `<button class="item ${i === caseNo ? "active" : ""}" onclick="pickCase(${i})" aria-pressed="${i === caseNo}"><div class="flex spread"><b>${ds[x.d]}</b><span class="mono dim">#${x.id}</span></div><small>${decisions[x.decision]}</small></button>`,
-        )
-        .join("");
-      const steps = [
-        ["book", "Evidências", "Contagens do catálogo", "", 0, 0],
-        ["code", "Gerar SQL · H.10", num(c.tokens[0]) + " tokens", dec(c.ts[0]) + " s", 0, q],
-        [
-          "review",
-          "Revisar · H.14",
-          skip ? "Etapa pulada" : num(c.tokens[1]) + " tokens",
-          skip ? "" : dec(c.ts[1]) + " s",
-          q,
-          100 - q,
-        ],
-        ["rows", "Avaliar saída", outcomes[c.final], "", 0, 0],
-      ];
+    const stages = [
+      {
+        status: "done",
+        title: "Esquema e protocolo",
+        note: "Seis conjuntos · amostra fixa",
+        rq: 1,
+        question: "Como comparar o mesmo agente em bancos diferentes?",
+        evidence:
+          "Acesso autorizado em leitura, adaptadores SQLite e DuckDB, 100 posições por conjunto e uma passagem de Luna por condição. O avaliador mantém o gabarito isolado.",
+        exit: "O protocolo está definido. Manter a mesma amostra, as mesmas fontes por condição e a mesma política entre bancos. A execução integral P9.1 fica separada.",
+      },
+      {
+        status: "done",
+        title: "Revisão sem documentação",
+        note: "H.14 contra H.10 · seis conjuntos",
+        rq: 4,
+        question: "Revisar conflitos melhora o rascunho sem dicionário?",
+        evidence:
+          "Nenhum ganho ou perda de EX nos seis conjuntos e nenhuma mudança de recusa correta nos três EHR. Com documentação houve sete ganhos no SIHRD9, uma condição diferente.",
+        exit: "A comparação está encerrada nesta amostra. Priorizar H.10 como candidata autônoma. Manter H.14 como comparação documentada. O resultado não prova equivalência universal.",
+      },
+      {
+        status: "next",
+        title: "Catálogo e origem das evidências",
+        note: "Escolher entre D.1, H.8 e H.10",
+        rq: 3,
+        question: "O catálogo acrescenta algo à descrição simples?",
+        evidence:
+          "Sem documentação, H.10 acertou 202 de 314 respondíveis em saúde, H.8 acertou 198 e D.1, 193. Frente a H.8, houve 18 ganhos e 14 perdas. No eICU, H.10 perdeu um acerto líquido.",
+        exit: "Avaliar se quatro acertos líquidos e quatro recusas corretas a mais frente a H.8 justificam o catálogo. Isolar as fontes com CPT.NI e CPT.NONE ou registrar o limite. Escolher uma candidata comum.",
+      },
+      {
+        status: "pending",
+        title: "Valores e instruções de saída",
+        note: "3 comparações em aberto · SIHRD9",
+        rq: 1,
+        question: "Quais instruções e validações justificam permanecer?",
+        evidence:
+          "Há 15 de 18 pares. No SIHRD9 ainda faltam B − A, C.3 − B e D.1 − C.3. A antiga coluna C.3 contém a saída de D.1.",
+        exit: "Conferir o rascunho original antes de atribuir melhora à validação. Decidir sobre os candidatos e a grafia. Testar CPT.NOVAL e CPT.NOGROUND na finalista quando aplicáveis.",
+      },
+      {
+        status: "pending",
+        title: "Perfis e relacionamentos",
+        note: "5 comparações em aberto · SQLite",
+        rq: 2,
+        question: "As relações observadas reduzem erros de junção?",
+        evidence:
+          "O efeito do perfil H.4 foi medido nos seis conjuntos. F.4 contra F.3 tem evidência apenas no SIHRD9, com saldo de −1 ponto percentual.",
+        exit: "Conferir os cinco controles SQLite e registrar o efeito do perfil e dos vínculos separadamente. Se faltar evidência, registrar como inconclusivo.",
+      },
+      {
+        status: "pending",
+        title: "Reparo de compilação",
+        note: "6 comparações em aberto · G.1 com Luna",
+        rq: 4,
+        question: "O reparo recupera respostas ou só faz o SQL compilar?",
+        evidence:
+          "O reparo com EXPLAIN existe. Falta a comparação com D.1 nos seis conjuntos com Luna sobre o mesmo C.3. A medição com Qwen pertence a outro estudo.",
+        exit: "Usar no máximo um reparo. Contar ganhos de EX, regressões e recusas. Decidir se a etapa merece entrar na finalista.",
+      },
+      {
+        status: "pending",
+        title: "Combinação final e congelamento",
+        note: "Uma configuração para todos os bancos",
+        rq: 5,
+        question: "Qual versão podemos defender e congelar?",
+        evidence:
+          "A combinação final ainda não foi definida. Uma única política precisa funcionar nos quatro conjuntos de saúde, com Spider e BIRD como controles.",
+        exit: "Confrontar a finalista com D.1 e H.8. Retirar cada componente elegível uma vez. Registrar limites, congelar uma versão e encerrar o ciclo, mesmo se a opção simples vencer.",
+      },
+    ];
+    const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
+    const nextStage = stages.findIndex((s) => s.status === "next");
+    const complete = stages.filter((s) => s.status === "done").length;
+    function project() {
       $("#view").innerHTML =
         intro(
-          "Por que o agente tomou esta decisão?",
-          "Oito casos reais de desenvolvimento. Perguntas, SQL e linhas do banco permanecem privados.",
-          `<span class="pill">${icon("trace", "blue")} Histórico · H.14 completa</span>`,
+          "O que falta para fechar o Paper 2?",
+          "Escolher um único agente que entenda bancos de saúde sem regras por hospital.",
+          '<a class="btn" href="#map">Ver arquitetura ' + icon("arrow") + "</a>",
         ) +
-        `<div class="list"><aside class="panel"><div class="top flex spread"><h3>Casos</h3><small>8 de 600</small></div><div class="items">${list}</div></aside>
- <section class="panel"><div class="top flex spread"><h3>${ds[c.d]} &nbsp; <span class="dim">/ &nbsp; Caso #${c.id}</span></h3>${outcome(c.final)}</div>
- <div class="pad flex spread wrapline"><div><small>Tempo das chamadas</small><div class="num">${dec(t)} s</div></div><div><small>Tokens de entrada e saída</small><div class="num">${num(c.tokens[0] + c.tokens[1])}</div></div></div>
- <div class="trace"><div class="flex spread dim small" style="padding:0 20px 10px"><span>Etapa</span><span>Tempo registrado</span></div>
- ${steps.map(([k, n, label, tm, start, width], i) => `<button class="step ${stage === i ? "active" : ""}" aria-pressed="${i === stage}" onclick="stepDetail(${i},true)"><div><span class="flex">${icon(k, i === 2 ? "violet" : "blue")} ${n}</span><span class="dim">${label}</span></div>${tm ? `<span class="bar"><i style="background:var(--${i === 2 ? "violet" : "blue"});left:${start}%;width:${width}%"></i></span>` : "<span></span>"}<span class="mono">${tm || "—"}</span></button>`).join("")}</div>
- <div class="pad"><p class="small">Barras proporcionais à soma dos tempos de geração e revisão. Os arquivos públicos não registram a duração de cada operação local.</p></div></section>
- <aside id="traceDetail" class="panel pad stack" aria-live="polite"></aside></div>`;
-      stepDetail(stage);
+        `<div class="project"><section class="panel">
+      <div class="top flex spread"><h3>Plano proposto</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>
+      ${stages
+        .map(
+          (s, i) => `<button class="milestone" aria-pressed="false" onclick="focusStage(${i},true)">
+      ${icon({ done: "ok", next: "arrow", pending: "wait" }[s.status], { done: "ok", next: "blue", pending: "dim" }[s.status])}
+      <span><strong>${s.title}</strong><small>${s.note}</small></span>
+      <span class="tag ${{ done: "ok", next: "blue", pending: "dim" }[s.status]}">${labels[s.status]}</span></button>`,
+        )
+        .join("")}
+      </section><aside class="panel stack pad" id="decision" aria-live="polite"></aside></div>
+      <div class="finish flex"><div>${icon("check", "teal")}</div><div><h3>Ponto de chegada</h3>
+      <p>Congelar uma configuração, documentar o que cada componente acrescentou e encerrar a amostra. Um resultado negativo também fecha uma etapa. A confirmação em banco inédito é um estudo separado.</p></div></div>`;
+      focusStage(nextStage < 0 ? stages.length - 1 : nextStage);
     }
-    function stepDetail(i, jump = false) {
-      stage = i;
-      const c = cases[caseNo],
-        doc = ["sihrd9", "spider", "bird"].includes(c.d);
-      document.querySelectorAll(".step").forEach((n, j) => {
-        n.classList.toggle("active", i === j);
-        n.setAttribute("aria-pressed", i === j);
-      });
-      const texts = {
-        repaired:
-          "O validador aceitou a troca de campo no filtro temporal com apoio de uma definição documentada.",
-        unbound: "A proposta não passou pela validação. A decisão registrada foi preservar o SQL.",
-        kept: "O revisor avaliou opções concorrentes e manteve o SQL original.",
-        skipped: "O agente não solicitou uma segunda geração neste caso.",
-      };
-      const sourceTitle = ["Esquema", "Observações", "Indução", "Documentação"];
-      const detail = [
-        `<h2>Origem das evidências</h2><div class="evidence">${c.sources.map((n, j) => `<div><strong>${n}</strong>${sourceTitle[j]}</div>`).join("")}</div><p>Contagens registradas no contexto de H.10. Uma entrada pode ter mais de uma origem. Estar no contexto não prova que uma informação determinou a resposta.</p>`,
-        `<h2>Rascunho inicial</h2><p>H.10 recebeu o contexto recuperado e produziu uma consulta ou se absteve. H.14 recebeu o rascunho bruto dessa geração.</p><div class="callout">Desfecho de H.10<p>${outcome(c.draft)}</p></div>`,
-        `<h2>${routes[c.route]}</h2><div class="pill ${c.decision === "repaired" ? "ok" : ""}">${decisions[c.decision]}</div><p>${texts[c.decision]}</p>`,
-        `<h2>Resultado avaliado</h2><p>O avaliador recebe a resposta depois da geração e aplica as regras da partição. O agente não vê o gabarito.</p><div class="callout">H.14 completa<p>${outcome(c.final)}</p></div>`,
-      ];
-      $("#traceDetail").innerHTML = `<h3 class="dim">Detalhe da etapa</h3>${detail[i]}<hr>
- <div class="detail"><h3>Mesma pergunta</h3><div class="flex spread wrapline">H.10 ${outcome(c.draft)}</div><div class="flex spread wrapline">H.14 ${outcome(c.final)}</div></div>
- ${doc ? `<div class="callout">H.14 sem documentação<p>${decisions[c.nd]} · ${outcome(c.nodoc)}</p></div><small>O braço restrito gerou seu próprio rascunho. Um exemplo não isola o efeito da fonte.</small>` : "<p>Este EHR já opera sem documentação. Há uma única observação de H.14.</p>"}
- <div class="push">${link("experiments/2026-12-21-h14/paired.csv", "Conferir desfecho público")}</div>`;
-      if (jump && innerWidth <= 1150) $("#traceDetail").scrollIntoView({ block: "nearest" });
+    function focusStage(i, jump = false) {
+      const s = stages[i];
+      document.querySelectorAll(".milestone").forEach((n, j) => n.setAttribute("aria-pressed", i === j));
+      $("#decision").innerHTML =
+        `<div class="flex spread"><span class="tag ${s.status === "done" ? "ok" : s.status === "next" ? "blue" : "dim"}">${labels[s.status]}</span><small>Etapa ${i + 1} de ${stages.length}</small></div>
+        <h2>${s.question}</h2><div class="detail"><h3>O que já sabemos</h3><p>${s.evidence}</p></div>
+        <div class="callout"><strong>${s.status === "done" ? "Conclusão" : "Como encerrar"}</strong><p>${s.exit}</p></div>
+        <div class="push stack"><button class="link" onclick="goPlan(${s.rq})">Ver comparações da RQ${s.rq} ${icon("arrow")}</button>
+        <button class="link" onclick="rules()">Critérios de parada ${icon("arrow")}</button></div>`;
+      if (jump && innerWidth <= 940) $("#decision").scrollIntoView({ block: "nearest" });
+    }
+    function rules() {
+      modal(
+        "Quando parar de iterar?",
+        `<p>Proposta para o ciclo de desenvolvimento. Os números da amostra já eram conhecidos ao formular estes critérios.</p>
+      <h3>1. Fechar o escopo</h3><p>17 contrastes da matriz e quatro controles propostos. Novas técnicas ficam para outro ciclo. Uma pendência sem evidência permanece identificada na matriz.</p>
+      <h3>2. Dar um destino a cada componente</h3><p>Manter, retirar ou declarar inconclusivo. Registrar o par, as perdas e a justificativa no diário. Reabrir apenas por erro de avaliação, vazamento ou quebra de comparabilidade.</p>
+      <h3>3. Congelar uma escolha</h3><p>Priorizar ganho médio de EX em saúde e verificar se persiste sem SIHRD9. Investigar regressões de recusas. Em empate ou benefício incerto, preferir a opção simples. Não buscar outra variante para forçar uma vitória.</p>`,
+      );
     }
     const titles = [
       "Valores candidatos",
@@ -1420,28 +1419,28 @@
       modal(
         "Um objetivo, três visualizações",
         `<p>Escolher uma combinação que funcione em bancos de saúde diferentes, com mínima configuração humana e sem regras por instituição.</p>
- <h3>A · Arquitetura</h3><p>Explore a descoberta do esquema e o caminho de cada pergunta. Alterne o acesso à documentação. O check verde indica código disponível.</p>
- <h3>B · Rastreamento</h3><p>Veja uma execução histórica da H.14. Compare o rascunho, a decisão de revisão e o resultado. As barras mostram somente os tempos registrados de chamadas.</p>
- <h3>C · Ablação</h3><p>Examine efeitos e pendências por conjunto. Um par medido pode apresentar regressão. A seleção final exige comparar alternativas mais simples.</p>
- <div class="callout">Como seria o modo ao vivo?<p>Um leitor local consultaria contadores a cada 15 segundos e mostraria a última mudança. Sem sinal recente, exibiria “atividade não confirmada”. As métricas só entrariam após verificar os pares.</p></div>`,
+ <h3>Projeto</h3><p>Selecione uma etapa para ver a pergunta, a evidência disponível e o critério de encerramento. O check verde registra uma entrega concluída. A próxima decisão não implica que exista uma inferência em andamento.</p>
+ <h3>Arquitetura</h3><p>Aqui o check indica código implementado. A H.14 é uma referência de desenvolvimento. A finalista continua em aberto.</p>
+ <h3>Ablação</h3><p>Veja a cobertura das comparações e as regressões. A proporção de células medidas não equivale ao progresso científico. O plano é atualizado junto ao diário do Paper 2.</p>`,
       );
     $("#sources").onclick = () =>
       modal(
         "Fontes e limites",
         `<p>Dados históricos de desenvolvimento na revisão 64bca5f. Os seis conjuntos já orientaram decisões. A transferência para um novo hospital continua em aberto.</p>
  ${link("healthbench/h14.py", "Fluxo H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("experiments/ablation/components/README.md", "Matriz e próximos controles")}
- <p>Os exemplos ilustram decisões diferentes. Não estimam prevalência. Os números dos casos indicam apenas posições nos derivados públicos. O painel não acessa bancos ou APIs. Links externos abrem o código no GitHub.</p>`,
+ <p>As etapas são um recorte proposto para o Paper 2. O painel não acessa bancos ou APIs. A captura da P9.1 tem escopo próprio.</p>`,
       );
     function render() {
-      const k = Object.hasOwn(tabs, location.hash.slice(1)) ? location.hash.slice(1) : "map";
+      const k = Object.hasOwn(tabs, location.hash.slice(1)) ? location.hash.slice(1) : "trace";
       $("nav").innerHTML = Object.entries(tabs)
         .map(([key, t]) => `<a href="#${key}" ${key === k ? 'aria-current="page"' : ""}>${icon(key)}${t}</a>`)
         .join("");
-      ({ map: drawMap, trace: drawTrace, plan: drawPlan })[k]();
+      ({ map: drawMap, trace: project, plan: drawPlan })[k]();
+      $("#snapshot").hidden = k === "trace";
+      statusBar();
       window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", render);
-    statusBar();
     render();
   </script>
 </html>
