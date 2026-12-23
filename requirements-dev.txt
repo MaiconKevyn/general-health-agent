@@ -1,0 +1,4 @@
+# Ambiente completo: agente, ablação e testes. Os arquivos anteriores têm hash em estudos publicados.
+-r requirements-d1.txt
+pyyaml==6.0.3
+duckdb==1.5.5
