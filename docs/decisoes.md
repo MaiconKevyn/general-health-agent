@@ -38,7 +38,7 @@ Sem dicionário, H.14 não mudou nenhum acerto em relação a H.10. Com dicioná
 
 H.20 (sondas locais) não alterou nenhuma previsão em 40 revisões. H.21 (escolha entre duas consultas) somou um acerto em 314. Nenhuma entra na candidata.
 
-## Coleta proposta, sem autorização
+## Coleta autorizada em 22 de dezembro de 2026, teto de US$ 1,20
 
 Uma só coleta na amostra de 600 perguntas, com três configurações: `h10_nodoc`, `repair` e `cpt_noval`. As duas primeiras partem do mesmo rascunho.
 
