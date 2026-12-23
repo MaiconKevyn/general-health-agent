@@ -2,7 +2,7 @@
 
 **O maior ganho observado está em definir a saída solicitada antes de gerar SQL.** No EHRSQL, 185 consultas divergentes devolveram várias colunas. Em 97 delas, uma das colunas já continha a resposta esperada. No BIRD, a prioridade é interpretar códigos e marcadores de ausência. No Spider, as maiores fontes de divergência são a população considerada, a interpretação de empates e as convenções dos gabaritos.
 
-[Resultados A × B](../resultado-baseline-b.md) · [Inventário de 946 falhas](erros.csv) · [36 casos revisados](revisao.csv) · [Consultas no relatório local](../../runs/baseline-b/report.html)
+[Resultados A × B](https://github.com/MaiconKevyn/general-health-agent/blob/0c93c964b98311ad4ae4073aa8f2abb0612358b8/docs/resultado-baseline-b.md) · [Inventário de 946 falhas](erros.csv) · [36 casos revisados](revisao.csv) · [Consultas no relatório local](../../runs/baseline-b/report.html)
 
 ## 1. O que permaneceu e o que piorou
 

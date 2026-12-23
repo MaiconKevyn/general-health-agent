@@ -1,6 +1,6 @@
 # D.1 no eICU e MIMIC-III · O efeito do avaliador sobre os valores
 
-[Protocolo e comandos](../experiments/2026-12-19-d1-transfer/README.md) · [Comparações](../experiments/2026-12-19-d1-transfer/paired.csv) · [Métricas](../experiments/2026-12-19-d1-transfer/metrics.csv) · [Estudo de A a C.3](resultados-transferencia.md) · [Artigo](../paper/main.tex)
+[Protocolo e comandos](../experiments/2026-12-19-d1-transfer/README.md) · [Comparações](../experiments/2026-12-19-d1-transfer/paired.csv) · [Métricas](../experiments/2026-12-19-d1-transfer/metrics.csv) · [Estudo de A a C.3](https://github.com/MaiconKevyn/general-health-agent/blob/0c93c964b98311ad4ae4073aa8f2abb0612358b8/docs/resultados-transferencia.md) · [Artigo](../paper/main.tex)
 
 **Resultado principal.** No EHRSQL original, o pós-processador converte toda a consulta para minúsculas, inclusive os literais. Após essa etapa, os 3.578 SQLs ou decisões de abstenção do D.1 coincidem exatamente com C.3. O efeito incremental observado do D.1 é zero nos dois bancos. A vantagem de C.3 sobre A permanece, mas não se pode atribuí-la ao validador.
 

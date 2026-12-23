@@ -1,0 +1,233 @@
+family,rq,dataset,arm,control,observed_control,status,answerable,unanswerable,hits,control_hits,gains,losses,delta_pp,refused,control_refused,refusal_gains,refusal_losses,scope,question
+v2,RQ1,sihrd9,b,a,,rodar_a_b,100,0,,,,,,,,,,all,Qual o efeito dos candidatos de valores?
+v2,RQ1,spider,b,a,a,disponivel,100,0,79,78,2,1,1.0000,,,,,all,Qual o efeito dos candidatos de valores?
+v2,RQ1,bird,b,a,a,disponivel,100,0,49,47,9,7,2.0000,,,,,all,Qual o efeito dos candidatos de valores?
+v2,RQ1,ehrsql,b,a,a,disponivel,80,20,43,36,11,4,8.7500,15,17,0,2,all,Qual o efeito dos candidatos de valores?
+v2,RQ1,eicu,b,a,a,disponivel,67,33,32,34,1,3,-2.9851,25,28,1,4,all,Qual o efeito dos candidatos de valores?
+v2,RQ1,mimic_iii,b,a,a,disponivel,67,33,25,23,5,3,2.9851,23,29,0,6,all,Qual o efeito dos candidatos de valores?
+v2,RQ1,sihrd9,c3,b,,rodar_b,100,0,,,,,,,,,,all,Qual o efeito conjunto das instruções de saída?
+v2,RQ1,spider,c3,b,b,disponivel,100,0,80,79,2,1,1.0000,,,,,all,Qual o efeito conjunto das instruções de saída?
+v2,RQ1,bird,c3,b,b,disponivel,100,0,45,49,3,7,-4.0000,,,,,all,Qual o efeito conjunto das instruções de saída?
+v2,RQ1,ehrsql,c3,b,b,disponivel,80,20,58,43,16,1,18.7500,17,15,2,0,all,Qual o efeito conjunto das instruções de saída?
+v2,RQ1,eicu,c3,b,b,disponivel,67,33,40,32,12,4,11.9403,26,25,2,1,all,Qual o efeito conjunto das instruções de saída?
+v2,RQ1,mimic_iii,c3,b,b,disponivel,67,33,39,25,14,0,20.8955,25,23,2,0,all,Qual o efeito conjunto das instruções de saída?
+v2,RQ1,sihrd9,d1,c3,,extrair_p9_apos_validacao,100,0,,,,,,,,,,all,Quanto a grafia local recupera no mesmo SQL?
+v2,RQ1,spider,d1,c3,c3r,disponivel,100,0,79,79,0,0,0.0000,,,,,all,Quanto a grafia local recupera no mesmo SQL?
+v2,RQ1,bird,d1,c3,c3r,disponivel,100,0,55,53,2,0,2.0000,,,,,all,Quanto a grafia local recupera no mesmo SQL?
+v2,RQ1,ehrsql,d1,c3,c3r,disponivel,80,20,63,58,6,1,6.2500,16,16,0,0,all,Quanto a grafia local recupera no mesmo SQL?
+v2,RQ1,eicu,d1,c3,c3,disponivel,67,33,40,40,0,0,0.0000,26,26,0,0,all,Quanto a grafia local recupera no mesmo SQL?
+v2,RQ1,mimic_iii,d1,c3,c3,disponivel,67,33,39,39,0,0,0.0000,25,25,0,0,all,Quanto a grafia local recupera no mesmo SQL?
+v2,RQ2,sihrd9,h4,d1,d1,disponivel,100,0,54,51,6,3,3.0000,,,,,all,O perfil ajuda mantendo candidatos?
+v2,RQ2,spider,h4,d1,d1,disponivel,100,0,80,79,1,0,1.0000,,,,,all,O perfil ajuda mantendo candidatos?
+v2,RQ2,bird,h4,d1,d1,disponivel,100,0,54,55,10,11,-1.0000,,,,,all,O perfil ajuda mantendo candidatos?
+v2,RQ2,ehrsql,h4,d1,d1,disponivel,80,20,63,63,3,3,0.0000,16,16,1,1,all,O perfil ajuda mantendo candidatos?
+v2,RQ2,eicu,h4,d1,d1,disponivel,67,33,40,40,5,5,0.0000,25,26,1,2,all,O perfil ajuda mantendo candidatos?
+v2,RQ2,mimic_iii,h4,d1,d1,disponivel,67,33,41,39,6,4,2.9851,24,25,1,2,all,O perfil ajuda mantendo candidatos?
+v2,RQ2,sihrd9,f4,f3,f3,disponivel,100,0,59,60,3,4,-1.0000,,,,,all,A cobertura dos vínculos melhora as junções?
+v2,RQ2,spider,f4,f3,,rodar_f4,100,0,,,,,,,,,,all,A cobertura dos vínculos melhora as junções?
+v2,RQ2,bird,f4,f3,,rodar_f4,100,0,,,,,,,,,,all,A cobertura dos vínculos melhora as junções?
+v2,RQ2,ehrsql,f4,f3,,rodar_f4,80,20,,,,,,,,,,all,A cobertura dos vínculos melhora as junções?
+v2,RQ2,eicu,f4,f3,,rodar_f4,67,33,,,,,,,,,,all,A cobertura dos vínculos melhora as junções?
+v2,RQ2,mimic_iii,f4,f3,,rodar_f4,67,33,,,,,,,,,,all,A cobertura dos vínculos melhora as junções?
+v2,RQ3,sihrd9,h8,h7,h7,disponivel,100,0,54,72,3,21,-18.0000,,,,,documented,Como descrições induzidas se comparam aos metadados externos?
+v2,RQ3,spider,h8,h7,h7,disponivel,100,0,79,79,0,0,0.0000,,,,,documented,Como descrições induzidas se comparam aos metadados externos?
+v2,RQ3,bird,h8,h7,h7,disponivel,100,0,50,51,7,8,-1.0000,,,,,documented,Como descrições induzidas se comparam aos metadados externos?
+v2,RQ3,sihrd9,h10,h10_nodoc,h10_nodoc,disponivel,100,0,64,54,13,3,10.0000,,,,,documented,Quanto a documentação acrescenta antes da revisão?
+v2,RQ3,spider,h10,h10_nodoc,h10_nodoc,disponivel,100,0,80,80,1,1,0.0000,,,,,documented,Quanto a documentação acrescenta antes da revisão?
+v2,RQ3,bird,h10,h10_nodoc,h10_nodoc,disponivel,100,0,54,49,10,5,5.0000,,,,,documented,Quanto a documentação acrescenta antes da revisão?
+v2,RQ3,sihrd9,h14,h14_nodoc,h14_nodoc,disponivel,100,0,71,54,20,3,17.0000,,,,,documented,Quanto a documentação acrescenta após a revisão?
+v2,RQ3,spider,h14,h14_nodoc,h14_nodoc,disponivel,100,0,80,80,1,1,0.0000,,,,,documented,Quanto a documentação acrescenta após a revisão?
+v2,RQ3,bird,h14,h14_nodoc,h14_nodoc,disponivel,100,0,54,49,10,5,5.0000,,,,,documented,Quanto a documentação acrescenta após a revisão?
+v2,RQ3,sihrd9,h14,h14_noind,h14_noind,disponivel,100,0,71,73,3,5,-2.0000,,,,,all,Quanto a indução acrescenta com a documentação disponível?
+v2,RQ3,spider,h14,h14_noind,h14_noind,disponivel,100,0,80,79,2,1,1.0000,,,,,all,Quanto a indução acrescenta com a documentação disponível?
+v2,RQ3,bird,h14,h14_noind,h14_noind,disponivel,100,0,54,49,9,4,5.0000,,,,,all,Quanto a indução acrescenta com a documentação disponível?
+v2,RQ3,ehrsql,h14,h14_noind,h14_noind,disponivel,80,20,64,59,8,3,6.2500,16,18,0,2,all,Quanto a indução acrescenta com a documentação disponível?
+v2,RQ3,eicu,h14,h14_noind,h14_noind,disponivel,67,33,42,45,3,6,-4.4776,26,25,3,2,all,Quanto a indução acrescenta com a documentação disponível?
+v2,RQ3,mimic_iii,h14,h14_noind,h14_noind,disponivel,67,33,42,40,4,2,2.9851,26,25,2,1,all,Quanto a indução acrescenta com a documentação disponível?
+v2,RQ3,sihrd9,h14_nodoc,h14_noind,h14_noind,disponivel,100,0,54,73,2,21,-19.0000,,,,,documented,Qual a diferença entre usar apenas uma ou outra fonte de descrições?
+v2,RQ3,spider,h14_nodoc,h14_noind,h14_noind,disponivel,100,0,80,79,1,0,1.0000,,,,,documented,Qual a diferença entre usar apenas uma ou outra fonte de descrições?
+v2,RQ3,bird,h14_nodoc,h14_noind,h14_noind,disponivel,100,0,49,49,5,5,0.0000,,,,,documented,Qual a diferença entre usar apenas uma ou outra fonte de descrições?
+v2,RQ4,sihrd9,g1,d1,,rodar_g1_luna,100,0,,,,,,,,,,all,O reparo de compilação preserva acertos?
+v2,RQ4,spider,g1,d1,,rodar_g1_luna,100,0,,,,,,,,,,all,O reparo de compilação preserva acertos?
+v2,RQ4,bird,g1,d1,,rodar_g1_luna,100,0,,,,,,,,,,all,O reparo de compilação preserva acertos?
+v2,RQ4,ehrsql,g1,d1,,rodar_g1_luna,80,20,,,,,,,,,,all,O reparo de compilação preserva acertos?
+v2,RQ4,eicu,g1,d1,,rodar_g1_luna,67,33,,,,,,,,,,all,O reparo de compilação preserva acertos?
+v2,RQ4,mimic_iii,g1,d1,,rodar_g1_luna,67,33,,,,,,,,,,all,O reparo de compilação preserva acertos?
+v2,RQ4,sihrd9,h14,h10,h10,disponivel,100,0,71,64,7,0,7.0000,,,,,all,Qual o efeito da revisão do mesmo rascunho?
+v2,RQ4,spider,h14,h10,h10,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Qual o efeito da revisão do mesmo rascunho?
+v2,RQ4,bird,h14,h10,h10,disponivel,100,0,54,54,0,0,0.0000,,,,,all,Qual o efeito da revisão do mesmo rascunho?
+v2,RQ4,ehrsql,h14,h10,h10,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Qual o efeito da revisão do mesmo rascunho?
+v2,RQ4,eicu,h14,h10,h10,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Qual o efeito da revisão do mesmo rascunho?
+v2,RQ4,mimic_iii,h14,h10,h10,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Qual o efeito da revisão do mesmo rascunho?
+v2,RQ4,sihrd9,h14,h13,h13,disponivel,100,0,71,69,2,0,2.0000,,,,,all,Qual o efeito de adicionar relações e ampliar alternativas?
+v2,RQ4,spider,h14,h13,h13,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Qual o efeito de adicionar relações e ampliar alternativas?
+v2,RQ4,bird,h14,h13,h13,disponivel,100,0,54,54,0,0,0.0000,,,,,all,Qual o efeito de adicionar relações e ampliar alternativas?
+v2,RQ4,ehrsql,h14,h13,h13,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Qual o efeito de adicionar relações e ampliar alternativas?
+v2,RQ4,eicu,h14,h13,h13,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Qual o efeito de adicionar relações e ampliar alternativas?
+v2,RQ4,mimic_iii,h14,h13,h13,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Qual o efeito de adicionar relações e ampliar alternativas?
+v2,RQ4,sihrd9,h14_nodoc,h10_nodoc,h10_nodoc,disponivel,100,0,54,54,0,0,0.0000,,,,,documented,A revisão ajuda sem documentação no mesmo rascunho?
+v2,RQ4,spider,h14_nodoc,h10_nodoc,h10_nodoc,disponivel,100,0,80,80,0,0,0.0000,,,,,documented,A revisão ajuda sem documentação no mesmo rascunho?
+v2,RQ4,bird,h14_nodoc,h10_nodoc,h10_nodoc,disponivel,100,0,49,49,0,0,0.0000,,,,,documented,A revisão ajuda sem documentação no mesmo rascunho?
+v2,RQ5,sihrd9,h14_nodoc,d1,d1,disponivel,100,0,54,51,5,2,3.0000,,,,,documented,O agente sem documentação transfere o ganho entre esquemas?
+v2,RQ5,spider,h14_nodoc,d1,d1,disponivel,100,0,80,79,2,1,1.0000,,,,,documented,O agente sem documentação transfere o ganho entre esquemas?
+v2,RQ5,bird,h14_nodoc,d1,d1,disponivel,100,0,49,55,4,10,-6.0000,,,,,documented,O agente sem documentação transfere o ganho entre esquemas?
+v2,RQ5,ehrsql,h14,d1,d1,disponivel,80,20,64,63,6,5,1.2500,16,16,0,0,undocumented,O agente sem documentação transfere o ganho entre esquemas?
+v2,RQ5,eicu,h14,d1,d1,disponivel,67,33,42,40,6,4,2.9851,26,26,1,1,undocumented,O agente sem documentação transfere o ganho entre esquemas?
+v2,RQ5,mimic_iii,h14,d1,d1,disponivel,67,33,42,39,7,4,4.4776,26,25,2,1,undocumented,O agente sem documentação transfere o ganho entre esquemas?
+v2,RQ5,sihrd9,h14,d1,d1,disponivel,100,0,71,51,22,2,20.0000,,,,,documented,Qual o ganho com toda a evidência disponível?
+v2,RQ5,spider,h14,d1,d1,disponivel,100,0,80,79,2,1,1.0000,,,,,documented,Qual o ganho com toda a evidência disponível?
+v2,RQ5,bird,h14,d1,d1,disponivel,100,0,54,55,6,7,-1.0000,,,,,documented,Qual o ganho com toda a evidência disponível?
+exploratory,RQ1,spider,b1,b,b,disponivel,100,0,81,79,2,0,2.0000,,,,,sqlite,Entidade e formato da resposta
+exploratory,RQ1,bird,b1,b,b,disponivel,100,0,46,49,6,9,-3.0000,,,,,sqlite,Entidade e formato da resposta
+exploratory,RQ1,ehrsql,b1,b,b,disponivel,80,20,46,43,9,6,3.7500,16,15,1,0,sqlite,Entidade e formato da resposta
+exploratory,RQ1,eicu,b1,b,b,disponivel,67,33,36,32,6,2,5.9701,25,25,0,0,sqlite,Entidade e formato da resposta
+exploratory,RQ1,mimic_iii,b1,b,b,disponivel,67,33,28,25,4,1,4.4776,26,23,4,1,sqlite,Entidade e formato da resposta
+exploratory,RQ1,spider,c1,b1,b1,disponivel,100,0,80,81,1,2,-1.0000,,,,,sqlite,Projeção
+exploratory,RQ1,bird,c1,b1,b1,disponivel,100,0,44,46,6,8,-2.0000,,,,,sqlite,Projeção
+exploratory,RQ1,ehrsql,c1,b1,b1,disponivel,80,20,47,46,7,6,1.2500,17,16,1,0,sqlite,Projeção
+exploratory,RQ1,eicu,c1,b1,b1,disponivel,67,33,40,36,8,4,5.9701,27,25,2,0,sqlite,Projeção
+exploratory,RQ1,mimic_iii,c1,b1,b1,disponivel,67,33,33,28,8,3,7.4627,26,26,2,2,sqlite,Projeção
+exploratory,RQ1,spider,c2,b1,b1,disponivel,100,0,81,81,1,1,0.0000,,,,,sqlite,Ranking e desempate
+exploratory,RQ1,bird,c2,b1,b1,disponivel,100,0,49,46,7,4,3.0000,,,,,sqlite,Ranking e desempate
+exploratory,RQ1,ehrsql,c2,b1,b1,disponivel,80,20,50,46,10,6,5.0000,16,16,0,0,sqlite,Ranking e desempate
+exploratory,RQ1,eicu,c2,b1,b1,disponivel,67,33,41,36,5,0,7.4627,26,25,1,0,sqlite,Ranking e desempate
+exploratory,RQ1,mimic_iii,c2,b1,b1,disponivel,67,33,31,28,5,2,4.4776,28,26,4,2,sqlite,Ranking e desempate
+exploratory,RQ1,spider,c3,b1,b1,disponivel,100,0,80,81,0,1,-1.0000,,,,,sqlite,Projeção e ranking
+exploratory,RQ1,bird,c3,b1,b1,disponivel,100,0,45,46,5,6,-1.0000,,,,,sqlite,Projeção e ranking
+exploratory,RQ1,ehrsql,c3,b1,b1,disponivel,80,20,58,46,15,3,15.0000,17,16,1,0,sqlite,Projeção e ranking
+exploratory,RQ1,eicu,c3,b1,b1,disponivel,67,33,40,36,8,4,5.9701,26,25,2,1,sqlite,Projeção e ranking
+exploratory,RQ1,mimic_iii,c3,b1,b1,disponivel,67,33,39,28,13,2,16.4179,25,26,2,3,sqlite,Projeção e ranking
+exploratory,RQ2,spider,b2,b1,b1,disponivel,100,0,79,81,1,3,-2.0000,,,,,sqlite,Plano estruturado com SQL
+exploratory,RQ2,bird,b2,b1,b1,disponivel,100,0,47,46,6,5,1.0000,,,,,sqlite,Plano estruturado com SQL
+exploratory,RQ2,ehrsql,b2,b1,b1,disponivel,80,20,48,46,6,4,2.5000,18,16,2,0,sqlite,Plano estruturado com SQL
+exploratory,RQ2,eicu,b2,b1,b1,disponivel,67,33,33,36,1,4,-4.4776,27,25,2,0,sqlite,Plano estruturado com SQL
+exploratory,RQ2,mimic_iii,b2,b1,b1,disponivel,67,33,24,28,1,5,-5.9701,29,26,4,1,sqlite,Plano estruturado com SQL
+exploratory,RQ2,sihrd9,e2,d1,d1,disponivel,100,0,54,51,7,4,3.0000,,,,,sih,Chaves e relações candidatas
+exploratory,RQ2,sihrd9,e3,d1,d1,disponivel,100,0,51,51,6,6,0.0000,,,,,sih,Busca aproximada de códigos e texto
+exploratory,RQ2,sihrd9,e4,d1,d1,disponivel,100,0,56,51,8,3,5.0000,,,,,sih,Faixas e ordem temporal
+exploratory,RQ2,sihrd9,e5,d1,d1,disponivel,100,0,52,51,6,5,1.0000,,,,,sih,Pacote de descoberta
+exploratory,RQ2,sihrd9,f1,e1,e1,disponivel,100,0,54,55,5,6,-1.0000,,,,,sih,Perfis condicionais
+exploratory,RQ2,sihrd9,f2,e1,e1,disponivel,100,0,52,55,4,7,-3.0000,,,,,sih,Contrastes e interpretações
+exploratory,RQ2,sihrd9,f3,e1,e1,disponivel,100,0,60,55,10,5,5.0000,,,,,sih,Plano de seis campos e contexto
+exploratory,RQ2,sihrd9,f5,f3,f3,disponivel,100,0,63,60,6,3,3.0000,,,,,sih,Ausência e escala
+exploratory,RQ3,sihrd9,f6,f3,f3,disponivel,100,0,80,60,21,1,20.0000,,,,,sih,Dicionário no planejamento
+exploratory,RQ2,sihrd9,h1,f6,f6,disponivel,100,0,82,80,8,6,2.0000,,,,,sih,Plano temporal
+exploratory,RQ2,spider,h1,f3,f3,disponivel,100,0,73,76,1,4,-3.0000,,,,,sqlite,Plano temporal
+exploratory,RQ2,bird,h1,f3,f3,disponivel,100,0,44,48,8,12,-4.0000,,,,,sqlite,Plano temporal
+exploratory,RQ2,ehrsql,h1,f3,f3,disponivel,80,20,37,41,2,6,-5.0000,18,17,2,1,sqlite,Plano temporal
+exploratory,RQ2,eicu,h1,f3,f3,disponivel,67,33,28,27,6,5,1.4925,26,28,0,2,sqlite,Plano temporal
+exploratory,RQ2,mimic_iii,h1,f3,f3,disponivel,67,33,26,24,4,2,2.9851,27,26,2,1,sqlite,Plano temporal
+exploratory,RQ2,sihrd9,h2,h1,h1,disponivel,100,0,87,82,7,2,5.0000,,,,,all,Ativação temporal condicional
+exploratory,RQ2,spider,h2,h1,h1,disponivel,100,0,72,73,1,2,-1.0000,,,,,all,Ativação temporal condicional
+exploratory,RQ2,bird,h2,h1,h1,disponivel,100,0,50,44,13,7,6.0000,,,,,all,Ativação temporal condicional
+exploratory,RQ2,ehrsql,h2,h1,h1,disponivel,80,20,35,37,0,2,-2.5000,18,18,0,0,all,Ativação temporal condicional
+exploratory,RQ2,eicu,h2,h1,h1,disponivel,67,33,27,28,3,4,-1.4925,27,26,1,0,all,Ativação temporal condicional
+exploratory,RQ2,mimic_iii,h2,h1,h1,disponivel,67,33,26,26,3,3,0.0000,28,27,1,0,all,Ativação temporal condicional
+exploratory,RQ4,sihrd9,h3,draft,draft,disponivel,100,0,86,86,0,0,0.0000,,,,,all,Sondagem de cobertura e revisão sobre o próprio rascunho
+exploratory,RQ4,spider,h3,draft,draft,disponivel,100,0,73,73,1,1,0.0000,,,,,all,Sondagem de cobertura e revisão sobre o próprio rascunho
+exploratory,RQ4,bird,h3,draft,draft,disponivel,100,0,44,43,1,0,1.0000,,,,,all,Sondagem de cobertura e revisão sobre o próprio rascunho
+exploratory,RQ4,ehrsql,h3,draft,draft,disponivel,80,20,38,38,0,0,0.0000,16,16,0,0,all,Sondagem de cobertura e revisão sobre o próprio rascunho
+exploratory,RQ4,eicu,h3,draft,draft,disponivel,67,33,27,27,0,0,0.0000,28,28,0,0,all,Sondagem de cobertura e revisão sobre o próprio rascunho
+exploratory,RQ4,mimic_iii,h3,draft,draft,disponivel,67,33,26,26,0,0,0.0000,27,27,0,0,all,Sondagem de cobertura e revisão sobre o próprio rascunho
+exploratory,RQ4,sihrd9,h11,h10,h10,disponivel,100,0,69,64,7,2,5.0000,,,,,all,Revisão ampla
+exploratory,RQ4,spider,h11,h10,h10,disponivel,100,0,79,80,0,1,-1.0000,,,,,all,Revisão ampla
+exploratory,RQ4,bird,h11,h10,h10,disponivel,100,0,53,54,2,3,-1.0000,,,,,all,Revisão ampla
+exploratory,RQ4,ehrsql,h11,h10,h10,disponivel,80,20,62,64,1,3,-2.5000,18,16,2,0,all,Revisão ampla
+exploratory,RQ4,eicu,h11,h10,h10,disponivel,67,33,37,42,0,5,-7.4627,28,26,2,0,all,Revisão ampla
+exploratory,RQ4,mimic_iii,h11,h10,h10,disponivel,67,33,37,42,0,5,-7.4627,28,26,2,0,all,Revisão ampla
+exploratory,RQ4,sihrd9,h12,h10,h10,disponivel,100,0,70,64,6,0,6.0000,,,,,all,Revisão seletiva e proteção da projeção
+exploratory,RQ4,spider,h12,h10,h10,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Revisão seletiva e proteção da projeção
+exploratory,RQ4,bird,h12,h10,h10,disponivel,100,0,53,54,0,1,-1.0000,,,,,all,Revisão seletiva e proteção da projeção
+exploratory,RQ4,ehrsql,h12,h10,h10,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Revisão seletiva e proteção da projeção
+exploratory,RQ4,eicu,h12,h10,h10,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Revisão seletiva e proteção da projeção
+exploratory,RQ4,mimic_iii,h12,h10,h10,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Revisão seletiva e proteção da projeção
+exploratory,RQ4,sihrd9,h13,h12,h12,disponivel,100,0,69,70,1,2,-1.0000,,,,,all,Conflitos e alternativas
+exploratory,RQ4,spider,h13,h12,h12,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Conflitos e alternativas
+exploratory,RQ4,bird,h13,h12,h12,disponivel,100,0,54,53,1,0,1.0000,,,,,all,Conflitos e alternativas
+exploratory,RQ4,ehrsql,h13,h12,h12,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Conflitos e alternativas
+exploratory,RQ4,eicu,h13,h12,h12,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Conflitos e alternativas
+exploratory,RQ4,mimic_iii,h13,h12,h12,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Conflitos e alternativas
+exploratory,RQ4,sihrd9,h15,h14,h14,disponivel,100,0,71,71,0,0,0.0000,,,,,all,Revisão de agregações e junções
+exploratory,RQ4,spider,h15,h14,h14,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Revisão de agregações e junções
+exploratory,RQ4,bird,h15,h14,h14,disponivel,100,0,54,54,0,0,0.0000,,,,,all,Revisão de agregações e junções
+exploratory,RQ4,ehrsql,h15,h14,h14,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Revisão de agregações e junções
+exploratory,RQ4,eicu,h15,h14,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Revisão de agregações e junções
+exploratory,RQ4,mimic_iii,h15,h14,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Revisão de agregações e junções
+exploratory,RQ2,sihrd9,h17,h14,h14,disponivel,100,0,72,71,4,3,1.0000,,,,,all,Cardinalidade com SQL direto
+exploratory,RQ2,spider,h17,h14,h14,disponivel,100,0,79,80,1,2,-1.0000,,,,,all,Cardinalidade com SQL direto
+exploratory,RQ2,bird,h17,h14,h14,disponivel,100,0,49,54,4,9,-5.0000,,,,,all,Cardinalidade com SQL direto
+exploratory,RQ2,ehrsql,h17,h14,h14,disponivel,80,20,63,64,6,7,-1.2500,16,16,0,0,all,Cardinalidade com SQL direto
+exploratory,RQ2,eicu,h17,h14,h14,disponivel,67,33,42,42,3,3,0.0000,25,26,0,1,all,Cardinalidade com SQL direto
+exploratory,RQ2,mimic_iii,h17,h14,h14,disponivel,67,33,36,42,2,8,-8.9552,24,26,1,3,all,Cardinalidade com SQL direto
+exploratory,RQ2,sihrd9,h16,h17,h17,disponivel,100,0,72,72,2,2,0.0000,,,,,all,Plano e formato com cardinalidade
+exploratory,RQ2,spider,h16,h17,h17,disponivel,100,0,78,79,0,1,-1.0000,,,,,all,Plano e formato com cardinalidade
+exploratory,RQ2,bird,h16,h17,h17,disponivel,100,0,52,49,8,5,3.0000,,,,,all,Plano e formato com cardinalidade
+exploratory,RQ2,ehrsql,h16,h17,h17,disponivel,80,20,57,63,2,8,-7.5000,17,16,1,0,all,Plano e formato com cardinalidade
+exploratory,RQ2,eicu,h16,h17,h17,disponivel,67,33,42,42,4,4,0.0000,28,25,3,0,all,Plano e formato com cardinalidade
+exploratory,RQ2,mimic_iii,h16,h17,h17,disponivel,67,33,39,36,8,5,4.4776,29,24,5,0,all,Plano e formato com cardinalidade
+exploratory,RQ4,sihrd9,h18,h14,h14,disponivel,100,0,70,71,0,1,-1.0000,,,,,all,Sondagem de cardinalidade após geração
+exploratory,RQ4,spider,h18,h14,h14,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Sondagem de cardinalidade após geração
+exploratory,RQ4,bird,h18,h14,h14,disponivel,100,0,54,54,0,0,0.0000,,,,,all,Sondagem de cardinalidade após geração
+exploratory,RQ4,ehrsql,h18,h14,h14,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Sondagem de cardinalidade após geração
+exploratory,RQ4,eicu,h18,h14,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Sondagem de cardinalidade após geração
+exploratory,RQ4,mimic_iii,h18,h14,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Sondagem de cardinalidade após geração
+exploratory,RQ4,sihrd9,h19,h14,h14,disponivel,100,0,71,71,0,0,0.0000,,,,,all,Validação da resposta esperada
+exploratory,RQ4,spider,h19,h14,h14,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Validação da resposta esperada
+exploratory,RQ4,bird,h19,h14,h14,disponivel,100,0,54,54,0,0,0.0000,,,,,all,Validação da resposta esperada
+exploratory,RQ4,ehrsql,h19,h14,h14,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Validação da resposta esperada
+exploratory,RQ4,eicu,h19,h14,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Validação da resposta esperada
+exploratory,RQ4,mimic_iii,h19,h14,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Validação da resposta esperada
+exploratory,RQ4,sihrd9,h20,h14_nodoc,h14_nodoc,disponivel,100,0,54,54,0,0,0.0000,,,,,all,Teste de hipóteses locais
+exploratory,RQ4,spider,h20,h14_nodoc,h14_nodoc,disponivel,100,0,80,80,0,0,0.0000,,,,,all,Teste de hipóteses locais
+exploratory,RQ4,bird,h20,h14_nodoc,h14_nodoc,disponivel,100,0,49,49,0,0,0.0000,,,,,all,Teste de hipóteses locais
+exploratory,RQ4,ehrsql,h20,h14_nodoc,h14,disponivel,80,20,64,64,0,0,0.0000,16,16,0,0,all,Teste de hipóteses locais
+exploratory,RQ4,eicu,h20,h14_nodoc,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Teste de hipóteses locais
+exploratory,RQ4,mimic_iii,h20,h14_nodoc,h14,disponivel,67,33,42,42,0,0,0.0000,26,26,0,0,all,Teste de hipóteses locais
+exploratory,RQ4,sihrd9,h21,h14_nodoc,h14_nodoc,disponivel,100,0,54,54,0,0,0.0000,,,,,all,Seleção entre dois SQL completos
+exploratory,RQ4,spider,h21,h14_nodoc,h14_nodoc,disponivel,100,0,79,80,0,1,-1.0000,,,,,all,Seleção entre dois SQL completos
+exploratory,RQ4,bird,h21,h14_nodoc,h14_nodoc,disponivel,100,0,53,49,5,1,4.0000,,,,,all,Seleção entre dois SQL completos
+exploratory,RQ4,ehrsql,h21,h14_nodoc,h14,disponivel,80,20,65,64,2,1,1.2500,16,16,0,0,all,Seleção entre dois SQL completos
+exploratory,RQ4,eicu,h21,h14_nodoc,h14,disponivel,67,33,44,42,2,0,2.9851,26,26,0,0,all,Seleção entre dois SQL completos
+exploratory,RQ4,mimic_iii,h21,h14_nodoc,h14,disponivel,67,33,40,42,1,3,-2.9851,26,26,0,0,all,Seleção entre dois SQL completos
+exploratory,RQ3,sihrd9,h7,d1,d1,disponivel,100,0,72,51,22,1,21.0000,,,,,documented,Dicionário simples
+exploratory,RQ3,spider,h7,d1,d1,disponivel,100,0,79,79,1,1,0.0000,,,,,documented,Dicionário simples
+exploratory,RQ3,bird,h7,d1,d1,disponivel,100,0,51,55,5,9,-4.0000,,,,,documented,Dicionário simples
+exploratory,RQ3,sihrd9,h8,d1,d1,disponivel,100,0,54,51,6,3,3.0000,,,,,all,Descrições induzidas na base simples
+exploratory,RQ3,spider,h8,d1,d1,disponivel,100,0,79,79,1,1,0.0000,,,,,all,Descrições induzidas na base simples
+exploratory,RQ3,bird,h8,d1,d1,disponivel,100,0,50,55,3,8,-5.0000,,,,,all,Descrições induzidas na base simples
+exploratory,RQ3,ehrsql,h8,d1,d1,disponivel,80,20,63,63,4,4,0.0000,15,16,0,1,all,Descrições induzidas na base simples
+exploratory,RQ3,eicu,h8,d1,d1,disponivel,67,33,43,40,5,2,4.4776,25,26,0,1,all,Descrições induzidas na base simples
+exploratory,RQ3,mimic_iii,h8,d1,d1,disponivel,67,33,38,39,4,5,-1.4925,24,25,1,2,all,Descrições induzidas na base simples
+exploratory,RQ3,sihrd9,h10,d1,d1,disponivel,100,0,64,51,15,2,13.0000,,,,,all,Pacote do catálogo e recuperação
+exploratory,RQ3,spider,h10,d1,d1,disponivel,100,0,80,79,2,1,1.0000,,,,,all,Pacote do catálogo e recuperação
+exploratory,RQ3,bird,h10,d1,d1,disponivel,100,0,54,55,6,7,-1.0000,,,,,all,Pacote do catálogo e recuperação
+exploratory,RQ3,ehrsql,h10,d1,d1,disponivel,80,20,64,63,6,5,1.2500,16,16,0,0,all,Pacote do catálogo e recuperação
+exploratory,RQ3,eicu,h10,d1,d1,disponivel,67,33,42,40,6,4,2.9851,26,26,1,1,all,Pacote do catálogo e recuperação
+exploratory,RQ3,mimic_iii,h10,d1,d1,disponivel,67,33,42,39,7,4,4.4776,26,25,2,1,all,Pacote do catálogo e recuperação
+exploratory,RQ4,sihrd9,h14,h7,h7,disponivel,100,0,71,72,5,6,-1.0000,,,,,documented,Sistema completo contra dicionário simples
+exploratory,RQ4,spider,h14,h7,h7,disponivel,100,0,80,79,2,1,1.0000,,,,,documented,Sistema completo contra dicionário simples
+exploratory,RQ4,bird,h14,h7,h7,disponivel,100,0,54,51,8,5,3.0000,,,,,documented,Sistema completo contra dicionário simples
+exploratory,RQ5,sihrd9,h14_nodoc,h8,h8,disponivel,100,0,54,54,4,4,0.0000,,,,,documented,Cadeia sem documentação contra indução simples
+exploratory,RQ5,spider,h14_nodoc,h8,h8,disponivel,100,0,80,79,2,1,1.0000,,,,,documented,Cadeia sem documentação contra indução simples
+exploratory,RQ5,bird,h14_nodoc,h8,h8,disponivel,100,0,49,50,5,6,-1.0000,,,,,documented,Cadeia sem documentação contra indução simples
+exploratory,RQ5,ehrsql,h14,h8,h8,disponivel,80,20,64,63,5,4,1.2500,16,15,1,0,undocumented,Cadeia sem documentação contra indução simples
+exploratory,RQ5,eicu,h14,h8,h8,disponivel,67,33,42,43,2,3,-1.4925,26,25,1,0,undocumented,Cadeia sem documentação contra indução simples
+exploratory,RQ5,mimic_iii,h14,h8,h8,disponivel,67,33,42,38,7,3,5.9701,26,24,4,2,undocumented,Cadeia sem documentação contra indução simples
+exploratory,RQ2,sihrd9,h5,d1,d1,disponivel,100,0,50,51,4,5,-1.0000,,,,,all,Planejamento temporal condicional
+exploratory,RQ2,spider,h5,d1,d1,disponivel,100,0,81,79,2,0,2.0000,,,,,all,Planejamento temporal condicional
+exploratory,RQ2,bird,h5,d1,d1,disponivel,100,0,49,55,2,8,-6.0000,,,,,all,Planejamento temporal condicional
+exploratory,RQ2,ehrsql,h5,d1,d1,disponivel,80,20,64,63,7,6,1.2500,17,16,1,0,all,Planejamento temporal condicional
+exploratory,RQ2,eicu,h5,d1,d1,disponivel,67,33,44,40,6,2,5.9701,27,26,1,0,all,Planejamento temporal condicional
+exploratory,RQ2,mimic_iii,h5,d1,d1,disponivel,67,33,37,39,5,7,-2.9851,25,25,2,2,all,Planejamento temporal condicional
+exploratory,RQ2,sihrd9,h6,d1,d1,disponivel,100,0,54,51,9,6,3.0000,,,,,all,Declaração e verificação da projeção
+exploratory,RQ2,spider,h6,d1,d1,disponivel,100,0,78,79,1,2,-1.0000,,,,,all,Declaração e verificação da projeção
+exploratory,RQ2,bird,h6,d1,d1,disponivel,100,0,48,55,1,8,-7.0000,,,,,all,Declaração e verificação da projeção
+exploratory,RQ2,ehrsql,h6,d1,d1,disponivel,80,20,63,63,6,6,0.0000,16,16,0,0,all,Declaração e verificação da projeção
+exploratory,RQ2,eicu,h6,d1,d1,disponivel,67,33,43,40,5,2,4.4776,28,26,2,0,all,Declaração e verificação da projeção
+exploratory,RQ2,mimic_iii,h6,d1,d1,disponivel,67,33,39,39,3,3,0.0000,27,25,4,2,all,Declaração e verificação da projeção
+exploratory,RQ2,sihrd9,h9,d1,d1,disponivel,100,0,55,51,6,2,4.0000,,,,,all,Planejamento e sondagens antes do SQL
+exploratory,RQ2,spider,h9,d1,d1,disponivel,100,0,77,79,0,2,-2.0000,,,,,all,Planejamento e sondagens antes do SQL
+exploratory,RQ2,bird,h9,d1,d1,disponivel,100,0,53,55,4,6,-2.0000,,,,,all,Planejamento e sondagens antes do SQL
+exploratory,RQ2,ehrsql,h9,d1,d1,disponivel,80,20,62,63,2,3,-1.2500,16,16,1,1,all,Planejamento e sondagens antes do SQL
+exploratory,RQ2,eicu,h9,d1,d1,disponivel,67,33,44,40,6,2,5.9701,25,26,1,2,all,Planejamento e sondagens antes do SQL
+exploratory,RQ2,mimic_iii,h9,d1,d1,disponivel,67,33,40,39,2,1,1.4925,24,25,2,3,all,Planejamento e sondagens antes do SQL

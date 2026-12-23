@@ -1,5 +1,9 @@
 # CBMS 2027 · Quanto um agente de Text-to-SQL consegue inferir de um banco de saúde?
 
+**Protocolo ativo** · [Matriz por componente](../experiments/ablation/components/README.md) · [Resultados disponíveis e pendentes](../experiments/ablation/components/matrix.csv) · [Interações](../experiments/ablation/components/interactions.csv)
+
+Usar os mesmos 100 casos de cada um dos seis conjuntos, inclusive SIHRD9, com uma passagem de Luna por condição aplicável. Esta decisão substitui as propostas de ampliar a coleta ou repetir gerações no desenvolvimento. A rodada integral P9.1 permanece separada.
+
 [Protocolo executável](../experiments/ablation/v2/README.md) · [Contrastes por pergunta de pesquisa](../experiments/ablation/v2/contrasts.csv) · [Matriz de variantes](../experiments/ablation/v2/matrix.csv) · [Manuscrito principal](../paper/generalization/main.tex)
 
 **Título de trabalho** *How Much Can Text-to-SQL Agents Infer from Healthcare Databases? A Cross-Schema Study of Semantic Evidence, Provenance and Selective Revision*
@@ -114,11 +118,27 @@ Registrar aqui cada próximo passo sugerido, a pergunta que ele responde, a hip�
 
 **Seleção proposta.** Usar as 600 perguntas de desenvolvimento para escolher uma configuração comum por cenário, sem escolher um vencedor por banco. Antes de comparar finalistas, fixar a lista de componentes e dependências, o ganho mínimo relevante, as margens admissíveis de perda por banco e de recusas corretas e os limites de custo e latência. Entre os elegíveis, priorizar a média de EX com peso igual nos quatro conjuntos de saúde, conferir a estabilidade sem SIHRD9 e preferir a solução mais simples diante de ganhos incertos. Mostrar também os dois controles gerais. As 6.075 perguntas restantes permitem verificar estabilidade retrospectiva. Não constituem teste cego.
 
-**Confirmação proposta (RQ1–RQ5).** Congelar a candidata e a alternativa simples. Comparar com D.1 e retirar um componente por vez da candidata, mantendo os demais quando possível. Se a remoção inviabilizar outra etapa, declarar o bloco avaliado. Para interações prioritárias, comparar os dois componentes juntos, cada um sozinho e ambos ausentes sobre a mesma base. Repetir os contrastes decisivos com gerações independentes e comparar sob orçamento equivalente quando houver chamadas adicionais. Reservar a confirmação de transferência para E5. Restringir a conclusão às combinações testadas.
+**Confirmação proposta (RQ1–RQ5).** Congelar a candidata e a alternativa simples. Comparar com D.1 e retirar um componente por vez da candidata, mantendo os demais quando possível. Se a remoção inviabilizar outra etapa, declarar o bloco avaliado. Para interações prioritárias, comparar os dois componentes juntos, cada um sozinho e ambos ausentes sobre a mesma base. Comparar custos quando houver chamadas adicionais. Reservar a confirmação de transferência para E5. Restringir a conclusão às combinações testadas.
 
 **Viabilidade e custo.** Analisar pares já pontuados custa US$ 0 de API. O [executor](../research/paper2.py) registra o rascunho sem indução como etapa interna. Verificar integridade e aplicar a mesma validação de literais e avaliação em estudo separado antes de usá-lo como controle. Essa etapa não é uma previsão já pontuada de H.10.
 
 Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver reuso integral compatível das nove condições. Isso não equivale ao número de chamadas nem resolve a seleção por si só. Priorizar lacunas relevantes para a candidata. Orçar novas gerações e repetições após definir os finalistas. Nenhuma extensão, reavaliação ou coleta foi autorizada por esta entrada.
+
+### 22 de dezembro de 2026 · RQ1–RQ5 · Amostra única e matriz por componente
+
+**Decisão e dados.** Fixar [100 posições por conjunto](../experiments/2026-12-21-samples/README.md) com uma execução por condição e conjunto, sem sorteio novo ou replicações. SIHRD9, MIMIC-IV, eICU e MIMIC-III formam o núcleo. Spider e BIRD medem a extensão para outros domínios. A P9.1 mantém protocolo e artefatos próprios. Arquivar propostas anteriores de repetição, inclusive o controle de diversidade de H.21.
+
+**Evidência reconstruída, US$ 0 de API.** O [relatório de componentes](../experiments/ablation/components/README.md) recupera 64 de 78 contrastes por conjunto a partir dos derivados de desenvolvimento e descreve 154 pares exploratórios. RQ3 e RQ5 têm todos os pares v2. A interação entre documentação e revisão foi de +7 pontos no SIHRD9 e zero em Spider e BIRD. Em saúde sem documentação observamos 24 ganhos e 15 perdas contra D.1. Na amostra, a revisão sem documentação não registrou ganhos ou perdas de EX em nenhum conjunto. Priorizar a comparação de H.10 sem documentação com H.8 e D.1 e verificar o custo incremental da revisão H.14 com os registros disponíveis, sem novas chamadas. Nos EHR usar os braços originais. A [revisão metodológica](revisao-literatura-paper-2.md#componentes-que-podemos-isolar) mostra os precedentes e os limites das adaptações.
+
+| Hipótese e controle | Trabalho na amostra | Critério de decisão | Custo previsto e estado |
+|---|---|---|---|
+| RQ1 · Valores e instruções melhoram a saída antes da validação | Recuperar C.3 e D.1 do SIHRD9 em pares com o mesmo SQL, depois A e B | Separar B − A, C.3 − B e D.1 − C.3, inclusive projeção estrita | Importador a implementar, sem API. A e B existem, 200 gerações pendentes |
+| RQ2 · Relações reduzem erros de junção | F.4 − F.3 nos cinco conjuntos SQLite | Conferir o contexto comum e avaliar ganhos, perdas e erros de multiplicidade | F.4 existe, 500 gerações pendentes com reuso compatível |
+| RQ4 · Reparar apenas falhas de compilação preserva acertos | G.1 − D.1 no mesmo C.3 dos seis conjuntos | Separar compilações recuperadas de ganhos em EX e perdas de recusas | G.1 existe, 600 verificações locais e até 600 reparos pendentes |
+| RQ3 · As fontes se complementam antes e depois de revisar | Expor o rascunho CPT.NI nos seis conjuntos. Criar CPT.NONE sem ambas as fontes nos três documentados | Medir ambas − só documentação − só indução + nenhuma em cada etapa | Implementação pendente. Sem API para rascunhos válidos, mais 300 gerações e até 300 revisões |
+| RQ1–RQ5 · O ganho persiste após combinar componentes | Congelar uma finalista comum por acesso, comparar com D.1 e alternativa simples, desligar um mecanismo por vez, inclusive CPT.NOVAL e CPT.NOGROUND | Priorizar EX média de saúde e conferir sinal sem SIHRD9. Verificar recusas por conjunto e custo. Resolver empates pela simplicidade | Proposta. Até 600 rascunhos por nova entrada e revisões acionadas. Reuso local quando só mudar a validação final |
+
+**Limites da decisão.** Os custos contam chamadas adicionais sob reuso validado. Reorçar em dólares após conferir os tokens e antes de autorizar a coleta. Registrar proveniência e falhas por par. Não promover mecanismos por ganho isolado no SIHRD9. A amostra já foi explorada e a incerteza entre gerações fica sem estimativa. Validar transferência em dados independentes continua fora desta etapa.
 
 ## Perguntas e decisões científicas
 
@@ -150,7 +170,7 @@ Exemplo sintético. Duas datas ordenadas sugerem início e término. A ordem soz
 
 ## Protocolo de análise proposto
 
-1. **Separar populações.** São 35 bancos, 6.675 perguntas, 5.267 respondíveis e 1.408 irrespondíveis. Reportar separadamente as 600 perguntas de desenvolvimento e o complemento de 6.075, que também pode ter sido visto. Mostrar MIMIC-IV, eICU, MIMIC-III e SIHRD9 individualmente. Spider e BIRD são referências de domínio geral. O SIHRD9 também difere em idioma, motor e avaliador. Evitar atribuir a uma dessas dimensões um efeito observado em um único conjunto.
+1. **Separar populações.** Usar as 600 perguntas de desenvolvimento. A P9.1 inclui também o complemento de 6.075, que já foi explorado. Mostrar MIMIC-IV, eICU, MIMIC-III e SIHRD9 individualmente. Spider e BIRD são referências de domínio geral. O SIHRD9 também difere em idioma, motor e avaliador. Evitar atribuir a uma dessas dimensões um efeito observado em um único conjunto.
 2. **Fixar o desfecho.** EX inclui todas as respondíveis, inclusive falhas e abstenções indevidas. Reportar recusas corretas e tentativas nas irrespondíveis, cobertura, falhas e CM estrutural separadamente. Todos os itens irrespondíveis pertencem aos três EHR sem documentação. O efeito de retirar documentação sobre recusas é inestimável nesta população. Não preencher denominadores vazios com zero.
 3. **Priorizar efeitos pareados.** Em RQ5, estimar a diferença de EX sem documentação contra D.1 por conjunto e a média com peso igual entre os quatro conjuntos de saúde. Exibir a sensibilidade sem SIHRD9. Em RQ3, estimar a diferença entre as duas fontes separadamente em cada conjunto documentado. Mostrar numeradores, denominadores, ganhos, perdas e diferenças em pontos percentuais. Distinguir reuso de uma previsão de uma geração independente.
 4. **Quantificar incerteza antes de concluir.** Para o artigo, planejar intervalos de 95% com reamostragem pareada por família onde identificável e por banco nos conjuntos com vários bancos. Preservar famílias compartilhadas entre esquemas. Quando só houver um banco e faltarem grupos identificáveis, limitar a inferência ao conjunto observado. Se houver testes de superioridade, fixar previamente a família de contrastes e corrigir por Holm. Para alegar substituição, definir e justificar uma margem de não inferioridade antes de uma coleta independente. Ausência de significância não demonstra equivalência.
@@ -159,7 +179,7 @@ Exemplo sintético. Duas datas ordenadas sugerem início e término. A ordem soz
 
 ## Plano de experimentos para o CBMS 2027
 
-**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. A amostra de desenvolvimento inclui os três controles medidos. A [P9.1](../experiments/ablation/v2/luna-full/protocol.md) começou com nove condições. Os resultados integrais estão pendentes. O [piloto de custo](../experiments/ablation/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
+**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. A amostra de desenvolvimento inclui os três controles medidos. A [P9.1](../experiments/ablation/v2/luna-full/protocol.md) começou com nove condições. Os resultados integrais estão pendentes. O [piloto de custo](../experiments/history/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
 
 ### 1. Delimitar a população e as fontes
 
@@ -177,9 +197,9 @@ SIHRD9 é o único banco de saúde com documentação externa nesta matriz. Ele 
 
 Os seis conjuntos servem à comparação retrospectiva. Na [auditoria de famílias](../experiments/2026-12-22-audit/development.csv), 1.037 das 3.119 respondíveis do complemento EHR compartilham família com a amostra de desenvolvimento no próprio esquema. Separar famílias vistas e inéditas onde houver identificação. Excluir do contexto do agente IDs, famílias, respostas, consultas de referência e informações da avaliação.
 
-### 2. Escolher uma coleta e congelar o protocolo
+### 2. Escopos integrais históricos da v2
 
-Os escopos são **alternativas aninhadas**. Cada total é por modelo e repetição sobre a população completa. O primeiro já inclui os rascunhos e os comparadores de RQ3 e RQ5. Escolher o escopo antes de ver resultados. Se houver expansão, reutilizar apenas entradas idênticas e compatíveis na mesma repetição, com proveniência registrada.
+A tabela registra os totais integrais do executor para reprodução histórica. Os comandos abaixo não selecionam a amostra de desenvolvimento.
 
 | Escopo | Condições | Previsões aplicáveis | Finalidade |
 |---|---:|---:|---|
@@ -199,15 +219,15 @@ A matriz completa reserva 252 combinações entre condição e conjunto. Há 11 
 
 Antes de coletar, registrar em estudo próprio o commit, ambiente, versões dos dados e avaliadores, hashes, escopo, política de falhas, ordem dos pedidos, limites de tentativas, custo máximo e permissões por fonte. Auditar as referências e a separação entre geração e avaliação. Verificar se nenhuma máscara deixa uma descrição no catálogo, no índice, no rascunho ou na revisão. Interromper diante de exposição indevida, divergência de hashes ou orçamento esgotado. Manter lotes incompletos identificados, sem extrapolar resultados.
 
-A P9.1 usa uma repetição integral com `gpt-6-luna`. Com autorização e protocolo próprios, avaliar duas repetições independentes dos contrastes prioritários com catálogos reconstruídos, registrando a variabilidade entre rodadas. Não reutilizar gerações entre repetições. Uma replicação com modelo aberto precisa de outro protocolo e adaptador. Comparar os mesmos pares dentro de cada modelo.
+Para a próxima etapa, usar somente as posições fixas de desenvolvimento e uma passagem por condição e conjunto. A P9.1 permanece separada.
 
-### 3. Executar os contrastes após autorização
+### 3. Avaliar os contrastes na amostra
 
 **E1 · Origem do conhecimento (RQ3).** Estimar, em cada conjunto documentado, EX de `h14_nodoc` menos EX de `h14_noind`. O primeiro conserva descrições induzidas e o segundo conserva definições externas. Comparar também H.14 completa contra cada remoção, H.10 contra `h10_nodoc` e H.8 contra H.7. Usar os sinais de [contrasts.csv](../experiments/ablation/v2/contrasts.csv). Nos três EHR, `h14_noind` fica sem ambas as fontes de descrição. Ali é possível estimar o acréscimo da indução. Nos bancos documentados falta a célula sem ambas as fontes. A v2 não identifica a interação de um fatorial completo. A troca de fonte pode alterar a recuperação e a autorização para revisar, além do texto lido pelo modelo.
 
 **E2 · Transferência (RQ5).** Para cada conjunto, subtrair EX de D.1 da EX de H.14 sem documentação. Usar `h14_nodoc` no SIHRD9, Spider e BIRD e `h14` nos três EHR. A média simples dos quatro efeitos em saúde é o resumo principal. Mostrar separadamente os três EHR, cada domínio de controle e o contraste adicional com toda a documentação disponível. Um saldo positivo restrito ao SIHRD9 limita a conclusão a esse contexto. Publicar também qualquer queda de recusas corretas e aumento de tentativas nas irrespondíveis.
 
-**E3 · Mecanismos (RQ1, RQ2, RQ4).** Se escolhido o grupo principal, executar os controles da tabela de perguntas acima. D.1 reaproveita C.3. H.14 e `h14_nodoc` revisam respectivamente H.10 e `h10_nodoc`. O braço `h14_noind` produz seu próprio rascunho interno. Separar conflitos detectados, revisões acionadas, mudanças propostas, vetos, correções e regressões. Uma relação observada pode sugerir uma alternativa. Em H.14, a troca precisa de apoio explícito da pergunta ou de uma definição autorizada. Comparar no total e, como diagnóstico, nos casos ativados. Registrar chamadas adicionais sem debitar duas vezes o mesmo rascunho.
+**E3 · Mecanismos (RQ1, RQ2, RQ4).** Usar a matriz por componente e completar somente lacunas autorizadas. D.1 reaproveita C.3. H.14 e `h14_nodoc` revisam respectivamente H.10 e `h10_nodoc`. O braço `h14_noind` produz seu próprio rascunho interno. Separar conflitos detectados, revisões acionadas, mudanças propostas, vetos, correções e regressões. Uma relação observada pode sugerir uma alternativa. Em H.14, a troca precisa de apoio explícito da pergunta ou de uma definição autorizada. Comparar no total e, como diagnóstico, nos casos ativados. Registrar chamadas adicionais sem debitar duas vezes o mesmo rascunho.
 
 ### 4. Verificar significado e transferência prospectiva
 
@@ -221,7 +241,7 @@ Dois revisores, sem rótulos de variante ou pontuação, registram primeiro a en
 
 ### 5. Preparar resultados e decidir o formato
 
-- **Tabela principal.** Por conjunto e repetição, apresentar EX pareada, ganhos, perdas, intervalos, cobertura, falhas e recusas com denominadores. No SIHRD9, apresentar também projeção exata. Manter os avaliadores originais e identificar sensibilidades separadamente.
+- **Tabela principal.** Por conjunto, apresentar EX pareada, ganhos, perdas, intervalos, cobertura, falhas e recusas com denominadores. No SIHRD9, apresentar também projeção exata. Manter os avaliadores originais e identificar sensibilidades separadamente.
 - **Figura de proveniência.** Mostrar quanto cada fonte muda a decisão antes e depois da revisão, com veto, erros introduzidos e custo. Separar a evidência prospectiva da retrospectiva.
 - **Custo e viabilidade.** Orçar preparação por banco, indução, rascunhos, revisões e novas tentativas com tarifas datadas. Reportar custo por pergunta para um lote de tamanho N como custo de preparação dividido por N mais custo marginal médio. Medir latência mediana e p95, tempo humano e limites de acesso. Não extrapolar o piloto de R1 sem conferir o perfil da v2.
 - **Reprodução e privacidade.** Publicar somente protocolos, hashes autorizados, código e agregados revisados. Manter em ambiente privado dados, perguntas, previsões, planos gerados, catálogos e diários. Registrar versão, condições de uso e enquadramento ético de cada fonte antes de coletar.

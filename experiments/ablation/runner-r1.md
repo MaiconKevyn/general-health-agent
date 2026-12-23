@@ -84,7 +84,7 @@ A retomada manteve o hash do resumo. O lote com reaproveitamento importou 198 re
 
 ## Coleta paralela P1
 
-O [módulo paralelo](../../research/parallel_r1.py) usa o mesmo diário e os mesmos geradores de R1. Cada trabalhador segue a ordem de dependências de uma pergunta. Durante a chamada HTTP, outros trabalhadores podem preparar um pedido ou receber uma resposta. O acesso aos bancos e ao diário permanece serializado. Perguntas sobre o mesmo esquema compartilham a preparação de descrições. O módulo aceita de 1 a 32 trabalhadores e usa 8 por padrão. O [piloto com Luna](luna-pilot-r1/README.md) usou 16. A quantidade configurada limita requisições simultâneas. A vazão também depende da duração de cada consulta e dos limites da conta.
+O [módulo paralelo](../../research/parallel_r1.py) usa o mesmo diário e os mesmos geradores de R1. Cada trabalhador segue a ordem de dependências de uma pergunta. Durante a chamada HTTP, outros trabalhadores podem preparar um pedido ou receber uma resposta. O acesso aos bancos e ao diário permanece serializado. Perguntas sobre o mesmo esquema compartilham a preparação de descrições. O módulo aceita de 1 a 32 trabalhadores e usa 8 por padrão. O [piloto com Luna](../history/luna-pilot-r1/README.md) usou 16. A quantidade configurada limita requisições simultâneas. A vazão também depende da duração de cada consulta e dos limites da conta.
 
 Para testar o agendamento com respostas simuladas, continue no ambiente da seção de preparação.
 

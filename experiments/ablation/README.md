@@ -1,8 +1,15 @@
-# Ablação integral do General Health Agent
+# Ablação do General Health Agent
+
+**[Protocolo ativo por componente](components/README.md)** · [Resultados e lacunas](components/matrix.csv) · [Interações](components/interactions.csv) · [Decisões](../../docs/plano-cientifico-paper-2.md)
+
+Usamos uma passagem de Luna em 100 itens de cada um dos seis conjuntos, incluindo SIHRD9. O catálogo v2 define os contrastes. A matriz de componentes seleciona as comparações com evidência pareada e separa pendências de resultados exploratórios.
+
+<details>
+<summary>Histórico dos executores, variantes e protocolos integrais</summary>
 
 **Segundo artigo** · [Plano científico](../../docs/plano-cientifico-paper-2.md) · [Protocolo v2](v2/README.md) · [Matriz de 42 condições](v2/matrix.csv) · [Contrastes de RQ1 a RQ5](v2/contrasts.csv)
 
-A v2 incorpora três controles de fonte e preserva as 39 condições de R1. Use `python -m research.paper2 plan --group core` para as 16 condições principais ou `python -m research.paper2 plan` para a matriz completa. Abaixo estão o catálogo histórico e a auditoria de dados compartilhada.
+A v2 incorpora três controles de fonte e preserva as 39 condições de R1. O comando `python -m research.paper2 plan --group core` mostra as 16 condições principais e `python -m research.paper2 plan` mostra a matriz completa. Abaixo estão o catálogo histórico e a auditoria de dados compartilhada.
 
 A [H.20](h20/README.md) é uma extensão exploratória fora da matriz congelada. Testa hipóteses sobre filtros diretamente nos bancos a partir de H.14 sem documentação. O [diário do Paper 2](../../docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) registra as decisões sobre inclusão.
 
@@ -133,3 +140,5 @@ O inventário compara hashes dos dados, da ordem dos casos e das evidências de 
 ## Como evoluir
 
 Preserve a pasta v1 e os verificadores desta revisão. Para alterar uma intervenção, registre uma nova versão com o delta, a hipótese, os controles, entradas, limites, código, testes e hashes. Antes de coletar, congele também o executor e os avaliadores, valide retomada e isolamento dos gabaritos nos dois dialetos e registre o orçamento. Ao concluir cada lote, siga o [guia de registro](../../docs/guia-experimentos-cbms.md#registro-de-experimentos).
+
+</details>

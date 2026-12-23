@@ -15,6 +15,8 @@ Desenvolver um agente de Text-to-SQL capaz de se adaptar a bancos de saúde desc
 
 ## Prioridade científica e controle de escopo
 
+O [protocolo ativo](experiments/ablation/components/README.md) usa Luna e a mesma amostra fixa de 100 perguntas em cada um dos seis conjuntos, inclusive SIHRD9, com uma passagem por condição aplicável. Antes de qualquer nova coleta, confira `python3 -S -m research.component_ablation`. A P9.1 e os totais integrais abaixo são históricos e não ampliam o escopo da amostra.
+
 A [ablação v2](experiments/ablation/v2/README.md) tem 42 condições, incluindo 16 centrais. Use a direção e as populações de [contrasts.csv](experiments/ablation/v2/contrasts.csv). A origem do conhecimento (RQ3) e a transferência sem documentação (RQ5) são prioritárias. RQ1, RQ2 e RQ4 investigam os mecanismos. Mantenha a v1 como histórico.
 
 - Ao sugerir próximos passos, registre-os na mesma tarefa no [diário de decisões do Paper 2](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2). Identifique a pergunta de pesquisa, hipótese, comparação, dados, critério de decisão, custo previsto e estado. Após a medição, vincule o relatório, registre a decisão e atualize o manuscrito no Solaris e no Git. Uma proposta registrada não autoriza coleta.

@@ -12,7 +12,7 @@ from . import ablation_plan as plan
 from .ablation_runner import protocol, store
 from .tracking import read as rows
 
-STUDY = plan.BASE / "ablation/luna-pilot-r1"
+STUDY = plan.BASE / "history/luna-pilot-r1"
 SIZES = {k: d["n"] for k, d in read(plan.SPEC / "population.json").items()}
 
 
