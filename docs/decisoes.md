@@ -16,7 +16,7 @@ Sem nenhuma descrição, o catálogo fica vazio e o pedido é idêntico ao de D.
 
 Vota-se entre gerações já pagas, sem documentação externa. Resultados iguais somam votos, erros não votam, recusa vale um voto e empate segue uma ordem fixa. A [regra](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/ablation/vote/protocol.md) foi publicada antes de abrir as notas de MIMIC-III, SIHRD9 e Spider, que servem de confirmação. BIRD, MIMIC-IV e eICU são exploratórios, porque acertos parciais já tinham sido vistos.
 
-As escolhas foram gravadas sem ler notas. Resumos SHA-256: MIMIC-III `12dee304…90185`, Spider `f70fe646…d0f48`. SIHRD9 em execução. **Limite:** elas usaram o SQLite 3.53.4 e as notas usam o 3.50.4.
+As escolhas foram gravadas sem ler notas. Resumos SHA-256: MIMIC-III `12dee304…90185`, Spider `f70fe646…d0f48`. SIHRD9 `7a5cfb45…c1e6b0`. No SIHRD9, a primeira tentativa caiu por uma falha interna do DuckDB, sem gravar nada, e a repetição usou um processo em vez de dois. Das 1.127 consultas distintas, 82 não executaram e não votam. **Limite:** as escolhas de MIMIC-III e Spider usaram o SQLite 3.53.4 e as notas usam o 3.50.4.
 
 ### A versão do SQLite muda notas
 
