@@ -13,6 +13,17 @@ Desenvolver um agente de Text-to-SQL capaz de se adaptar a bancos de saúde desc
 - **Evidência.** Compare por pergunta e conjunto. Relate ganhos, perdas, recusas, falhas e custo. Distinga execução, concordância com a referência, equivalência semântica e validade clínica. Identifique hipóteses, simulações, reuso e medições. Nunca apresente correção orientada pelo gabarito como melhoria medida.
 - **Entrega.** Toda mudança inclui testes pertinentes, revisão do README, do [guia do CBMS](docs/guia-experimentos-cbms.md), do [plano experimental](docs/plano-cientifico-paper-2.md) e do manuscrito principal, commit, push e verificação remota.
 
+## Painel do projeto durante o desenvolvimento
+
+**Escopo fechado do Paper 2.** Usar os [17 contrastes](experiments/ablation/v2/contrasts.csv) e os quatro controles CPT.NI, CPT.NONE, CPT.NOVAL e CPT.NOGROUND. Uma amostra fixa de 100 perguntas por conjunto, incluindo SIHRD9, uma passagem por condição aplicável com Luna. O catálogo histórico de variantes continua disponível. Ideias novas vão para outro ciclo.
+
+**Painel ativo no Solaris** — `$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/General Agent/04 - Painel do agente.html`
+
+- Antes de trabalhar, confira a etapa atual na aba Projeto, o GOAL, o [diário](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) e o [HTML versionado](docs/painel-agente.html). Compare as cópias e preserve edições concorrentes.
+- Atualize o painel **durante a tarefa**, ao iniciar uma etapa, obter evidência conferida, encontrar um bloqueio ou fechar uma decisão. Não espere o commit final. Em `stages`, registre o que está em análise, o que já foi feito, a conclusão e uma única próxima decisão até encerrar o ciclo. Check verde em Projeto exige conclusão justificada, inclusive negativa. Mantenha implementação, execução e evidência científica separadas. Não use telemetria individual como progresso.
+- A cada marco, edite a versão pública e execute `python3 -S -m research.panel_sync` e `python3 -S -m research.panel_sync --check`. O utilitário preserva a captura privada local e recusa diferenças manuais não conciliadas. Se o Solaris estiver indisponível, mantenha o HTML público atualizado e relate a pendência. A opção “Atualizar projeto a cada 60 s” recarrega a aba Projeto aberta no navegador. A execução integral e seus contadores são separados.
+- Registre a decisão no diário e no GOAL, mantendo as referências da aba Técnicas alinhadas aos trabalhos originais e aos manuscritos em `$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers`. Identifique técnica publicada, adaptação local e limite do resultado. Não adicione variantes só porque encontrou outro artigo. Confira o painel com `python -m pytest -q tests/test_trace_preview.py`, valide suas abas e atualize as prévias afetadas no Solaris. Nunca publique capturas privadas ou dados brutos.
+
 ## Prioridade científica e controle de escopo
 
 O [protocolo ativo](experiments/ablation/components/README.md) usa Luna e a mesma amostra fixa de 100 perguntas em cada um dos seis conjuntos, inclusive SIHRD9, com uma passagem por condição aplicável. Antes de qualquer nova coleta, confira `python3 -S -m research.component_ablation`. A P9.1 e os totais integrais abaixo são históricos e não ampliam o escopo da amostra.

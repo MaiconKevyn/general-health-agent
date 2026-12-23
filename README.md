@@ -4,7 +4,7 @@ Agente experimental de Text-to-SQL para bancos de saúde. Dada uma pergunta e um
 
 **[Andamento do Paper 2 em HTML](docs/painel-agente.html)** · [Como acompanhar o agente](docs/acompanhamento-agente.md)
 
-Abra a aba Projeto para ver as etapas concluídas, a próxima decisão e quando encerrar. Arquitetura e Ablação detalham a implementação e os resultados.
+O escopo está fechado em **17 contrastes e quatro controles**. [H.10 sem documentação](experiments/ablation/components/catalog.md) é a candidata de desenvolvimento. A próxima decisão trata de valores e instruções de saída. Projeto acompanha o andamento, Técnicas liga os trabalhos originais à implementação e Ablação detalha os pares.
 
 **[Matriz de ablação por componente](experiments/ablation/components/README.md)** · [Efeitos por conjunto](experiments/ablation/components/effects.md) · [Interações](experiments/ablation/components/interactions.csv) · [Início rápido](#início-rápido)
 

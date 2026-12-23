@@ -4,7 +4,7 @@
 
 [Protótipo interativo](painel-agente.html) · [Arquitetura e proposta de acompanhamento](acompanhamento-agente.md)
 
-A aba Projeto organiza sete etapas propostas. Para fechar uma etapa, registre a conclusão e o limite no diário, atualize o estado em `stages` no HTML e indique uma única próxima decisão até a última etapa. Arquitetura e Ablação mostram a H.14 e as comparações v2. Confira a correspondência com os derivados públicos usando `python -m pytest -q tests/test_trace_preview.py`. A fase de uma captura é histórica. A existência de código, a conclusão de uma rodada e o efeito medido têm significados diferentes.
+A aba Projeto organiza sete etapas. A aba Técnicas liga os artigos a cada etapa. Atualize o [painel no Solaris](../AGENTS.md#painel-do-projeto-durante-o-desenvolvimento) em cada marco com `python3 -S -m research.panel_sync` e verifique com `--check`. Confira a [decisão do catálogo](../experiments/ablation/components/catalog.md) com `python3 -S -m research.catalog_decision`. Para fechar uma etapa, registre a conclusão e o limite no diário, atualize o estado em `stages` no HTML e indique uma única próxima decisão até a última etapa. Arquitetura e Ablação mostram a H.14 e as comparações v2. Confira a correspondência com os derivados públicos usando `python -m pytest -q tests/test_trace_preview.py`. A fase de uma captura é histórica. A existência de código, a conclusão de uma rodada e o efeito medido têm significados diferentes.
 
 ## Prioridade científica
 

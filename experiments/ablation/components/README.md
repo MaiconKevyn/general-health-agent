@@ -1,6 +1,8 @@
 # Ablação por componente · Paper 2
 
-**Decisão em aberto** — Qual combinação comum aos bancos melhora o SQL em saúde com pouca configuração local? Primeiro medir a contribuição de cada mecanismo. Depois retirar um componente por vez da combinação escolhida.
+[Decisão do catálogo · H.10 sem documentação](catalog.md) · [Comparação direta](catalog.csv)
+
+**Combinação final em aberto** — Qual combinação comum aos bancos melhora o SQL em saúde com pouca configuração local? Primeiro medir a contribuição de cada mecanismo. Depois retirar um componente por vez da combinação escolhida.
 
 **[Efeitos por conjunto](effects.md)** · [Pares e recusas](matrix.csv) · [Interações](interactions.csv) · [Literatura e adaptações](../../../docs/revisao-literatura-paper-2.md#componentes-que-podemos-isolar) · [Decisões e custos](../../../docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2)
 
@@ -65,7 +67,7 @@ Os [contrastes registrados](../v2/contrasts.csv) têm `family=v2`. As **154 cél
 | 5 · Interação das fontes | **CPT.NONE a implementar** | Retirar documentação e indução antes do catálogo. Salvar rascunho e revisão do mesmo SQL em SIHRD9, Spider e BIRD. Nos EHR reutilizar CPT.NI e H.14 sem indução | 300 gerações e até 300 revisões |
 | 6 · Combinação final | **Controles a implementar** | Fixar a configuração e retirar um componente por vez. CPT.NOVAL retira candidatos do rascunho sem documentação, mantendo as outras fontes. CPT.NOGROUND desliga só o ajuste local no mesmo SQL. Manter o restante da cadeia e medir o resultado final | Até 600 rascunhos por mudança de entrada, mais revisões acionadas. Pós-processamento final local custa zero chamadas |
 
-Os identificadores CPT são propostas, ainda indisponíveis no executor. A primeira etapa de coleta cobre as ordens 1–3, **700 gerações e até 600 reparos** se todos os controles coincidirem. O custo em dólares depende dos tokens e do cache. Se faltar o SQL original ou mudar o contrato, bloquear o par, registrar a lacuna e reorçar antes da coleta. A revisão pode ficar sem edição admissível na ausência de definições. Esse comportamento faz parte da intervenção.
+Os quatro controles CPT fazem parte do escopo fechado. A implementação continua pendente. A primeira etapa de coleta cobre as ordens 1–3, **700 gerações e até 600 reparos** se todos os controles coincidirem. O custo em dólares depende dos tokens e do cache. Se faltar o SQL original ou mudar o contrato, bloquear o par, registrar a lacuna e reorçar antes da coleta. A revisão pode ficar sem edição admissível na ausência de definições. Esse comportamento faz parte da intervenção.
 
 **Fatorial de fontes.** Em cada etapa (rascunho e resultado final) calcular ambas − só documentação − só indução + nenhuma. O contraste usa a mesma base do catálogo. D.1 muda o contexto e não substitui a célula sem fontes. O agente nunca recebe gabaritos, IDs, estratos, decisões anteriores do avaliador ou regras específicas de um banco.
 
@@ -73,7 +75,7 @@ Os identificadores CPT são propostas, ainda indisponíveis no executor. A prime
 
 Usar EX sobre as respondíveis com falhas e recusas indevidas no denominador. Divulgar ganhos, perdas, recusas corretas, tentativas, falhas, cobertura, projeção estrita no SIHRD9, chamadas, tokens, latência e esforço humano. O CSV cobre os desfechos pareados. Consultar os relatórios originais para as métricas operacionais disponíveis. EX não atesta equivalência semântica nem validade clínica.
 
-Proposta de seleção para desenvolvimento, a congelar antes de novas medições. Comparar a configuração comum a D.1 e à melhor alternativa simples sob o mesmo acesso (H.8 sem documentação, H.7 ou H.8 com documentação). Exigir saldo médio positivo nos quatro conjuntos de saúde e nos três EHR, publicar o pior delta e investigar toda queda de recusas corretas por conjunto antes de promover. Entre alternativas empatadas, preferir a de menor custo e menor configuração. Retirar cada componente da finalista e repetir o contraste nas mesmas posições, sem escolher uma variante diferente por banco. Se a contribuição não persistir, preferir a cadeia simples. A seleção na amostra é exploratória. A confirmação requer um esquema e famílias inéditos.
+Critério de seleção para desenvolvimento. Comparar a configuração comum a D.1 e à melhor alternativa simples sob o mesmo acesso (H.8 sem documentação, H.7 ou H.8 com documentação). Exigir saldo médio positivo nos quatro conjuntos de saúde e nos três EHR, publicar o pior delta e investigar toda queda de recusas corretas por conjunto antes de promover. Entre alternativas empatadas, preferir a de menor custo e menor configuração. Retirar cada componente da finalista e repetir o contraste nas mesmas posições, sem escolher uma variante diferente por banco. Se a contribuição não persistir, preferir a cadeia simples. A seleção na amostra é exploratória. A confirmação requer um esquema e famílias inéditos.
 
 ## Verificação sem inferência
 

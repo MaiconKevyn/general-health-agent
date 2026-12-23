@@ -8,23 +8,29 @@ Abra o HTML localmente no navegador. No GitHub, baixe o arquivo primeiro. Funcio
 
 ## Quando terminamos?
 
-O [painel](painel-agente.html) abre em **Projeto**. A sequência proposta fecha o desenvolvimento na amostra ao congelar uma configuração comum, justificar quais mecanismos ficam e registrar as limitações. **Arquitetura** explica o que já existe no código. **Ablação** mostra a evidência para decidir. A pontuação de uma execução anterior não marca uma etapa de pesquisa como concluída.
+O [painel](painel-agente.html) abre em **Projeto**. A sequência definida fecha o desenvolvimento na amostra ao congelar uma configuração comum, justificar quais mecanismos ficam e registrar as limitações. **Arquitetura** explica o que já existe no código. **Ablação** mostra a evidência para decidir. A pontuação de uma execução anterior não marca uma etapa de pesquisa como concluída.
 
 | Etapa | Estado | Condição de encerramento |
 |---|---|---|
 | Esquema e protocolo | Concluída | Adaptadores, amostra e separação do gabarito definidos |
 | Revisão sem documentação | Comparação concluída | H.14 e H.10 empataram sem ganhos ou perdas nos seis conjuntos. Priorizar a cadeia mais curta nesse cenário |
-| Catálogo e origem das evidências | Próxima decisão | Comparar D.1, H.8 e H.10. Usar CPT.NI e CPT.NONE para isolar fontes ou explicitar o limite de atribuição |
-| Valores e saída | Pendente | Resolver as três lacunas do SIHRD9 e verificar a contribuição final de candidatos e validação quando aplicável |
+| Catálogo e origem das evidências | Escolha concluída | [H.10 sem documentação](../experiments/ablation/components/catalog.md) segue como candidata. Atribuição parcial, com CPT.NI e CPT.NONE pendentes |
+| Valores e saída | Próxima decisão | Resolver as três lacunas do SIHRD9 e verificar a contribuição final de candidatos e validação quando aplicável |
 | Perfis e relacionamentos | Pendente | Decidir sobre perfil e cobertura de junções, distinguindo os cinco pares de F.4 ainda ausentes |
 | Reparo de compilação | Pendente | Julgar os seis pares G.1 contra D.1 com Luna por EX, perdas e recusas |
 | Combinação e congelamento | Pendente | Comparar com os controles simples, retirar uma vez cada componente elegível e publicar uma única escolha |
 
-**Regra de parada proposta.** Limitar o ciclo aos 17 contrastes previstos e aos quatro controles CPT já propostos. Congelar a lista da finalista antes da avaliação conjunta. Uma rodada de remoção por componente elegível, sem busca recursiva de combinações. Para cada decisão, registrar manter, retirar ou inconclusivo, com evidência, consequência e justificativa. Células ausentes seguem marcadas na matriz. Fechar uma questão como inconclusiva exige registrar o impedimento e retirar a alegação correspondente. Só reabrir por falha de avaliação, vazamento ou quebra de comparabilidade. Outras ideias ficam em um ciclo futuro.
+**Regra de parada.** Limitar o ciclo aos 17 contrastes previstos e aos quatro controles CPT definidos. Congelar a lista da finalista antes da avaliação conjunta. Uma rodada de remoção por componente elegível, sem busca recursiva de combinações. Para cada decisão, registrar manter, retirar ou inconclusivo, com evidência, consequência e justificativa. Células ausentes seguem marcadas na matriz. Fechar uma questão como inconclusiva exige registrar o impedimento e retirar a alegação correspondente. Só reabrir por falha de avaliação, vazamento ou quebra de comparabilidade. Outras ideias ficam em um ciclo futuro.
 
 **Critério de escolha.** Priorizar ganho médio de EX nos quatro conjuntos de saúde e conferir o ganho nos três EHR sem SIHRD9. Investigar quedas nas recusas corretas. Diante de benefício incerto, preferir a opção mais simples. Se a configuração mais complexa perder, o estudo também termina. Um esquema e famílias inéditos são necessários para confirmar transferência.
 
 As formas de combinar técnicas são abertas. A informação disponível em cada condição é delimitada. Por exemplo, observar que a admissão precede a alta não revela qual das duas datas rege o relatório mensal. Registrar essa ambiguidade evita transformar uma convenção ausente em mais uma rodada de engenharia.
+
+## Técnicas e acompanhamento
+
+A aba Técnicas liga cada etapa a um artigo, à adaptação local e à seção relacionada dos manuscritos do Solaris. Os trabalhos externos são precedentes. A [revisão dirigida](revisao-literatura-paper-2.md#componentes-que-podemos-isolar) explica as diferenças de desenho.
+
+Em Projeto, abra **Decisão do catálogo** para comparar os seis conjuntos. O link **Atualizar projeto a cada 60 s** no rodapé recarrega o HTML visível nessa aba enquanto não houver diálogo ou texto selecionado. Volta à próxima decisão a cada recarga. A opção de pausa mantém a tela para leitura. Os estados mudam quando uma atualização é publicada conforme o [procedimento](../AGENTS.md#painel-do-projeto-durante-o-desenvolvimento). Nenhuma inferência é iniciada.
 
 ## O agente atual
 

@@ -1,5 +1,7 @@
 # CBMS 2027 · Quanto um agente de Text-to-SQL consegue inferir de um banco de saúde?
 
+**Escopo fechado · 17 contrastes e 4 controles.** [Decisão do catálogo](../experiments/ablation/components/catalog.md) · [Painel](painel-agente.html)
+
 **Protocolo ativo** · [Matriz por componente](../experiments/ablation/components/README.md) · [Resultados disponíveis e pendentes](../experiments/ablation/components/matrix.csv) · [Interações](../experiments/ablation/components/interactions.csv)
 
 Usar os mesmos 100 casos de cada um dos seis conjuntos, inclusive SIHRD9, com uma passagem de Luna por condição aplicável. Esta decisão substitui as propostas de ampliar a coleta ou repetir gerações no desenvolvimento. A rodada integral P9.1 permanece separada.
@@ -155,6 +157,14 @@ Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver re
 **Hipótese e comparação.** O catálogo H.10 pode melhorar a descrição simples H.8 sem regras institucionais. Na mesma amostra de seis conjuntos, os [pares registrados](../experiments/ablation/components/matrix.csv) permitem conferir a comparação em saúde. Sem documentação, H.10 e H.14 têm zero mudanças pareadas de EX e recusas. Logo, os pares de H.14 sem documentação contra H.8 também descrevem H.10 nesses desfechos. Foram 18 ganhos e 14 perdas em 314 respondíveis e 68 contra 64 recusas corretas em 86 irrespondíveis. A vantagem é exploratória. A H.14 documentada permanece uma condição distinta.
 
 **Critério, custo e estado.** Proposta de limitar o ciclo aos 17 contrastes registrados e quatro controles CPT, com uma única rodada de remoção dos componentes elegíveis da finalista. Julgar a configuração comum contra D.1 e H.8 por EX média em saúde, sensibilidade sem SIHRD9, recusas e simplicidade. Encerrar mesmo com resultado negativo. Confirmação externa em estudo separado. US$ 0 de API para a revisão de evidência existente. Custos das lacunas permanecem os da fila anterior e nenhuma coleta nova foi iniciada.
+
+### 22 de dezembro de 2026 · RQ3 e RQ5 · Escopo fechado e escolha do catálogo
+
+**Decisão.** Fechar o desenvolvimento nos 17 contrastes v2 e quatro controles CPT.NI, CPT.NONE, CPT.NOVAL e CPT.NOGROUND. Manter **H.10 sem documentação** como candidata de desenvolvimento. Conservar D.1 e H.8 como controles simples. Atribuição isolada da vantagem às fontes permanece pendente. O [painel](painel-agente.html) separa a decisão da implementação e dos resultados. Registrar cada marco no Solaris durante o desenvolvimento.
+
+**Hipótese e comparação.** O catálogo com proveniência pode melhorar a resposta frente à indução simples. A [comparação direta verificada](../experiments/ablation/components/catalog.md) reutiliza 600 perguntas, uma passagem por condição e conjunto. Na saúde, os 202 acertos contra 198 de H.8 e 193 de D.1 vêm acompanhados de 68 recusas corretas contra 64 e 67. O ganho médio de EX contra H.8 foi +1,43 ponto e +1,91 sem SIHRD9. Os quatro acertos líquidos vieram de MIMIC-III. Reportar também o recuo em eICU contra H.8 e em BIRD contra D.1. Custo adicional de análise de US$ 0 em API. Seleção exploratória, sem afirmar superioridade em esquemas inéditos.
+
+**Próxima decisão · RQ1.** Verificar se os candidatos, as instruções e a validação acrescentam acertos no SIHRD9. Conferir primeiro a origem de C.3 e D.1 e a compatibilidade das 100 posições. Avaliar B − A, C.3 − B e D.1 − C.3 com projeção estrita, ganhos e perdas. Auditoria pendente sem chamada ao modelo. Para as lacunas A e B estão previstas 200 gerações sob reuso compatível, sujeitas a orçamento e autorização próprios.
 
 ## Perguntas e decisões científicas
 

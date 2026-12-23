@@ -3,6 +3,9 @@
 from pathlib import Path
 import json
 
+import pytest
+
+from research import catalog_decision, panel_sync
 from research.component_ablation import STUDY, rows
 
 BASE = Path(__file__).resolve().parents[1]
@@ -48,9 +51,9 @@ def test_preview_cells_match_registered_contrasts():
 
 def test_project_plan_and_decision_evidence():
     assert "const cases=" not in HTML and "tokens" not in HTML.lower()
-    assert HTML.count('status: "done"') == 2
+    assert HTML.count('status: "done"') == 3
     assert HTML.count('status: "next"') == 1
-    assert HTML.count('status: "pending"') == 4
+    assert HTML.count('status: "pending"') == 3
     matrix = rows(STUDY / "matrix.csv")
     health = {"sihrd9", "ehrsql", "eicu", "mimic_iii"}
     comparisons = [
@@ -79,3 +82,51 @@ def test_project_plan_and_decision_evidence():
     }.items():
         assert sum(int(r[key] or 0) for r in refs) == count
     assert "202 de 314" in HTML and "18 ganhos e 14 perdas" in HTML
+
+
+def test_direct_catalog_comparison():
+    result = list(catalog_decision.compare(catalog_decision.sample()))
+    assert catalog_decision.csv_bytes(result) == catalog_decision.REPORT.read_bytes()
+    assert len(result) == 18
+    group = [
+        r
+        for r in result
+        if r["dataset"] in catalog_decision.HEALTH and r["arm"].startswith("h10")
+    ]
+    for ref, control, gains, losses, refused in (
+        ("d1", 193, 24, 15, 67),
+        ("h8", 198, 18, 14, 64),
+    ):
+        a = [r for r in group if r["control"] == ref]
+        assert [
+            sum(int(r[k] or 0) for r in a)
+            for k in (
+                "n",
+                "hits",
+                "control_hits",
+                "gains",
+                "losses",
+                "refusals",
+                "control_refusals",
+            )
+        ] == [314, 202, control, gains, losses, 68, refused]
+    assert "17 contrastes e 4 controles" in HTML
+    assert 'book: "Técnicas"' in HTML
+    assert "location.reload()" in HTML
+
+
+def test_sync_retains_local_capture_and_blocks_edits(tmp_path):
+    f = tmp_path / "panel.html"
+    state = tmp_path / "sync" / "last"
+    local = HTML.replace("const capture=null;", 'const capture={"phase":"scoring"};')
+    f.write_text(local)
+    for patch in ("A", "B"):
+        panel_sync.publish(HTML + patch, f, HTML, state)
+        assert f.read_text() == local + patch
+        panel_sync.publish(HTML + patch, f, HTML, state, check=True)
+    f.write_text(local + "manual")
+    with pytest.raises(ValueError, match="manual"):
+        panel_sync.publish(HTML, f, HTML, state)
+    assert f.read_text() == local + "manual"
+    with pytest.raises(ValueError, match="non-public"):
+        panel_sync.publish(local, f, HTML, state)
