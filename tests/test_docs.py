@@ -214,3 +214,35 @@ def test_shared_error_screen_in_paper_is_diagnostic():
         f"both rankings found {all_sets['hits']} shared errors in {all_sets['selected']} slots. No answers changed."
         in TEX
     )
+
+
+def test_selective_correction_in_manuscript_matches_the_primary_queue():
+    from ablation.protect import PERMISSIVE, PROTECTED, STRUCTURAL
+    from ablation.protection_results import BASE
+
+    usage = report.read(report.RESULTS / "protection/usage.csv")
+    calls = sum(int(r["calls"]) for r in usage)
+    cost = sum(float(r["usd"]) for r in usage)
+    assert f"{calls} calls, estimated US\\${cost:.3f}" in TEX
+    rows = report.read(report.RESULTS / "protection/coverage.csv")
+    proposals = {
+        cohort: sum(
+            int(r["executable"])
+            for r in rows
+            if r["cohort"] == cohort and r["arm"] == PERMISSIVE
+        )
+        for cohort in ("all", "health")
+    }
+    assert f"blocked all {proposals['all']} executable proposals" in TEX
+    assert f"Accepting all {proposals['health']} proposals" in TEX
+    assert all(
+        int(r["applied"]) == 0 for r in rows if r["arm"] in (PROTECTED, STRUCTURAL)
+    )
+    primary = next(r for r in report.load() if r.name == "protection-health")
+    pairs = [
+        p for d in report.HEALTH for p in primary.pair(d, PERMISSIVE, BASE)[2].values()
+    ]
+    assert f"retained {sum(b for a, b in pairs)} of {len(pairs)} health matches" in TEX
+    assert f"yielded {sum(a for a, b in pairs)} of {len(pairs)}" in TEX
+    assert pairs.count((1, 0)) == 3 and pairs.count((0, 1)) == 1
+    assert "three gains and one loss" in TEX
