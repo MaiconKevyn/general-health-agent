@@ -4,13 +4,25 @@
 
 [Protótipo interativo](painel-agente.html) · [Arquitetura e proposta de acompanhamento](acompanhamento-agente.md)
 
-A aba Projeto organiza sete etapas. A aba Técnicas liga os artigos a cada etapa. Atualize o [painel no Solaris](../AGENTS.md#painel-do-projeto-durante-o-desenvolvimento) em cada marco com `python3 -S -m research.panel_sync` e verifique com `--check`. Confira a [decisão do catálogo](../experiments/ablation/components/catalog.md) com `python3 -S -m research.catalog_decision`. Para fechar uma etapa, registre a conclusão e o limite no diário, atualize o estado em `stages` no HTML e indique uma única próxima decisão até a última etapa. Arquitetura e Ablação mostram a H.14 e as comparações v2. Confira a correspondência com os derivados públicos usando `python -m pytest -q tests/test_trace_preview.py`. A fase de uma captura é histórica. A existência de código, a conclusão de uma rodada e o efeito medido têm significados diferentes.
+A aba Projeto organiza sete etapas. A aba Técnicas liga os artigos a cada etapa. Atualize o [painel no Solaris](../AGENTS.md#painel-do-projeto-durante-o-desenvolvimento) em cada marco com `python3 -S -m research.panel_sync` e verifique com `--check`. Confira a [decisão do catálogo](../experiments/ablation/components/catalog.md) com `python3 -S -m research.catalog_decision`. Para fechar uma etapa, registre a conclusão e o limite no diário, atualize o estado em `stages` no HTML e indique uma única próxima decisão até a última etapa. Arquitetura abre em H.10 sem documentação e oferece H.14 como controle documentado. Placar separa EX e recusas da literatura. Ablação conserva a v2 e Exploração reúne os [protótipos](../healthbench_lab/README.md) fora do artigo. Confira a correspondência com os derivados públicos usando `python -m pytest -q tests/test_trace_preview.py`. A fase de uma captura é histórica. A existência de código, a conclusão de uma rodada e o efeito medido têm significados diferentes.
 
 Para conferir [valores e saída](../experiments/ablation/components/rq1.md), execute `python3 -S -m research.rq1_tables`. Use C.3r como entrada de D.1 em MIMIC-IV, Spider e BIRD. No SIHRD9 use o par auditado do lote original. Separe o efeito das instruções de saída e a análise de sensibilidade à caixa.
 
 ## Prioridade científica
 
 O objetivo é combinar mecanismos de Text-to-SQL que melhorem a resposta em vários bancos de saúde com pouca configuração humana. O contraste principal usa a mesma política sem documentação contra D.1 em SIHRD9, MIMIC-IV, eICU e MIMIC-III. Spider e BIRD testam a extensão a outros domínios. Distinguir os efeitos da documentação, da indução e da revisão. Não personalizar o agente após identificar o banco.
+
+## Reaproveitar o que já existe
+
+Os pares da RQ1 vêm da [auditoria histórica e da coleta A/B](../experiments/ablation/components/rq1.md). Não dependem da P9.1. Os cinco pares SQLite de F.4 ficam sem estimativa, fora da fila paga. O teste de G.1 exige o mesmo SQL bruto que D.1 validou.
+
+A P9.1 é uma rodada independente nos conjuntos já conhecidos. Na máquina que contém os diários, o comando a seguir verifica o protocolo e as máscaras privadas. Só depois do fechamento das duas fases e do relatório, confere os selos e reproduz os contrastes a partir dos desfechos armazenados. Não executa SQL do agente nem aciona o modelo.
+
+~~~bash
+python -m research.priority9_review runs/luna-priority9-20261222/real runs/ablation-v1/confirmed
+~~~
+
+Revisar RQ3, RQ5 e D.1 − C.3 no SIHRD9. Separar população integral, 600 posições de desenvolvimento e 6.075 restantes. Os 600 já fazem parte do total. Nunca trocar o controle H.14 da P9.1 pela candidata de desenvolvimento.
 
 ## Como preparar uma comparação
 

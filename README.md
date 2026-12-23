@@ -2,9 +2,11 @@
 
 Agente experimental de Text-to-SQL para bancos de saúde. Dada uma pergunta e uma fonte autorizada, o agente descobre o esquema, recupera evidências, gera SQL e devolve linhas ou se abstém. O objetivo é funcionar em bancos diferentes com pouca configuração humana e sem regras por hospital ou benchmark. O sistema não tem validação assistencial.
 
-**[Andamento do Paper 2 em HTML](docs/painel-agente.html)** · [Como acompanhar o agente](docs/acompanhamento-agente.md)
+**[Painel do agente e do Paper 2](docs/painel-agente.html)** · [Como acompanhar o agente](docs/acompanhamento-agente.md)
 
-O escopo está fechado em **17 contrastes e quatro controles**. [H.10 sem documentação](experiments/ablation/components/catalog.md) é a candidata de desenvolvimento. A [análise de valores e saída](experiments/ablation/components/rq1.md) concluiu os 18 pares de RQ1. A próxima decisão trata de perfis e relacionamentos. Projeto acompanha o andamento, Técnicas liga os trabalhos originais à implementação e Ablação detalha os pares.
+**Paper 2** mantém 17 contrastes e quatro controles. [H.10 sem documentação](experiments/ablation/components/catalog.md) é a candidata de desenvolvimento. A [análise de valores e saída](experiments/ablation/components/rq1.md) cobre os 18 pares da RQ1. O [painel](docs/painel-agente.html) mostra a próxima decisão, a arquitetura e o placar de EX e recusas por conjunto.
+
+**[Trilha exploratória](healthbench_lab/README.md)** desenvolve seleção de esquema, revisão guiada pela execução e abstenção por confiança. Os protótipos foram testados com SQLite sintético. A avaliação real e a calibração continuam em aberto. O código e os caches ficam separados dos braços congelados.
 
 **[Matriz de ablação por componente](experiments/ablation/components/README.md)** · [Efeitos por conjunto](experiments/ablation/components/effects.md) · [Interações](experiments/ablation/components/interactions.csv) · [Início rápido](#início-rápido)
 
@@ -14,12 +16,12 @@ Qual evidência melhora o rascunho? Quando revisar o SQL compensa? Quanto do gan
 
 | Decisão | Evidência de desenvolvimento | O que falta |
 |---|---|---|
-| Recuperar valores, perfis e relações | 25 de 30 comparações de RQ1 e RQ2 | F.4 nos cinco conjuntos SQLite |
+| Recuperar valores, perfis e relações | 25 de 30 comparações de RQ1 e RQ2 | F.4 inconclusiva nos cinco conjuntos SQLite, coleta suspensa |
 | Escolher a fonte de conhecimento | 18 de 18 em RQ3 | Completar o cruzamento entre indução e documentação, incluindo a ausência de ambas |
 | Revisar uma consulta | 15 de 21 em RQ4 | G.1 com Luna nos seis conjuntos |
 | Escolher a cadeia completa | 9 de 9 em RQ5 | Confrontar uma combinação comum com alternativas simples e retirar um componente por vez |
 
-Na amostra de saúde sem documentação, H.14 obteve 202 acertos em 314 perguntas respondíveis, frente a 193 de D.1. Foram 24 ganhos e 15 perdas. No SIHRD9 com dicionário, H.7 obteve 72/100 e H.14, 71/100. Ainda não há uma combinação vencedora confirmada. EX mede concordância com o avaliador de cada conjunto.
+Na amostra de saúde sem documentação, H.10 e H.14 obtiveram 202 acertos em 314 perguntas respondíveis, frente a 198 de H.8 e 193 de D.1. Contra D.1, a candidata teve 24 ganhos e 15 perdas em saúde. No BIRD, ficou seis acertos abaixo de D.1 (49 contra 55). No SIHRD9 com dicionário, H.7 obteve 72/100 e H.14, 71/100. Ainda não há uma combinação vencedora confirmada. EX mede concordância com o avaliador de cada conjunto.
 
 [Manuscrito principal](paper/generalization/main.tex) · [Plano e decisões](docs/plano-cientifico-paper-2.md) · [Técnicas da literatura](docs/revisao-literatura-paper-2.md#componentes-que-podemos-isolar) · [Guia de pesquisa](docs/guia-experimentos-cbms.md)
 

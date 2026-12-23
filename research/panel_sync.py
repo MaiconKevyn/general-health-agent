@@ -7,6 +7,8 @@ import re
 import subprocess
 import tempfile
 
+from . import panel_data
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs/painel-agente.html"
 SOLARIS = (
@@ -55,12 +57,37 @@ def publish(source, target, previous, receipt, *, check=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check", action="store_true")
+    action.add_argument(
+        "--previews",
+        action="store_true",
+        help="Verify tabs with Playwright and refresh the Solaris previews",
+    )
     args = parser.parse_args()
     previous = subprocess.check_output(
         ["git", "show", "HEAD:docs/painel-agente.html"], cwd=ROOT, text=True
     )
-    print(publish(SOURCE.read_text(), SOLARIS, previous, RECEIPT, check=args.check))
+    before = SOURCE.read_text()
+    source = panel_data.render(before)
+    if source != before:
+        if args.check:
+            raise ValueError("Stale panel aggregates")
+        if SOURCE.read_text() != before or CAPTURE.findall(source) != [EMPTY]:
+            raise ValueError("Concurrent edit or private panel")
+        SOURCE.write_text(source)
+    print(publish(source, SOLARIS, previous, RECEIPT, check=args.check))
+    if args.previews:
+        with tempfile.TemporaryDirectory() as folder:
+            subprocess.run(
+                ["node", "tests/panel_preview.cjs", folder], check=True, cwd=ROOT
+            )
+            if SOURCE.read_text() != source:
+                raise ValueError("Public panel changed while rendering")
+            dest = SOLARIS.parent / "Diagramas"
+            dest.mkdir(exist_ok=True)
+            for image in Path(folder).glob("Painel - *.png"):
+                (dest / image.name).write_bytes(image.read_bytes())
 
 
 if __name__ == "__main__":

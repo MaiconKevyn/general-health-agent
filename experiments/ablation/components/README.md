@@ -55,19 +55,25 @@ Os [contrastes registrados](../v2/contrasts.csv) têm `family=v2`. As **154 cél
 - **Candidata sem documentação.** Priorizar o rascunho de H.10 sem documentação (H.10 original nos EHR) como alternativa à cadeia revisada. A revisão sem documentação teve zero ganhos e zero perdas de EX nos seis conjuntos, com as mesmas recusas corretas nos EHR. Isso permite testar se a cadeia mais curta mantém o desempenho a menor custo. Comparar também com H.8 e D.1 antes de escolher.
 - **Instruções.** No desenho projeção × ranking, C.3 − C.1 − C.2 + B.1 vale +8,75 pontos no MIMIC-IV e −7,46 no eICU. Os sinais opostos motivam testar componentes juntos. Os dois fatoriais em [interactions.csv](interactions.csv) são descritivos, com uma observação histórica por braço e item.
 
+## RQ2 · Perfis e relações
+
+Os [resultados por braço](../../2026-12-21-h456/metrics.csv) dão 276/514 em F.3 (53,70%) e 327/514 em D.1 (63,62%). F.3 supera D.1 no próprio SIHRD9, 60 contra 51. Nesse conjunto F.4 teve três ganhos e quatro perdas contra F.3. Não extrapolar um saldo de −1 para os demais esquemas. Os cinco pares SQLite têm retorno incerto para a escolha da candidata, que usa outro gerador. A comparação permanece cadastrada e inconclusiva.
+
+Nos quatro conjuntos de saúde, H.4 contra D.1 teve 20 ganhos e 15 perdas, com média de +1,50 p.p. por conjunto (+1,00 sem SIHRD9). As recusas corretas caíram de 67 para 65 em 86. Nos respondíveis houve cinco falhas em H.4 e quatro em D.1. Spider ganhou um acerto líquido e BIRD perdeu um. Não promover uma etapa separada de perfil por esse resultado. O perfil usado na indução de H.10 é parte de outra cadeia.
+
 ## Fila de execução e implementação
 
 | Ordem | Já existe? | Trabalho na amostra | Custo incremental em chamadas ao modelo |
 |---|---|---|---|
 | 0 · Integridade | Resultados históricos | Concluída pelo lote original de C.3 e D.1 do SIHRD9, sem P9.1 | 0 |
 | 1 · Valores e saída | A e B no executor | [Concluída](rq1.md) com 100 posições no SIHRD9 | 200 gerações, US$ 0,087 estimados |
-| 2 · Relacionamentos | F.4 no executor | Rodar F.4 nas cinco amostras SQLite, conferindo que perfil, candidatos, relógio e instruções base coincidem com F.3 | 500 gerações se F.3 for reutilizável |
+| 2 · Relacionamentos | F.4 no executor | Suspensa nos cinco SQLite. Preservar as lacunas e retirar a alegação de transferência das relações | 0 na fila ativa, 500 gerações retiradas |
 | 3 · Compilação | G.1 no executor | Aplicar ao mesmo C.3 bruto de D.1 nos seis conjuntos. Validar dialeto, erro de compilação e limite de um reparo | 600 verificações locais, 0–600 reparos |
 | 4 · Indução antes de revisar | **CPT.NI a implementar** | Expor e avaliar o estágio interno `h14_noind/draft` como H.10 sem indução, preservando a validação de literais. Examinar os seis conjuntos | 0 se os rascunhos e contratos forem recuperáveis |
 | 5 · Interação das fontes | **CPT.NONE a implementar** | Retirar documentação e indução antes do catálogo. Salvar rascunho e revisão do mesmo SQL em SIHRD9, Spider e BIRD. Nos EHR reutilizar CPT.NI e H.14 sem indução | 300 gerações e até 300 revisões |
 | 6 · Combinação final | **Controles a implementar** | Fixar a configuração e retirar um componente por vez. CPT.NOVAL retira candidatos do rascunho sem documentação, mantendo as outras fontes. CPT.NOGROUND desliga só o ajuste local no mesmo SQL. Manter o restante da cadeia e medir o resultado final | Até 600 rascunhos por mudança de entrada, mais revisões acionadas. Pós-processamento final local custa zero chamadas |
 
-Os quatro controles CPT fazem parte do escopo fechado. A implementação continua pendente. Restam nas ordens 2 e 3 **500 gerações e até 600 reparos** se todos os controles coincidirem. O custo em dólares depende dos tokens e do cache. Se faltar o SQL original ou mudar o contrato, bloquear o par, registrar a lacuna e reorçar antes da coleta. A revisão pode ficar sem edição admissível na ausência de definições. Esse comportamento faz parte da intervenção.
+Os quatro controles CPT fazem parte do escopo fechado. A implementação continua pendente. A ordem 3 começa com a auditoria dos rascunhos e pode exigir **até 600 reparos** se todos os controles coincidirem. Nenhuma chamada autorizada por esta fila. O custo em dólares depende dos tokens e do cache. Se faltar o SQL original ou mudar o contrato, bloquear o par, registrar a lacuna e reorçar antes da coleta. A revisão pode ficar sem edição admissível na ausência de definições. Esse comportamento faz parte da intervenção.
 
 **Fatorial de fontes.** Em cada etapa (rascunho e resultado final) calcular ambas − só documentação − só indução + nenhuma. O contraste usa a mesma base do catálogo. D.1 muda o contexto e não substitui a célula sem fontes. O agente nunca recebe gabaritos, IDs, estratos, decisões anteriores do avaliador ou regras específicas de um banco.
 

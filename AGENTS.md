@@ -9,20 +9,22 @@ Desenvolver um agente de Text-to-SQL capaz de se adaptar a bancos de saúde desc
 - **Generalização.** Não codifique regras por hospital, tabela, valor ou benchmark no agente. Isole autorização, dialeto, relógio, acesso e normalização em adaptadores e avaliadores. O agente de referência usa SQLite. O SIHRD9 usa um adaptador DuckDB com escopo próprio. Nunca passe gabaritos, IDs, famílias, dicas do avaliador ou resultados de avaliação à geração, à indução ou à revisão.
 - **Proveniência.** Distinga esquema declarado, perfil e relações observados, descrições induzidas e documentação externa autorizada. Identifique a origem de cada afirmação. Um padrão de datas não define uma convenção institucional. Quando faltar evidência, preserve a opção de abstenção. Registre toda intervenção humana na conexão de uma nova fonte.
 - **Modularidade.** Separe introspecção e recuperação (`healthbench/linking/`), geração, revisão, validação local (`grounding.py`), execução em leitura (`database.py`) e avaliação. Preserve limites de execução, escopo e isolamento de catálogos por fotografia e condição.
-- **Comparabilidade.** D.1 está congelado e valida a grafia na única geração de C.3. H.14 é uma referência de desenvolvimento. Preserve históricos, prompts, hashes e definições. Dê outro identificador e protocolo a mudanças de contexto, fontes, formato, modelo, número de chamadas ou métrica. Teste o comportamento em esquemas diferentes.
+- **Comparabilidade.** D.1 está congelado e valida a grafia na única geração de C.3. H.10 sem documentação é candidata. H.14 é controle de revisão e permanece como referência do protocolo P9.1. Preserve históricos, prompts, hashes e definições. Dê outro identificador e protocolo a mudanças de contexto, fontes, formato, modelo, número de chamadas ou métrica. Teste o comportamento em esquemas diferentes.
 - **Evidência.** Compare por pergunta e conjunto. Relate ganhos, perdas, recusas, falhas e custo. Distinga execução, concordância com a referência, equivalência semântica e validade clínica. Identifique hipóteses, simulações, reuso e medições. Nunca apresente correção orientada pelo gabarito como melhoria medida.
 - **Entrega.** Toda mudança inclui testes pertinentes, revisão do README, do [guia do CBMS](docs/guia-experimentos-cbms.md), do [plano experimental](docs/plano-cientifico-paper-2.md) e do manuscrito principal, commit, push e verificação remota.
 
 ## Painel do projeto durante o desenvolvimento
 
-**Escopo fechado do Paper 2.** Usar os [17 contrastes](experiments/ablation/v2/contrasts.csv) e os quatro controles CPT.NI, CPT.NONE, CPT.NOVAL e CPT.NOGROUND. Uma amostra fixa de 100 perguntas por conjunto, incluindo SIHRD9, uma passagem por condição aplicável com Luna. O catálogo histórico de variantes continua disponível. Ideias novas vão para outro ciclo.
+**Escopo fechado do Paper 2.** Usar os [17 contrastes](experiments/ablation/v2/contrasts.csv) e os quatro controles CPT.NI, CPT.NONE, CPT.NOVAL e CPT.NOGROUND. Uma amostra fixa de 100 perguntas por conjunto, incluindo SIHRD9, uma passagem por condição aplicável com Luna. O catálogo histórico de variantes continua disponível.
+
+**Desenvolvimento contínuo do agente.** A [trilha exploratória](healthbench_lab/README.md) segue em paralelo. Manter os módulos novos fora do manifesto congelado de `healthbench/`. Isolar condições, caches, protocolos, custos e resultados. Uma hipótese pode avançar em código e testes sintéticos sem alterar o artigo ou a matriz científica. Coleta real requer autorização específica.
 
 **Painel ativo no Solaris** — `$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/General Agent/04 - Painel do agente.html`
 
 - Antes de trabalhar, confira a etapa atual na aba Projeto, o GOAL, o [diário](docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) e o [HTML versionado](docs/painel-agente.html). Compare as cópias e preserve edições concorrentes.
 - Atualize o painel **durante a tarefa**, ao iniciar uma etapa, obter evidência conferida, encontrar um bloqueio ou fechar uma decisão. Não espere o commit final. Em `stages`, registre o que está em análise, o que já foi feito, a conclusão e uma única próxima decisão até encerrar o ciclo. Check verde em Projeto exige conclusão justificada, inclusive negativa. Mantenha implementação, execução e evidência científica separadas. Não use telemetria individual como progresso.
-- A cada marco, edite a versão pública e execute `python3 -S -m research.panel_sync` e `python3 -S -m research.panel_sync --check`. O utilitário preserva a captura privada local e recusa diferenças manuais não conciliadas. Se o Solaris estiver indisponível, mantenha o HTML público atualizado e relate a pendência. A opção “Atualizar projeto a cada 60 s” recarrega a aba Projeto aberta no navegador. A execução integral e seus contadores são separados.
-- Registre a decisão no diário e no GOAL, mantendo as referências da aba Técnicas alinhadas aos trabalhos originais e aos manuscritos em `$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers`. Identifique técnica publicada, adaptação local e limite do resultado. Não adicione variantes só porque encontrou outro artigo. Confira o painel com `python -m pytest -q tests/test_trace_preview.py`, valide suas abas e atualize as prévias afetadas no Solaris. Nunca publique capturas privadas ou dados brutos.
+- A cada marco científico, edite apenas o estado e o texto necessários na versão pública e execute `python3 -S -m research.panel_sync` e `python3 -S -m research.panel_sync --check`. O utilitário incorpora os CSV públicos, calcula a cobertura, preserva a captura privada local e recusa diferenças manuais não conciliadas. `--previews` valida as seis abas e gera as prévias a partir do HTML público com Node e Playwright. Se o Solaris estiver indisponível, mantenha o HTML público atualizado e relate a pendência. A opção “Atualizar projeto a cada 60 s” recarrega a aba Projeto aberta no navegador. A execução integral e seus contadores são separados.
+- Registre a decisão científica no diário e sua consequência no GOAL, mantendo as referências da aba Técnicas alinhadas aos trabalhos originais e aos manuscritos em `$HOME/Library/Mobile Documents/com~apple~CloudDocs/Solaris/Papers`. Identifique técnica publicada, adaptação local e limite do resultado. Evite duplicar estados e contagens em guias. Revisar documentação e artigo não exige reescrevê-los quando o contrato e os resultados não mudaram. Para manutenção interna sem efeito científico, registre os testes junto ao código. Confira o painel com `python -m pytest -q tests/test_trace_preview.py`, valide suas abas e atualize as prévias afetadas no Solaris. Nunca publique capturas privadas ou dados brutos.
 
 ## Prioridade científica e controle de escopo
 
@@ -51,6 +53,7 @@ Execute os blocos na raiz, em macOS ou Linux, com Python 3.12+ (referência 3.14
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-d1.txt
+python -m pip install duckdb==1.5.5 PyYAML==6.0.3  # adaptador SIHRD9 e testes do projeto
 python -m pytest -q -m "not integration"
 python -m pytest -q tests/test_d1.py::test_same_call_with_local_value_validation
 ```
@@ -62,7 +65,7 @@ python -m healthbench.prepare
 python -m pytest -q -rs
 ```
 
-Os testes não exigem geração paga. Confira os motivos de testes pulados. Para mudanças Python, rode também `ruff check healthbench research tests` e `ruff format --check healthbench research tests` com Ruff instalado como ferramenta de desenvolvimento. Evite reformatar fontes congeladas sem versionar a mudança.
+Os testes não exigem geração paga. Confira os motivos de testes pulados. Para mudanças Python, rode também `ruff check healthbench healthbench_lab research tests` e `ruff format --check healthbench healthbench_lab research tests` com Ruff instalado como ferramenta de desenvolvimento. Evite reformatar fontes congeladas sem versionar a mudança.
 
 ## Perguntas ao agente
 

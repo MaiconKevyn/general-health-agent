@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from research import catalog_decision, panel_sync
+from research import catalog_decision, panel_data, panel_sync
 from research.component_ablation import STUDY, rows
 
 BASE = Path(__file__).resolve().parents[1]
@@ -51,9 +51,9 @@ def test_preview_cells_match_registered_contrasts():
 
 def test_project_plan_and_decision_evidence():
     assert "const cases=" not in HTML and "tokens" not in HTML.lower()
-    assert HTML.count('status: "done"') == 4
+    assert HTML.count('status: "done"') == 5
     assert HTML.count('status: "next"') == 1
-    assert HTML.count('status: "pending"') == 2
+    assert HTML.count('status: "pending"') == 1
     matrix = rows(STUDY / "matrix.csv")
     health = {"sihrd9", "ehrsql", "eicu", "mimic_iii"}
     comparisons = [
@@ -157,4 +157,27 @@ def test_rq1_dialog_and_pending_counts():
             )
             for arm in ("a", "b", "c3", "c3r", "d1")
         ]
-    assert "67 de 78 pares" in HTML and "11 pendências" in HTML
+    pairs = [x for group in embedded("pairs").values() for x in group.values()]
+    assert len(pairs) == 78 and sum(isinstance(x, str) for x in pairs) == 11
+
+
+def test_public_data_and_stable_navigation():
+    assert panel_data.render(HTML) == HTML
+    assert "topicIndex" not in HTML and "reading[i]" not in HTML
+    assert HTML.count("github.com/MaiconKevyn/general-health-agent/blob/") == 1
+    assert "blob/main/" in HTML and "let selected = 5," in HTML
+    assert HTML.count("technique: ") == 7
+    assert set(embedded("explored")) == set(panel_data.HISTORY)
+    assert embedded("explored")["h21"]["bird"] == ["h14_nodoc", 5, 1, 100]
+    for row in rows(STUDY / "catalog.csv"):
+        if row["arm"].startswith("h10"):
+            board = embedded("scoreboard")[row["dataset"]]
+            assert board["h10"] == [
+                int(row[k] or "0") for k in ("n", "hits", "unanswerable", "refusals")
+            ]
+            assert board[row["control"]] == [
+                int(row[k] or "0")
+                for k in ("n", "control_hits", "unanswerable", "control_refusals")
+            ]
+    with pytest.raises(ValueError, match="duplicate"):
+        panel_data.render(HTML + "    const pairs={};")

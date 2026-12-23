@@ -7,7 +7,7 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'"
   />
-  <title>General Health Agent · Andamento do Paper 2</title>
+  <title>General Health Agent · Projeto e experimentos</title>
   <style>
     [hidden] {
       display: none !important;
@@ -806,6 +806,109 @@
         display: none;
       }
     }
+    .scores small, .historical small {
+      display: block;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .scores th[scope] {
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .scores th[scope] small {
+      font-weight: 400;
+    }
+    .scores td {
+      padding: 12px 9px;
+      font-size: 14px;
+    }
+    .scores td:nth-child(4) {
+      background: #112527;
+    }
+    .scores .published {
+      white-space: normal;
+      min-width: 260px;
+      max-width: 380px;
+      text-align: left;
+      padding-inline: 20px;
+      border-left: 1px solid var(--stroke);
+    }
+    .historical {
+      margin: 17px 0;
+    }
+    .historical td {
+      padding-block: 9px;
+    }
+    .historical td:first-child {
+      white-space: normal;
+      min-width: 140px;
+    }
+    .historical small {
+      font-size: 12px;
+    }
+    #tech {
+      align-self: start;
+      position: sticky;
+      top: 16px;
+    }
+    @media(max-width: 1280px) {
+      nav { gap: 10px; }
+      nav a { gap: 5px; }
+    }
+    @media(max-width: 1120px) {
+      nav a svg { display: none; }
+    }
+    @media(max-width: 940px) {
+      #tech { position: static; }
+    }
+    @media(max-width: 650px) {
+      nav {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        height: auto;
+      }
+      nav a {
+        min-height: 38px;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .matrix.scores, .scores tbody, .scores tr { display: block; }
+      .scores thead { display: none; }
+      .scores tr { border-bottom: 2px solid var(--stroke); }
+      .scores tr th[scope] {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 13px 12px;
+        font-size: 16px;
+      }
+      .scores th[scope] small { display: none; }
+      .scores tr th[scope]::after {
+        content: "EX / Recusas";
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .scores td:not(.published) {
+        display: grid;
+        grid-template-columns: 16% 42% 42%;
+        align-items: center;
+        text-align: right;
+        padding: 10px;
+        font-size: 12px;
+      }
+      .scores td:not(.published) small { margin: 0; font-size: 12px; }
+      .scores td::before { text-align: left; }
+      .scores td:nth-child(2)::before { content: "D.1"; }
+      .scores td:nth-child(3)::before { content: "H.8"; }
+      .scores td:nth-child(4)::before { content: "H.10"; }
+      .scores td:nth-child(5)::before { content: "vs. D.1"; }
+      .scores td.published { display: block; border: 0; max-width: none; padding: 13px; }
+      .historical td:first-child, .historical th:first-child {
+        max-width: 135px;
+        min-width: 116px;
+        font-size: 12px;
+      }
+    }
   </style>
   <header>
     <div class="wrap flex spread">
@@ -856,6 +959,21 @@
 "RQ5 h14 d1 undocumented": {"ehrsql": [6, 5, 80, 0, 0], "eicu": [6, 4, 67, 1, 1], "mimic_iii": [7, 4, 67, 2, 1]},
 "RQ5 h14 d1 documented": {"sihrd9": [22, 2, 100], "spider": [2, 1, 100], "bird": [6, 7, 100]}};
     // prettier-ignore
+    const scoreboard={"sihrd9": {"h10": [100, 54, 0, 0], "d1": [100, 51, 0, 0], "h8": [100, 54, 0, 0]},
+"ehrsql": {"h10": [80, 64, 20, 16], "d1": [80, 63, 20, 16], "h8": [80, 63, 20, 15]},
+"eicu": {"h10": [67, 42, 33, 26], "d1": [67, 40, 33, 26], "h8": [67, 43, 33, 25]},
+"mimic_iii": {"h10": [67, 42, 33, 26], "d1": [67, 39, 33, 25], "h8": [67, 38, 33, 24]},
+"spider": {"h10": [100, 80, 0, 0], "d1": [100, 79, 0, 0], "h8": [100, 79, 0, 0]},
+"bird": {"h10": [100, 49, 0, 0], "d1": [100, 55, 0, 0], "h8": [100, 50, 0, 0]}};
+    const explored={"f5": {"sihrd9": ["f3", 6, 3, 100]},
+"f6": {"sihrd9": ["f3", 21, 1, 100]},
+"h15": {"sihrd9": ["h14", 0, 0, 100], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
+"h16": {"sihrd9": ["h17", 2, 2, 100], "spider": ["h17", 0, 1, 100], "bird": ["h17", 8, 5, 100], "ehrsql": ["h17", 2, 8, 80], "eicu": ["h17", 4, 4, 67], "mimic_iii": ["h17", 8, 5, 67]},
+"h17": {"sihrd9": ["h14", 4, 3, 100], "spider": ["h14", 1, 2, 100], "bird": ["h14", 4, 9, 100], "ehrsql": ["h14", 6, 7, 80], "eicu": ["h14", 3, 3, 67], "mimic_iii": ["h14", 2, 8, 67]},
+"h18": {"sihrd9": ["h14", 0, 1, 100], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
+"h19": {"sihrd9": ["h14", 0, 0, 100], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
+"h20": {"sihrd9": ["h14_nodoc", 0, 0, 100], "spider": ["h14_nodoc", 0, 0, 100], "bird": ["h14_nodoc", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
+"h21": {"sihrd9": ["h14_nodoc", 0, 0, 100], "spider": ["h14_nodoc", 0, 1, 100], "bird": ["h14_nodoc", 5, 1, 100], "ehrsql": ["h14", 2, 1, 80], "eicu": ["h14", 2, 0, 67], "mimic_iii": ["h14", 1, 3, 67]}};
     const capture=null;
     const $ = (s) => document.querySelector(s);
     const root =
@@ -870,6 +988,8 @@
     };
     const icons = {
       map: "M3 3h7v6H3zM14 15h7v6h-7zM6 9v9h8M14 3h7v6h-7z",
+      scores: "M3 3v18h18M8 16v-4m5 4V5m5 11V9",
+      explore: "M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10",
       trace: "M3 5h6m-6 7h12M3 19h18M12 5h9m-3 7h3",
       plan: "M3 3h18v18H3zM3 9h18M9 9v12M15 9v12M3 15h18",
       ok: "M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M7 12l3.5 3.5L17 9",
@@ -895,7 +1015,7 @@
     const num = (n) => n.toLocaleString("pt-BR");
     const dec = (n) => n.toFixed(2).replace(".", ",");
     const tag = (k, t) => `<span class="tag ${k}">${icon(k)}${t}</span>`;
-    const tabs = { trace: "Projeto", map: "Arquitetura", plan: "Ablação", book: "Técnicas" };
+    const tabs = { trace: "Projeto", scores: "Placar", map: "Arquitetura", plan: "Ablação", book: "Técnicas", explore: "Exploração" };
     const intro = (title, sub, btn = "") =>
       `<div class="intro flex spread"><div><h1>${title}</h1><p>${sub}</p></div>${btn}</div>`;
     function modal(title, body) {
@@ -920,8 +1040,8 @@
       [
         "profile",
         "Descobrir esquema",
-        "Tipos, perfis e relações",
-        "Inspecionar nomes e tipos declarados. Observar preenchimento, cardinalidade e vínculos entre colunas sem consultar o gabarito.",
+        "Tipos e perfis",
+        "Inspecionar nomes e tipos declarados. Observar preenchimento e cardinalidade. O controle H.14 usa também relações para encontrar alternativas.",
         "H.4 isola perfil. F.4 testa cobertura de junções sobre F.3. A ordem entre datas não define a regra do indicador.",
         external + "discovery.py",
       ],
@@ -931,7 +1051,7 @@
         "Fontes com proveniência",
         "Organizar o que o esquema declara, o que os dados mostram e o que o modelo infere. Retirar fontes proibidas antes de criar o índice.",
         "H.7 e H.8 isolam descrições externas e induzidas. CPT.NONE retirará ambas dentro da mesma cadeia.",
-        external + "catalog.py",
+        external + "semantic_catalog.py",
       ],
       [
         "ask",
@@ -954,7 +1074,7 @@
         "Gerar rascunho",
         "H.10 · SQL ou abstenção",
         "O modelo combina pergunta, esquema, valores e descrições recuperadas para propor SQL. Pode se abster quando faltam evidências.",
-        "Sem dicionário, o rascunho acertou 202 de 314 respondíveis em saúde. Comparar com H.8 e D.1 antes de escolher uma combinação.",
+        "Na candidata sem documentação, o rascunho segue para validação local. São 202 de 314 acertos em saúde. A revisão sem documentação não alterou a EX.",
         "healthbench/h10.py",
       ],
       [
@@ -982,10 +1102,11 @@
         "healthbench/database.py",
       ],
     ];
-    let selected = 6,
+    let selected = 5,
       mode = 0;
     function access(i) {
       mode = i;
+      selected = mode ? 6 : 5;
       drawMap();
       document.querySelectorAll(".segment button")[i].focus();
     }
@@ -994,18 +1115,18 @@
         intro(
           "Como o agente entende um banco novo?",
           "O agente usa pergunta, esquema e dados para gerar SQL sem regras específicas por hospital.",
-          seg(["Sem documentação", "Com documentação"], mode, "access"),
+          seg(["H.10 sem documentação", "H.14 com documentação"], mode, "access"),
         ) +
-        `<div class="layout"><section class="panel"><div class="top flex spread"><h3>Fluxo de referência · H.14</h3><div class="legend">${tag("ok", "Implementado")}<button class="tag amber" onclick="goPending()">${icon("wait")}14 pares pendentes ${icon("arrow")}</button></div></div>
+        `<div class="layout"><section class="panel"><div class="top flex spread"><h3>${mode ? "Controle · H.14" : "Candidata · H.10"}</h3><div class="legend">${tag("ok", "Implementado")}<button class="tag amber" onclick="goPending()">${icon("wait")}${missing} pares pendentes ${icon("arrow")}</button></div></div>
  <div class="canvas"><div class="graph"><svg class="wires" aria-hidden="true"></svg>
  ${flow
    .map(
-     ([k, t, s], i) => `<button class="node" aria-pressed="false" onclick="inspect(${i},true)">
+     ([k, t, s], i) => !mode && i === 6 ? "" : `<button data-step="${i}" class="node" aria-pressed="false" onclick="inspect(${i},true)">
  ${icon(k, "sym")}${icon("ok", "flag ok")}<strong>${t}</strong><small>${i === 2 ? (mode ? "Indução + definições" : "Indução sem dicionário") : s}</small></button>`,
    )
    .join("")}
  </div></div>
- <div class="mapbase flex spread"><span class="dim">${icon("check", "teal")} Gabarito isolado no avaliador</span><span class="dim">◇ Revisão condicional</span></div></section>
+ <div class="mapbase flex spread"><span class="dim">${icon("check", "teal")} Gabarito isolado no avaliador</span><span class="dim">${mode ? "Revisão condicional · onde há documentação" : "Do rascunho à validação local"}</span></div></section>
  <aside class="panel stack" id="info" aria-live="polite"></aside></div>`;
       inspect(selected);
       requestAnimationFrame(wires);
@@ -1026,7 +1147,7 @@
         [4, 5],
         [5, 6],
         [6, 7],
-        [7, 8],
+        ...(mode ? [[7, 8]] : []),
       ]) {
         if (vertical && a === 2) {
           const u = r[a],
@@ -1052,51 +1173,48 @@
     }
     function inspect(i, jump = false) {
       selected = i;
-      document.querySelectorAll(".node").forEach((n, j) => {
-        n.classList.toggle("active", i === j);
-        n.setAttribute("aria-pressed", i === j);
+      document.querySelectorAll(".node").forEach((n) => {
+        n.classList.toggle("active", i === +n.dataset.step);
+        n.setAttribute("aria-pressed", i === +n.dataset.step);
       });
       const [k, t, s, what, test, path] = flow[i];
-      const finding = mode
-        ? [
-            "+7 acertos no SIHRD9",
-            "A revisão passou de 64 para 71 em 100. Nos outros conjuntos, o saldo foi zero.",
-          ]
-        : [
-            "0 ganhos · 0 perdas",
-            "Sem documentação, a revisão não mudou os acertos de H.10 em nenhum dos seis conjuntos.",
-          ];
+      const finding = [
+        "+7 acertos no SIHRD9",
+        "A revisão passou de 64 para 71 em 100. Nos outros conjuntos, o saldo foi zero.",
+      ];
       const topic = ["1", "2", "3", "1", "1", "3", "4", "1", "5"][i];
       $("#info").innerHTML =
         `<div class="flex spread">${tag("ok", "Implementado")}<span class="mono dim">RQ${topic}</span></div>
  <h2>${t}</h2><p class="detail">${what}</p>
- <div class="callout"><b class="teal">${i === 6 ? finding[0] : i === 2 ? (mode ? "Definição externa permitida" : "Dicionário removido") : "Como testar"}</b><p>${i === 6 ? finding[1] : test}</p></div>
+ <div class="callout"><b class="teal">${i === 6 ? finding[0] : i === 2 ? (mode ? "Definição externa permitida" : "Dicionário removido") : i === 5 ? "Evidência de desenvolvimento" : "Como testar"}</b><p>${i === 6 ? finding[1] : i === 5 && mode ? "No controle, o rascunho bruto pode passar por revisão. No SIHRD9, o rascunho acertou 64 de 100." : test}</p></div>
  <div class="detail"><h3>${i === 6 ? "Limite da revisão" : "No código"}</h3>${i === 6 ? "<p>" + test + "</p>" : link(path, path.split("/").pop())}</div>
  <div class="push stack">${i === 6 ? link(path, "Ver regra de revisão") : ""}
  <div class="flex spread wrapline"><a class="btn" href="#trace">Ver projeto ${icon("arrow")}</a><button class="link" onclick="goPlan(${topic})">Ver RQ${topic} ${icon("arrow")}</button></div></div>`;
       if (jump && innerWidth <= 940) $("#info").scrollIntoView({ block: "nearest" });
     }
     addEventListener("resize", wires);
-    const reading = [
-      [
-        "Representar o esquema e suas relações",
-        "RAT-SQL",
-        "https://aclanthology.org/2020.acl-main.677/",
-        "Codifica relações entre tabelas, colunas e palavras da pergunta.",
-        "Inspecionamos o esquema permitido e os vínculos. Não treinamos o codificador de RAT-SQL.",
-        "H.4 e F.4 testam perfis e junções. A conexão em leitura é comum aos braços.",
-        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Connecting a database",
+    const reading = {
+      protocol: [
+        "Comparar perguntas em esquemas distintos",
+        "EHRSQL · Lee et al.",
+        "https://arxiv.org/abs/2301.07695",
+        "O benchmark separa perguntas respondíveis e irrespondíveis em dois bancos clínicos.",
+        "Usamos adaptadores de leitura e a mesma seleção por condição. O avaliador mantém referências e estratos fora do contexto do agente.",
+        "A amostra de 600 permite comparações pareadas em desenvolvimento. A transferência para um banco novo continua em aberto.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Design and outcomes",
+        1,
       ],
-      [
-        "Decompor e corrigir o SQL",
-        "DIN-SQL",
-        "https://arxiv.org/abs/2304.11015",
-        "Divide a tarefa em vinculação, classificação, geração e autocorreção.",
-        "H.14 revisa o filtro do mesmo rascunho de H.10 quando campos competem. Uma alteração precisa de evidência citável.",
-        "Sem dicionário, zero ganhos e zero perdas de EX. A revisão fica como comparação.",
+      review: [
+        "Autorizar a troca de um filtro",
+        "RubikSQL-HB",
+        "https://arxiv.org/abs/2611.32772",
+        "Estuda acesso a conhecimento e autorização para revisar. A tarefa e o número de candidatos diferem dos nossos.",
+        "H.14 propõe uma troca local no rascunho H.10. O validador exige citação da pergunta ou de uma definição autorizada e preserva a projeção.",
+        "Sem documentação não houve ganhos ou perdas de EX. Com dicionário houve sete ganhos no SIHRD9. A regra de citação não foi isolada.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Drafting and selective review",
+        4,
       ],
-      [
+      descriptions: [
         "Gerar descrições de colunas",
         "Wretblad et al.",
         "https://arxiv.org/abs/2408.04691",
@@ -1104,8 +1222,9 @@
         "H.8 usa descrições induzidas. H.10 organiza descrições, tipos e padrões observados com indicação de origem. Para a escolha autônoma, retiramos a documentação antes de indexar.",
         "H.10 é candidata. CPT.NI e CPT.NONE ainda precisam separar os efeitos das fontes.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Removing a source of field descriptions",
+        3,
       ],
-      [
+      values: [
         "Vincular termos a valores reais",
         "BRIDGE",
         "https://aclanthology.org/2020.findings-emnlp.438/",
@@ -1113,26 +1232,29 @@
         "B recupera candidatos antes da geração. D.1 confere a grafia de literais no SQL bruto de C.3. São intervenções em momentos diferentes.",
         "18 pares medidos. No SIHRD9 apenas 23 perguntas receberam candidatos. A validação local não mudou o SQL. CPT.NOVAL e CPT.NOGROUND serão controles na finalista quando aplicáveis.",
         "What Execution Accuracy Hides in Clinical Text-to-SQL · Single-call ablations",
+        1,
       ],
-      [
-        "Recuperar contexto relevante",
-        "CHESS",
-        "https://arxiv.org/abs/2405.16755",
-        "Recupera contexto e seleciona partes relevantes do esquema antes de gerar consultas.",
-        "H.10 recupera entradas do catálogo. H.4 fornece perfis e F.4 examina cobertura e multiplicidade de junções. A seleção de tabelas de CHESS não foi isolada.",
-        "F.4 contra F.3 ainda precisa de cinco pares SQLite.",
-        "What Execution Accuracy Hides in Clinical Text-to-SQL · Generalization across databases",
+      relations: [
+        "Representar o esquema e suas relações",
+        "RAT-SQL",
+        "https://aclanthology.org/2020.acl-main.677/",
+        "Codifica relações entre tabelas, colunas e palavras da pergunta.",
+        "Inspecionamos o esquema permitido e os vínculos. Não treinamos o codificador de RAT-SQL.",
+        "H.4 teve cinco acertos líquidos a mais e duas recusas corretas a menos em saúde. F.4 perdeu um acerto no SIHRD9. Não temos efeito de F.4 nos cinco SQLite.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Connecting a database",
+        2,
       ],
-      [
-        "Distinguir falha de abstenção",
-        "Jo et al. · EHRSQL 2024",
-        "https://aclanthology.org/2024.clinicalnlp-1.61/",
-        "Trata perguntas irrespondíveis com treinamento e filtros de incerteza e execução.",
-        "G.1 verifica compilação com EXPLAIN e admite um reparo. Compilar não revela se há informação para responder. Medimos recusas à parte.",
-        "G.1 com Luna está pendente. Esclarecimentos específicos do estudo brasileiro ficam fora do agente geral.",
-        "When Should Healthcare Text-to-SQL Agents Use Decision Models? · Clarification, abstention and verification",
+      compiler: [
+        "Corrigir uma falha de compilação",
+        "SQLite · EXPLAIN QUERY PLAN",
+        "https://sqlite.org/eqp.html",
+        "O SQLite prepara a consulta para descrever o plano. Esse passo pode revelar erros de nomes ou sintaxe antes de ler os resultados.",
+        "G.1 testa compilação e encaminha no máximo um diagnóstico para reparo. A política é local. O executor trata o dialeto de cada adaptador.",
+        "Faltam os seis pares com Luna. Compilar não comprova que o SQL responde à pergunta.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Supporting questions, uncertainty and cost",
+        4,
       ],
-      [
+      transfer: [
         "Transferir para outro banco clínico",
         "EHRNavigator",
         "https://www.nature.com/articles/s44401-026-00149-1",
@@ -1140,43 +1262,89 @@
         "Manter uma política entre esquemas. Ao receber um banco novo, reconstruir o catálogo autorizado e registrar cada intervenção humana.",
         "Comparar a finalista com D.1 e H.8. Confirmar transferência requer esquema e famílias inéditos.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Independent assessment and first connection",
+        5,
       ],
-    ];
+      din: [
+        "Decompor e corrigir o SQL",
+        "DIN-SQL",
+        "https://arxiv.org/abs/2304.11015",
+        "Divide a tarefa em vinculação, classificação, geração e autocorreção.",
+        "B.2 explora planejamento em uma chamada. G.1 restringe a autocorreção a falhas de compilação. Nenhum deles reproduz a decomposição completa.",
+        "A comparação B.2 − B.1 mede um plano estruturado. A revisão de filtros de H.14 é outra intervenção.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · From field descriptions to corrections",
+        4,
+      ],
+      chess: [
+        "Selecionar tabelas e colunas",
+        "CHESS",
+        "https://arxiv.org/abs/2405.16755",
+        "CHESS separa recuperação, seleção de esquema, geração e testes em linguagem natural.",
+        "focus-v1 reduz o esquema por termos, valores e catálogo, preservando chaves e caminhos de junção declarados.",
+        "O protótipo usa seleção determinística. Os testes de CHESS não foram reproduzidos. A perda no BIRD pode ter outras causas.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · From field descriptions to corrections",
+        2,
+      ],
+      reforce: [
+        "Revisar com sinais da execução",
+        "ReFoRCE",
+        "https://arxiv.org/abs/2502.00675",
+        "ReFoRCE combina refinamento iterativo, consenso e exploração de colunas com retorno da execução.",
+        "repair-v1 permite uma revisão após erro SQL, conjunto vazio ou saída inteiramente nula. O modelo recebe a categoria do sinal, sem linhas.",
+        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. Falta medir regressões.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · From field descriptions to corrections",
+        4,
+      ],
+      consensus: [
+        "Estimar confiança e decidir quando se abster",
+        "SQLConsensus",
+        "https://arxiv.org/abs/2612.05176",
+        "O preprint mede concordância estrutural entre consultas que retornam o mesmo resultado. Inclui Luna em eICU e MIMIC-III.",
+        "confidence-v1 compara o rascunho com duas gerações. A política de abstenção exige calibração separada por famílias.",
+        "O protótipo compara SQL normalizado e resultados ordenados, sem reproduzir o escore publicado. Ainda não há calibração real nem efeito medido em RS(10).",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · How to interpret published results",
+        4,
+      ],
+      pluq: [
+        "Separar respondibilidade e risco de erro",
+        "PLUQ · Jo et al.",
+        "https://aclanthology.org/2024.clinicalnlp-1.61/",
+        "Trata perguntas irrespondíveis com treinamento e filtros de incerteza e execução.",
+        "Medimos tentativas indevidas, cobertura, recusas e RS(10). O protótipo de confiança dispensa o treino por pseudorrótulos de PLUQ.",
+        "No histórico integral de D.1, 200 dos 230 erros penalizados ocorreram em perguntas respondíveis. Bloquear apenas as demais tentativas seria insuficiente.",
+        "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Clinical queries and abstention",
+        4,
+      ],
+    };
     function techniques() {
       $("#view").innerHTML =
         intro(
           "Como as técnicas entram no agente?",
-          "Cada etapa liga um trabalho de referência à nossa implementação e ao que a ablação consegue medir.",
+          "Cada referência distingue a proposta original, a adaptação local e o limite da evidência.",
         ) +
-        `<div class="project"><section class="panel"><div class="top flex spread"><h3>Técnicas da literatura</h3><small>Escopo fechado</small></div>
-      ${reading.map(([name, author], i) => `<button class="milestone" onclick="readTechnique(${i},true)" aria-pressed="false"><span class="dim">${i + 1}</span><span><strong>${name}</strong><small>${author}</small></span><span class="tag blue">RQ${techniqueRQ[i]}</span></button>`).join("")}
+        `<div class="project"><section class="panel"><div class="top flex spread"><h3>Técnicas e referências</h3><small>Artigos e documentação</small></div>
+      ${Object.entries(reading).map(([id, [name, author]], i) => `<button class="milestone" onclick="readTechnique('${id}',true)" data-topic="${id}" aria-pressed="false"><span class="dim">${i + 1}</span><span><strong>${name}</strong><small>${author}</small></span><span class="tag blue">RQ${reading[id][7]}</span></button>`).join("")}
       </section><aside id="tech" class="panel pad stack" aria-live="polite"></aside></div>
       <div class="finish flex">${icon("book", "teal")}<div><h3>O que vem dos nossos manuscritos?</h3><p>Os textos do Solaris orientam a aplicação em saúde. O estudo Clinical Evidence and Dataset Shortcuts in Healthcare Decision Models inspira a auditoria por retirada de evidência. Ele investiga outra tarefa e não fornece um resultado de Text-to-SQL.</p></div></div>`;
-      readTechnique(topicIndex);
+
+      readTechnique(topic);
     }
-    const techniqueRQ = [2, 4, 3, 1, 2, 4, 5];
-    let topicIndex = 2;
-    function readTechnique(i, jump = false) {
-      topicIndex = i;
-      document.querySelectorAll(".milestone").forEach((n, j) => n.setAttribute("aria-pressed", i === j));
-      const [name, author, url, idea, adapt, result, local] = reading[i];
+    let topic = "descriptions";
+    function openTopic(id) {
+      topic = id;
+      location.hash = "book";
+    }
+    function readTechnique(id, jump = false) {
+      topic = id;
+      document.querySelectorAll("[data-topic]").forEach(n => n.setAttribute("aria-pressed", n.dataset.topic === id));
+      const [name, author, url, idea, adapt, result, local, question] = reading[id];
       $("#tech").innerHTML =
         `<a href="${url}" target="_blank" rel="noopener noreferrer" class="link">${author} ${icon("out")}</a><h2>${name}</h2><p>${idea}</p>
       <div class="detail"><h3>Como adaptamos</h3><p>${adapt}</p></div><div class="callout"><strong>O que podemos concluir</strong><p>${result}</p></div>
-      <small>Solaris / Papers<br>${local}</small><button class="link push" onclick="goPlan(${techniqueRQ[i]})">Ver RQ${techniqueRQ[i]} na ablação ${icon("arrow")}</button>`;
+      <small>Solaris / Papers<br>${local}</small><button class="link push" onclick="goPlan(${question})">Ver RQ${question} na ablação ${icon("arrow")}</button>`;
       if (jump && innerWidth <= 940) $("#tech").scrollIntoView({ block: "nearest" });
     }
     // prettier-ignore
-    const rq1Rows=[
-        ["SIHRD9",100,53,55,51,51,51],
-        ["MIMIC-IV",80,36,43,58,58,63],
-        ["eICU",67,34,32,40,40,40],
-        ["MIMIC-III",67,23,25,39,39,39],
-        ["Saúde",314,146,155,188,188,193],
-        ["Spider",100,78,79,80,79,79],
-        ["BIRD",100,47,49,45,53,55],
-        ["Recusas",86,74,63,68,67,67]
-    ];
+    const rq1Rows=[["SIHRD9", 100, 53, 55, 51, 51, 51], ["MIMIC-IV", 80, 36, 43, 58, 58, 63], ["eICU", 67, 34, 32, 40, 40, 40], ["MIMIC-III", 67, 23, 25, 39, 39, 39], ["Saúde", 314, 146, 155, 188, 188, 193], ["Spider", 100, 78, 79, 80, 79, 79], ["BIRD", 100, 47, 49, 45, 53, 55], ["Recusas", 86, 74, 63, 68, 67, 67]];
     function valuesReport() {
       modal("Valores e instruções de saída",
         `<p>Acertos nas respondíveis. A última linha mostra recusas corretas. Compare A e B para candidatos, B e C.3 para instruções, bruto e D.1 para grafia.</p>
@@ -1185,34 +1353,81 @@
         <p>Bruto é o SQL de C.3 que D.1 realmente validou. Em MIMIC-IV, Spider e BIRD veio de outra geração, C.3r. Os efeitos das etapas não se somam.</p>
         <div class="callout">Manter instruções e validação na candidata<p>Em saúde, as instruções tiveram 46 ganhos e 13 perdas. A grafia teve 6 ganhos e 1 perda, todos em MIMIC-IV. Os candidatos somaram 9 acertos, mas reduziram as recusas corretas de 74 para 63.</p></div>
         <h3>SIHRD9 · O que explica o empate?</h3><p>D.1 pulou 72 casos e manteve 28, sem editar SQL. Pela projeção estrita, A acertou 50, B acertou 52 e C.3 e D.1 acertaram 51. B ganhou um acerto líquido nos 23 itens com candidatos e outro nos 77 com pedidos idênticos a A.</p>
-        <a href="https://github.com/MaiconKevyn/general-health-agent/blob/main/experiments/ablation/components/rq1.md" target="_blank" rel="noopener noreferrer">Ver análise e limites da RQ1</a>`);
+        ${link("experiments/ablation/components/rq1.md","Ver análise e limites da RQ1")}`);
+    }
+    const reference = {
+      sihrd9: ["Fonseca et al. · 27,5% no DATASUS", "Outra tarefa e outro ambiente. Sem equivalente direto no SIHRD9.", "https://doi.org/10.5753/sbbd.2026.249246"],
+      ehrsql: ["PLUQ · RS(10) de 88,65", "Validação EHRSQL 2024. D.1 integral −118,31. Penalidade de dez por tentativa errada.", "https://aclanthology.org/2024.clinicalnlp-1.61/"],
+      eicu: ["T5 · F1 de execução de 89,5%", "Teste EHRSQL. D.1 integral 56,97% de F1. T5 foi ajustado na tarefa.", "https://arxiv.org/abs/2301.07695"],
+      mimic_iii: ["EHRNavigator · 79,3% global", "GPT-4o recusou 87,8%. D.1 integral teve 66,63% global, 76,87% de recusas e 61,60% de EX.", "https://www.nature.com/articles/s44401-026-00149-1"],
+      spider: ["DAIL-SQL · EX de 83,1%", "GPT-4 no dev. D.1 integral 77,95% na instância original.", "https://arxiv.org/abs/2308.15363"],
+      bird: ["ROSE · EX de 52,20% com GPT-4o", "Mini-Dev SQLite. D.1 integral 47,80% sem pistas por pergunta.", "https://aclanthology.org/2026.acl-long.257/"],
+    };
+    const deltaText = (v) => `<span class="${v < 0 ? "rose" : v > 0 ? "teal" : "dim"}">${v>0?"+":""}${dec(v)}</span>`;
+    function scores() {
+      const fraction = (x,n) => n ? `${x}/${n} · ${dec(100*x/n)}%` : "—";
+      const row = (key, name) => {
+        const board = scoreboard[key];
+        const [label, limit, url] = reference[key];
+        const [n, hits] = board.h10;
+        return `<tr><th scope="row">${name}<small>EX<br>Recusas</small></th>${["d1","h8","h10"].map((id)=>{
+          const [a,x,u,y] = board[id];
+          return `<td><strong>${fraction(x,a)}</strong><small>${fraction(y,u)}</small></td>`;
+        }).join("")}
+        <td>${deltaText(100*(hits-board.d1[1])/n)}<small>p.p. de EX</small></td>
+        <td class="published"><a class="link" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon("out")}</a><small>${limit}</small></td></tr>`;
+      };
+      $("#view").innerHTML = intro("Placar por conjunto", "100 perguntas por conjunto. Cada coluna mostra a EX nas respondíveis e as recusas corretas nas irrespondíveis.",
+        '<button class="btn" onclick="catalog()">Decisão do catálogo '+icon("arrow")+'</button>') +
+        `<section class="panel"><div class="top flex spread"><h3>Luna · desenvolvimento sem documentação externa</h3>
+        ${link("experiments/ablation/components/catalog.csv","Pares por conjunto")}</div>
+        <div class="table"><table class="matrix scores"><thead><tr><th>Conjunto</th><th>D.1</th><th>H.8</th><th class="teal">H.10</th><th>H.10 − D.1</th><th class="published">Literatura · protocolos distintos</th></tr></thead>
+        <tbody>${Object.entries(ds).map(([k,name])=>row(k,name)).join("")}</tbody></table></div>
+        <p class="tableinfo">O traço indica que não há irrespondíveis. Cada referência externa usa sua própria partição, modelo e métrica. A última coluna contextualiza os resultados e fica fora do cálculo dos deltas.</p></section>
+        <div class="finish flex">${icon("find","teal")}<div><h3>Em saúde, H.10 acerta 202 de 314 e recusa corretamente 68 de 86.</h3>
+        <p>Na média dos quatro conjuntos, +2,93 p.p. frente a D.1 e +1,43 frente a H.8. O saldo sobre H.8 vem do MIMIC-III. A perda de seis acertos no BIRD ainda não tem causa demonstrada.</p>
+        ${link("docs/revisao-literatura-paper-2.md","Partições, métricas e fontes originais")}</div></div>`;
+    }
+    function explore() {
+      const names = {
+        f5:"Ausência e escala", f6:"Dicionário no plano", h15:"Agregações e junções",
+        h16:"Plano de cardinalidade", h17:"Cardinalidade no SQL direto", h18:"Sondagens após o SQL",
+        h19:"Papéis da resposta", h20:"Teste local de alternativas", h21:"Escolha entre consultas",
+      };
+      const lines = Object.entries(explored).map(([variant, data])=>{
+        const base = ["h20","h21"].includes(variant) ? "H.14 sem doc." : arm(Object.values(data)[0][0]);
+        return `<tr><td>${arm(variant)} · ${names[variant]}</td><td>${base}</td>${Object.keys(ds).map(key=>{
+          if(!data[key]) return '<td class="dim">—</td>';
+          const [,g,l,n] = data[key];
+          return `<td>${deltaText(100*(g-l)/n)}<small>${g} / ${l}</small></td>`;
+        }).join("")}</tr>`;
+      }).join("");
+      $("#view").innerHTML = intro("Trilha exploratória", "O desenvolvimento do agente segue em paralelo. Os testes desta trilha ficam fora dos 17 contrastes do Paper 2.",
+        link("healthbench_lab/README.md","Protocolo e código")) +
+        `<section class="panel"><div class="top flex spread"><h3>Hipóteses em teste</h3><span class="tag blue">SQLite sintético · sem medição de EX</span></div>
+        ${["chess","reforce","consensus"].map(id=>`<button class="milestone" onclick="openTopic('${id}')">
+        ${icon("code","blue")}<span><strong>${reading[id][0]}</strong><small>${reading[id][4]}</small></span><span class="tag blue">${reading[id][1]} ${icon("arrow")}</span></button>`).join("")}
+        </section><section class="panel historical"><div class="top flex spread"><h3>Experimentos medidos · desenvolvimento</h3>
+        ${link("experiments/ablation/components/matrix.csv","Conferir comparações")}</div>
+        <div class="table"><table class="matrix"><thead><tr><th>Intervenção</th><th>Controle</th>${Object.values(ds).map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${lines}</tbody></table></div>
+        <p class="tableinfo">Diferença de EX em pontos percentuais. A linha menor mostra ganhos / perdas em perguntas. O traço indica que o par não faz parte do recorte. H.20 e H.21 usam H.14 sem documentação, o que já vale para os três EHR.</p></section>`;
     }
     function catalog() {
-      const table = [
-        ["SIHRD9", 100, 51, 54, 54],
-        ["MIMIC-IV", 80, 63, 63, 64],
-        ["eICU", 67, 40, 43, 42],
-        ["MIMIC-III", 67, 39, 38, 42],
-        ["Saúde", 314, 193, 198, 202],
-        ["Spider", 100, 79, 79, 80],
-        ["BIRD", 100, 55, 50, 49],
-        ["Recusas", 86, 67, 64, 68],
-      ];
       modal(
         "Catálogo sem documentação",
-        `<p>Acertos entre as respondíveis de cada conjunto. A última linha contabiliza recusas corretas entre as irrespondíveis.</p>
-      <div class="table"><table class="matrix"><thead><tr><th>Conjunto</th><th>N</th><th>D.1</th><th>H.8</th><th>H.10</th></tr></thead><tbody>${table.map((r) => "<tr>" + r.map((v) => "<td>" + v + "</td>").join("") + "</tr>").join("")}</tbody></table></div>
-      <p>D.1 valida literais. H.8 acrescenta descrições induzidas. H.10 recupera entradas de um catálogo com origem declarada, observada ou induzida.</p>
-      <div class="callout">Manter H.10 como candidata<p>Em saúde, 24 ganhos e 15 perdas contra D.1. Frente a H.8, 18 ganhos e 14 perdas. O saldo de quatro se concentra no MIMIC-III. Em BIRD há seis perdas líquidas frente a D.1.</p></div>
-      <p>Sem SIHRD9, a média dos três deltas de EX ainda favorece H.10 em 2,90 pontos sobre D.1 e 1,91 sobre H.8. Um único ensaio por condição não confirma superioridade.</p>
-      <p>CPT.NI e CPT.NONE seguem pendentes. O efeito isolado da indução e da persistência continua em aberto.</p>
-      <a href="https://github.com/MaiconKevyn/general-health-agent/blob/main/experiments/ablation/components/catalog.csv" target="_blank" rel="noopener noreferrer">Ver os pares por conjunto</a>`,
+        `<p>D.1 valida literais. H.8 acrescenta descrições induzidas. H.10 recupera entradas de um catálogo com origem declarada, observada ou induzida.</p>
+        <div class="callout">Manter H.10 como candidata<p>Em saúde, 24 ganhos e 15 perdas contra D.1. Frente a H.8, 18 ganhos e 14 perdas. O saldo de quatro se concentra no MIMIC-III. Em BIRD há seis perdas líquidas frente a D.1.</p></div>
+        <p>Sem SIHRD9, a média dos três deltas de EX favorece H.10 em 2,90 pontos sobre D.1 e 1,91 sobre H.8. Uma rodada por condição não confirma superioridade.</p>
+        <p>CPT.NI e CPT.NONE seguem pendentes. O efeito isolado da indução e da persistência continua em aberto.</p>
+        <a class="link" href="#scores" onclick="this.closest('dialog').close()">Abrir placar ${icon("arrow")}</a>
+        ${link("experiments/ablation/components/catalog.csv","Ver os pares por conjunto")}`,
       );
     }
     const stages = [
       {
         status: "done",
         title: "Esquema e protocolo",
+        technique: "protocol",
         note: "Seis conjuntos · amostra fixa",
         rq: 1,
         question: "Como comparar o mesmo agente em bancos diferentes?",
@@ -1223,6 +1438,7 @@
       {
         status: "done",
         title: "Revisão sem documentação",
+        technique: "review",
         note: "H.14 contra H.10 · seis conjuntos",
         rq: 4,
         question: "Revisar conflitos melhora o rascunho sem dicionário?",
@@ -1233,6 +1449,7 @@
       {
         status: "done",
         title: "Catálogo e origem das evidências",
+        technique: "descriptions",
         note: "H.10 sem documentação · candidata",
         rq: 3,
         question: "O catálogo acrescenta algo à descrição simples?",
@@ -1243,6 +1460,7 @@
       {
         status: "done",
         title: "Valores e instruções de saída",
+        technique: "values",
         note: "18 de 18 pares · 6 conjuntos",
         rq: 1,
         question: "Quais instruções e validações justificam permanecer?",
@@ -1251,28 +1469,31 @@
         exit: "Manter instruções e validação na candidata. A busca de valores perdeu 11 recusas corretas líquidas. Decisão inconclusiva até CPT.NOVAL. Conferir a grafia na finalista com CPT.NOGROUND.",
       },
       {
-        status: "next",
+        status: "done",
         title: "Perfis e relacionamentos",
-        note: "5 comparações em aberto · SQLite",
+        technique: "relations",
+        note: "Relações inconclusivas · 5 pares ausentes",
         rq: 2,
         question: "As relações observadas reduzem erros de junção?",
         evidence:
-          "O efeito do perfil H.4 foi medido nos seis conjuntos. F.4 contra F.3 tem evidência apenas no SIHRD9, com saldo de −1 ponto percentual.",
-        exit: "Conferir os cinco controles SQLite e registrar o efeito do perfil e dos vínculos separadamente. Se faltar evidência, registrar como inconclusivo.",
+          "Em saúde, H.4 ganhou cinco acertos líquidos sobre D.1, com duas recusas corretas a menos. No SIHRD9, F.4 contra F.3 teve três ganhos e quatro perdas.",
+        exit: "Não acrescentar uma etapa de perfil à candidata com base nesse saldo. Suspender as 500 gerações de F.4. O efeito dos vínculos nos cinco conjuntos SQLite permanece desconhecido.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Reparo de compilação",
+        technique: "compiler",
         note: "6 comparações em aberto · G.1 com Luna",
         rq: 4,
         question: "O reparo recupera respostas ou só faz o SQL compilar?",
         evidence:
           "O reparo com EXPLAIN existe. Falta a comparação com D.1 nos seis conjuntos com Luna sobre o mesmo C.3. A medição com Qwen pertence a outro estudo.",
-        exit: "Usar no máximo um reparo. Contar ganhos de EX, regressões e recusas. Decidir se a etapa merece entrar na finalista.",
+        exit: "Verificar primeiro se os SQLs brutos podem ser reutilizados e quantos falham ao compilar. Orçar apenas os reparos elegíveis antes de decidir sobre coleta.",
       },
       {
         status: "pending",
         title: "Combinação final e congelamento",
+        technique: "transfer",
         note: "Uma configuração para todos os bancos",
         rq: 5,
         question: "Qual versão podemos defender e congelar?",
@@ -1287,12 +1508,12 @@
     function project() {
       $("#view").innerHTML =
         intro(
-          "O que falta para fechar o Paper 2?",
-          "Escolher um único agente que entenda bancos de saúde sem regras por hospital.",
+          "Decisões do Paper 2",
+          "H.10 sem documentação é a candidata. D.1 e H.8 são os controles simples.",
           '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
-      <div class="top flex spread"><h3>Escopo fechado · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>
+      <div class="top flex spread"><h3>Paper 2 · 17 contrastes e 4 controles</h3><div class="tag ok">${complete} de ${stages.length} etapas concluídas</div></div>
       ${stages
         .map(
           (s, i) => `<button class="milestone" aria-pressed="false" onclick="focusStage(${i},true)">
@@ -1302,8 +1523,8 @@
         )
         .join("")}
       </section><aside class="panel stack pad" id="decision" aria-live="polite"></aside></div>
-      <div class="finish flex"><div>${icon("check", "teal")}</div><div><h3>Ponto de chegada</h3>
-      <p>Congelar uma configuração, documentar o que cada componente acrescentou e encerrar a amostra. Um resultado negativo também fecha uma etapa. A confirmação em banco inédito é um estudo separado.</p></div></div>`;
+      <div class="finish flex"><div>${icon("check", "teal")}</div><div><h3>Trilha exploratória</h3>
+      <p>Em paralelo ao artigo, testamos seleção de esquema, revisão por execução e abstenção por confiança em SQLite sintético. <a href="#explore" class="blue">Ver protótipos e experimentos anteriores</a> · <a href="#scores" class="blue">Comparar os seis conjuntos</a></p></div></div>`;
       focusStage(nextStage < 0 ? stages.length - 1 : nextStage);
     }
     function focusStage(i, jump = false) {
@@ -1313,15 +1534,15 @@
         `<div class="flex spread"><span class="tag ${s.status === "done" ? "ok" : s.status === "next" ? "blue" : "dim"}">${labels[s.status]}</span><small>Etapa ${i + 1} de ${stages.length}</small></div>
         <h2>${s.question}</h2><div class="detail"><h3>O que já sabemos</h3><p>${s.evidence}</p></div>
         <div class="callout"><strong>${s.status === "done" ? "Conclusão" : "Como encerrar"}</strong><p>${s.exit}</p></div>
-        <div class="push stack">${s.rq === 1 ? '<button class="link" onclick="valuesReport()">Ver resultados da RQ1 ' + icon("arrow") + '</button>' : ''}<button class="link" onclick="topicIndex=${i};location.hash='#book'">Técnica · ${reading[i][1]} ${icon("arrow")}</button><button class="link" onclick="goPlan(${s.rq})">Ver comparações da RQ${s.rq} ${icon("arrow")}</button>
+        <div class="push stack">${s.rq === 1 ? '<button class="link" onclick="valuesReport()">Ver resultados da RQ1 ' + icon("arrow") + '</button>' : ''}<button class="link" onclick="openTopic('${s.technique}')">Técnica · ${reading[s.technique][1]} ${icon("arrow")}</button><button class="link" onclick="goPlan(${s.rq})">Ver comparações da RQ${s.rq} ${icon("arrow")}</button>
         <button class="link" onclick="rules()">Critérios de parada ${icon("arrow")}</button></div>`;
       if (jump && innerWidth <= 940) $("#decision").scrollIntoView({ block: "nearest" });
     }
     function rules() {
       modal(
         "Quando parar de iterar?",
-        `<p>Escopo fechado para o ciclo de desenvolvimento. Os números da amostra já eram conhecidos ao formular estes critérios.</p>
-      <h3>1. Fechar o escopo</h3><p>17 contrastes da matriz e quatro controles definidos. Novas técnicas ficam para outro ciclo. Uma pendência sem evidência permanece identificada na matriz.</p>
+        `<p>Escopo fechado para o Paper 2. Os números da amostra já eram conhecidos ao formular estes critérios.</p>
+      <h3>1. Fechar o escopo</h3><p>17 contrastes da matriz e quatro controles definidos. A trilha exploratória do agente segue em paralelo, fora da matriz. Uma pendência sem evidência permanece identificada na matriz.</p>
       <h3>2. Dar um destino a cada componente</h3><p>Manter, retirar ou declarar inconclusivo. Registrar o par, as perdas e a justificativa no diário. Reabrir apenas por erro de avaliação, vazamento ou quebra de comparabilidade.</p>
       <h3>3. Congelar uma escolha</h3><p>Priorizar ganho médio de EX em saúde e verificar se persiste sem SIHRD9. Investigar regressões de recusas. Em empate ou benefício incerto, preferir a opção simples. Não buscar outra variante para forçar uma vitória.</p>`,
       );
@@ -1346,7 +1567,7 @@
       "Cadeia completa",
     ];
     const gaps = {
-      rodar_f4: "F.4 existe. Conferir compatibilidade com F.3 antes de medir em SQLite.",
+      rodar_f4: "Coleta suspensa. Os cinco pares SQLite permanecem sem estimativa. Não extrapolar o resultado do SIHRD9.",
       rodar_g1_luna:
         "G.1 existe. Reutilizar o rascunho de C.3 e medir reparos com Luna. O histórico com Qwen pertence a outra condição.",
     };
@@ -1384,8 +1605,10 @@
         .replace("_nodoc", " sem doc.")
         .replace("_noind", " sem indução");
     const groups = Object.entries(pairs);
+    const allPairs = Object.values(pairs).flatMap(Object.values);
+    const missing = allPairs.filter(v => typeof v === "string").length;
     let filter = 0,
-      group = 11,
+      group = 14,
       db = "sihrd9",
       rq = 0;
     function goPending() {
@@ -1437,7 +1660,7 @@
         intro(
           "O que já conseguimos medir?",
           "Cada célula compara duas variantes nas mesmas perguntas. Clique para ver ganhos e perdas.",
-          seg(["Matriz", "11 pendências", "Próximos controles"], filter, "filterBy"),
+          seg(["Matriz", `${missing} pendências`, "Próximos controles"], filter, "filterBy"),
         ) +
         `<div class="layout"><section class="panel" id="matrixBody">${
           filter === 2
@@ -1448,7 +1671,7 @@
                     `<button class="item" onclick="proposal(${i})"><b class="amber">${icon("wait")} ${id}</b> &nbsp; ${t}<small>${x}</small></button>`,
                 )
                 .join("")
-            : `<div class="top flex spread"><span class="tag ok">${icon("ok")} 67 de 78 pares disponíveis</span><label class="small dim">Pergunta &nbsp; <select onchange="rq=Number(this.value);drawPlan()">${["Todas", "RQ1 · Valores", "RQ2 · Relações", "RQ3 · Fontes", "RQ4 · Revisão", "RQ5 · Transferência"].map((n, i) => `<option value="${i}" ${rq === i ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+            : `<div class="top flex spread"><span class="tag ok">${icon("ok")} ${allPairs.length - missing} de ${allPairs.length} pares disponíveis</span><label class="small dim">Pergunta &nbsp; <select onchange="rq=Number(this.value);drawPlan()">${["Todas", "RQ1 · Valores", "RQ2 · Relações", "RQ3 · Fontes", "RQ4 · Revisão", "RQ5 · Transferência"].map((n, i) => `<option value="${i}" ${rq === i ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
  <div class="table"><table class="matrix"><thead><tr><th>Componente</th>${Object.values(ds)
    .map((n) => `<th>${n}</th>`)
    .join("")}</tr></thead><tbody>${table}</tbody></table></div>
@@ -1558,17 +1781,17 @@
     }
     $("#about").onclick = () =>
       modal(
-        "Um objetivo, quatro visualizações",
+        "O agente e o Paper 2",
         `<p>Escolher uma combinação que funcione em bancos de saúde diferentes, com mínima configuração humana e sem regras por instituição.</p>
  <h3>Projeto</h3><p>Selecione uma etapa para ver a pergunta, a evidência disponível e o critério de encerramento. O check verde registra uma entrega concluída. A próxima decisão não implica que exista uma inferência em andamento.</p>
- <h3>Arquitetura</h3><p>Aqui o check indica código implementado. A H.14 é uma referência de desenvolvimento. A finalista continua em aberto.</p>
+ <h3>Placar e Exploração</h3><p>Compare EX e recusas na amostra. Consulte hipóteses e resultados históricos fora da matriz do artigo.</p><h3>Arquitetura</h3><p>H.10 sem documentação é a candidata. H.14 com documentação é o controle. O check indica implementação.</p>
  <h3>Técnicas</h3><p>Consulte o trabalho original, sua adaptação no agente e o manuscrito relacionado no Solaris.</p><h3>Ablação</h3><p>Veja a cobertura das comparações e as regressões. A proporção de células medidas não equivale ao progresso científico. O plano é atualizado junto ao diário do Paper 2.</p>`,
       );
     $("#sources").onclick = () =>
       modal(
         "Fontes e limites",
         `<p>Amostra de desenvolvimento com A e B medidos no SIHRD9 e pares históricos auditados. Os seis conjuntos já orientaram decisões. A transferência para um novo hospital continua em aberto.</p>
- ${link("healthbench/h14.py", "Fluxo H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("experiments/ablation/components/README.md", "Matriz e próximos controles")}
+ ${link("healthbench/h10.py", "Candidata H.10")}${link("healthbench/h14.py", "Controle H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("experiments/ablation/components/README.md", "Matriz e próximos controles")}
  <p>O escopo do Paper 2 está fechado. O painel não acessa bancos ou APIs. A captura da P9.1 tem escopo próprio.</p>`,
       );
     function render() {
@@ -1576,7 +1799,7 @@
       $("nav").innerHTML = Object.entries(tabs)
         .map(([key, t]) => `<a href="#${key}" ${key === k ? 'aria-current="page"' : ""}>${icon(key)}${t}</a>`)
         .join("");
-      ({ map: drawMap, trace: project, plan: drawPlan, book: techniques })[k]();
+      ({ map: drawMap, trace: project, plan: drawPlan, book: techniques, scores, explore })[k]();
       $("#snapshot").hidden = k === "trace";
       statusBar();
       window.scrollTo(0, 0);

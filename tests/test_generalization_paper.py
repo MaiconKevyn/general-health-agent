@@ -158,3 +158,21 @@ def test_historical_comparisons_keep_denominators_and_projection_rules():
     assert (
         f"strict projection the counts were {base['exact']} and {docs['exact']}" in TEX
     )
+
+
+def test_profiles_and_join_coverage_preserve_observed_scope():
+    items = rows(ROOT / "experiments/ablation/components/matrix.csv")
+    health = {"sihrd9", "eicu", "ehrsql", "mimic_iii"}
+    profile = [r for r in items if r["arm"] == "h4" and r["dataset"] in health]
+    gains, losses, before, after = [
+        sum(int(r[k] or 0) for r in profile)
+        for k in ("gains", "losses", "control_refused", "refused")
+    ]
+    assert f"gained {gains} matches and lost {losses} in health" in TEX
+    assert f"Correct refusals fell from {before} to {after} of 86" in TEX
+    joins = [r for r in items if r["arm"] == "f4" and r["status"] == "disponivel"]
+    assert [(r["dataset"], r["gains"], r["losses"]) for r in joins] == [
+        ("sihrd9", "3", "4")
+    ]
+    assert "F.4 versus F.3) gained three matches and lost four" in TEX
+    assert "deferred this comparison on the five SQLite datasets" in TEX

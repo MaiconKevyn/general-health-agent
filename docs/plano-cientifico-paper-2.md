@@ -1,6 +1,6 @@
 # CBMS 2027 · Quanto um agente de Text-to-SQL consegue inferir de um banco de saúde?
 
-**Escopo fechado · 17 contrastes e 4 controles.** [Valores e saída](../experiments/ablation/components/rq1.md) · [Decisão do catálogo](../experiments/ablation/components/catalog.md) · [Painel](painel-agente.html)
+**Escopo do Paper 2 · 17 contrastes e 4 controles.** [Exploração paralela do agente](../healthbench_lab/README.md) · [Valores e saída](../experiments/ablation/components/rq1.md) · [Decisão do catálogo](../experiments/ablation/components/catalog.md) · [Painel](painel-agente.html)
 
 **Protocolo ativo** · [Matriz por componente](../experiments/ablation/components/README.md) · [Resultados disponíveis e pendentes](../experiments/ablation/components/matrix.csv) · [Interações](../experiments/ablation/components/interactions.csv)
 
@@ -173,6 +173,24 @@ Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver re
 **Decisão.** Manter na candidata o pacote de instruções (+33 acertos em saúde e +5 recusas) e a validação local (+5 acertos em saúde, recusas constantes). A queda de quatro em SIHRD9 com instruções cai para um acerto em projeção estrita. D.1 não editou o SQL nesse conjunto. A contribuição dos candidatos é inconclusiva (+9 acertos, −11 recusas). Examinar CPT.NOVAL e CPT.NOGROUND na finalista, sem regras por conjunto. Uma passagem limita a atribuição de diferenças entre gerações.
 
 **Próxima decisão · RQ2.** Testar se perfis e cobertura de relações melhoram a seleção de campos e as junções. Comparar H.4 − D.1 nos seis conjuntos e F.4 − F.3 no SIHRD9, conferindo o contrato de F.3 nos cinco SQLite antes de completar as lacunas. Usar a mesma amostra, EX média em saúde com e sem SIHRD9, ganhos, perdas, falhas e recusas por conjunto. Conferir mecanismos sem usar os desfechos na geração. Auditoria pendente a US$ 0 em API. Cinco amostras de F.4 exigem 500 gerações se F.3 for compatível. Reorçar antes da coleta, ainda sem autorização.
+
+### 22 de dezembro de 2026 · RQ2 e RQ4 · Separar desenvolvimento do agente e fechamento do artigo
+
+**Decisão do Paper 2.** Os 17 contrastes e os quatro controles CPT delimitam o artigo. A trilha exploratória continua em paralelo. As [tabelas da RQ1](../experiments/ablation/components/rq1.md) já incluem o par histórico original de C.3 e D.1 no SIHRD9, sem importar uma repetição da P9.1.
+
+**RQ2 encerrada com limite.** A hipótese era que perfis e cobertura ajudariam a selecionar campos e junções. Na [matriz](../experiments/ablation/components/matrix.csv), H.4 contra D.1 em saúde ganhou 20 e perdeu 15, com +1,50 p.p. em média (+1,00 nos três EHR). Perdeu uma recusa correta líquida em eICU e outra no MIMIC-III. O saldo não justifica acrescentar uma etapa separada de perfil. F.3 acertou 276/514, contra 327/514 de D.1, mas venceu no SIHRD9 (60 contra 51). F.4 contra F.3 teve três ganhos e quatro perdas apenas nesse conjunto. Suspender as 500 gerações SQLite, preservando os cinco pares como ausentes e a contribuição das relações como inconclusiva. [Fontes e limites](../experiments/ablation/components/README.md#rq2--perfis-e-relações). Reanálise dos agregados, US$ 0 em API.
+
+**Próxima decisão do artigo · RQ4.** Determinar se há SQL bruto compatível e falhas elegíveis para G.1 − D.1 nas mesmas 600 posições. Primeiro verificar identidade e compilação local, US$ 0 de API. Só orçar uma revisão por falha elegível, no máximo 600, após verificar os rascunhos. Exigir mais acertos de EX sem perda de recusas para recomendar o reparo. Nenhuma coleta autorizada por esta decisão.
+
+**P9.1 · RQ3 e RQ5.** Geração concluída, pontuação ainda aberta na verificação. O [leitor](../research/priority9_review.py) recusa resultados parciais. Após os selos e o relatório, conferir as posições, as fontes e os pares nos 6.675 itens, nos 600 de desenvolvimento e nos 6.075 restantes. Preservar o contraste registrado H.14 sem documentação − D.1, a média dos quatro conjuntos de saúde e a sensibilidade nos três EHR. Comparar o par D.1 − C.3 no SIHRD9 como repetição separada. Sem inferência adicional. O complemento já foi explorado.
+
+**Trilha exploratória · protocolo próprio.** [Implementação e limites](../healthbench_lab/README.md). Testes com cliente simulado e SQLite sintético, US$ 0 em API. Ainda sem avaliação em banco real. Para uma futura comparação, congelar modelo, snapshot autorizado, família, limiar e orçamento antes de acessar desfechos. Não incluir estas condições na matriz v2.
+
+| Hipótese | Comparação e dados | Critério antes de promover | Custo por pergunta, fora a indução |
+|---|---|---|---|
+| RQ2 · reduzir contexto ajuda em esquemas largos | `focus-v1` contra H.10 sem documentação e controle de formato, nos cinco SQLite de desenvolvimento | Reduzir entrada preservando chaves e recusas, melhorar EX média nos EHR e divulgar regressões em BIRD e Spider | Uma geração por condição, seleção local |
+| RQ4 · a execução sinaliza erros recuperáveis | `repair-v1` contra o próprio rascunho nos SQLite, separar erro, vazio e NULL | Mais ganhos que perdas sem piorar recusas, examinar respostas vazias válidas | Uma geração e no máximo uma revisão |
+| RQ4 · concordância permite reduzir risco | `confidence-v1` contra o mesmo primeiro SQL, recusa total e acordo só de execução nos EHR, calibração em famílias separadas | Melhorar RS(10) com cobertura explícita, verificar EX, recusas e precisão em famílias reservadas | Uma geração e até duas verificações adicionais |
 
 ## Perguntas e decisões científicas
 
