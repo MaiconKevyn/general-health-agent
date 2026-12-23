@@ -140,6 +140,14 @@ Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver re
 
 **Limites da decisão.** Os custos contam chamadas adicionais sob reuso validado. Reorçar em dólares após conferir os tokens e antes de autorizar a coleta. Registrar proveniência e falhas por par. Não promover mecanismos por ganho isolado no SIHRD9. A amostra já foi explorada e a incerteza entre gerações fica sem estimativa. Validar transferência em dados independentes continua fora desta etapa.
 
+### 22 de dezembro de 2026 · RQ1–RQ5 · Acompanhamento da ablação
+
+**Hipótese de trabalho.** Tornar visíveis, por componente, as fontes disponíveis e as decisões do agente ajuda a distinguir ganhos autônomos de ganhos dependentes de documentação. O painel organiza evidência existente. Ele não é uma nova condição experimental.
+
+**Comparação e dados.** O [protótipo HTML](painel-agente.html) mostra o percurso de H.10 para H.14, com e sem acesso a descrições externas, oito casos públicos e 64 das 78 células v2 na amostra de 600. A P9.1 é acompanhada por captura separada. A [proposta técnica](acompanhamento-agente.md) distingue a fase de um diário da atividade real do processo.
+
+**Critério e estado.** Manter contagens idênticas às fontes, distinguir código disponível, medição válida e decisão de adoção e mostrar pendências sem preencher efeitos fictícios. Conferir a rastreabilidade por pergunta sem enviar conteúdo do banco. Prévia navegável concluída, leitura automática pendente da escolha da visualização. Custo adicional previsto de US$ 0 em inferência. Sem coleta nova ou alteração nas variantes.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |

@@ -2,6 +2,10 @@
 
 [Matriz e fila de trabalho](../experiments/ablation/components/README.md) · [Plano científico](plano-cientifico-paper-2.md) · [Artigo](../paper/generalization/README.md) · [Literatura](revisao-literatura-paper-2.md#componentes-que-podemos-isolar)
 
+[Protótipo interativo](painel-agente.html) · [Arquitetura e proposta de acompanhamento](acompanhamento-agente.md)
+
+O protótipo reúne a arquitetura H.14, oito casos históricos e as comparações v2. Confira a correspondência com os derivados públicos usando `python -m pytest -q tests/test_trace_preview.py`. A fase de uma captura é histórica. A existência de código, a conclusão de uma rodada e o efeito medido têm significados diferentes.
+
 ## Prioridade científica
 
 O objetivo é combinar mecanismos de Text-to-SQL que melhorem a resposta em vários bancos de saúde com pouca configuração humana. O contraste principal usa a mesma política sem documentação contra D.1 em SIHRD9, MIMIC-IV, eICU e MIMIC-III. Spider e BIRD testam a extensão a outros domínios. Distinguir os efeitos da documentação, da indução e da revisão. Não personalizar o agente após identificar o banco.

@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'"
+  />
+  <title>General Health Agent · Arquitetura e pesquisa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #0d111a;
+      --box: #141b27;
+      --stroke: #2a3446;
+      --fg: #f1f5ff;
+      --dim: #a6b4ca;
+      --mint: #65e1bc;
+      --blue: #80bdff;
+      --amber: #ffc477;
+      --violet: #b4a4ff;
+      --rose: #ff9d9d;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font:
+        15px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 2.35vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      font-weight: 660;
+    }
+    h2 {
+      font-size: 22px;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    button,
+    select,
+    .file {
+      font: inherit;
+      cursor: pointer;
+      background: none;
+      color: inherit;
+      border: 0;
+      padding: 0;
+    }
+    button:hover,
+    a:hover,
+    .file:hover {
+      color: white;
+      background-color: #ffffff0b;
+    }
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    p,
+    .dim,
+    small {
+      color: var(--dim);
+    }
+    small,
+    .small {
+      font-size: 13px;
+    }
+    svg {
+      height: 19px;
+      width: 19px;
+      flex: none;
+      vertical-align: middle;
+    }
+    header {
+      background: #101620;
+      border-bottom: 1px solid var(--stroke);
+    }
+    .wrap {
+      width: min(94%, 1460px);
+      margin: auto;
+    }
+    .flex,
+    nav,
+    .brand,
+    .tag,
+    .btn,
+    nav a,
+    .legend,
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .spread {
+      justify-content: space-between;
+    }
+    .wrapline {
+      flex-wrap: wrap;
+    }
+    .grow {
+      flex: 1;
+    }
+    .mono,
+    code {
+      font:
+        13px/1.5 ui-monospace,
+        Menlo,
+        monospace;
+    }
+    header .wrap {
+      min-height: 70px;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 18px;
+      letter-spacing: -0.45px;
+      font-weight: 650;
+    }
+    .logo {
+      width: 34px;
+      height: 34px;
+      color: var(--mint);
+    }
+    nav {
+      gap: 24px;
+      align-self: stretch;
+    }
+    nav a {
+      font-size: 14px;
+      font-weight: 550;
+      padding: 0 4px;
+      border-bottom: 3px solid transparent;
+      color: var(--dim);
+      padding-top: 3px;
+    }
+    nav a[aria-current] {
+      color: var(--mint);
+      border-color: currentColor;
+    }
+    .btn,
+    .file,
+    select {
+      padding: 9px 13px;
+      border: 1px solid #364257;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.3;
+      background: #192231;
+      justify-content: center;
+    }
+    .btn svg,
+    .tag svg,
+    .file svg,
+    .pill svg,
+    .legend svg {
+      width: 16px;
+      height: 16px;
+    }
+    .ghost {
+      background: transparent;
+      color: var(--dim);
+    }
+    .intro {
+      margin: 30px 0 24px;
+      gap: 20px;
+    }
+    .intro p {
+      margin-top: 9px;
+      font-size: 15px;
+    }
+    .segment {
+      background: #101620;
+      border: 1px solid var(--stroke);
+      border-radius: 9px;
+      padding: 4px;
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .segment button {
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--dim);
+      padding: 7px 13px;
+      font-weight: 550;
+    }
+    .segment button[aria-pressed="true"] {
+      background: #27364a;
+      color: #f6f8fc;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(322px, 29%);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--box);
+      border: 1px solid var(--stroke);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .top {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--stroke);
+      min-height: 60px;
+    }
+    .teal,
+    .ok {
+      color: var(--mint);
+    }
+    .blue {
+      color: var(--blue);
+    }
+    .amber,
+    .wait {
+      color: var(--amber);
+    }
+    .violet {
+      color: var(--violet);
+    }
+    .rose {
+      color: var(--rose);
+    }
+    .tag,
+    .pill {
+      font-size: 13px;
+      gap: 6px;
+      font-weight: 520;
+    }
+    .pill {
+      border-radius: 20px;
+      padding: 5px 10px;
+      background: #222c3d;
+      width: fit-content;
+    }
+    .pill.ok {
+      background: #163830;
+    }
+    .pill.wait {
+      background: #3a3025;
+    }
+    .legend {
+      gap: 20px;
+      font-size: 13px;
+    }
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .canvas {
+      background-color: #101721;
+      background-image: radial-gradient(#2b3646 0.85px, transparent 0.85px);
+      background-size: 16px 16px;
+      padding: 24px clamp(18px, 2.3vw, 38px) 20px;
+    }
+    .graph {
+      display: grid;
+      position: relative;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 7%;
+      row-gap: 51px;
+    }
+    .node {
+      position: relative;
+      background: #192332;
+      border: 1px solid #384458;
+      border-radius: 11px;
+      text-align: left;
+      padding: 15px 14px;
+      min-height: 109px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      justify-content: center;
+      --accent: var(--blue);
+    }
+    .node:hover {
+      background: #202d40;
+      border-color: var(--accent);
+    }
+    .node.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+      background: #202c3f;
+    }
+    .node strong {
+      font-size: clamp(14px, 1.24vw, 18px);
+      letter-spacing: -0.25px;
+      line-height: 1.18;
+      font-weight: 620;
+    }
+    .node small {
+      font-size: 13px;
+    }
+    .node .sym {
+      color: var(--accent);
+      width: 22px;
+      height: 22px;
+      margin-bottom: 3px;
+    }
+    .node .flag {
+      position: absolute;
+      top: 15px;
+      right: 13px;
+      width: 17px;
+      height: 17px;
+    }
+    .node:nth-of-type(n + 4) {
+      --accent: var(--violet);
+    }
+    .node:nth-of-type(n + 7) {
+      --accent: var(--mint);
+    }
+    .node.off {
+      border-style: dashed;
+      background: #151b26;
+      color: #a1aec0;
+    }
+    .node.off .sym {
+      color: var(--dim);
+    }
+    .node:nth-of-type(7) {
+      grid-area: 3/3;
+    }
+    .node:nth-of-type(8) {
+      grid-area: 3/2;
+    }
+    .node:nth-of-type(9) {
+      grid-area: 3/1;
+    }
+    .wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .mapbase {
+      padding: 14px 21px;
+      background: #151e2b;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .mapbase span {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    #info,
+    .pad {
+      padding: 23px;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .push {
+      margin-top: auto;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--stroke);
+      width: 100%;
+      margin: 2px 0;
+    }
+    .detail {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .detail h3 {
+      margin: 0 0 6px;
+    }
+    .callout {
+      background: #101721;
+      padding: 15px 16px;
+      border-left: 3px solid var(--mint);
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+    }
+    .callout p {
+      margin-top: 5px;
+    }
+    .link {
+      color: var(--blue);
+      text-align: left;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .secondary {
+      font-size: 13px;
+      padding: 8px 0;
+      color: var(--dim);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .bottom {
+      margin: 18px auto 22px;
+      padding: 16px 22px;
+      gap: 30px;
+      background: #131a25;
+    }
+    .bottom .flex {
+      gap: 14px;
+    }
+    .meter {
+      height: 6px;
+      background: #2a3547;
+      border-radius: 4px;
+      overflow: hidden;
+      min-width: 110px;
+    }
+    .meter i {
+      display: block;
+      background: var(--blue);
+      height: 100%;
+      border-radius: 4px;
+    }
+    footer {
+      padding: 0 0 24px;
+      font-size: 13px;
+      color: var(--dim);
+      gap: 12px;
+    }
+    dialog {
+      color: var(--fg);
+      background: var(--box);
+      border: 1px solid #40506b;
+      max-width: min(580px, 94vw);
+      border-radius: 16px;
+      padding: 24px;
+      margin: auto;
+      max-height: 90dvh;
+    }
+    dialog::backdrop {
+      background: #030913b8;
+      backdrop-filter: blur(5px);
+    }
+    dialog article {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+    code {
+      display: block;
+      overflow-wrap: anywhere;
+      color: var(--mint);
+      padding: 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      user-select: all;
+    }
+    .list {
+      display: grid;
+      grid-template-columns: minmax(212px, 21%) minmax(0, 1fr) minmax(297px, 27%);
+      gap: 17px;
+    }
+    .item {
+      width: 100%;
+      border-bottom: 1px solid var(--stroke);
+      padding: 13px 17px;
+      text-align: left;
+      display: block;
+      border-left: 3px solid transparent;
+    }
+    .item.active,
+    .step.active {
+      background: #1b3042;
+      border-left-color: var(--blue);
+    }
+    .item small {
+      display: block;
+      margin-top: 4px;
+    }
+    .trace {
+      padding: 14px 0;
+    }
+    .step {
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(180px, 1.15fr) 1fr 72px;
+      gap: 10px;
+      width: 100%;
+      padding: 18px;
+      border-left: 3px solid transparent;
+      text-align: left;
+      font-size: 14px;
+    }
+    .step > div {
+      display: grid;
+      gap: 3px;
+    }
+    .step .dim {
+      font-size: 13px;
+    }
+    .bar {
+      height: 16px;
+      background: #263245;
+      position: relative;
+      border-radius: 4px;
+    }
+    .bar i {
+      position: absolute;
+      height: 100%;
+      border-radius: 4px;
+    }
+    .evidence {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .evidence div {
+      border: 1px solid var(--stroke);
+      padding: 9px;
+      border-radius: 8px;
+      color: var(--dim);
+      font-size: 13px;
+    }
+    .evidence strong {
+      display: block;
+      font-size: 19px;
+      color: var(--fg);
+    }
+    .table {
+      overflow: auto;
+    }
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+    th,
+    td {
+      font-size: 13px;
+      text-align: center;
+      padding: 7px 5px;
+      border-bottom: 1px solid #263043;
+    }
+    th {
+      color: var(--dim);
+      font-weight: 500;
+      padding: 13px 4px;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+      padding-left: 16px;
+    }
+    td:first-child button {
+      text-align: left;
+      width: 100%;
+      font-weight: 540;
+    }
+    td button {
+      padding: 3px 5px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    td button.ok {
+      background: #14352f;
+      color: #79e6bc;
+    }
+    td button.rose {
+      background: #38252e;
+    }
+    td button.zero {
+      color: var(--dim);
+    }
+    td button[aria-pressed="true"] {
+      outline: 1px solid var(--blue);
+    }
+    tr.chosen,
+    tr:hover {
+      background: #1c293c;
+    }
+    td button svg {
+      height: 14px;
+      width: 14px;
+    }
+    .tableinfo {
+      padding: 13px 17px;
+      line-height: 1.5;
+    }
+    .num {
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: -0.9px;
+    }
+    details {
+      border-top: 1px solid var(--stroke);
+      padding: 12px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details p {
+      font-size: 14px;
+      margin-top: 7px;
+    }
+    @media (max-width: 1150px) {
+      .wrap {
+        width: 96%;
+      }
+      .node {
+        padding: 12px;
+      }
+      .node small {
+        font-size: 12px;
+      }
+      .layout {
+        grid-template-columns: minmax(0, 1fr) 304px;
+      }
+      .top {
+        padding: 13px;
+      }
+      .list {
+        grid-template-columns: 195px minmax(0, 1fr);
+      }
+      .list > aside:last-child {
+        grid-column: 1/-1;
+      }
+      .pad,
+      #info {
+        padding: 17px;
+      }
+      nav {
+        gap: 11px;
+      }
+      .intro {
+        flex-wrap: wrap;
+      }
+      .bottom {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    }
+    @media (max-width: 940px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      header .wrap {
+        flex-wrap: wrap;
+        padding-top: 14px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        height: 45px;
+        justify-content: space-around;
+      }
+      .node strong {
+        font-size: 16px;
+      }
+      .intro {
+        margin: 20px 0;
+      }
+      .wrap {
+        width: 94%;
+      }
+      .top {
+        flex-wrap: wrap;
+      }
+      .bottom {
+        display: grid;
+      }
+      .legend {
+        gap: 10px;
+      }
+      .stack {
+        gap: 13px;
+      }
+      .list {
+        grid-template-columns: 1fr;
+      }
+      .list > aside:first-child .items {
+        display: flex;
+        overflow: auto;
+      }
+      .item {
+        min-width: 183px;
+      }
+      .list > aside:last-child {
+        grid-column: auto;
+      }
+      footer {
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 650px) {
+      .brand {
+        font-size: 16px;
+      }
+      nav a {
+        font-size: 13px;
+        gap: 6px;
+      }
+      header .btn {
+        font-size: 13px;
+        padding: 7px;
+      }
+      .canvas {
+        padding: 14px;
+      }
+      .graph {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+      }
+      .node:nth-of-type(n) {
+        grid-area: auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        padding: 11px 14px;
+        row-gap: 2px;
+      }
+      .node .sym {
+        grid-row: 1/3;
+        align-self: center;
+      }
+      .node .flag {
+        right: 12px;
+      }
+      .mapbase {
+        flex-wrap: wrap;
+      }
+      .step {
+        grid-template-columns: 1fr 69px;
+        padding: 13px;
+      }
+      .bar {
+        grid-column: 1/3;
+        grid-row: 2;
+        height: 9px;
+      }
+      .legend {
+        flex-wrap: wrap;
+      }
+      .bottom {
+        padding: 14px;
+      }
+      .bottom .flex {
+        flex-wrap: wrap;
+      }
+      .intro {
+        gap: 13px;
+      }
+      .segment button {
+        padding: 7px 10px;
+      }
+      .segment {
+        flex-wrap: wrap;
+        flex-shrink: 1;
+      }
+      .matrix td:first-child,
+      .matrix th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--box);
+        padding-left: 8px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      .tag {
+        font-size: 12px;
+      }
+      .logo {
+        width: 28px;
+      }
+      .brand {
+        gap: 5px;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap flex spread">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12V8l13-6 13 6v9c0 8-6 13-13 17-7-4-13-9-13-14" />
+          <path d="M1 18h10l4-6 5 12 3-6h12" /></svg
+        >General Health Agent
+      </div>
+      <nav aria-label="Visualizações"></nav>
+      <button class="btn ghost" id="about">Como funciona</button>
+    </div>
+  </header>
+  <main class="wrap" id="view"></main>
+  <section class="wrap panel bottom flex spread" id="snapshot"></section>
+  <footer class="wrap flex spread">
+    <span
+      >Paper 2 · Protótipo local &nbsp; / &nbsp; Luna · 6 conjuntos × 100 perguntas · 1 passagem por
+      condição</span
+    ><button class="link" id="sources">Fontes e limites</button>
+  </footer>
+  <dialog aria-labelledby="title">
+    <div class="flex spread">
+      <h2 id="title"></h2>
+      <button class="btn" aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <article></article>
+  </dialog>
+  <script>
+    "use strict";
+    // prettier-ignore
+    const pairs={"RQ1 b a all": {"sihrd9": "rodar_a_b", "spider": [2, 1, 100], "bird": [9, 7, 100], "ehrsql": [11, 4, 80, 0, 2], "eicu": [1, 3, 67, 1, 4], "mimic_iii": [5, 3, 67, 0, 6]},
+"RQ1 c3 b all": {"sihrd9": "rodar_b", "spider": [2, 1, 100], "bird": [3, 7, 100], "ehrsql": [16, 1, 80, 2, 0], "eicu": [12, 4, 67, 2, 1], "mimic_iii": [14, 0, 67, 2, 0]},
+"RQ1 d1 c3 all": {"sihrd9": "extrair_p9_apos_validacao", "spider": [0, 0, 100], "bird": [2, 0, 100], "ehrsql": [6, 1, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
+"RQ2 h4 d1 all": {"sihrd9": [6, 3, 100], "spider": [1, 0, 100], "bird": [10, 11, 100], "ehrsql": [3, 3, 80, 1, 1], "eicu": [5, 5, 67, 1, 2], "mimic_iii": [6, 4, 67, 1, 2]},
+"RQ2 f4 f3 all": {"sihrd9": [3, 4, 100], "spider": "rodar_f4", "bird": "rodar_f4", "ehrsql": "rodar_f4", "eicu": "rodar_f4", "mimic_iii": "rodar_f4"},
+"RQ3 h8 h7 documented": {"sihrd9": [3, 21, 100], "spider": [0, 0, 100], "bird": [7, 8, 100]},
+"RQ3 h10 h10_nodoc documented": {"sihrd9": [13, 3, 100], "spider": [1, 1, 100], "bird": [10, 5, 100]},
+"RQ3 h14 h14_nodoc documented": {"sihrd9": [20, 3, 100], "spider": [1, 1, 100], "bird": [10, 5, 100]},
+"RQ3 h14 h14_noind all": {"sihrd9": [3, 5, 100], "spider": [2, 1, 100], "bird": [9, 4, 100], "ehrsql": [8, 3, 80, 0, 2], "eicu": [3, 6, 67, 3, 2], "mimic_iii": [4, 2, 67, 2, 1]},
+"RQ3 h14_nodoc h14_noind documented": {"sihrd9": [2, 21, 100], "spider": [1, 0, 100], "bird": [5, 5, 100]},
+"RQ4 g1 d1 all": {"sihrd9": "rodar_g1_luna", "spider": "rodar_g1_luna", "bird": "rodar_g1_luna", "ehrsql": "rodar_g1_luna", "eicu": "rodar_g1_luna", "mimic_iii": "rodar_g1_luna"},
+"RQ4 h14 h10 all": {"sihrd9": [7, 0, 100], "spider": [0, 0, 100], "bird": [0, 0, 100], "ehrsql": [0, 0, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
+"RQ4 h14 h13 all": {"sihrd9": [2, 0, 100], "spider": [0, 0, 100], "bird": [0, 0, 100], "ehrsql": [0, 0, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
+"RQ4 h14_nodoc h10_nodoc documented": {"sihrd9": [0, 0, 100], "spider": [0, 0, 100], "bird": [0, 0, 100]},
+"RQ5 h14_nodoc d1 documented": {"sihrd9": [5, 2, 100], "spider": [2, 1, 100], "bird": [4, 10, 100]},
+"RQ5 h14 d1 undocumented": {"ehrsql": [6, 5, 80, 0, 0], "eicu": [6, 4, 67, 1, 1], "mimic_iii": [7, 4, 67, 2, 1]},
+"RQ5 h14 d1 documented": {"sihrd9": [22, 2, 100], "spider": [2, 1, 100], "bird": [6, 7, 100]}};
+    // prettier-ignore
+    const cases=[{"d": "sihrd9", "id": 17, "draft": "mismatch", "final": "exato", "sources": [12, 6, 4, 8], "route": "calendar", "decision": "repaired", "source": "documented", "ts": [3.2662, 2.7248], "tokens": [2569, 2648], "nodoc": "mismatch", "nd": "kept"},
+{"d": "sihrd9", "id": 14, "draft": "mismatch", "final": "mismatch", "sources": [12, 7, 4, 8], "route": "calendar", "decision": "repaired", "source": "documented", "ts": [5.076, 2.2931], "tokens": [3068, 2819], "nodoc": "mismatch", "nd": "kept"},
+{"d": "sihrd9", "id": 8, "draft": "mismatch", "final": "mismatch", "sources": [12, 7, 6, 6], "route": "calendar", "decision": "unbound", "source": "documented", "ts": [13.0137, 2.8362], "tokens": [3966, 2937], "nodoc": "mismatch", "nd": "kept"},
+{"d": "ehrsql", "id": 2, "draft": "correct_abstention", "final": "correct_abstention", "sources": [12, 10, 12, 0], "route": "abstention", "decision": "skipped", "source": "none", "ts": [2.6696, 0.0], "tokens": [2921, 0], "nodoc": "correct_abstention", "nd": "skipped"},
+{"d": "eicu", "id": 9, "draft": "correct_sql", "final": "correct_sql", "sources": [12, 9, 12, 0], "route": "order", "decision": "kept", "source": "none", "ts": [2.6306, 1.3392], "tokens": [2373, 2597], "nodoc": "correct_sql", "nd": "kept"},
+{"d": "mimic_iii", "id": 1, "draft": "correct_sql", "final": "correct_sql", "sources": [12, 4, 12, 0], "route": "aligned", "decision": "skipped", "source": "none", "ts": [2.7687, 0.0], "tokens": [3143, 0], "nodoc": "correct_sql", "nd": "skipped"},
+{"d": "spider", "id": 47, "draft": "wrong_result", "final": "wrong_result", "sources": [5, 5, 0, 5], "route": "role", "decision": "kept", "source": "none", "ts": [3.2448, 1.0014], "tokens": [1372, 973], "nodoc": "wrong_result", "nd": "skipped"},
+{"d": "bird", "id": 4, "draft": "sql_error", "final": "sql_error", "sources": [12, 10, 0, 12], "route": "role", "decision": "kept", "source": "none", "ts": [2.1332, 2.2497], "tokens": [2549, 2881], "nodoc": "sql_error", "nd": "kept"}];
+    // prettier-ignore
+    const capture=null;
+    const $ = (s) => document.querySelector(s);
+    const root =
+      "https://github.com/MaiconKevyn/general-health-agent/blob/64bca5f8c120d9083491ee74c07620ddf7cdd9c6/";
+    const ds = {
+      sihrd9: "SIHRD9",
+      ehrsql: "MIMIC-IV",
+      eicu: "eICU",
+      mimic_iii: "MIMIC-III",
+      spider: "Spider",
+      bird: "BIRD",
+    };
+    const icons = {
+      map: "M3 3h7v6H3zM14 15h7v6h-7zM6 9v9h8M14 3h7v6h-7z",
+      trace: "M3 5h6m-6 7h12M3 19h18M12 5h9m-3 7h3",
+      plan: "M3 3h18v18H3zM3 9h18M9 9v12M15 9v12M3 15h18",
+      ok: "M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M7 12l3.5 3.5L17 9",
+      wait: "M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 6v6l4 2",
+      arrow: "M4 12h16m-6-6 6 6-6 6",
+      out: "M5 19 19 5M6 5h13v13",
+      db: "M3 6a9 4 0 1 0 18 0A9 4 0 1 0 3 6v12a9 4 0 1 0 18 0V6M3 12a9 4 0 1 0 18 0",
+      profile: "M4 4v16h17M9 15v-4m5 4V5m5 10V9",
+      book: "M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15",
+      ask: "M3 4h18v14H9l-6 4zM8 9h8m-8 4h4",
+      find: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6",
+      code: "m7 6-6 6 6 6M17 6l6 6-6 6m-4-15-3 18",
+      review: "M4 9a8 8 0 1 1 0 7M4 4v5h5M9 12l2 2 4-4",
+      check: "M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6",
+      rows: "M3 4h18v16H3zM3 9h18M3 14h18M9 9v11",
+      off: "M4 12h16",
+      pulse: "M2 12h5l4-9 4 18 3-9h4",
+    };
+    const icon = (k, c = "") =>
+      `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+    const link = (path, text) =>
+      `<a href="${root + path}" class="link" target="_blank" rel="noopener noreferrer">${text} ${icon("out")}</a>`;
+    const num = (n) => n.toLocaleString("pt-BR");
+    const dec = (n) => n.toFixed(2).replace(".", ",");
+    const tag = (k, t) => `<span class="tag ${k}">${icon(k)}${t}</span>`;
+    const tabs = { map: "Arquitetura", trace: "Rastreamento", plan: "Ablação" };
+    const intro = (title, sub, btn = "") =>
+      `<div class="intro flex spread"><div><h1>${title}</h1><p>${sub}</p></div>${btn}</div>`;
+    function modal(title, body) {
+      $("#title").textContent = title;
+      $("dialog article").innerHTML = body;
+      if (!$("dialog").open) $("dialog").showModal();
+    }
+    const seg = (names, index, fn) =>
+      '<div class="segment">' +
+      names.map((n, i) => `<button aria-pressed="${index === i}" onclick="${fn}(${i})">${n}</button>`).join("") +
+      "</div>";
+    const external = "healthbench/linking/";
+    const flow = [
+      [
+        "db",
+        "Conectar banco",
+        "Acesso de leitura",
+        "O adaptador delimita tabelas autorizadas, dialeto e fotografia do banco. SIHRD9 usa DuckDB. Os outros cinco conjuntos usam SQLite.",
+        "Registrar configuração humana e permissões quando o banco muda. O agente não recebe instruções por hospital.",
+        "healthbench/database.py",
+      ],
+      [
+        "profile",
+        "Descobrir esquema",
+        "Tipos, perfis e relações",
+        "Inspecionar nomes e tipos declarados. Observar preenchimento, cardinalidade e vínculos entre colunas sem consultar o gabarito.",
+        "H.4 isola perfil. F.4 testa cobertura de junções sobre F.3. A ordem entre datas não define a regra do indicador.",
+        external + "discovery.py",
+      ],
+      [
+        "book",
+        "Montar catálogo",
+        "Fontes com proveniência",
+        "Organizar o que o esquema declara, o que os dados mostram e o que o modelo infere. Retirar fontes proibidas antes de criar o índice.",
+        "H.7 e H.8 isolam descrições externas e induzidas. CPT.NONE retirará ambas dentro da mesma cadeia.",
+        external + "catalog.py",
+      ],
+      [
+        "ask",
+        "Receber pergunta",
+        "Texto e relógio opcional",
+        "O agente recebe o texto e um relógio opcional. ID, dificuldade, gabarito e resultados da avaliação ficam de fora.",
+        "As mesmas posições são usadas em todas as condições aplicáveis. Os rótulos permanecem no avaliador.",
+        "research/ablation_runner/arms.py",
+      ],
+      [
+        "find",
+        "Buscar evidências",
+        "Valores e campos",
+        "O agente recupera candidatos de valores e até 12 entradas do catálogo relevantes à pergunta, priorizando datas quando necessário.",
+        "B − A mede valores na base simples. CPT.NOVAL vai medir o mesmo mecanismo na cadeia com catálogo.",
+        external + "context.py",
+      ],
+      [
+        "code",
+        "Gerar rascunho",
+        "H.10 · SQL ou abstenção",
+        "O modelo combina pergunta, esquema, valores e descrições recuperadas para propor SQL. Pode se abster quando faltam evidências.",
+        "Sem dicionário, o rascunho acertou 202 de 314 respondíveis em saúde. Comparar com H.8 e D.1 antes de escolher uma combinação.",
+        "healthbench/h10.py",
+      ],
+      [
+        "review",
+        "Revisar conflitos",
+        "◇ H.14 · Se necessário",
+        "Se dois campos disputam o mesmo filtro, a revisão propõe manter ou substituir um deles. Uma troca exige citação válida da pergunta ou de uma definição permitida.",
+        "O validador protege projeção e junções. Relações observadas e descrições induzidas podem sugerir alternativas, mas não autorizam a troca sozinhas.",
+        "healthbench/h14.py",
+      ],
+      [
+        "check",
+        "Validar literais",
+        "Grafia conforme a coluna",
+        "Ajustar a grafia de literais elegíveis com base nos valores da própria coluna. Em H.14, isso ocorre depois da revisão.",
+        "D.1 usa o SQL bruto de C.3. G.1 é outra variante, com EXPLAIN e até um reparo. CPT.NOGROUND testa retirar só a validação local.",
+        "healthbench/grounding.py",
+      ],
+      [
+        "rows",
+        "Entregar resposta",
+        "Linhas ou abstenção",
+        "Executar apenas consultas permitidas, em leitura e com limites. A abstenção evita a execução. Falha ao executar é um resultado diferente.",
+        "Só o avaliador compara com a referência. Concordância de execução não comprova correção semântica ou validade clínica.",
+        "healthbench/database.py",
+      ],
+    ];
+    let selected = 6,
+      mode = 0;
+    function access(i) {
+      mode = i;
+      drawMap();
+      document.querySelectorAll(".segment button")[i].focus();
+    }
+    function drawMap() {
+      $("#view").innerHTML =
+        intro(
+          "Como o agente entende um banco novo?",
+          "O agente usa pergunta, esquema e dados para gerar SQL sem regras específicas por hospital.",
+          seg(["Sem documentação", "Com documentação"], mode, "access"),
+        ) +
+        `<div class="layout"><section class="panel"><div class="top flex spread"><h3>Fluxo de referência · H.14</h3><div class="legend">${tag("ok", "Implementado")}<button class="tag amber" onclick="goPending()">${icon("wait")}14 pares pendentes ${icon("arrow")}</button></div></div>
+ <div class="canvas"><div class="graph"><svg class="wires" aria-hidden="true"></svg>
+ ${flow
+   .map(
+     ([k, t, s], i) => `<button class="node" aria-pressed="false" onclick="inspect(${i},true)">
+ ${icon(k, "sym")}${icon("ok", "flag ok")}<strong>${t}</strong><small>${i === 2 ? (mode ? "Indução + definições" : "Indução sem dicionário") : s}</small></button>`,
+   )
+   .join("")}
+ </div></div>
+ <div class="mapbase flex spread"><span class="dim">${icon("check", "teal")} Gabarito isolado no avaliador</span><span class="dim">◇ Revisão condicional</span></div></section>
+ <aside class="panel stack" id="info" aria-live="polite"></aside></div>`;
+      inspect(selected);
+      requestAnimationFrame(wires);
+    }
+    function wires() {
+      const g = $(".graph");
+      if (!g) return;
+      const nodes = [...g.querySelectorAll("button")],
+        vertical = matchMedia("(max-width:650px)").matches;
+      const r = nodes.map((n) => ({ x: n.offsetLeft, y: n.offsetTop, w: n.offsetWidth, h: n.offsetHeight }));
+      let svg =
+        '<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#7e97b7"/></marker></defs>';
+      for (const [a, b] of [
+        [0, 1],
+        [1, 2],
+        [2, 4],
+        [3, 4],
+        [4, 5],
+        [5, 6],
+        [6, 7],
+        [7, 8],
+      ]) {
+        if (vertical && a === 2) {
+          const u = r[a],
+            v = r[b];
+          svg += `<path d="M${u.x + u.w} ${u.y + u.h / 2}h8V${v.y + v.h / 2}h-6" stroke="#7e97b7" stroke-width="1.4" fill="none" marker-end="url(#tip)"/>`;
+          continue;
+        }
+        const u = r[a],
+          v = r[b],
+          down = u.y !== v.y,
+          dir = u.x < v.x ? 1 : -1;
+        let x = u.x + u.w / 2,
+          y = u.y + u.h,
+          end = v.x + v.w / 2;
+        let path = down
+          ? x === end
+            ? `M${x} ${y}V${v.y - 6}`
+            : `M${x} ${y}V${y + 24}H${end}V${v.y - 6}`
+          : `M${x + (dir * u.w) / 2} ${u.y + u.h / 2}H${end - dir * (v.w / 2 + 6)}`;
+        svg += `<path d="${path}" stroke="#7e97b7" stroke-width="1.6" marker-end="url(#tip)" fill="none"/>`;
+      }
+      $(".wires").innerHTML = svg;
+    }
+    function inspect(i, jump = false) {
+      selected = i;
+      document.querySelectorAll(".node").forEach((n, j) => {
+        n.classList.toggle("active", i === j);
+        n.setAttribute("aria-pressed", i === j);
+      });
+      const [k, t, s, what, test, path] = flow[i];
+      const finding = mode
+        ? [
+            "+7 acertos no SIHRD9",
+            "A revisão passou de 64 para 71 em 100. Nos outros conjuntos, o saldo foi zero.",
+          ]
+        : [
+            "0 ganhos · 0 perdas",
+            "Sem documentação, a revisão não mudou os acertos de H.10 em nenhum dos seis conjuntos.",
+          ];
+      const topic = ["1", "2", "3", "1", "1", "3", "4", "1", "5"][i];
+      $("#info").innerHTML =
+        `<div class="flex spread">${tag("ok", "Implementado")}<span class="mono dim">RQ${topic}</span></div>
+ <h2>${t}</h2><p class="detail">${what}</p>
+ <div class="callout"><b class="teal">${i === 6 ? finding[0] : i === 2 ? (mode ? "Definição externa permitida" : "Dicionário removido") : "Como testar"}</b><p>${i === 6 ? finding[1] : test}</p></div>
+ <div class="detail"><h3>${i === 6 ? "Limite da revisão" : "No código"}</h3>${i === 6 ? "<p>" + test + "</p>" : link(path, path.split("/").pop())}</div>
+ <div class="push stack">${i === 6 ? link(path, "Ver regra de revisão") : ""}
+ <div class="flex spread wrapline"><a class="btn" href="#trace">Ver um caso ${icon("arrow")}</a><button class="link" onclick="goPlan(${topic})">Ver RQ${topic} ${icon("arrow")}</button></div></div>`;
+      if (jump && innerWidth <= 940) $("#info").scrollIntoView({ block: "nearest" });
+    }
+    addEventListener("resize", wires);
+    const outcomes = {
+      exato: "Acerto exato",
+      correct_sql: "Acerto",
+      correct_abstention: "Recusa correta",
+      mismatch: "Divergência",
+      wrong_result: "Divergência",
+      sql_error: "Erro de execução",
+    };
+    const decisions = {
+      repaired: "Troca aceita",
+      kept: "SQL mantido",
+      unbound: "Troca rejeitada",
+      skipped: "Sem revisão",
+    };
+    const routes = {
+      calendar: "Conflito de datas",
+      order: "Ordem temporal",
+      role: "Papel da coluna",
+      aligned: "Campos alinhados",
+      abstention: "Abstenção",
+    };
+    function outcome(x) {
+      return `<b class="${["exato", "correct_sql", "correct_abstention"].includes(x) ? "teal" : "rose"}">${outcomes[x]}</b>`;
+    }
+    let caseNo = 0,
+      stage = 2;
+    function pickCase(i) {
+      caseNo = i;
+      stage = 2;
+      drawTrace();
+      const x = document.querySelectorAll(".item")[i];
+      x.focus({ preventScroll: true });
+      x.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    function drawTrace() {
+      const c = cases[caseNo],
+        t = c.ts[0] + c.ts[1],
+        q = (c.ts[0] * 100) / t,
+        skip = c.decision === "skipped";
+      const list = cases
+        .map(
+          (x, i) =>
+            `<button class="item ${i === caseNo ? "active" : ""}" onclick="pickCase(${i})" aria-pressed="${i === caseNo}"><div class="flex spread"><b>${ds[x.d]}</b><span class="mono dim">#${x.id}</span></div><small>${decisions[x.decision]}</small></button>`,
+        )
+        .join("");
+      const steps = [
+        ["book", "Evidências", "Contagens do catálogo", "", 0, 0],
+        ["code", "Gerar SQL · H.10", num(c.tokens[0]) + " tokens", dec(c.ts[0]) + " s", 0, q],
+        [
+          "review",
+          "Revisar · H.14",
+          skip ? "Etapa pulada" : num(c.tokens[1]) + " tokens",
+          skip ? "" : dec(c.ts[1]) + " s",
+          q,
+          100 - q,
+        ],
+        ["rows", "Avaliar saída", outcomes[c.final], "", 0, 0],
+      ];
+      $("#view").innerHTML =
+        intro(
+          "Por que o agente tomou esta decisão?",
+          "Oito casos reais de desenvolvimento. Perguntas, SQL e linhas do banco permanecem privados.",
+          `<span class="pill">${icon("trace", "blue")} Histórico · H.14 completa</span>`,
+        ) +
+        `<div class="list"><aside class="panel"><div class="top flex spread"><h3>Casos</h3><small>8 de 600</small></div><div class="items">${list}</div></aside>
+ <section class="panel"><div class="top flex spread"><h3>${ds[c.d]} &nbsp; <span class="dim">/ &nbsp; Caso #${c.id}</span></h3>${outcome(c.final)}</div>
+ <div class="pad flex spread wrapline"><div><small>Tempo das chamadas</small><div class="num">${dec(t)} s</div></div><div><small>Tokens de entrada e saída</small><div class="num">${num(c.tokens[0] + c.tokens[1])}</div></div></div>
+ <div class="trace"><div class="flex spread dim small" style="padding:0 20px 10px"><span>Etapa</span><span>Tempo registrado</span></div>
+ ${steps.map(([k, n, label, tm, start, width], i) => `<button class="step ${stage === i ? "active" : ""}" aria-pressed="${i === stage}" onclick="stepDetail(${i},true)"><div><span class="flex">${icon(k, i === 2 ? "violet" : "blue")} ${n}</span><span class="dim">${label}</span></div>${tm ? `<span class="bar"><i style="background:var(--${i === 2 ? "violet" : "blue"});left:${start}%;width:${width}%"></i></span>` : "<span></span>"}<span class="mono">${tm || "—"}</span></button>`).join("")}</div>
+ <div class="pad"><p class="small">Barras proporcionais à soma dos tempos de geração e revisão. Os arquivos públicos não registram a duração de cada operação local.</p></div></section>
+ <aside id="traceDetail" class="panel pad stack" aria-live="polite"></aside></div>`;
+      stepDetail(stage);
+    }
+    function stepDetail(i, jump = false) {
+      stage = i;
+      const c = cases[caseNo],
+        doc = ["sihrd9", "spider", "bird"].includes(c.d);
+      document.querySelectorAll(".step").forEach((n, j) => {
+        n.classList.toggle("active", i === j);
+        n.setAttribute("aria-pressed", i === j);
+      });
+      const texts = {
+        repaired:
+          "O validador aceitou a troca de campo no filtro temporal com apoio de uma definição documentada.",
+        unbound: "A proposta não passou pela validação. A decisão registrada foi preservar o SQL.",
+        kept: "O revisor avaliou opções concorrentes e manteve o SQL original.",
+        skipped: "O agente não solicitou uma segunda geração neste caso.",
+      };
+      const sourceTitle = ["Esquema", "Observações", "Indução", "Documentação"];
+      const detail = [
+        `<h2>Origem das evidências</h2><div class="evidence">${c.sources.map((n, j) => `<div><strong>${n}</strong>${sourceTitle[j]}</div>`).join("")}</div><p>Contagens registradas no contexto de H.10. Uma entrada pode ter mais de uma origem. Estar no contexto não prova que uma informação determinou a resposta.</p>`,
+        `<h2>Rascunho inicial</h2><p>H.10 recebeu o contexto recuperado e produziu uma consulta ou se absteve. H.14 recebeu o rascunho bruto dessa geração.</p><div class="callout">Desfecho de H.10<p>${outcome(c.draft)}</p></div>`,
+        `<h2>${routes[c.route]}</h2><div class="pill ${c.decision === "repaired" ? "ok" : ""}">${decisions[c.decision]}</div><p>${texts[c.decision]}</p>`,
+        `<h2>Resultado avaliado</h2><p>O avaliador recebe a resposta depois da geração e aplica as regras da partição. O agente não vê o gabarito.</p><div class="callout">H.14 completa<p>${outcome(c.final)}</p></div>`,
+      ];
+      $("#traceDetail").innerHTML = `<h3 class="dim">Detalhe da etapa</h3>${detail[i]}<hr>
+ <div class="detail"><h3>Mesma pergunta</h3><div class="flex spread wrapline">H.10 ${outcome(c.draft)}</div><div class="flex spread wrapline">H.14 ${outcome(c.final)}</div></div>
+ ${doc ? `<div class="callout">H.14 sem documentação<p>${decisions[c.nd]} · ${outcome(c.nodoc)}</p></div><small>O braço restrito gerou seu próprio rascunho. Um exemplo não isola o efeito da fonte.</small>` : "<p>Este EHR já opera sem documentação. Há uma única observação de H.14.</p>"}
+ <div class="push">${link("experiments/2026-12-21-h14/paired.csv", "Conferir desfecho público")}</div>`;
+      if (jump && innerWidth <= 1150) $("#traceDetail").scrollIntoView({ block: "nearest" });
+    }
+    const titles = [
+      "Valores candidatos",
+      "Instruções de saída",
+      "Grafia dos literais",
+      "Perfil das colunas",
+      "Cobertura de junções",
+      "Origem das descrições",
+      "Dicionário no rascunho",
+      "Dicionário na cadeia",
+      "Indução semântica",
+      "Troca de fontes",
+      "Reparo com EXPLAIN",
+      "Revisão seletiva",
+      "Relações e opções",
+      "Revisão sem dicionário",
+      "Transferência sem doc.",
+      "Transferência nos EHR",
+      "Cadeia completa",
+    ];
+    const gaps = {
+      rodar_a_b: "A e B existem. Validar o adaptador e medir as duas condições no SIHRD9.",
+      rodar_b: "Medir B e recuperar C.3 bruto com contrato compatível no SIHRD9.",
+      extrair_p9_apos_validacao:
+        "A coluna histórica de C.3 contém a saída de D.1. Recuperar o SQL original e seu par após auditar P9.1.",
+      rodar_f4: "F.4 existe. Conferir compatibilidade com F.3 antes de medir em SQLite.",
+      rodar_g1_luna:
+        "G.1 existe. Reutilizar o rascunho de C.3 e medir reparos com Luna. O histórico com Qwen pertence a outra condição.",
+    };
+    const roadmap = [
+      [
+        "CPT.NI",
+        "Indução no rascunho",
+        "Expor e avaliar o rascunho de H.14 sem indução. Reaproveitar o estágio salvo se for compatível.",
+      ],
+      [
+        "CPT.NONE",
+        "Retirar as duas fontes",
+        "Preservar o catálogo sem indução nem documentação e medir a interação nos três conjuntos documentados.",
+      ],
+      [
+        "CPT.NOVAL",
+        "Retirar candidatos",
+        "Manter as demais fontes em H.10 sem documentação, retirando apenas candidatos de valores.",
+      ],
+      ["CPT.NOGROUND", "Retirar validação", "Comparar o mesmo SQL com e sem validação local de grafia."],
+      [
+        "Seleção",
+        "Congelar uma combinação",
+        "Confrontar a finalista com D.1 e uma opção simples. Retirar cada mecanismo por vez e examinar perdas.",
+      ],
+      [
+        "Transferência",
+        "Avaliar um banco inédito",
+        "Usar famílias novas e referências independentes. Registrar toda configuração humana. Fora da amostra atual.",
+      ],
+    ];
+    const arm = (s) =>
+      s
+        .replace(/^([a-z])(\d*)/, (_, a, n) => a.toUpperCase() + (n ? "." + n : ""))
+        .replace("_nodoc", " sem doc.")
+        .replace("_noind", " sem indução");
+    const groups = Object.entries(pairs);
+    let filter = 0,
+      group = 11,
+      db = "sihrd9",
+      rq = 0;
+    function goPending() {
+      filter = 1;
+      rq = 0;
+      location.hash = "plan";
+    }
+    function goPlan(n) {
+      rq = n;
+      group = [-1, 0, 3, 8, mode ? 11 : 13, 14][n];
+      db = "sihrd9";
+      filter = 0;
+      location.hash = "plan";
+      if ($("#matrixBody")) drawPlan();
+    }
+    function filterBy(i) {
+      filter = i;
+      rq = 0;
+      drawPlan();
+      document.querySelectorAll(".segment button")[i].focus();
+    }
+    function drawPlan() {
+      let possible = [];
+      const table = groups
+        .map(([key, values], i) => {
+          if (rq && !key.startsWith("RQ" + rq + " ")) return "";
+          const cells = Object.keys(ds)
+            .map((d) => {
+              const v = values[d],
+                pending = typeof v === "string";
+              if (v === undefined) return '<td class="dim">—</td>';
+              if (!pending && filter === 1) return '<td class="dim">·</td>';
+              possible.push([i, d]);
+              const delta = pending ? 0 : (100 * (v[0] - v[1])) / v[2];
+              const val = pending ? icon("wait") : (delta > 0 ? "+" : "") + dec(delta);
+              const title =
+                titles[i] +
+                " em " +
+                ds[d] +
+                (pending ? " · Pendente" : " · " + dec(delta) + " pontos percentuais");
+              return `<td><button class="${pending ? "wait" : delta > 0 ? "ok" : delta < 0 ? "rose" : "zero"}" data-group="${i}" data-db="${d}" title="${title}" aria-label="${title}" onclick="cell(${i},'${d}',true)">${val}</button></td>`;
+            })
+            .join("");
+          if (!possible.some((v) => v[0] === i)) return "";
+          return `<tr id="r${i}"><td><button onclick="this.closest('tr').querySelector('[data-db]').click()"><span class="dim">${key.slice(0, 3)}</span> &nbsp;${titles[i]}</button></td>${cells}</tr>`;
+        })
+        .join("");
+      $("#view").innerHTML =
+        intro(
+          "O que já conseguimos medir?",
+          "Cada célula compara duas variantes nas mesmas perguntas. Clique para ver ganhos e perdas.",
+          seg(["Matriz", "14 pendências", "Próximos controles"], filter, "filterBy"),
+        ) +
+        `<div class="layout"><section class="panel" id="matrixBody">${
+          filter === 2
+            ? '<div class="top"><h3>Propostas em ordem de dependência</h3></div>' +
+              roadmap
+                .map(
+                  ([id, t, x], i) =>
+                    `<button class="item" onclick="proposal(${i})"><b class="amber">${icon("wait")} ${id}</b> &nbsp; ${t}<small>${x}</small></button>`,
+                )
+                .join("")
+            : `<div class="top flex spread"><span class="tag ok">${icon("ok")} 64 de 78 pares disponíveis</span><label class="small dim">Pergunta &nbsp; <select onchange="rq=Number(this.value);drawPlan()">${["Todas", "RQ1 · Valores", "RQ2 · Relações", "RQ3 · Fontes", "RQ4 · Revisão", "RQ5 · Transferência"].map((n, i) => `<option value="${i}" ${rq === i ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+ <div class="table"><table class="matrix"><thead><tr><th>Componente</th>${Object.values(ds)
+   .map((n) => `<th>${n}</th>`)
+   .join("")}</tr></thead><tbody>${table}</tbody></table></div>
+ ${!possible.length ? '<p class="pad">Todos os pares aplicáveis desta pergunta estão disponíveis.</p>' : ""}
+ <p class="tableinfo small">Diferença de EX em pontos percentuais. <span class="teal">Positivo melhora</span> · <span class="rose">Negativo piora</span> · ${icon("wait", "amber")} Pendente · — Fora do recorte ${filter === 1 ? "· Células medidas ficam ocultas" : ""}</p>`
+        }</section>
+ <aside id="cell" class="panel stack pad" aria-live="polite"></aside></div>`;
+      if (filter === 2) proposal(0, false);
+      else if (possible.length) cell(...(possible.find(([i, d]) => i === group && d === db) || possible[0]));
+      else
+        $("#cell").innerHTML =
+          "<h2>Sem lacunas na matriz</h2><p>Ter pares para análise não confirma que o componente contribua.</p>";
+    }
+    function proposal(i, jump = true) {
+      document.querySelectorAll("#matrixBody .item").forEach((n, j) => n.classList.toggle("active", i === j));
+      const [id, t, x] = roadmap[i];
+      $("#cell").innerHTML =
+        `<span class="pill wait">${icon("wait")}${i < 4 ? "A implementar" : "Planejado"}</span><h2>${id}</h2><h3>${t}</h3><p>${x}</p><hr><p>Critério de escolha</p><div class="callout">Ganhar em saúde sem depender do SIHRD9.<p>Examinar recusas, esforço de configuração e custo. Em empate, preferir a alternativa simples.</p></div>${link("experiments/ablation/components/README.md", "Ver protocolo")}`;
+      if (jump && innerWidth <= 940) $("#cell").scrollIntoView({ block: "nearest" });
+    }
+    function cell(i, d, jump = false) {
+      group = i;
+      db = d;
+      document
+        .querySelectorAll("[data-db]")
+        .forEach((b) => b.setAttribute("aria-pressed", b.dataset.db === d && +b.dataset.group === i));
+      document.querySelectorAll("tbody tr").forEach((r) => r.classList.toggle("chosen", r.id === "r" + i));
+      const [key, values] = groups[i],
+        [q, a, b] = key.split(" "),
+        v = values[d],
+        pending = typeof v === "string";
+      const count = Object.values(values).filter(Array.isArray).length;
+      $("#cell").innerHTML =
+        `<div class="flex spread"><strong>${ds[d]}</strong>${pending ? tag("wait", "Pendente") : tag("ok", "Medido")}</div>
+ <h2>${titles[i]}</h2><p>${q} · ${arm(a)} − ${arm(b)}</p>
+ ${
+   pending
+     ? `<div class="callout">${gaps[v]}</div><p>Célula sem estimativa. A ausência de dados não equivale a efeito zero.</p>`
+     : `<div><div class="num">${dec((100 * (v[0] - v[1])) / v[2])} p.p.</div><small>Diferença de EX em ${v[2]} respondíveis</small></div>
+ <div class="evidence"><div>Ganhos<strong class="teal">${v[0]}</strong></div><div>Perdas<strong class="rose">${v[1]}</strong></div></div>
+ <p class="detail">${v.length === 5 ? `Em ${100 - v[2]} perguntas irrespondíveis, houve ${v[3]} novas recusas corretas e ${v[4]} perdidas.` : "A amostra deste conjunto não tem perguntas irrespondíveis."}</p>`
+ }
+ <hr><h3>${count} de ${Object.keys(values).length} conjuntos aplicáveis</h3><div class="meter"><i style="width:${(100 * count) / Object.keys(values).length}%;background:var(--mint)"></i></div>
+ <p class="detail">Uma passagem por condição. A diferença descreve esta amostra. Variações entre gerações permanecem desconhecidas.</p>
+ ${link("experiments/ablation/components/matrix.csv", "Conferir pares e denominadores")}`;
+      if (jump && innerWidth <= 940) $("#cell").scrollIntoView({ block: "nearest" });
+    }
+    const phases = {
+      generating: "Geração",
+      scoring: "Pontuação local",
+      scored: "Pontuação concluída",
+      reported: "Relatório gerado",
+    };
+    let snap = capture;
+    function statusBar() {
+      const s = snap;
+      $("#snapshot").innerHTML =
+        `<div class="flex">${icon("pulse", "blue")}<div><h3>P9.1 · Rodada integral</h3><small>Separada da amostra de desenvolvimento</small></div></div>
+ ${s ? `<div class="grow"><div class="flex spread small"><b class="blue">${phases[s.phase]} · ${dec((100 * s.scores) / s.total_predictions)}%</b><span>${num(s.scores)} / ${num(s.total_predictions)} pontuadas</span></div><div class="meter" style="margin-top:8px"><i style="width:${(100 * s.scores) / s.total_predictions}%"></i></div></div><small>Captura estática<br>${s.stamp}</small>` : '<p class="small">Sem conexão ao executor · Importe uma captura local</p>'}
+ <button class="btn" onclick="showRun()">Ver execução ${icon("arrow")}</button>`;
+    }
+    function showRun() {
+      modal(
+        "Rodada integral P9.1",
+        `<p>Execução anterior de nove condições em 6.675 perguntas. Acompanhamento por captura. O estado pode ter mudado desde a leitura.</p>
+ ${
+   snap
+     ? `<div class="evidence"><div>Previsões salvas<strong>${num(snap.predictions)}</strong></div><div>Pontuações salvas<strong>${num(snap.scores)}</strong></div></div>
+ <div class="flex spread"><span class="blue">${phases[snap.phase]}</span><small>${snap.stamp}</small></div>`
+     : ""
+ }
+ <p>Para atualizar, gere apenas os contadores no ambiente do repositório e escolha o arquivo JSON resultante. O navegador lê o arquivo localmente.</p>
+ <code>python3 -S -m research.priority9_status runs/luna-priority9-20261222/real &gt; runs/p9-status.json</code>
+ <input id="file" type="file" accept=".json" aria-label="Importar captura JSON de P9.1"><p id="error" role="alert" class="rose"></p>
+ <small>Não selecione o diário SQLite, prompts, consultas ou relatórios clínicos. O protótipo não liga, interrompe nem reinicia uma execução.</small>`,
+      );
+      $("#file").onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          if (f.size > 16384) throw Error();
+          const { phase, predictions, scores, total_predictions, total_questions } = JSON.parse(await f.text());
+          if (
+            !Object.hasOwn(phases, phase) ||
+            typeof phase !== "string" ||
+            total_predictions !== 50593 ||
+            total_questions !== 6675 ||
+            ![scores, predictions].every(Number.isSafeInteger) ||
+            scores < 0 ||
+            scores > predictions ||
+            predictions > total_predictions
+          )
+            throw Error();
+          snap = {
+            phase,
+            predictions,
+            scores,
+            total_predictions,
+            stamp: "Arquivo de " + new Date(f.lastModified).toLocaleString("pt-BR"),
+          };
+          statusBar();
+          showRun();
+        } catch {
+          $("#error").textContent = "Arquivo incompatível. Use a saída de priority9_status da rodada P9.1.";
+        }
+      };
+    }
+    $("#about").onclick = () =>
+      modal(
+        "Um objetivo, três visualizações",
+        `<p>Escolher uma combinação que funcione em bancos de saúde diferentes, com mínima configuração humana e sem regras por instituição.</p>
+ <h3>A · Arquitetura</h3><p>Explore a descoberta do esquema e o caminho de cada pergunta. Alterne o acesso à documentação. O check verde indica código disponível.</p>
+ <h3>B · Rastreamento</h3><p>Veja uma execução histórica da H.14. Compare o rascunho, a decisão de revisão e o resultado. As barras mostram somente os tempos registrados de chamadas.</p>
+ <h3>C · Ablação</h3><p>Examine efeitos e pendências por conjunto. Um par medido pode apresentar regressão. A seleção final exige comparar alternativas mais simples.</p>
+ <div class="callout">Como seria o modo ao vivo?<p>Um leitor local consultaria contadores a cada 15 segundos e mostraria a última mudança. Sem sinal recente, exibiria “atividade não confirmada”. As métricas só entrariam após verificar os pares.</p></div>`,
+      );
+    $("#sources").onclick = () =>
+      modal(
+        "Fontes e limites",
+        `<p>Dados históricos de desenvolvimento na revisão 64bca5f. Os seis conjuntos já orientaram decisões. A transferência para um novo hospital continua em aberto.</p>
+ ${link("healthbench/h14.py", "Fluxo H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("experiments/ablation/components/README.md", "Matriz e próximos controles")}
+ <p>Os exemplos ilustram decisões diferentes. Não estimam prevalência. Os números dos casos indicam apenas posições nos derivados públicos. O painel não acessa bancos ou APIs. Links externos abrem o código no GitHub.</p>`,
+      );
+    function render() {
+      const k = Object.hasOwn(tabs, location.hash.slice(1)) ? location.hash.slice(1) : "map";
+      $("nav").innerHTML = Object.entries(tabs)
+        .map(([key, t]) => `<a href="#${key}" ${key === k ? 'aria-current="page"' : ""}>${icon(key)}${t}</a>`)
+        .join("");
+      ({ map: drawMap, trace: drawTrace, plan: drawPlan })[k]();
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", render);
+    statusBar();
+    render();
+  </script>
+</html>

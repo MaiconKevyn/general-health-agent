@@ -2,6 +2,10 @@
 
 Agente experimental de Text-to-SQL para bancos de saúde. Dada uma pergunta e uma fonte autorizada, o agente descobre o esquema, recupera evidências, gera SQL e devolve linhas ou se abstém. O objetivo é funcionar em bancos diferentes com pouca configuração humana e sem regras por hospital ou benchmark. O sistema não tem validação assistencial.
 
+**[Diagrama e rastreamento em HTML](docs/painel-agente.html)** · [Como acompanhar o agente](docs/acompanhamento-agente.md)
+
+Abra o arquivo HTML localmente para explorar a H.14, decisões reais anonimizadas e as lacunas da ablação. A prévia admite capturas manuais de progresso.
+
 **[Matriz de ablação por componente](experiments/ablation/components/README.md)** · [Efeitos por conjunto](experiments/ablation/components/effects.md) · [Interações](experiments/ablation/components/interactions.csv) · [Início rápido](#início-rápido)
 
 ## Autonomia e transferência entre bancos
