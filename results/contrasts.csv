@@ -238,3 +238,15 @@ development,candidate,all,RQ3,eicu,h8,d1,h8-d1,67,43,40,5,2,4.4776,33,25,26,0,1
 development,candidate,all,RQ3,mimic_iii,h8,d1,h8-d1,67,38,39,4,5,-1.4925,33,24,25,1,2
 development,candidate,all,RQ3,spider,h8,d1,h8-d1,100,79,79,1,1,0.0000,,,,,
 development,candidate,all,RQ3,bird,h8,d1,h8-d1,100,50,55,3,8,-5.0000,,,,,
+triage,candidate,all,RQ4,sihrd9,repair,h10_nodoc,repair-h10_nodoc,100,55,55,0,0,0.0000,,,,,
+triage,candidate,all,RQ4,ehrsql,repair,h10_nodoc,repair-h10_nodoc,80,62,62,0,0,0.0000,20,16,16,0,0
+triage,candidate,all,RQ4,eicu,repair,h10_nodoc,repair-h10_nodoc,67,41,41,0,0,0.0000,33,25,25,0,0
+triage,candidate,all,RQ4,mimic_iii,repair,h10_nodoc,repair-h10_nodoc,67,43,42,1,0,1.4925,33,27,27,0,0
+triage,candidate,all,RQ4,spider,repair,h10_nodoc,repair-h10_nodoc,100,80,80,0,0,0.0000,,,,,
+triage,candidate,all,RQ4,bird,repair,h10_nodoc,repair-h10_nodoc,100,47,46,1,0,1.0000,,,,,
+triage,candidate,all,RQ1,sihrd9,h10_nodoc,cpt_noval,h10_nodoc-cpt_noval,100,55,55,2,2,0.0000,,,,,
+triage,candidate,all,RQ1,ehrsql,h10_nodoc,cpt_noval,h10_nodoc-cpt_noval,80,62,60,6,4,2.5000,20,16,16,1,1
+triage,candidate,all,RQ1,eicu,h10_nodoc,cpt_noval,h10_nodoc-cpt_noval,67,41,40,1,0,1.4925,33,25,26,0,1
+triage,candidate,all,RQ1,mimic_iii,h10_nodoc,cpt_noval,h10_nodoc-cpt_noval,67,42,38,7,3,5.9701,33,27,30,0,3
+triage,candidate,all,RQ1,spider,h10_nodoc,cpt_noval,h10_nodoc-cpt_noval,100,80,79,1,0,1.0000,,,,,
+triage,candidate,all,RQ1,bird,h10_nodoc,cpt_noval,h10_nodoc-cpt_noval,100,46,50,5,9,-4.0000,,,,,

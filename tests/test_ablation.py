@@ -78,6 +78,32 @@ def test_generate_resume_score_and_publish(
         run.generate(args)
 
 
+def test_identical_queries_share_one_score(
+    args, table, provider, monkeypatch, tmp_path
+):
+    args.configs, args.datasets = ["d1", "c3"], ["bird"]
+    sql = {"sql": f"SELECT COUNT(*) FROM {table}"}
+    monkeypatch.setattr(run, "provider", lambda model: run.nullcontext(provider(sql)))
+    run.generate(args)
+    run.score(args)
+    with journal(args.out) as log:
+        # Scores recorded before this rule may disagree at the time limit.
+        late = dict(log.get("score", "bird/0/c3"), status="sql_error", correct=False)
+        with log.db:
+            log.db.execute(
+                "UPDATE events SET payload=? WHERE kind='score' AND key='bird/0/c3'",
+                (json.dumps(late),),
+            )
+    (tmp_path / "outcomes").mkdir()
+    (tmp_path / "runs.csv").write_text(
+        "run,date,model,scope,configs,calls,usd,sqlite,protocol\n"
+    )
+    monkeypatch.setattr(report, "RESULTS", tmp_path)
+    run.publish(args)
+    rows = report.read(tmp_path / "outcomes/demo.csv")
+    assert len(rows) == 6 and all(r["correct"] == "1" for r in rows)
+
+
 def test_scores_wait_for_every_answer(args):
     with journal(args.out) as log:
         log.freeze("config", "run", run.config(args))

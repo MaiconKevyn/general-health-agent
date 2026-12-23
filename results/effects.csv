@@ -12,3 +12,5 @@ development,RQ5,health,,h14,d1,sihrd9+ehrsql+eicu+mimic_iii,7.18,3.13,11.40,1.16
 development,RQ3,health,,h10_nodoc,d1,sihrd9+ehrsql+eicu+mimic_iii,2.93,-0.81,6.80,1.16
 development,RQ3,health,,h10_nodoc,h8,sihrd9+ehrsql+eicu+mimic_iii,1.43,-2.19,5.13,4.65
 development,RQ3,health,,h8,d1,sihrd9+ehrsql+eicu+mimic_iii,1.50,-2.21,5.17,-3.49
+triage,RQ4,health,,repair,h10_nodoc,sihrd9+ehrsql+eicu+mimic_iii,0.37,0.00,1.15,0.00
+triage,RQ1,health,,h10_nodoc,cpt_noval,sihrd9+ehrsql+eicu+mimic_iii,2.49,-0.68,5.89,-4.65

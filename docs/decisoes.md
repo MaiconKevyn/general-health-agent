@@ -2,6 +2,36 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Triagem medida
+
+### Triagem da correção e dos valores
+
+Coleta autorizada com teto de US$ 1,20. Três configurações nas 600 perguntas da amostra, 1.800 respostas em 947 chamadas por US$ 0,54, sem falhas. Efeito médio em saúde com intervalo de 95%:
+
+| Contraste | EX, pontos | Recusas corretas | Decisão |
+|---|---:|---:|---|
+| `repair` − `h10_nodoc` | +0,37 (0,00 a 1,15) | 68 de 86 nas duas | Segue aberta |
+| `h10_nodoc` − `cpt_noval` | +2,49 (−0,68 a 5,89) | −4 de 86 | Segue aberta |
+
+**Correção.** Atende ao critério da triagem por pouco: um acerto a mais em saúde, um no BIRD e nenhuma perda. Foi acionada em 35 perguntas e mudou a consulta em seis. Dos 25 resultados vazios ou nulos que estavam errados, recuperou um. O modelo quase sempre repete a mesma consulta. O ganho possível é pequeno.
+
+**Valores candidatos.** Repetem o padrão de B − A: mais acertos e menos recusas corretas. A queda de 4,65 pontos passa do limite de 1 ponto, e o BIRD perde quatro acertos. O intervalo inclui zero. Se a população integral confirmar, os valores saem da candidata.
+
+**Limite.** Amostra já explorada e uma geração por condição. Nas perguntas sem valor citado, as duas configurações fazem o mesmo pedido e o efeito é zero por construção.
+
+### Consultas idênticas recebem uma nota só
+
+Uma consulta do SIHRD9 levou 20 s em uma execução e passou de 30 s na outra, o que criava uma perda falsa para a correção, que nem tinha sido acionada. O executor passa a dar uma única nota por consulta e pergunta. A regra foi criada depois de ver o resultado e mudou só essa nota: sem ela, a correção teria +0,12 ponto (−0,75 a 1,09). Nos três conjuntos já fechados da P9.1 o problema não ocorre em 13.547 consultas.
+
+### Próximas medições, sem autorização
+
+As duas dependem de reaproveitar os rascunhos da P9.1, o que ainda precisa ser implementado.
+
+| Medição na população integral | Chamadas | Custo estimado |
+|---|---:|---:|
+| Sem valores | cerca de 2.700 | US$ 1,55 |
+| Correção após execução | cerca de 460 | US$ 0,26 |
+
 ## 23 de dezembro de 2026 · Revisão da reorganização
 
 A triagem e a P9.1 seguem separadas. Preservar os pedidos e as pastas das coletas. Conferir, sem novas chamadas, os seis pares de cada contraste da triagem, as populações da RQ3 e os selos da P9.1. A média que misturava três EHR sem dicionário ao contraste de origem foi retirada. Nesse contraste, SIHRD9 é o único conjunto de saúde aplicável. A conclusão científica sobre a origem continua em aberto.
@@ -45,14 +75,3 @@ Sem dicionário, H.14 não mudou nenhum acerto em relação a H.10. Com dicioná
 ### Alternativas descartadas
 
 H.20 (sondas locais) não alterou nenhuma previsão em 40 revisões. H.21 (escolha entre duas consultas) somou um acerto em 314. Nenhuma entra na candidata.
-
-## Coleta autorizada em 22 de dezembro de 2026, teto de US$ 1,20
-
-Uma só coleta na amostra de 600 perguntas, com três configurações: `h10_nodoc`, `repair` e `cpt_noval`. As duas primeiras partem do mesmo rascunho.
-
-| Contraste | Pergunta | Critério |
-|---|---|---|
-| `repair` − `h10_nodoc` | Erro, resultado vazio ou nulo ajudam a corrigir? | Mais acertos sem perder recusas |
-| `h10_nodoc` − `cpt_noval` | Os valores compensam as recusas perdidas? | Triagem. Só a população integral decide |
-
-**Custo.** 1.200 rascunhos, cerca de 60 induções e até 600 revisões. No máximo 1.860 chamadas, cerca de US$ 0,95 pelo gasto médio da P9.1. O plano estimava US$ 0,60 sem contar os rascunhos da candidata, que o executor novo precisa gerar de novo.

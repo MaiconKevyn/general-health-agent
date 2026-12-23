@@ -150,12 +150,15 @@ def score(args):
             db = adapter(name, args.db, args.out) if duck else None
             scorer = Scorer(db, args.source if duck else None)
             for i, case in population(name, args):
+                known = {}
                 for preset in settings["configs"]:
                     key = f"{name}/{i}/{preset}"
-                    if log.get("score", key) is None:
-                        p = log.get("prediction", key)
-                        invalid = p["signal"] == "invalid"
-                        log.put("score", key, scorer(case, p["sql"], invalid))
+                    p, s = log.get("prediction", key), log.get("score", key)
+                    query = p["sql"], p["signal"] == "invalid"
+                    if s is None:
+                        s = known.get(query) or scorer(case, *query)
+                        log.put("score", key, s)
+                    known.setdefault(query, s)
             print(name, "scored", flush=True)
 
 
@@ -181,8 +184,15 @@ def publish(args):
         ):
             raise SystemExit("Score the complete run first")
         rows = []
-        for key, s in scores.items():
+        # A query near the time limit may pass once and fail once. Identical queries
+        # keep the first score, so a pair never differs without a different query.
+        order = {preset: n for n, preset in enumerate(settings["configs"])}
+        known = {}
+        for key in sorted(scores, key=lambda k: order[k.split("/")[2]]):
             name, i, preset = key.split("/")
+            p = log.get("prediction", key)
+            query = name, i, p["sql"], p["signal"] == "invalid"
+            s = known.setdefault(query, scores[key])
             rows.append(
                 dict(
                     dataset=name,

@@ -156,7 +156,7 @@ def test_publish_uses_source_positions_and_preserves_old_journal(tmp_path, monke
         log.freeze("config", "run", cfg)
         for name in args.configs:
             key = f"eicu/47/{name}"
-            log.put("prediction", key, dict(status="executed"))
+            log.put("prediction", key, dict(status="executed", sql=name, signal="ok"))
             log.put(
                 "score",
                 key,
