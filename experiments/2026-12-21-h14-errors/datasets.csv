@@ -1,7 +1,0 @@
-dataset,misses,datasets,history,probe_only,unresolved,sql_probe,output_probe
-sihrd9,29,1,21,3,5,16,0
-spider,20,1,2,6,12,7,0
-bird,46,1,20,14,12,25,0
-ehrsql,16,1,9,2,5,0,6
-eicu,25,1,5,7,13,7,1
-mimic_iii,25,1,9,6,10,10,1

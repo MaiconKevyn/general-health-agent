@@ -1,0 +1,81 @@
+# Protocolo
+
+## Dados
+
+| Conjunto | Perguntas | Respondíveis | Uso |
+|---|---:|---:|---|
+| MIMIC-IV demo (EHRSQL 2024, validação) | 1.163 | 931 | Saúde |
+| eICU (EHRSQL, teste) | 1.792 | 1.204 | Saúde |
+| MIMIC-III (EHRSQL, teste) | 1.786 | 1.198 | Saúde |
+| SIHRD9 v3.2 | 400 | 400 | Saúde, único com dicionário |
+| Spider (dev) | 1.034 | 1.034 | Controle geral |
+| BIRD Mini-Dev | 500 | 500 | Controle geral |
+
+A amostra de triagem tem 100 perguntas fixas por conjunto. O SIHRD9 preserva um prefixo de 50 perguntas. As demais posições seguem amostragem estratificada por resumo criptográfico. Tudo já foi usado no desenvolvimento.
+
+## Medidas
+
+- **EX.** Respostas aceitas sobre as perguntas respondíveis. Falhas e recusas indevidas contam como erro. Cada conjunto usa o avaliador publicado.
+- **Recusas corretas.** Sobre as perguntas sem resposta, sempre relatadas à parte.
+- **Efeito em saúde.** Média das diferenças nos quatro conjuntos com peso igual. Para as decisões em [effects.csv](../results/effects.csv), as 10.000 reamostragens de famílias são independentes por conjunto. O [relatório da P9.1](../results/p91/README.md) inclui a análise complementar dos três EHR com famílias compartilhadas entre esquemas.
+
+O avaliador de SIHRD9 aceita colunas extras. O tempo limite é 60 s em eICU e MIMIC-III e 30 s nos demais.
+
+## Regra de decisão
+
+1. **Triagem** nas 600 perguntas descarta o que claramente piora.
+2. **Decisão** usa a população integral.
+3. **Fica** se o intervalo do ganho médio em saúde ficar acima de zero e as recusas corretas não caírem mais de 1 ponto.
+4. **Sai** se o intervalo incluir zero. Em dúvida, vence a versão mais simples.
+5. A decisão entra em [decisoes.md](decisoes.md) com ganhos, perdas, recusas, custo e limite.
+
+## O que o agente pode ver
+
+- O agente nunca importa `evaluation/`. Um teste garante isso.
+- Gabaritos, identificadores, famílias e notas nunca chegam à geração, à indução ou à revisão.
+- Retirar uma fonte significa retirá-la antes de criar o índice.
+- Só colunas de texto com poucos valores curtos fornecem valores. Chaves, identificadores, nomes e notas ficam de fora. No SIHRD9, só as tabelas de domínio públicas fornecem valores.
+
+## Reprodutibilidade
+
+- **SQLite 3.50.4.** A versão muda o resultado. Uma consulta do BIRD termina em 1 s na 3.53.4 e passa de 30 s na 3.50.4. O executor grava a versão e não mistura coletas de versões diferentes.
+- `python -m ablation.replay` compara os pedidos do agente atual com os da P9.1, sem chamar o modelo.
+- `--reuse <pasta>` aproveita, sem custo, as respostas da candidata em uma coleta já terminada. O pedido e a pergunta precisam ser os mesmos.
+- Duas gerações do mesmo pedido divergem. Na C.3 do BIRD foram 45 e 53 acertos em 100.
+
+## Como rodar
+
+1. Registrar em [decisoes.md](decisoes.md) a pergunta, o contraste, o critério e o custo.
+2. Obter autorização para a coleta, com valor máximo.
+3. Gerar. A coleta pode ser interrompida e retomada na mesma pasta.
+
+```bash
+.venv/bin/python -m ablation.run generate --configs h10_nodoc repair --model gpt-6-luna --max-usd 0.50 --source ../sihrd9-projeto --db ../sihrd9.duckdb --out runs/repair
+```
+
+4. Repetir o comando com `score` no lugar de `generate`, e depois com `publish --name repair --protocol docs/decisoes.md`.
+5. Atualizar tabelas e painel.
+
+```bash
+python3 -S -m ablation.report --write
+```
+
+As pastas em `runs/` guardam perguntas e SQL e nunca vão para o Git.
+
+## Populações e controles
+
+O [arquivo de contrastes](../ablation/contrasts.csv) distingue as 17 comparações do artigo, as explorações históricas e os controles da candidata. O relatório compara perguntas dentro da mesma coleta. Usa o identificador exato de H.10 sem documentação e só recorre a H.10 quando o primeiro estiver ausente nos EHR históricos. Para D.1 usa a geração C.3 efetivamente validada, inclusive C.3r quando indicada.
+
+- **RQ3.** A troca de fontes entre H.14 sem documentação e H.14 sem indução é aplicável a SIHRD9, Spider e BIRD. Mostrar os três resultados individuais. Só o primeiro é de saúde.
+- **RQ5.** A média de saúde sem documentação junta o braço restrito do SIHRD9 ao H.14 dos três EHR. A sensibilidade usa apenas os EHR. A configuração completa usa H.14 em todos os quatro.
+- **CPT.NI e CPT.NONE.** Recuperar o rascunho sem indução antes da revisão. Sem ambas as fontes, o pedido inicial foi idêntico ao de D.1. A equivalência do rascunho não estabelece o resultado de uma revisão.
+- **CPT.NOVAL e CPT.NOGROUND.** Retirar os candidatos na triagem. Retirar a grafia no mesmo SQL bruto de H.10 sem documentação para isolar o pós-processamento.
+- **G.1.** Na mesma coleta, `c3 d1 g1` compartilham a geração. Após a grafia, só um erro de compilação admite uma revisão. Validar novamente antes de executar. Os seis pares com Luna continuam pendentes. A coleta de `repair` usa outro rascunho e outro gatilho.
+
+A publicação lê as famílias dos três EHR no histórico congelado por posição original. É preciso dispor da tag `paper2-pre-reorganizacao` no Git. Uma família ausente em pergunta respondível bloqueia o cálculo. SIHRD9 usa a pergunta como unidade. A amostra histórica numera as perguntas dentro da seleção. As novas coletas usam a posição original mais um. Não juntar as duas numerações.
+
+## Voto congelado
+
+A [regra pré-registrada](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/ablation/vote/protocol.md) prevalece sobre a regra geral. A decisão compara o voto com H.10 sem documentação pela média de EX de MIMIC-III e SIHRD9, com peso igual. Exige limite inferior do intervalo acima de zero e perda de no máximo 1 p.p. nas recusas corretas do MIMIC-III. D.1 é um segundo comparador. Spider é secundário. BIRD, MIMIC-IV e eICU são exploratórios. O voto consome três a cinco gerações por pergunta, já pagas nesta rodada.
+
+Após o fechamento integral, `python -m ablation.p91` exige a pasta do diário, `--inventory` (diretório com as máscaras por conjunto), `--votes`, `--source`, `--db` e `--part`. Usar SQLite 3.50.4 e uma pasta privada de partes. O verificador congelado confere protocolo, população, máscaras, chamadas, selos e relatório. Os três arquivos obrigatórios de voto devem corresponder aos hashes gravados antes da confirmação, à regra e ao diário. A exportação pode pontuar controles locais inéditos. Nenhum resultado parcial entra no painel. As partes precisam pertencer à mesma auditoria. Preservar o arquivo integral e registrar a coleta em `results/runs.csv` antes de reconstruir o painel.

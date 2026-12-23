@@ -1,7 +1,0 @@
-{
-  "baseline/predictions": "c06519ef719befed23162d03f32a9b3edd96e85e60de8fcaa57543eb9e668c46",
-  "baseline-d1/predictions": "c38d1bb7dc8732fd5c6f6158da5996620fa259920613cee2f29af876074832db",
-  "transfer-2026-12-19/a/predictions": "278777f022bc12bf0dce1e6c490f56adb88588cd3783a478dcd74b6a9a1b6be1",
-  "d1-transfer-2026-12-19/validated": "7216483671a86c6f0c834ebb86fcc3b6393517009dc99970259d178deee5f839",
-  "mini-2026-12-20/scores": "30efa58a120a17967b6d48692c8f280cbcf6d41543532674beaeb00acbf194e5"
-}

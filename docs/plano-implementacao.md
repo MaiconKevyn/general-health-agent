@@ -1,8 +1,8 @@
 # Plano de implementação · organizar o projeto em torno da pesquisa
 
-**Estado:** proposto em 22 de dezembro de 2026. Nada foi movido, apagado ou coletado. Cada fase começa quando a anterior cumpre o critério de saída.
+**Atualização de 23 de dezembro de 2026.** A P9.1 e a triagem estão pontuadas e conferidas. A coleta integral de correção e retirada de valores é separada. O texto abaixo preserva o plano inicial. Consulte o [estado atual](projeto.md), os [resultados](../results/p91/README.md) e as [decisões](decisoes.md).
 
-**Prazo que limita tudo:** submissão ao CBMS em 20 de janeiro de 2027, artigo de seis páginas ([cronograma](plano-cientifico-paper-2.md#5-preparar-resultados-e-decidir-o-formato)).
+**Prazo que limita tudo:** submissão ao CBMS em 20 de janeiro de 2027, artigo de seis páginas ([cronograma](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#5-preparar-resultados-e-decidir-o-formato)).
 
 ## 1. A linha do projeto
 
@@ -39,7 +39,7 @@ Esta tabela passa a ser a referência. Ela será gerada de `ablation/components.
 | Valores candidatos | RQ1 | B − A | +9 acertos e −11 recusas corretas em saúde | Decidir na remoção final (CPT.NOVAL) |
 | Instruções de saída | RQ1 | C.3 − B | Maior ganho nos EHR. Perde no SIHRD9 e no BIRD | Manter. Testar se `DENSE_RANK` reflete convenção do EHRSQL |
 | Grafia de literais | RQ1 | D.1 − C.3 | Ganho sem chamada extra | Manter (CPT.NOGROUND) |
-| Perfil das colunas | RQ2 | H.4 − D.1 | +1,5 ponto em saúde, com duas recusas corretas perdidas | Fora da candidata. Decisão já no [diário](plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) |
+| Perfil das colunas | RQ2 | H.4 − D.1 | +1,5 ponto em saúde, com duas recusas corretas perdidas | Fora da candidata. Decisão já no [diário](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) |
 | Cobertura de junções | RQ2 | F.4 − F.3 | Só SIHRD9, −1 ponto | Suspensa no diário, o que evita 500 gerações. F.3 acerta 276/514 contra 327 de D.1, embora vença no SIHRD9 (60 a 51) |
 | Descrições induzidas | RQ3 | H.8, H.10, CPT.NI | Aguarda P9.1 | Decidir com a população integral |
 | Catálogo com proveniência | RQ3 | H.10 − H.8 | Aguarda P9.1 | Decidir com a população integral |
@@ -81,10 +81,15 @@ tests/                      espelham as pastas acima
 A configuração deixa de ser um arquivo e vira um dado:
 
 ```python
-Config(values=True, output_rules=True, spelling=True,
-       descriptions="induced",      # none | induced | external | both
-       retrieval="catalog",         # simple | catalog
-       repair=False, votes=1)       # isto é a H.10 sem documentação
+Config(
+    values=True,
+    output_rules=True,
+    spelling=True,
+    descriptions="induced",  # none | induced | external | both
+    retrieval="catalog",  # simple | catalog
+    repair=False,
+    votes=1,
+)  # isto é a H.10 sem documentação
 ```
 
 Assim, "retirar um componente" significa mudar um campo.
@@ -215,7 +220,7 @@ O título também precisa de decisão: `AGENTS.md` e a pasta do Solaris usam *To
 
 ## 6. Regra de decisão
 
-A amostra de 100 por conjunto não separa efeitos pequenos: duas gerações da C.3 no BIRD deram 45 e 53 acertos ([RQ1](../experiments/ablation/components/rq1.md)). Por isso:
+A amostra de 100 por conjunto não separa efeitos pequenos: duas gerações da C.3 no BIRD deram 45 e 53 acertos ([RQ1](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/ablation/components/rq1.md)). Por isso:
 
 1. **Triagem** nas 600 perguntas serve para descartar o que claramente piora.
 2. **Decisão** usa a população integral, com intervalo de 95% agrupado por família de perguntas.

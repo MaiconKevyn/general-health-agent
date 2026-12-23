@@ -909,6 +909,13 @@
         font-size: 12px;
       }
     }
+    .reports {display:grid; gap:14px; min-width:0; margin-top:18px; grid-template-columns:minmax(0,1fr)}
+    .reports .matrix {min-width:810px}
+    .reports .panel {min-width:0}
+    .reports .matrix th, .reports .matrix td {text-align:left; white-space:normal; cursor:auto}
+    .reports .matrix .n {white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+    .reports .up {color:var(--mint)}
+    .reports .down {color:var(--rose)}
   </style>
   <header>
     <div class="wrap flex spread">
@@ -938,22 +945,119 @@
     </div>
     <article></article>
   </dialog>
+  <template id="reports"><div class="reports"><section class="panel"><div class="top"><h3>Decisões por componente</h3></div><div class="table"><table class="matrix">
+<tr><th>Componente</th><th>Pergunta</th><th>Contraste</th><th>Decisão</th><th>Evidência</th></tr>
+<tr><td>Valores candidatos</td><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>aberta</td><td>Na amostra, retirar da candidata custa 7 acertos e devolve 4 recusas corretas em saúde. Falta a população integral</td></tr>
+<tr><td>Instruções de saída</td><td>RQ1</td><td>C.3 − B</td><td>fica</td><td>+33 acertos e +5 recusas em saúde na amostra. Perde no SIHRD9 e no BIRD</td></tr>
+<tr><td>Grafia de literais</td><td>RQ1</td><td>D.1 − C.3</td><td>fica</td><td>+1,45 ponto em saúde na população integral, todo no MIMIC-IV, sem chamada extra</td></tr>
+<tr><td>Perfil das colunas no prompt</td><td>RQ2</td><td>H.4 − D.1</td><td>sai</td><td>+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa</td></tr>
+<tr><td>Cobertura de junções</td><td>RQ2</td><td>F.4 − F.3</td><td>sai</td><td>Só medida no SIHRD9, com três ganhos e quatro perdas. Suspensa</td></tr>
+<tr><td>Descrições induzidas</td><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>sai</td><td>+0,55 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +3,34 pontos</td></tr>
+<tr><td>Catálogo com proveniência</td><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>sai</td><td>+0,26 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +2,27 pontos</td></tr>
+<tr><td>Revisão com citação</td><td>RQ4</td><td>H.14 sem doc. − H.10 sem doc.</td><td>sai</td><td>Sem mudança de EX na P9.1 sem documentação. Com dicionário houve sete ganhos no SIHRD9</td></tr>
+<tr><td>Correção após execução</td><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>aberta</td><td>+1 acerto em saúde na amostra, sem perdas, em 23 revisões. Falta a população integral</td></tr>
+<tr><td>Voto entre gerações</td><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>sai</td><td>+1,17 ponto na confirmação, com intervalo de −0,01 a 2,36. Recusas corretas −1,36 ponto</td></tr>
+<tr><td>Reparo de compilação</td><td>RQ4</td><td>G.1 − D.1</td><td>aberta</td><td>EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição</td></tr>
+<tr><td>Seleção de esquema</td><td>RQ2</td><td>Seleção − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Falta medir retenção de colunas e EX</td></tr>
+<tr><td>Abstenção calibrada</td><td>RQ4</td><td>Confiança − H.10 sem doc.</td><td>aberta</td><td>Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Coleta development</h3><p>2026-12-22 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ1</td><td>B − A</td><td>Quatro de saúde</td><td class="n up">+2,69</td><td class="n">−0,83 a +6,12</td><td class="n down">−12,79</td></tr>
+<tr><td>RQ1</td><td>C.3 − B</td><td>Quatro de saúde</td><td class="n up">+11,90</td><td class="n">+7,21 a +16,64</td><td class="n up">+5,81</td></tr>
+<tr><td>RQ1</td><td>D.1 − C.3</td><td>Quatro de saúde</td><td class="n up">+1,56</td><td class="n">0,00 a +3,57</td><td class="n">0,00</td></tr>
+<tr><td>RQ2</td><td>H.4 − D.1</td><td>Quatro de saúde</td><td class="n up">+1,50</td><td class="n">−2,45 a +5,27</td><td class="n down">−2,33</td></tr>
+<tr><td>RQ3</td><td>H.14 − H.14 sem indução</td><td>Quatro de saúde</td><td class="n up">+0,69</td><td class="n">−2,87 a +4,42</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>H.14 − H.10</td><td>Quatro de saúde</td><td class="n up">+1,75</td><td class="n">+0,50 a +3,00</td><td class="n">0,00</td></tr>
+<tr><td>RQ4</td><td>H.14 − H.13</td><td>Quatro de saúde</td><td class="n up">+0,50</td><td class="n">0,00 a +1,25</td><td class="n">0,00</td></tr>
+<tr><td>RQ5</td><td>H.14 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+2,93</td><td class="n">−0,81 a +6,80</td><td class="n up">+1,16</td></tr>
+<tr><td>RQ5</td><td>H.14 − D.1</td><td>Três EHR</td><td class="n up">+2,90</td><td class="n">−1,75 a +7,57</td><td class="n up">+1,16</td></tr>
+<tr><td>RQ5</td><td>H.14 − D.1</td><td>Quatro de saúde</td><td class="n up">+7,18</td><td class="n">+3,13 a +11,40</td><td class="n up">+1,16</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+2,93</td><td class="n">−0,81 a +6,80</td><td class="n up">+1,16</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>Quatro de saúde</td><td class="n up">+1,43</td><td class="n">−2,19 a +5,13</td><td class="n up">+4,65</td></tr>
+<tr><td>RQ3</td><td>H.8 − D.1</td><td>Quatro de saúde</td><td class="n up">+1,50</td><td class="n">−2,21 a +5,17</td><td class="n down">−3,49</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · development</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>B − A</td><td class="n up">+2,0</td><td class="n up">+8,8</td><td class="n down">−3,0</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n up">+2,0</td></tr>
+<tr><td>C.3 − B</td><td class="n down">−4,0</td><td class="n up">+18,8</td><td class="n up">+11,9</td><td class="n up">+20,9</td><td class="n up">+1,0</td><td class="n down">−4,0</td></tr>
+<tr><td>D.1 − C.3</td><td class="n">0,0</td><td class="n up">+6,2</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+2,0</td></tr>
+<tr><td>H.4 − D.1</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n down">−1,0</td></tr>
+<tr><td>F.4 − F.3</td><td class="n down">−1,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>H.8 − H.7</td><td class="n down">−18,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n down">−1,0</td></tr>
+<tr><td>H.10 − H.10 sem doc.</td><td class="n up">+10,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+5,0</td></tr>
+<tr><td>H.14 − H.14 sem doc.</td><td class="n up">+17,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+5,0</td></tr>
+<tr><td>H.14 − H.14 sem indução</td><td class="n down">−2,0</td><td class="n up">+6,2</td><td class="n down">−4,5</td><td class="n up">+3,0</td><td class="n up">+1,0</td><td class="n up">+5,0</td></tr>
+<tr><td>H.14 sem doc. − H.14 sem indução</td><td class="n down">−19,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 − H.10</td><td class="n up">+7,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 − H.13</td><td class="n up">+2,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − H.10 sem doc.</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+1,0</td><td class="n down">−6,0</td></tr>
+<tr><td>H.14 − D.1</td><td class="n up">+20,0</td><td class="n up">+1,2</td><td class="n up">+3,0</td><td class="n up">+4,5</td><td class="n up">+1,0</td><td class="n down">−1,0</td></tr>
+<tr><td>H.10 sem doc. − D.1</td><td class="n up">+3,0</td><td class="n up">+1,2</td><td class="n up">+3,0</td><td class="n up">+4,5</td><td class="n up">+1,0</td><td class="n down">−6,0</td></tr>
+<tr><td>H.10 sem doc. − H.8</td><td class="n">0,0</td><td class="n up">+1,2</td><td class="n down">−1,5</td><td class="n up">+6,0</td><td class="n up">+1,0</td><td class="n down">−1,0</td></tr>
+<tr><td>H.8 − D.1</td><td class="n up">+3,0</td><td class="n">0,0</td><td class="n up">+4,5</td><td class="n down">−1,5</td><td class="n">0,0</td><td class="n down">−5,0</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Coleta triage</h3><p>2026-12-23 · gpt-6-luna · 100 perguntas fixas por conjunto. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ4</td><td>Correção − H.10 sem doc.</td><td>Quatro de saúde</td><td class="n up">+0,37</td><td class="n">0,00 a +1,15</td><td class="n">0,00</td></tr>
+<tr><td>RQ1</td><td>H.10 sem doc. − CPT.NOVAL</td><td>Quatro de saúde</td><td class="n up">+2,49</td><td class="n">−0,68 a +5,89</td><td class="n down">−4,65</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · triage</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>Correção − H.10 sem doc.</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
+<tr><td>H.10 sem doc. − CPT.NOVAL</td><td class="n">0,0</td><td class="n up">+2,5</td><td class="n up">+1,5</td><td class="n up">+6,0</td><td class="n up">+1,0</td><td class="n down">−4,0</td></tr>
+</table></div></section>
+<section class="panel"><div class="top"><h3>Coleta full</h3><p>2026-12-23 · gpt-6-luna · população integral. Média com peso igual. Intervalos por família. EX e recusas corretas em pontos percentuais.</p></div><div class="table"><table class="matrix">
+<tr><th>Pergunta</th><th>Contraste</th><th>População</th><th class="n">EX, pontos</th><th class="n">IC 95%</th><th class="n">Recusas</th></tr>
+<tr><td>RQ1</td><td>D.1 − C.3</td><td>Quatro de saúde</td><td class="n up">+1,45</td><td class="n">+0,81 a +2,15</td><td class="n">0,00</td></tr>
+<tr><td>RQ3</td><td>H.14 − H.14 sem indução</td><td>Quatro de saúde</td><td class="n up">+0,22</td><td class="n">−0,85 a +1,27</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ4</td><td>H.14 − H.10</td><td>Quatro de saúde</td><td class="n up">+0,44</td><td class="n">+0,12 a +0,81</td><td class="n">0,00</td></tr>
+<tr><td>RQ5</td><td>H.14 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+0,55</td><td class="n">−0,61 a +1,71</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ5</td><td>H.14 − D.1</td><td>Três EHR</td><td class="n up">+1,15</td><td class="n">+0,06 a +2,29</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ5</td><td>H.14 − D.1</td><td>Quatro de saúde</td><td class="n up">+3,99</td><td class="n">+2,65 a +5,32</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − D.1</td><td>Quatro de saúde</td><td class="n up">+0,55</td><td class="n">−0,61 a +1,71</td><td class="n up">+3,34</td></tr>
+<tr><td>RQ3</td><td>H.10 sem doc. − H.8</td><td>Quatro de saúde</td><td class="n up">+0,26</td><td class="n">−0,82 a +1,37</td><td class="n up">+2,27</td></tr>
+<tr><td>RQ3</td><td>H.8 − D.1</td><td>Quatro de saúde</td><td class="n up">+0,29</td><td class="n">−0,87 a +1,41</td><td class="n up">+1,07</td></tr>
+<tr><td>RQ4</td><td>Voto − H.10 sem doc.</td><td>MIMIC-III e SIHRD9 · sai</td><td class="n up">+1,17</td><td class="n">−0,01 a +2,36</td><td class="n down">−1,36</td></tr>
+<tr><td>RQ4</td><td>Voto − D.1</td><td>MIMIC-III e SIHRD9</td><td class="n up">+1,63</td><td class="n">+0,09 a +3,19</td><td class="n up">+0,51</td></tr>
+<tr><td>RQ1</td><td>H.10 sem doc. − CPT.NOGROUND</td><td>Quatro de saúde</td><td class="n up">+1,58</td><td class="n">+0,91 a +2,34</td><td class="n">0,00</td></tr>
+</table></div></section><section class="panel"><div class="top"><h3>Diferença de EX por conjunto · full</h3></div><div class="table"><table class="matrix">
+<tr><th>Contraste</th><th class="n">SIHRD9</th><th class="n">MIMIC-IV</th><th class="n">eICU</th><th class="n">MIMIC-III</th><th class="n">Spider</th><th class="n">BIRD</th></tr>
+<tr><td>D.1 − C.3</td><td class="n">0,0</td><td class="n up">+5,8</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+0,3</td><td class="n up">+1,6</td></tr>
+<tr><td>H.8 − H.7</td><td class="n down">−12,2</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,3</td><td class="n down">−3,4</td></tr>
+<tr><td>H.10 − H.10 sem doc.</td><td class="n up">+12,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
+<tr><td>H.14 − H.14 sem doc.</td><td class="n up">+13,8</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n up">+1,0</td></tr>
+<tr><td>H.14 − H.14 sem indução</td><td class="n down">−0,2</td><td class="n up">+0,9</td><td class="n down">−1,2</td><td class="n up">+1,5</td><td class="n down">−0,1</td><td class="n up">+0,6</td></tr>
+<tr><td>H.14 sem doc. − H.14 sem indução</td><td class="n down">−14,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,1</td><td class="n down">−0,4</td></tr>
+<tr><td>H.14 − H.10</td><td class="n up">+1,8</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − H.10 sem doc.</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0,0</td><td class="n">0,0</td></tr>
+<tr><td>H.14 sem doc. − D.1</td><td class="n down">−1,2</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+0,9</td><td class="n up">+0,4</td></tr>
+<tr><td>H.14 − D.1</td><td class="n up">+12,5</td><td class="n up">+1,3</td><td class="n">0,0</td><td class="n up">+2,2</td><td class="n up">+0,9</td><td class="n up">+1,4</td></tr>
+<tr><td>H.10 sem doc. − D.1</td><td class="n down">−1,2</td><td class="n up">+1,3</td><td class="n">0,0</td><td class="n up">+2,2</td><td class="n up">+0,9</td><td class="n up">+0,4</td></tr>
+<tr><td>H.10 sem doc. − H.8</td><td class="n down">−0,2</td><td class="n up">+1,0</td><td class="n down">−1,2</td><td class="n up">+1,5</td><td class="n">0,0</td><td class="n down">−0,2</td></tr>
+<tr><td>H.8 − D.1</td><td class="n down">−1,0</td><td class="n up">+0,3</td><td class="n up">+1,2</td><td class="n up">+0,7</td><td class="n up">+0,9</td><td class="n up">+0,6</td></tr>
+<tr><td>H.10 sem doc. − CPT.NI</td><td class="n down">−12,0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,1</td><td class="n down">−0,4</td></tr>
+<tr><td>Voto − H.10 sem doc. · confirmação</td><td class="n up">+2,0</td><td class="n">—</td><td class="n">—</td><td class="n up">+0,3</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Voto − H.10 sem doc. · secundário</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n down">−0,1</td><td class="n">—</td></tr>
+<tr><td>Voto − D.1 · confirmação</td><td class="n up">+0,8</td><td class="n">—</td><td class="n">—</td><td class="n up">+2,5</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Voto − D.1 · secundário</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n up">+0,8</td><td class="n">—</td></tr>
+<tr><td>H.10 sem doc. − CPT.NOGROUND</td><td class="n">0,0</td><td class="n up">+6,3</td><td class="n">0,0</td><td class="n">0,0</td><td class="n up">+0,4</td><td class="n up">+1,4</td></tr>
+</table></div></section></div></template>
   <script>
     "use strict";
     // prettier-ignore
-    const pairs={"RQ1 b a all": {"sihrd9": [4, 2, 100], "spider": [2, 1, 100], "bird": [9, 7, 100], "ehrsql": [11, 4, 80, 0, 2], "eicu": [1, 3, 67, 1, 4], "mimic_iii": [5, 3, 67, 0, 6]},
-"RQ1 c3 b all": {"sihrd9": [4, 8, 100], "spider": [2, 1, 100], "bird": [3, 7, 100], "ehrsql": [16, 1, 80, 2, 0], "eicu": [12, 4, 67, 2, 1], "mimic_iii": [14, 0, 67, 2, 0]},
-"RQ1 d1 c3 all": {"sihrd9": [0, 0, 100], "spider": [0, 0, 100], "bird": [2, 0, 100], "ehrsql": [6, 1, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
-"RQ2 h4 d1 all": {"sihrd9": [6, 3, 100], "spider": [1, 0, 100], "bird": [10, 11, 100], "ehrsql": [3, 3, 80, 1, 1], "eicu": [5, 5, 67, 1, 2], "mimic_iii": [6, 4, 67, 1, 2]},
-"RQ2 f4 f3 all": {"sihrd9": [3, 4, 100], "spider": "rodar_f4", "bird": "rodar_f4", "ehrsql": "rodar_f4", "eicu": "rodar_f4", "mimic_iii": "rodar_f4"},
+    const pairs={"RQ1 b a all": {"sihrd9": [4, 2, 100], "ehrsql": [11, 4, 80, 0, 2], "eicu": [1, 3, 67, 1, 4], "mimic_iii": [5, 3, 67, 0, 6], "spider": [2, 1, 100], "bird": [9, 7, 100]},
+"RQ1 c3 b all": {"sihrd9": [4, 8, 100], "ehrsql": [16, 1, 80, 2, 0], "eicu": [12, 4, 67, 2, 1], "mimic_iii": [14, 0, 67, 2, 0], "spider": [2, 1, 100], "bird": [3, 7, 100]},
+"RQ1 d1 c3 all": {"sihrd9": [0, 0, 100], "ehrsql": [6, 1, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0], "spider": [0, 0, 100], "bird": [2, 0, 100]},
+"RQ2 h4 d1 all": {"sihrd9": [6, 3, 100], "ehrsql": [3, 3, 80, 1, 1], "eicu": [5, 5, 67, 1, 2], "mimic_iii": [6, 4, 67, 1, 2], "spider": [1, 0, 100], "bird": [10, 11, 100]},
+"RQ2 f4 f3 all": {"sihrd9": [3, 4, 100], "ehrsql": "rodar_f4", "eicu": "rodar_f4", "mimic_iii": "rodar_f4", "spider": "rodar_f4", "bird": "rodar_f4"},
 "RQ3 h8 h7 documented": {"sihrd9": [3, 21, 100], "spider": [0, 0, 100], "bird": [7, 8, 100]},
 "RQ3 h10 h10_nodoc documented": {"sihrd9": [13, 3, 100], "spider": [1, 1, 100], "bird": [10, 5, 100]},
 "RQ3 h14 h14_nodoc documented": {"sihrd9": [20, 3, 100], "spider": [1, 1, 100], "bird": [10, 5, 100]},
-"RQ3 h14 h14_noind all": {"sihrd9": [3, 5, 100], "spider": [2, 1, 100], "bird": [9, 4, 100], "ehrsql": [8, 3, 80, 0, 2], "eicu": [3, 6, 67, 3, 2], "mimic_iii": [4, 2, 67, 2, 1]},
+"RQ3 h14 h14_noind all": {"sihrd9": [3, 5, 100], "ehrsql": [8, 3, 80, 0, 2], "eicu": [3, 6, 67, 3, 2], "mimic_iii": [4, 2, 67, 2, 1], "spider": [2, 1, 100], "bird": [9, 4, 100]},
 "RQ3 h14_nodoc h14_noind documented": {"sihrd9": [2, 21, 100], "spider": [1, 0, 100], "bird": [5, 5, 100]},
-"RQ4 g1 d1 all": {"sihrd9": "rodar_g1_luna", "spider": "rodar_g1_luna", "bird": "rodar_g1_luna", "ehrsql": "rodar_g1_luna", "eicu": "rodar_g1_luna", "mimic_iii": "rodar_g1_luna"},
-"RQ4 h14 h10 all": {"sihrd9": [7, 0, 100], "spider": [0, 0, 100], "bird": [0, 0, 100], "ehrsql": [0, 0, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
-"RQ4 h14 h13 all": {"sihrd9": [2, 0, 100], "spider": [0, 0, 100], "bird": [0, 0, 100], "ehrsql": [0, 0, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0]},
+"RQ4 g1 d1 all": {"sihrd9": "rodar_g1_luna", "ehrsql": "rodar_g1_luna", "eicu": "rodar_g1_luna", "mimic_iii": "rodar_g1_luna", "spider": "rodar_g1_luna", "bird": "rodar_g1_luna"},
+"RQ4 h14 h10 all": {"sihrd9": [7, 0, 100], "ehrsql": [0, 0, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0], "spider": [0, 0, 100], "bird": [0, 0, 100]},
+"RQ4 h14 h13 all": {"sihrd9": [2, 0, 100], "ehrsql": [0, 0, 80, 0, 0], "eicu": [0, 0, 67, 0, 0], "mimic_iii": [0, 0, 67, 0, 0], "spider": [0, 0, 100], "bird": [0, 0, 100]},
 "RQ4 h14_nodoc h10_nodoc documented": {"sihrd9": [0, 0, 100], "spider": [0, 0, 100], "bird": [0, 0, 100]},
 "RQ5 h14_nodoc d1 documented": {"sihrd9": [5, 2, 100], "spider": [2, 1, 100], "bird": [4, 10, 100]},
 "RQ5 h14 d1 undocumented": {"ehrsql": [6, 5, 80, 0, 0], "eicu": [6, 4, 67, 1, 1], "mimic_iii": [7, 4, 67, 2, 1]},
@@ -965,15 +1069,21 @@
 "mimic_iii": {"h10": [67, 42, 33, 26], "d1": [67, 39, 33, 25], "h8": [67, 38, 33, 24]},
 "spider": {"h10": [100, 80, 0, 0], "d1": [100, 79, 0, 0], "h8": [100, 79, 0, 0]},
 "bird": {"h10": [100, 49, 0, 0], "d1": [100, 55, 0, 0], "h8": [100, 50, 0, 0]}};
+    const integral={"sihrd9": {"h10": [400, 256, 0, 0], "d1": [400, 261, 0, 0], "h8": [400, 257, 0, 0]},
+"ehrsql": {"h10": [931, 724, 232, 208], "d1": [931, 712, 232, 200], "h8": [931, 715, 232, 204]},
+"eicu": {"h10": [1204, 702, 588, 463], "d1": [1204, 702, 588, 435], "h8": [1204, 716, 588, 445]},
+"mimic_iii": {"h10": [1198, 772, 588, 466], "d1": [1198, 746, 588, 455], "h8": [1198, 754, 588, 456]},
+"spider": {"h10": [1034, 809, 0, 0], "d1": [1034, 800, 0, 0], "h8": [1034, 809, 0, 0]},
+"bird": {"h10": [500, 233, 0, 0], "d1": [500, 231, 0, 0], "h8": [500, 234, 0, 0]}};
     const explored={"f5": {"sihrd9": ["f3", 6, 3, 100]},
 "f6": {"sihrd9": ["f3", 21, 1, 100]},
-"h15": {"sihrd9": ["h14", 0, 0, 100], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
-"h16": {"sihrd9": ["h17", 2, 2, 100], "spider": ["h17", 0, 1, 100], "bird": ["h17", 8, 5, 100], "ehrsql": ["h17", 2, 8, 80], "eicu": ["h17", 4, 4, 67], "mimic_iii": ["h17", 8, 5, 67]},
-"h17": {"sihrd9": ["h14", 4, 3, 100], "spider": ["h14", 1, 2, 100], "bird": ["h14", 4, 9, 100], "ehrsql": ["h14", 6, 7, 80], "eicu": ["h14", 3, 3, 67], "mimic_iii": ["h14", 2, 8, 67]},
-"h18": {"sihrd9": ["h14", 0, 1, 100], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
-"h19": {"sihrd9": ["h14", 0, 0, 100], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
-"h20": {"sihrd9": ["h14_nodoc", 0, 0, 100], "spider": ["h14_nodoc", 0, 0, 100], "bird": ["h14_nodoc", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67]},
-"h21": {"sihrd9": ["h14_nodoc", 0, 0, 100], "spider": ["h14_nodoc", 0, 1, 100], "bird": ["h14_nodoc", 5, 1, 100], "ehrsql": ["h14", 2, 1, 80], "eicu": ["h14", 2, 0, 67], "mimic_iii": ["h14", 1, 3, 67]}};
+"h15": {"sihrd9": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100]},
+"h16": {"sihrd9": ["h17", 2, 2, 100], "ehrsql": ["h17", 2, 8, 80], "eicu": ["h17", 4, 4, 67], "mimic_iii": ["h17", 8, 5, 67], "spider": ["h17", 0, 1, 100], "bird": ["h17", 8, 5, 100]},
+"h17": {"sihrd9": ["h14", 4, 3, 100], "ehrsql": ["h14", 6, 7, 80], "eicu": ["h14", 3, 3, 67], "mimic_iii": ["h14", 2, 8, 67], "spider": ["h14", 1, 2, 100], "bird": ["h14", 4, 9, 100]},
+"h18": {"sihrd9": ["h14", 0, 1, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100]},
+"h19": {"sihrd9": ["h14", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67], "spider": ["h14", 0, 0, 100], "bird": ["h14", 0, 0, 100]},
+"h20": {"sihrd9": ["h14_nodoc", 0, 0, 100], "ehrsql": ["h14", 0, 0, 80], "eicu": ["h14", 0, 0, 67], "mimic_iii": ["h14", 0, 0, 67], "spider": ["h14_nodoc", 0, 0, 100], "bird": ["h14_nodoc", 0, 0, 100]},
+"h21": {"sihrd9": ["h14_nodoc", 0, 0, 100], "ehrsql": ["h14", 2, 1, 80], "eicu": ["h14", 2, 0, 67], "mimic_iii": ["h14", 1, 3, 67], "spider": ["h14_nodoc", 0, 1, 100], "bird": ["h14_nodoc", 5, 1, 100]}};
     const capture=null;
     const $ = (s) => document.querySelector(s);
     const root =
@@ -1010,8 +1120,10 @@
     };
     const icon = (k, c = "") =>
       `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+    const repo = path => /^(experiments|research)\//.test(path) || path === "healthbench/h14.py"
+      ? root.replace("/main/", "/paper2-pre-reorganizacao/") : root;
     const link = (path, text) =>
-      `<a href="${root + path}" class="link" target="_blank" rel="noopener noreferrer">${text} ${icon("out")}</a>`;
+      `<a href="${repo(path) + path}" class="link" target="_blank" rel="noopener noreferrer">${text} ${icon("out")}</a>`;
     const num = (n) => n.toLocaleString("pt-BR");
     const dec = (n) => n.toFixed(2).replace(".", ",");
     const tag = (k, t) => `<span class="tag ${k}">${icon(k)}${t}</span>`;
@@ -1027,7 +1139,7 @@
       '<div class="segment">' +
       names.map((n, i) => `<button aria-pressed="${index === i}" onclick="${fn}(${i})">${n}</button>`).join("") +
       "</div>";
-    const external = "healthbench/linking/";
+    const external = "healthbench/components/";
     const flow = [
       [
         "db",
@@ -1035,7 +1147,7 @@
         "Acesso de leitura",
         "O adaptador delimita tabelas autorizadas, dialeto e fotografia do banco. SIHRD9 usa DuckDB. Os outros cinco conjuntos usam SQLite.",
         "Registrar configuração humana e permissões quando o banco muda. O agente não recebe instruções por hospital.",
-        "healthbench/database.py",
+        "healthbench/adapters/sqlite.py",
       ],
       [
         "profile",
@@ -1043,15 +1155,15 @@
         "Tipos e perfis",
         "Inspecionar nomes e tipos declarados. Observar preenchimento e cardinalidade. O controle H.14 usa também relações para encontrar alternativas.",
         "H.4 isola perfil. F.4 testa cobertura de junções sobre F.3. A ordem entre datas não define a regra do indicador.",
-        external + "discovery.py",
+        external + "profile.py",
       ],
       [
         "book",
         "Montar catálogo",
         "Fontes com proveniência",
         "Organizar o que o esquema declara, o que os dados mostram e o que o modelo infere. Retirar fontes proibidas antes de criar o índice.",
-        "H.7 e H.8 isolam descrições externas e induzidas. CPT.NONE retirará ambas dentro da mesma cadeia.",
-        external + "semantic_catalog.py",
+        "H.7 e H.8 isolam descrições externas e induzidas. CPT.NONE retira ambas. Seu pedido inicial coincide com D.1.",
+        external + "catalog.py",
       ],
       [
         "ask",
@@ -1059,23 +1171,23 @@
         "Texto e relógio opcional",
         "O agente recebe o texto e um relógio opcional. ID, dificuldade, gabarito e resultados da avaliação ficam de fora.",
         "As mesmas posições são usadas em todas as condições aplicáveis. Os rótulos permanecem no avaliador.",
-        "research/ablation_runner/arms.py",
+        "healthbench/config.py",
       ],
       [
         "find",
         "Buscar evidências",
         "Valores e campos",
         "O agente recupera candidatos de valores e até 12 entradas do catálogo relevantes à pergunta, priorizando datas quando necessário.",
-        "B − A mede valores na base simples. CPT.NOVAL vai medir o mesmo mecanismo na cadeia com catálogo.",
-        external + "context.py",
+        "B − A mede valores na base simples. CPT.NOVAL retira os candidatos na cadeia com catálogo.",
+        external + "values.py",
       ],
       [
         "code",
         "Gerar rascunho",
         "H.10 · SQL ou abstenção",
         "O modelo combina pergunta, esquema, valores e descrições recuperadas para propor SQL. Pode se abster quando faltam evidências.",
-        "Na candidata sem documentação, o rascunho segue para validação local. São 202 de 314 acertos em saúde. A revisão sem documentação não alterou a EX.",
-        "healthbench/h10.py",
+        "Em H.10 sem documentação, o rascunho segue para validação local. Na P9.1, foram 2.454 de 3.733 acertos em saúde. A revisão sem documentação não alterou a EX.",
+        "healthbench/agent.py",
       ],
       [
         "review",
@@ -1091,7 +1203,7 @@
         "Grafia conforme a coluna",
         "Ajustar a grafia de literais elegíveis com base nos valores da própria coluna. Em H.14, isso ocorre depois da revisão.",
         "D.1 usa o SQL bruto de C.3. G.1 é outra variante, com EXPLAIN e até um reparo. CPT.NOGROUND testa retirar só a validação local.",
-        "healthbench/grounding.py",
+        "healthbench/components/spelling.py",
       ],
       [
         "rows",
@@ -1099,7 +1211,7 @@
         "Linhas ou abstenção",
         "Executar apenas consultas permitidas, em leitura e com limites. A abstenção evita a execução. Falha ao executar é um resultado diferente.",
         "Só o avaliador compara com a referência. Concordância de execução não comprova correção semântica ou validade clínica.",
-        "healthbench/database.py",
+        "healthbench/adapters/sqlite.py",
       ],
     ];
     let selected = 5,
@@ -1117,7 +1229,7 @@
           "O agente usa pergunta, esquema e dados para gerar SQL sem regras específicas por hospital.",
           seg(["H.10 sem documentação", "H.14 com documentação"], mode, "access"),
         ) +
-        `<div class="layout"><section class="panel"><div class="top flex spread"><h3>${mode ? "Controle · H.14" : "Candidata · H.10"}</h3><div class="legend">${tag("ok", "Implementado")}<button class="tag amber" onclick="goPending()">${icon("wait")}${missing} pares pendentes ${icon("arrow")}</button></div></div>
+        `<div class="layout"><section class="panel"><div class="top flex spread"><h3>${mode ? "Controle · H.14" : "Avaliada · H.10"}</h3><div class="legend">${tag("ok", "Implementado")}<button class="tag amber" onclick="goPending()">${icon("wait")}${missing} pares pendentes ${icon("arrow")}</button></div></div>
  <div class="canvas"><div class="graph"><svg class="wires" aria-hidden="true"></svg>
  ${flow
    .map(
@@ -1220,7 +1332,7 @@
         "https://arxiv.org/abs/2408.04691",
         "Compara descrições originais, curadas e sintéticas em BIRD.",
         "H.8 usa descrições induzidas. H.10 organiza descrições, tipos e padrões observados com indicação de origem. Para a escolha autônoma, retiramos a documentação antes de indexar.",
-        "H.10 é candidata. CPT.NI e CPT.NONE ainda precisam separar os efeitos das fontes.",
+        "Sem dicionário, o catálogo não passou no critério de EX. CPT.NI recupera o rascunho sem indução. CPT.NONE coincide com D.1 na geração inicial.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · Removing a source of field descriptions",
         3,
       ],
@@ -1230,7 +1342,7 @@
         "https://aclanthology.org/2020.findings-emnlp.438/",
         "Associa valores mencionados na pergunta a campos do esquema.",
         "B recupera candidatos antes da geração. D.1 confere a grafia de literais no SQL bruto de C.3. São intervenções em momentos diferentes.",
-        "18 pares medidos. No SIHRD9 apenas 23 perguntas receberam candidatos. A validação local não mudou o SQL. CPT.NOVAL e CPT.NOGROUND serão controles na finalista quando aplicáveis.",
+        "18 pares medidos. No SIHRD9 apenas 23 perguntas receberam candidatos. A validação local não mudou o SQL. Na P9.1, o ganho da grafia sobre o rascunho de H.10 foi de 1,58 ponto em saúde.",
         "What Execution Accuracy Hides in Clinical Text-to-SQL · Single-call ablations",
         1,
       ],
@@ -1289,8 +1401,8 @@
         "ReFoRCE",
         "https://arxiv.org/abs/2502.00675",
         "ReFoRCE combina refinamento iterativo, consenso e exploração de colunas com retorno da execução.",
-        "repair-v1 permite uma revisão após erro SQL, conjunto vazio ou saída inteiramente nula. O modelo recebe a categoria do sinal, sem linhas.",
-        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. Falta medir regressões.",
+        "repair permite uma revisão após erro SQL, conjunto vazio ou saída inteiramente nula. O modelo recebe a categoria do sinal, sem linhas.",
+        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. A triagem teve um ganho em saúde, com intervalo que inclui zero.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · From field descriptions to corrections",
         4,
       ],
@@ -1364,10 +1476,16 @@
       bird: ["ROSE · EX de 52,20% com GPT-4o", "Mini-Dev SQLite. D.1 integral 47,80% sem pistas por pergunta.", "https://aclanthology.org/2026.acl-long.257/"],
     };
     const deltaText = (v) => `<span class="${v < 0 ? "rose" : v > 0 ? "teal" : "dim"}">${v>0?"+":""}${dec(v)}</span>`;
+    let scoreMode = 0;
+    function selectScores(i) {
+      scoreMode = i;
+      scores();
+      document.querySelectorAll(".segment button")[i].focus();
+    }
     function scores() {
       const fraction = (x,n) => n ? `${x}/${n} · ${dec(100*x/n)}%` : "—";
       const row = (key, name) => {
-        const board = scoreboard[key];
+        const board = (scoreMode ? scoreboard : integral)[key];
         const [label, limit, url] = reference[key];
         const [n, hits] = board.h10;
         return `<tr><th scope="row">${name}<small>EX<br>Recusas</small></th>${["d1","h8","h10"].map((id)=>{
@@ -1377,16 +1495,21 @@
         <td>${deltaText(100*(hits-board.d1[1])/n)}<small>p.p. de EX</small></td>
         <td class="published"><a class="link" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon("out")}</a><small>${limit}</small></td></tr>`;
       };
-      $("#view").innerHTML = intro("Placar por conjunto", "100 perguntas por conjunto. Cada coluna mostra a EX nas respondíveis e as recusas corretas nas irrespondíveis.",
-        '<button class="btn" onclick="catalog()">Decisão do catálogo '+icon("arrow")+'</button>') +
-        `<section class="panel"><div class="top flex spread"><h3>Luna · desenvolvimento sem documentação externa</h3>
-        ${link("experiments/ablation/components/catalog.csv","Pares por conjunto")}</div>
+      $("#view").innerHTML = intro("Placar por conjunto",
+        (scoreMode ? "Amostra histórica de 600 perguntas." : "P9.1 completa, com as 600 posições de desenvolvimento entre as 6.675 perguntas.") +
+        " EX nas respondíveis e recusas corretas nas irrespondíveis.",
+        seg(["Integral", "Amostra"], scoreMode, "selectScores")) +
+        `<section class="panel"><div class="top flex spread"><h3>Luna · ${scoreMode ? "desenvolvimento" : "P9.1"} sem documentação externa</h3>
+        ${link("results/contrasts.csv","Pares por conjunto")}</div>
         <div class="table"><table class="matrix scores"><thead><tr><th>Conjunto</th><th>D.1</th><th>H.8</th><th class="teal">H.10</th><th>H.10 − D.1</th><th class="published">Literatura · protocolos distintos</th></tr></thead>
         <tbody>${Object.entries(ds).map(([k,name])=>row(k,name)).join("")}</tbody></table></div>
         <p class="tableinfo">O traço indica que não há irrespondíveis. Cada referência externa usa sua própria partição, modelo e métrica. A última coluna contextualiza os resultados e fica fora do cálculo dos deltas.</p></section>
-        <div class="finish flex">${icon("find","teal")}<div><h3>Em saúde, H.10 acerta 202 de 314 e recusa corretamente 68 de 86.</h3>
-        <p>Na média dos quatro conjuntos, +2,93 p.p. frente a D.1 e +1,43 frente a H.8. O saldo sobre H.8 vem do MIMIC-III. A perda de seis acertos no BIRD ainda não tem causa demonstrada.</p>
-        ${link("docs/revisao-literatura-paper-2.md","Partições, métricas e fontes originais")}</div></div>`;
+        <div class="finish flex">${icon("find","teal")}<div>${scoreMode ? `<h3>Em saúde, H.10 acerta 202 de 314 e recusa corretamente 68 de 86.</h3>
+        <p>Na média dos quatro conjuntos, +2,93 p.p. frente a D.1 e +1,43 frente a H.8. O saldo sobre H.8 vem do MIMIC-III. A perda de seis acertos no BIRD ainda não tem causa demonstrada.</p>` :
+        `<h3>H.10 acerta 2.454 de 3.733 em saúde e recusa corretamente 1.137 de 1.408.</h3>
+        <p>Frente a D.1, 204 ganhos e 171 perdas. A média de EX por conjunto aumenta 0,55 ponto (IC 95% de −0,61 a +1,71). Há 47 recusas corretas a mais e 44 recusas indevidas a mais.</p>`}
+        <button class="btn" onclick="catalog()">Decisão do catálogo ${icon("arrow")}</button>
+        ${link("docs/literatura.md","Partições, métricas e fontes originais")}</div></div>`;
     }
     function explore() {
       const names = {
@@ -1403,12 +1526,12 @@
         }).join("")}</tr>`;
       }).join("");
       $("#view").innerHTML = intro("Trilha exploratória", "O desenvolvimento do agente segue em paralelo. Os testes desta trilha ficam fora dos 17 contrastes do Paper 2.",
-        link("healthbench_lab/README.md","Protocolo e código")) +
-        `<section class="panel"><div class="top flex spread"><h3>Hipóteses em teste</h3><span class="tag blue">SQLite sintético · sem medição de EX</span></div>
+        link("docs/exploracao.md","Protocolo e código")) +
+        `<section class="panel"><div class="top flex spread"><h3>Hipóteses em teste</h3><span class="tag blue">Triagem concluída</span></div>
         ${["chess","reforce","consensus"].map(id=>`<button class="milestone" onclick="openTopic('${id}')">
         ${icon("code","blue")}<span><strong>${reading[id][0]}</strong><small>${reading[id][4]}</small></span><span class="tag blue">${reading[id][1]} ${icon("arrow")}</span></button>`).join("")}
         </section><section class="panel historical"><div class="top flex spread"><h3>Experimentos medidos · desenvolvimento</h3>
-        ${link("experiments/ablation/components/matrix.csv","Conferir comparações")}</div>
+        ${link("results/contrasts.csv","Conferir comparações")}</div>
         <div class="table"><table class="matrix"><thead><tr><th>Intervenção</th><th>Controle</th>${Object.values(ds).map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${lines}</tbody></table></div>
         <p class="tableinfo">Diferença de EX em pontos percentuais. A linha menor mostra ganhos / perdas em perguntas. O traço indica que o par não faz parte do recorte. H.20 e H.21 usam H.14 sem documentação, o que já vale para os três EHR.</p></section>`;
     }
@@ -1416,11 +1539,11 @@
       modal(
         "Catálogo sem documentação",
         `<p>D.1 valida literais. H.8 acrescenta descrições induzidas. H.10 recupera entradas de um catálogo com origem declarada, observada ou induzida.</p>
-        <div class="callout">Manter H.10 como candidata<p>Em saúde, 24 ganhos e 15 perdas contra D.1. Frente a H.8, 18 ganhos e 14 perdas. O saldo de quatro se concentra no MIMIC-III. Em BIRD há seis perdas líquidas frente a D.1.</p></div>
-        <p>Sem SIHRD9, a média dos três deltas de EX favorece H.10 em 2,90 pontos sobre D.1 e 1,91 sobre H.8. Uma rodada por condição não confirma superioridade.</p>
-        <p>CPT.NI e CPT.NONE seguem pendentes. O efeito isolado da indução e da persistência continua em aberto.</p>
+        <div class="callout">O catálogo sai da seleção autônoma<p>Na P9.1, H.10 sem documentação ganhou 0,55 ponto de EX sobre D.1 e 0,26 sobre H.8 em saúde. Ambos os intervalos incluem zero. Houve 47 recusas corretas a mais que em D.1.</p></div>
+        <p>No SIHRD9, o rascunho sem indução com dicionário acertou 304 de 400 (CPT.NI). Com indução e sem dicionário, acertou 256. Sem ambas as fontes, o pedido é o de D.1, que acertou 261.</p>
+        <p>O voto ficou fora. Em MIMIC-III e SIHRD9, +1,17 ponto sobre H.10 (−0,01 a +2,36). Perdeu oito recusas corretas no MIMIC-III.</p>
         <a class="link" href="#scores" onclick="this.closest('dialog').close()">Abrir placar ${icon("arrow")}</a>
-        ${link("experiments/ablation/components/catalog.csv","Ver os pares por conjunto")}`,
+        ${link("results/contrasts.csv","Ver os pares por conjunto")}`,
       );
     }
     const stages = [
@@ -1444,18 +1567,18 @@
         question: "Revisar conflitos melhora o rascunho sem dicionário?",
         evidence:
           "Nenhum ganho ou perda de EX nos seis conjuntos e nenhuma mudança de recusa correta nos três EHR. Com documentação houve sete ganhos no SIHRD9, uma condição diferente.",
-        exit: "A comparação está encerrada nesta amostra. Priorizar H.10 como candidata autônoma. Manter H.14 como comparação documentada. O resultado não prova equivalência universal.",
+        exit: "A P9.1 confirmou o saldo nulo sem documentação. Retirar a revisão da seleção autônoma. Com dicionário, H.14 acertou 311 de 400 no SIHRD9, frente a 304 do rascunho.",
       },
       {
         status: "done",
         title: "Catálogo e origem das evidências",
         technique: "descriptions",
-        note: "H.10 sem documentação · candidata",
+        note: "H.10 sem documentação · P9.1",
         rq: 3,
         question: "O catálogo acrescenta algo à descrição simples?",
         evidence:
-          "Sem documentação, H.10 acertou 202 de 314 respondíveis em saúde, H.8 acertou 198 e D.1, 193. Frente a H.8, houve 18 ganhos e 14 perdas. No eICU, H.10 perdeu um acerto líquido.",
-        exit: "Manter H.10 sem documentação como candidata. O saldo de quatro acertos sobre H.8 veio do MIMIC-III. A atribuição às fontes segue aberta em CPT.NI e CPT.NONE.",
+          "Na P9.1, H.10 ganhou 187 respostas e perdeu 175 frente a H.8 nos quatro conjuntos de saúde. A média foi +0,26 ponto (−0,82 a +1,37).",
+        exit: "Retirar catálogo e descrições induzidas da seleção autônoma. O ganho médio de H.10 sobre D.1 também inclui zero no intervalo. A vantagem em recusas corretas merece registro separado.",
       },
       {
         status: "done",
@@ -1466,7 +1589,7 @@
         question: "Quais instruções e validações justificam permanecer?",
         evidence:
           "Em saúde, as instruções renderam 33 acertos líquidos e a validação de grafia, 5. No SIHRD9, B acertou 55 e C.3 e D.1 acertaram 51. A validação não editou o SQL.",
-        exit: "Manter instruções e validação na candidata. A busca de valores perdeu 11 recusas corretas líquidas. Decisão inconclusiva até CPT.NOVAL. Conferir a grafia na finalista com CPT.NOGROUND.",
+        exit: "Manter instruções e grafia. Na P9.1, a grafia ganhou 58 e perdeu 4 sobre C.3 em saúde. Em H.10 foram 61 ganhos e 2 perdas. Os valores seguem em análise separada.",
       },
       {
         status: "done",
@@ -1480,7 +1603,7 @@
         exit: "Não acrescentar uma etapa de perfil à candidata com base nesse saldo. Suspender as 500 gerações de F.4. O efeito dos vínculos nos cinco conjuntos SQLite permanece desconhecido.",
       },
       {
-        status: "next",
+        status: "pending",
         title: "Reparo de compilação",
         technique: "compiler",
         note: "6 comparações em aberto · G.1 com Luna",
@@ -1488,18 +1611,18 @@
         question: "O reparo recupera respostas ou só faz o SQL compilar?",
         evidence:
           "O reparo com EXPLAIN existe. Falta a comparação com D.1 nos seis conjuntos com Luna sobre o mesmo C.3. A medição com Qwen pertence a outro estudo.",
-        exit: "Verificar primeiro se os SQLs brutos podem ser reutilizados e quantos falham ao compilar. Orçar apenas os reparos elegíveis antes de decidir sobre coleta.",
+        exit: "Os rascunhos da P9.1 estão completos. A comparação com G.1 permanece pendente. A triagem de revisão por execução usa H.10 e não encerra G.1.",
       },
       {
-        status: "pending",
+        status: "next",
         title: "Combinação final e congelamento",
         technique: "transfer",
         note: "Uma configuração para todos os bancos",
         rq: 5,
         question: "Qual versão podemos defender e congelar?",
         evidence:
-          "A combinação final ainda não foi definida. Uma única política precisa funcionar nos quatro conjuntos de saúde, com Spider e BIRD como controles.",
-        exit: "Confrontar a finalista com D.1 e H.8. Retirar cada componente elegível uma vez. Registrar limites, congelar uma versão e encerrar o ciclo, mesmo se a opção simples vencer.",
+          "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na triagem, a correção ganhou um acerto em saúde e os valores somaram sete, com quatro recusas corretas a menos.",
+        exit: "Aplicar a regra à coleta integral da correção e dos valores sobre H.10. Os efeitos nessa configuração não medem a mudança em D.1.",
       },
     ];
     const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
@@ -1509,7 +1632,7 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "H.10 sem documentação é a candidata. D.1 e H.8 são os controles simples.",
+          "P9.1 e triagem conferidas. A grafia fica. Descrições induzidas, catálogo e voto saem da seleção autônoma.",
           '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
@@ -1524,7 +1647,8 @@
         .join("")}
       </section><aside class="panel stack pad" id="decision" aria-live="polite"></aside></div>
       <div class="finish flex"><div>${icon("check", "teal")}</div><div><h3>Trilha exploratória</h3>
-      <p>Em paralelo ao artigo, testamos seleção de esquema, revisão por execução e abstenção por confiança em SQLite sintético. <a href="#explore" class="blue">Ver protótipos e experimentos anteriores</a> · <a href="#scores" class="blue">Comparar os seis conjuntos</a></p></div></div>`;
+      <p>A triagem da correção e dos valores terminou. A coleta integral dessas duas condições tem pontuação própria. A seleção de esquema e a confiança calibrada têm apenas testes sintéticos. <a href="#explore" class="blue">Ver protótipos e experimentos anteriores</a> · <a href="#scores" class="blue">Comparar os seis conjuntos</a></p></div></div>`;
+      $("#view").append($("#reports").content.cloneNode(true));
       focusStage(nextStage < 0 ? stages.length - 1 : nextStage);
     }
     function focusStage(i, jump = false) {
@@ -1575,19 +1699,19 @@
       [
         "CPT.NI",
         "Indução no rascunho",
-        "Expor e avaliar o rascunho de H.14 sem indução. Reaproveitar o estágio salvo se for compatível.",
+        "Rascunho recuperado. No SIHRD9, 304 acertos com o dicionário e sem indução. Após a revisão, 312.",
       ],
       [
         "CPT.NONE",
         "Retirar as duas fontes",
-        "Preservar o catálogo sem indução nem documentação e medir a interação nos três conjuntos documentados.",
+        "Sem descrições, o rascunho repete o pedido de D.1. Reutilizar essa geração. A revisão posterior é outra intervenção.",
       ],
       [
         "CPT.NOVAL",
         "Retirar candidatos",
         "Manter as demais fontes em H.10 sem documentação, retirando apenas candidatos de valores.",
       ],
-      ["CPT.NOGROUND", "Retirar validação", "Comparar o mesmo SQL com e sem validação local de grafia."],
+      ["CPT.NOGROUND", "Retirar validação", "No mesmo rascunho de H.10, a grafia ganhou 1,58 ponto em saúde, concentrado no MIMIC-IV."],
       [
         "Seleção",
         "Congelar uma combinação",
@@ -1679,6 +1803,7 @@
  <p class="tableinfo small">Diferença de EX em pontos percentuais. <span class="teal">Positivo melhora</span> · <span class="rose">Negativo piora</span> · ${icon("wait", "amber")} Pendente · — Fora do recorte ${filter === 1 ? "· Células medidas ficam ocultas" : ""}</p>`
         }</section>
  <aside id="cell" class="panel stack pad" aria-live="polite"></aside></div>`;
+      $("#view").append($("#reports").content.cloneNode(true));
       if (filter === 2) proposal(0, false);
       else if (possible.length) cell(...(possible.find(([i, d]) => i === group && d === db) || possible[0]));
       else
@@ -1689,7 +1814,7 @@
       document.querySelectorAll("#matrixBody .item").forEach((n, j) => n.classList.toggle("active", i === j));
       const [id, t, x] = roadmap[i];
       $("#cell").innerHTML =
-        `<span class="pill wait">${icon("wait")}${i < 4 ? "A implementar" : "Planejado"}</span><h2>${id}</h2><h3>${t}</h3><p>${x}</p><hr><p>Critério de escolha</p><div class="callout">Ganhar em saúde sem depender do SIHRD9.<p>Examinar recusas, esforço de configuração e custo. Em empate, preferir a alternativa simples.</p></div>${link("experiments/ablation/components/README.md", "Ver protocolo")}`;
+        `<span class="pill wait">${icon("wait")}${i < 4 ? "Implementado" : "Planejado"}</span><h2>${id}</h2><h3>${t}</h3><p>${x}</p><hr><p>Critério de escolha</p><div class="callout">Ganhar em saúde sem depender do SIHRD9.<p>Examinar recusas, esforço de configuração e custo. Em empate, preferir a alternativa simples.</p></div>${link("docs/protocolo.md", "Ver protocolo")}`;
       if (jump && innerWidth <= 940) $("#cell").scrollIntoView({ block: "nearest" });
     }
     function cell(i, d, jump = false) {
@@ -1716,7 +1841,7 @@
  }
  <hr><h3>${count} de ${Object.keys(values).length} conjuntos aplicáveis</h3><div class="meter"><i style="width:${(100 * count) / Object.keys(values).length}%;background:var(--mint)"></i></div>
  <p class="detail">Uma passagem por condição. A diferença descreve esta amostra. Variações entre gerações permanecem desconhecidas.</p>
- ${link("experiments/ablation/components/matrix.csv", "Conferir pares e denominadores")}`;
+ ${link("results/contrasts.csv", "Conferir pares e denominadores")}`;
       if (jump && innerWidth <= 940) $("#cell").scrollIntoView({ block: "nearest" });
     }
     const phases = {
@@ -1727,23 +1852,22 @@
     };
     let snap = capture;
     function statusBar() {
-      const s = snap;
       $("#snapshot").innerHTML =
-        `<div class="flex">${icon("pulse", "blue")}<div><h3>P9.1 · Rodada integral</h3><small>Separada da amostra de desenvolvimento</small></div></div>
- ${s ? `<div class="grow"><div class="flex spread small"><b class="blue">${phases[s.phase]} · ${dec((100 * s.scores) / s.total_predictions)}%</b><span>${num(s.scores)} / ${num(s.total_predictions)} pontuadas</span></div><div class="meter" style="margin-top:8px"><i style="width:${(100 * s.scores) / s.total_predictions}%"></i></div></div><small>Captura estática<br>${s.stamp}</small>` : '<p class="small">Sem conexão ao executor · Importe uma captura local</p>'}
- <button class="btn" onclick="showRun()">Ver execução ${icon("arrow")}</button>`;
+        `<div class="flex">${icon("ok", "teal")}<div><h3>P9.1 · Rodada integral concluída</h3><small>50.593 notas conferidas nos seis conjuntos</small></div></div>
+        ${link("results/p91/rq5.csv","Conferir as médias")}
+        <button class="btn" onclick="showRun()">Ver execução ${icon("arrow")}</button>`;
     }
     function showRun() {
       modal(
         "Rodada integral P9.1",
-        `<p>Execução anterior de nove condições em 6.675 perguntas. Acompanhamento por captura. O estado pode ter mudado desde a leitura.</p>
+        `<p>Relatório final conferido nas 6.675 perguntas. A captura local abaixo pode ser anterior ao encerramento.</p>
  ${
    snap
      ? `<div class="evidence"><div>Previsões salvas<strong>${num(snap.predictions)}</strong></div><div>Pontuações salvas<strong>${num(snap.scores)}</strong></div></div>
  <div class="flex spread"><span class="blue">${phases[snap.phase]}</span><small>${snap.stamp}</small></div>`
      : ""
  }
- <p>Para atualizar, gere apenas os contadores no ambiente do repositório e escolha o arquivo JSON resultante. O navegador lê o arquivo localmente.</p>
+ <p>Para consultar o histórico, gere apenas os contadores na versão paper2-pre-reorganizacao e escolha o JSON resultante. O navegador lê o arquivo localmente.</p>
  <code>python3 -S -m research.priority9_status runs/luna-priority9-20261222/real &gt; runs/p9-status.json</code>
  <input id="file" type="file" accept=".json" aria-label="Importar captura JSON de P9.1"><p id="error" role="alert" class="rose"></p>
  <small>Não selecione o diário SQLite, prompts, consultas ou relatórios clínicos. O protótipo não liga, interrompe nem reinicia uma execução.</small>`,
@@ -1784,14 +1908,14 @@
         "O agente e o Paper 2",
         `<p>Escolher uma combinação que funcione em bancos de saúde diferentes, com mínima configuração humana e sem regras por instituição.</p>
  <h3>Projeto</h3><p>Selecione uma etapa para ver a pergunta, a evidência disponível e o critério de encerramento. O check verde registra uma entrega concluída. A próxima decisão não implica que exista uma inferência em andamento.</p>
- <h3>Placar e Exploração</h3><p>Compare EX e recusas na amostra. Consulte hipóteses e resultados históricos fora da matriz do artigo.</p><h3>Arquitetura</h3><p>H.10 sem documentação é a candidata. H.14 com documentação é o controle. O check indica implementação.</p>
+ <h3>Placar e Exploração</h3><p>Compare EX e recusas na P9.1 e na amostra. Consulte hipóteses e resultados históricos fora da matriz do artigo.</p><h3>Arquitetura</h3><p>H.10 e H.14 mostram as configurações avaliadas com e sem revisão. O check indica implementação.</p>
  <h3>Técnicas</h3><p>Consulte o trabalho original, sua adaptação no agente e o manuscrito relacionado no Solaris.</p><h3>Ablação</h3><p>Veja a cobertura das comparações e as regressões. A proporção de células medidas não equivale ao progresso científico. O plano é atualizado junto ao diário do Paper 2.</p>`,
       );
     $("#sources").onclick = () =>
       modal(
         "Fontes e limites",
         `<p>Amostra de desenvolvimento com A e B medidos no SIHRD9 e pares históricos auditados. Os seis conjuntos já orientaram decisões. A transferência para um novo hospital continua em aberto.</p>
- ${link("healthbench/h10.py", "Candidata H.10")}${link("healthbench/h14.py", "Controle H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("experiments/ablation/components/README.md", "Matriz e próximos controles")}
+ ${link("healthbench/agent.py", "Configuração H.10")}${link("healthbench/h14.py", "Controle H.14")}${link("research/paper2.py", "Condições e máscaras de fontes")}${link("experiments/2026-12-21-h10/paired.csv", "Rascunho e proveniência")}${link("experiments/2026-12-21-h14/paired.csv", "Decisões de revisão")}${link("experiments/ablation/v2/luna-sample/paired.csv", "Desfechos sem documentação")}${link("docs/protocolo.md", "Matriz e próximos controles")}
  <p>O escopo do Paper 2 está fechado. O painel não acessa bancos ou APIs. A captura da P9.1 tem escopo próprio.</p>`,
       );
     function render() {

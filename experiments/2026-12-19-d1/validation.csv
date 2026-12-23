@@ -1,4 +1,0 @@
-dataset,n,checked,changed,replacements,ambiguous,fallback,budget,gained,lost,unchanged_correctness,median_ms,p95_ms,checked_median_ms,total_ms
-spider,1034,239,3,3,0,0,0,3,0,0,0.002,0.86,0.538,183.273
-bird,500,272,11,21,3,1,0,8,0,3,1.048,86.17,2.5045,7284.607
-ehrsql,1163,384,92,100,0,0,0,55,1,36,0.47,11.654,1.5215,2459.592

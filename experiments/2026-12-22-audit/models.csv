@@ -1,5 +1,0 @@
-dataset,matched,families,luna_only,mini_only,both,neither,common_scenario
-mimic_iv,474,114,1,9,27,437,27
-eicu,506,117,2,2,27,475,27
-mimic_iii,549,118,4,11,28,506,28
-all,1529,349,7,22,82,1418,82

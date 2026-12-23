@@ -1,9 +1,0 @@
-dataset,models,complete,shared,families_with_shared,day1,day30,day365,missing,ties,duplicate,episode
-mimic_iv,luna,638,36,13,2,4,8,13,12,3,0
-mimic_iv,luna_and_mini,446,23,12,2,3,7,6,7,2,0
-eicu,luna,614,26,12,2,5,7,1,18,3,0
-eicu,luna_and_mini,469,23,9,0,3,4,0,17,3,0
-mimic_iii,luna,647,31,16,1,6,4,15,9,5,0
-mimic_iii,luna_and_mini,514,21,9,0,1,1,14,7,4,0
-all,luna,1899,93,41,5,15,19,29,39,11,0
-all,luna_and_mini,1429,67,30,2,7,12,20,31,9,0

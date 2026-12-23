@@ -1,0 +1,14 @@
+component,rq,on,off,module,decision,evidence
+Valores candidatos,RQ1,h10_nodoc,cpt_noval,values.py,aberta,"Na amostra, retirar da candidata custa 7 acertos e devolve 4 recusas corretas em saúde. Falta a população integral"
+Instruções de saída,RQ1,c3,b,output_rules.py,fica,+33 acertos e +5 recusas em saúde na amostra. Perde no SIHRD9 e no BIRD
+Grafia de literais,RQ1,d1,c3,spelling.py,fica,"+1,45 ponto em saúde na população integral, todo no MIMIC-IV, sem chamada extra"
+Perfil das colunas no prompt,RQ2,h4,d1,histórico,sai,+5 acertos e −2 recusas em saúde na amostra. O saldo não justifica outra etapa
+Cobertura de junções,RQ2,f4,f3,histórico,sai,"Só medida no SIHRD9, com três ganhos e quatro perdas. Suspensa"
+Descrições induzidas,RQ3,h10_nodoc,d1,descriptions.py,sai,"+0,55 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +3,34 pontos"
+Catálogo com proveniência,RQ3,h10_nodoc,h8,catalog.py,sai,"+0,26 ponto em saúde na população integral, com intervalo que inclui zero. Recusas corretas +2,27 pontos"
+Revisão com citação,RQ4,h14_nodoc,h10_nodoc,histórico,sai,Sem mudança de EX na P9.1 sem documentação. Com dicionário houve sete ganhos no SIHRD9
+Correção após execução,RQ4,repair,h10_nodoc,repair.py,aberta,"+1 acerto em saúde na amostra, sem perdas, em 23 revisões. Falta a população integral"
+Voto entre gerações,RQ4,vote,h10_nodoc,vote.py,sai,"+1,17 ponto na confirmação, com intervalo de −0,01 a 2,36. Recusas corretas −1,36 ponto"
+Reparo de compilação,RQ4,g1,d1,compiler.py,aberta,EXPLAIN no mesmo rascunho de C.3. Os seis pares com Luna continuam sem medição
+Seleção de esquema,RQ2,focus-v1,h10_nodoc,focus.py,aberta,Exploração em SQLite sintético. Falta medir retenção de colunas e EX
+Abstenção calibrada,RQ4,confidence-v1,h10_nodoc,confidence.py,aberta,Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)

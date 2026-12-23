@@ -1,4 +1,0 @@
-dataset,n,input_length_varied,different_raw,different_d1,different_effective,unstable,with_error,with_refusal,all_executed,edits_any,edits_all,gained_once,gained_twice,gained_thrice
-mimic_iv,931,0,904,904,888,116,9,5,102,136,45,18,30,29
-eicu,1204,0,1139,1138,1137,176,19,19,138,103,33,0,0,0
-mimic_iii,1198,0,1168,1167,1167,175,25,6,144,189,56,0,0,0

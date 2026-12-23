@@ -1,7 +1,0 @@
-dataset,stratum,n,both_valid,witnesses,flips,neg_to_pos,pos_to_neg
-mimic_iv,boolean_hit,107,107,1,1,0,1
-mimic_iv,time_hit,12,12,2,0,0,0
-eicu,boolean_hit,113,113,3,2,2,0
-eicu,time_hit,12,12,1,0,0,0
-mimic_iii,boolean_hit,130,130,2,2,2,0
-mimic_iii,time_hit,12,12,2,0,0,0

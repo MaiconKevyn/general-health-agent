@@ -30,12 +30,20 @@ async function verify(browser, width) {
   for (const [key, label] of Object.entries(sections)) {
     await nav(key);
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width, key);
+    assert.doesNotMatch(await page.locator("#view").innerText(), /NaN|undefined/);
     assert.deepEqual(errors, []);
     await preview(label);
   }
+  await nav("trace");
+  assert.ok(await page.locator(".reports table").count() >= 3);
+  assert.match(await page.locator(".reports").innerText(), /Abstenção calibrada/);
   await nav("scores");
   assert.equal(await page.locator(".scores tbody tr").count(), 6);
+  assert.match(await page.locator(".scores").innerText(), /772\/1198/);
+  await page.getByRole("button", {name:"Amostra", exact:true}).click();
   assert.match(await page.locator(".scores").innerText(), /26\/33/);
+  await page.getByRole("button", {name:"Integral", exact:true}).click();
+  assert.match(await page.locator(".scores").innerText(), /466\/588/);
   await nav("explore");
   assert.equal(await page.locator(".historical tbody tr").count(), 9);
   for (const [i, id] of ["chess","reforce","consensus"].entries()) {
