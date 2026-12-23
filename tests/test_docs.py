@@ -188,3 +188,29 @@ def test_third_query_screen_matches_public_outcomes():
     )
     assert "$" + effect["delta_pp"] + "$ points versus the previous choice" in TEX
     assert f"${effect['low']}$ to ${float(effect['high']):+.2f}$" in TEX
+
+
+def test_shared_error_screen_in_paper_is_diagnostic():
+    from ablation import detection_results as study
+
+    metrics = report.read(study.ROOT / "metrics.csv")
+    data = {
+        (r["cohort"], r["arm"]): r
+        for r in metrics
+        if r["dataset"] == "total" and r["rule"] == "budget"
+    }
+    a, b, h = [data["health", x] for x in (study.ACTIVE, study.CONTROL, "h21")]
+    assert (
+        f"{a['hits']} of {a['targets']} shared errors with local aggregate checks, {b['hits']} using structure alone and {h['hits']} under H.21"
+        in TEX
+    )
+    lost = int(h["hits"]) + int(a["outside_hits"]) - int(a["hits"])
+    assert (
+        f"added {a['outside_hits']} errors missed by H.21 and displaced {lost}" in TEX
+    )
+    all_sets = data["all", study.ACTIVE]
+    assert all_sets["hits"] == data["all", study.CONTROL]["hits"]
+    assert (
+        f"both rankings found {all_sets['hits']} shared errors in {all_sets['selected']} slots. No answers changed."
+        in TEX
+    )
