@@ -68,3 +68,13 @@ def path(make, table):
         INSERT INTO {table} VALUES ('Alberta','2020-01-01',NULL),
             ('Alberta','2020-01-02',NULL),('Quebec','2020-01-03',NULL);"""
     )
+
+
+@pytest.fixture
+def offline(monkeypatch):
+    """Exact sets replace the published scorers, which need the downloaded data."""
+    from evaluation import scorers
+
+    monkeypatch.setattr(scorers, "query", lambda c, q: scorers.execute(c.db, q))
+    monkeypatch.setattr(scorers, "equal", lambda c, a, b: set(a) == set(b))
+    monkeypatch.setattr(scorers, "component_match", lambda a, b: None)

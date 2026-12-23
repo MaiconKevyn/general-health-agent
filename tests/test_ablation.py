@@ -13,7 +13,7 @@ from evaluation.datasets import Case
 
 
 @pytest.fixture
-def args(tmp_path, path, table, monkeypatch):
+def args(tmp_path, path, table, monkeypatch, offline):
     items = [
         Case("bird", str(i), path, f"How many {i}?", f"SELECT COUNT(*) FROM {table}")
         for i in range(3)

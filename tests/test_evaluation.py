@@ -5,12 +5,8 @@ from evaluation.datasets import Case
 
 
 @pytest.fixture
-def scorer(make, monkeypatch):
+def scorer(make, offline):
     path = make("CREATE TABLE t(x INT); INSERT INTO t VALUES (1),(2);")
-    # Upstream scorers need the downloaded data. Exact sets are enough here.
-    monkeypatch.setattr(scorers, "query", lambda c, q: scorers.execute(c.db, q))
-    monkeypatch.setattr(scorers, "equal", lambda c, a, b: set(a) == set(b))
-    monkeypatch.setattr(scorers, "component_match", lambda a, b: None)
     answerable = Case("bird", "1", path, "q", "SELECT x FROM t")
     unanswerable = Case("ehrsql", "2", path, "q", None)
     return scorers.Scorer(), answerable, unanswerable
