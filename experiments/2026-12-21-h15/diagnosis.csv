@@ -1,7 +1,0 @@
-dataset,misses,with_options,trials,execution_failures,matching_trials,any_match,aggregate,grain,join
-bird,46,37,146,2,3,2,1,1,0
-ehrsql,16,13,66,0,2,2,2,0,0
-eicu,25,17,68,0,1,1,0,1,0
-mimic_iii,25,23,110,3,0,0,0,0,0
-sihrd9,29,28,155,13,0,0,0,0,0
-spider,20,16,80,0,10,7,1,2,4

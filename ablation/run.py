@@ -1,0 +1,238 @@
+"""Run configurations on the same questions. Real generation needs an explicit budget.
+
+plan      count questions, without opening a database
+generate  answer the questions. Offline unless --model names a provider model
+score     compare with the references, only after every answer is saved
+publish   write outcomes without questions, SQL or values to results/
+"""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import nullcontext
+from dataclasses import asdict
+from datetime import date
+import os
+from pathlib import Path
+import random
+import sqlite3
+
+from evaluation import datasets
+from healthbench.config import PRESETS
+from . import report
+from .journal import Client, journal
+
+MODEL = "gpt-6-luna"
+SEED = 20261222
+
+
+def config(args):
+    return dict(
+        model=args.model,
+        scope=args.scope,
+        datasets=args.datasets,
+        # Slow queries may finish in one version and time out in another.
+        sqlite=sqlite3.sqlite_version,
+        configs={name: asdict(PRESETS[name]) for name in args.configs},
+    )
+
+
+def population(name, args):
+    items = datasets.load(name, args.source, args.db)
+    chosen = (
+        datasets.sample(name, items) if args.scope == "sample" else range(len(items))
+    )
+    return [(i, items[i]) for i in chosen]
+
+
+def adapter(name, path, folder):
+    if name == "sihrd9":
+        from evaluation import sihrd9
+
+        return sihrd9.database(path, folder / "sihrd9")
+    from healthbench.adapters.sqlite import SQLite
+
+    return SQLite(path)
+
+
+def provider(model):
+    if model == "simulation":
+        return nullcontext()
+    from dotenv import dotenv_values
+    from openai import OpenAI
+
+    key = os.getenv("OPENAI_API_KEY") or dotenv_values(datasets.ROOT / ".env").get(
+        "OPENAI_API_KEY"
+    )
+    if not key:
+        raise SystemExit("Set OPENAI_API_KEY")
+    return OpenAI(api_key=key, timeout=120, max_retries=0)
+
+
+def generate(args):
+    from healthbench.agent import Agent, Knowledge
+
+    with journal(args.out) as log, provider(args.model) as remote:
+        log.freeze("config", "run", config(args))
+        client = Client(log, remote, args.max_usd)
+        learned = {}
+
+        def agent(name, case, preset):
+            key = name, str(case.db)
+            if key not in learned:
+                db = adapter(name, case.db, args.out)
+                document = datasets.dictionaries(name, args.source)(db)
+                scope = client.scope(f"catalog/{name}/{db.path.stem}")
+                learned[key] = Knowledge(db, scope, args.model, document), {}
+            knowledge, agents = learned[key]
+            if preset not in agents:
+                agents[preset] = Agent(knowledge, PRESETS[preset])
+            return agents[preset]
+
+        def answer(name, i, case):
+            with client.gate:
+                for preset in args.configs:
+                    key = f"{name}/{i}/{preset}"
+                    if log.get("prediction", key):
+                        continue
+                    result = agent(name, case, preset).ask(
+                        case.question,
+                        case.reference_time,
+                        client=client.scope(f"{name}/{i}"),
+                    )
+                    kept = ("status", "sql", "raw_sql", "signal", "first_signal")
+                    log.put(
+                        "prediction",
+                        key,
+                        {k: result[k] for k in kept} | dict(calls=len(result["calls"])),
+                    )
+
+        jobs = [(n, i, c) for n in args.datasets for i, c in population(n, args)]
+        random.Random(SEED).shuffle(jobs)
+        with client.gate:
+            # Learn each database once, before any worker can ask for the same catalog.
+            for name, case in {str(c.db): (n, c) for n, _, c in jobs}.values():
+                for preset in args.configs:
+                    agent(name, case, preset)
+        with ThreadPoolExecutor(args.workers) as pool:
+            futures = [pool.submit(answer, *job) for job in jobs]
+            try:
+                for f in as_completed(futures):
+                    f.result()
+            except BaseException:
+                pool.shutdown(cancel_futures=True)
+                raise
+        print(log.count("prediction"), "answers", log.count("call"), "calls")
+        print(f"US$ {client.spent:.4f}")
+
+
+def score(args):
+    from evaluation.scorers import Scorer
+
+    with journal(args.out) as log:
+        settings = log.freeze("config", "run", config(args))
+        for name in args.datasets:
+            items = population(name, args)
+            keys = [f"{name}/{i}/{p}" for i, _ in items for p in settings["configs"]]
+            if any(log.get("prediction", k) is None for k in keys):
+                raise SystemExit(f"Incomplete answers in {name}")
+        for name in args.datasets:
+            duck = name == "sihrd9"
+            db = adapter(name, args.db, args.out) if duck else None
+            scorer = Scorer(db, args.source if duck else None)
+            for i, case in population(name, args):
+                for preset in settings["configs"]:
+                    key = f"{name}/{i}/{preset}"
+                    if log.get("score", key) is None:
+                        p = log.get("prediction", key)
+                        invalid = p["signal"] == "invalid"
+                        log.put("score", key, scorer(case, p["sql"], invalid))
+            print(name, "scored", flush=True)
+
+
+def publish(args):
+    path = report.RESULTS / "outcomes" / f"{args.name}.csv"
+    if path.exists():
+        raise SystemExit(f"{path} already exists")
+    with journal(args.out) as log:
+        settings = log.freeze("config", "run", config(args))
+        if settings["model"] == "simulation":
+            raise SystemExit("Never publish a simulation")
+        scores = dict(log.all("score"))
+        if len(scores) != log.count("prediction"):
+            raise SystemExit("Score the complete run first")
+        rows = []
+        for key, s in scores.items():
+            name, i, preset = key.split("/")
+            rows.append(
+                dict(
+                    dataset=name,
+                    question=int(i) + 1,
+                    config=preset,
+                    answerable=int(s["answerable"]),
+                    status=s["status"],
+                    correct=int(s["correct"]),
+                    refused=int(s["refused"]),
+                    family="",
+                )
+            )
+        rows.sort(key=lambda r: (r["dataset"], r["question"], r["config"]))
+        calls = [r for _, r in log.all("call")]
+        path.write_text(report.dump(rows))
+        runs = report.read(report.RESULTS / "runs.csv")
+        runs.append(
+            dict(
+                run=args.name,
+                date=date.today().isoformat(),
+                model=settings["model"],
+                scope=args.scope,
+                configs=len(settings["configs"]),
+                calls=len(calls),
+                usd=f"{sum(c['usd'] for c in calls):.4f}",
+                sqlite=settings["sqlite"],
+                protocol=args.protocol,
+            )
+        )
+        (report.RESULTS / "runs.csv").write_text(report.dump(runs))
+    print("Published. Next: python -m ablation.report --write")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("action", choices=("plan", "generate", "score", "publish"))
+    parser.add_argument("--configs", nargs="+", choices=PRESETS, required=True)
+    parser.add_argument(
+        "--datasets", nargs="+", choices=datasets.NAMES, default=list(datasets.NAMES)
+    )
+    parser.add_argument("--scope", choices=("sample", "full"), default="sample")
+    parser.add_argument("--model", choices=("simulation", MODEL), default="simulation")
+    parser.add_argument("--max-usd", type=float)
+    parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument("--out", type=Path, help="Private folder in runs/")
+    parser.add_argument("--source", type=Path, help="SIHRD9 project")
+    parser.add_argument("--db", type=Path, help="SIHRD9 database")
+    parser.add_argument("--name", help="Public name of the run")
+    parser.add_argument("--protocol", help="Decision entry registered before the run")
+    args = parser.parse_args(argv)
+    if args.action == "plan":
+        n = sum(
+            100 if args.scope == "sample" else sum(datasets.SIZES[d])
+            for d in args.datasets
+        )
+        print(f"{n} questions, up to {n * len(args.configs)} answers")
+        return
+    if args.out is None:
+        parser.error("Missing --out")
+    if "sihrd9" in args.datasets and not (args.source and args.db):
+        parser.error("SIHRD9 needs --source and --db")
+    if args.action == "generate" and args.model != "simulation" and not args.max_usd:
+        parser.error("Real generation requires --max-usd")
+    if args.action == "publish" and not (args.name and args.protocol):
+        parser.error("Missing --name or --protocol")
+    dict(generate=generate, score=score, publish=publish)[args.action](args)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    main()

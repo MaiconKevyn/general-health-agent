@@ -1,0 +1,91 @@
+"""Documents point to things that exist, and the manuscript to published numbers."""
+
+from collections import Counter
+from pathlib import Path
+import re
+
+from ablation import report
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / "paper/generalization"
+TEX = (PAPER / "main.tex").read_text()
+
+
+def anchors(path):
+    for title in re.findall(r"^#+ (.+)$", path.read_text(), re.M):
+        plain = re.sub(r"[^\w\- ]", "", re.sub(r"\]\([^)]*\)", "", title).lower())
+        yield plain.replace(" ", "-")
+
+
+def test_local_links_resolve():
+    files = [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md"), PAPER / "README.md"]
+    assert len(files) >= 7
+    for path in files:
+        text = re.sub(r"```.*?```", "", path.read_text(), flags=re.S)
+        for link in re.findall(r"\]\(([^)\s]+)\)", text):
+            if re.match(r"https?:", link):
+                continue
+            name, _, anchor = link.partition("#")
+            target = path.parent / name if name else path
+            assert target.exists(), f"{path.name}: {link}"
+            if anchor:
+                assert anchor in set(anchors(target)), f"{path.name}: {link}"
+
+
+def test_bibliography_is_complete():
+    bib = (PAPER / "references.bib").read_text()
+    keys = re.findall(r"^@(?!IEEEtranBSTCTL)\w+\{([^,]+),", bib, re.M)
+    cited = {
+        k for group in re.findall(r"\\cite\{([^}]+)\}", TEX) for k in group.split(",")
+    }
+    assert len(keys) == len(set(keys)) and set(keys) == cited
+    title = re.search(r"\\title\{([^}]+)\}", TEX)[1].replace("~", " ")
+    assert title in (PAPER / "README.md").read_text()
+    place = re.search(r"`(Solaris/Papers/[^`]+)`", (PAPER / "README.md").read_text())[1]
+    assert f'/{place}"' in (ROOT / "AGENTS.md").read_text()
+
+
+def development():
+    (run,) = [r for r in report.load() if r.name == "development"]
+    return run
+
+
+def test_development_table_matches_the_outcomes():
+    run = development()
+    table = TEX.split(r"\label{tab:development}")[1].split(r"\bottomrule")[0]
+    totals = Counter()
+    for dataset, name in report.LABELS.items():
+        cells = {a: run.cells[dataset, a].values() for a in ("d1", "h7", "h8", "h10")}
+        cells["h14"] = run.cells[dataset, "h14"].values()
+        ex = run.pair(dataset, "h14", "d1")[2].values()
+        row = [len(ex), 100 - len(ex)]
+        for items in cells.values():
+            row.append(sum(int(r["correct"]) for r in items if r["answerable"] == "1"))
+        row += [list(ex).count((1, 0)), list(ex).count((0, 1))]
+        assert " & ".join([name, *map(str, row)]) + r" \\" in table
+        totals.update(dict(enumerate(row)))
+    assert " & ".join(["Total", *map(str, totals.values())]) + r" \\" in table
+
+
+def test_refusals_profiles_and_joins_match_the_outcomes():
+    run = development()
+
+    def refusals(config, datasets):
+        return sum(
+            int(r["correct"])
+            for d in datasets
+            for r in run.cells[d, config].values()
+            if r["answerable"] == "0"
+        )
+
+    full, base = (refusals(c, report.DATASETS) for c in ("h14", "d1"))
+    assert f"H.14 correctly refused {full} of 86" in TEX
+    assert f"compared with {base} for D.1" in TEX
+    pairs = [run.pair(d, "h4", "d1")[2].values() for d in report.HEALTH]
+    gains = sum(list(p).count((1, 0)) for p in pairs)
+    losses = sum(list(p).count((0, 1)) for p in pairs)
+    assert f"gained {gains} matches and lost {losses} in health" in TEX
+    before, after = (refusals(c, report.HEALTH) for c in ("d1", "h4"))
+    assert f"Correct refusals fell from {before} to {after} of 86" in TEX
+    joins = list(run.pair("sihrd9", "f4", "f3")[2].values())
+    assert (joins.count((1, 0)), joins.count((0, 1))) == (3, 4)

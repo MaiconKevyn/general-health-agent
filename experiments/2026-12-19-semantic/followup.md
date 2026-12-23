@@ -1,4 +1,0 @@
-# Diagnóstico posterior à leitura técnica
-
-As leituras determinaram os mecanismos antes dos testes abaixo. Reexecutar as divergências das duas cópias para discriminar inversão de polaridade de vazio/NULL. Para erros booleanos com intervalo móvel de um mês ou um ano, substituir somente o intervalo pelo período civil da referência, preservando os outros filtros. Incluir o ano móvel escrito com limites constantes, o exame restrito a outubro e a consulta de cobranças. Para desigualdade invertida e limite de alta adicional, testar a remoção da restrição ou a orientação correta. Incluir todos os casos explicitamente enumerados pelo script. Para três durações do eICU e a duração da UTI do MIMIC-III na amostra, testar proximidade numérica absoluta de 0,000001 na unidade retornada. Não usar esses diagnósticos dirigidos como uma nova rodada de EX.
-Sun Dec 20 01:28:36 UTC 2026

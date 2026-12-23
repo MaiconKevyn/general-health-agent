@@ -1,9 +1,0 @@
-dataset,subset,original,n,r1,r2,r3,any_run,all_runs,common_scenario
-mimic_iv,all,638,638,39,40,39,42,36,36
-mimic_iv,distinct_sql,467,467,36,37,36,39,33,33
-eicu,all,614,614,30,30,29,33,26,26
-eicu,distinct_sql,475,475,26,26,25,29,22,22
-mimic_iii,all,647,647,33,35,33,37,31,31
-mimic_iii,distinct_sql,500,500,31,33,31,35,29,29
-all,all,1899,1899,102,105,101,112,93,93
-all,distinct_sql,1442,1442,93,96,92,103,84,84

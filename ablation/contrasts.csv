@@ -1,0 +1,63 @@
+family,rq,intervention,control,scope,question
+paper,RQ1,b,a,all,Qual o efeito dos candidatos de valores?
+paper,RQ1,c3,b,all,Qual o efeito conjunto das instruções de saída?
+paper,RQ1,d1,c3,all,Quanto a grafia local recupera no mesmo SQL?
+paper,RQ2,h4,d1,all,O perfil ajuda mantendo candidatos?
+paper,RQ2,f4,f3,all,A cobertura dos vínculos melhora as junções?
+paper,RQ3,h8,h7,documented,Como descrições induzidas se comparam aos metadados externos?
+paper,RQ3,h10,h10_nodoc,documented,Quanto a documentação acrescenta antes da revisão?
+paper,RQ3,h14,h14_nodoc,documented,Quanto a documentação acrescenta após a revisão?
+paper,RQ3,h14,h14_noind,all,Quanto a indução acrescenta com a documentação disponível?
+paper,RQ3,h14_nodoc,h14_noind,documented,Qual a diferença entre usar apenas uma ou outra fonte de descrições?
+paper,RQ4,g1,d1,all,O reparo de compilação preserva acertos?
+paper,RQ4,h14,h10,all,Qual o efeito da revisão do mesmo rascunho?
+paper,RQ4,h14,h13,all,Qual o efeito de adicionar relações e ampliar alternativas?
+paper,RQ4,h14_nodoc,h10_nodoc,documented,A revisão ajuda sem documentação no mesmo rascunho?
+paper,RQ5,h14_nodoc,d1,documented,O agente sem documentação transfere o ganho entre esquemas?
+paper,RQ5,h14,d1,undocumented,O agente sem documentação transfere o ganho entre esquemas?
+paper,RQ5,h14,d1,documented,Qual o ganho com toda a evidência disponível?
+exploratory,RQ1,b1,b,sqlite,Entidade e formato da resposta
+exploratory,RQ1,c1,b1,sqlite,Projeção
+exploratory,RQ1,c2,b1,sqlite,Ranking e desempate
+exploratory,RQ1,c3,b1,sqlite,Projeção e ranking
+exploratory,RQ2,b2,b1,sqlite,Plano estruturado com SQL
+exploratory,RQ2,e2,d1,sih,Chaves e relações candidatas
+exploratory,RQ2,e3,d1,sih,Busca aproximada de códigos e texto
+exploratory,RQ2,e4,d1,sih,Faixas e ordem temporal
+exploratory,RQ2,e5,d1,sih,Pacote de descoberta
+exploratory,RQ2,f1,e1,sih,Perfis condicionais
+exploratory,RQ2,f2,e1,sih,Contrastes e interpretações
+exploratory,RQ2,f3,e1,sih,Plano de seis campos e contexto
+exploratory,RQ2,f5,f3,sih,Ausência e escala
+exploratory,RQ3,f6,f3,sih,Dicionário no planejamento
+exploratory,RQ2,h1,f6,sih,Plano temporal
+exploratory,RQ2,h1,f3,sqlite,Plano temporal
+exploratory,RQ2,h2,h1,all,Ativação temporal condicional
+exploratory,RQ4,h3,draft,all,Sondagem de cobertura e revisão sobre o próprio rascunho
+exploratory,RQ4,h11,h10,all,Revisão ampla
+exploratory,RQ4,h12,h10,all,Revisão seletiva e proteção da projeção
+exploratory,RQ4,h13,h12,all,Conflitos e alternativas
+exploratory,RQ4,h15,h14,all,Revisão de agregações e junções
+exploratory,RQ2,h17,h14,all,Cardinalidade com SQL direto
+exploratory,RQ2,h16,h17,all,Plano e formato com cardinalidade
+exploratory,RQ4,h18,h14,all,Sondagem de cardinalidade após geração
+exploratory,RQ4,h19,h14,all,Validação da resposta esperada
+exploratory,RQ4,h20,h14_nodoc,all,Teste de hipóteses locais
+exploratory,RQ4,h21,h14_nodoc,all,Seleção entre dois SQL completos
+exploratory,RQ3,h7,d1,documented,Dicionário simples
+exploratory,RQ3,h8,d1,all,Descrições induzidas na base simples
+exploratory,RQ3,h10,d1,all,Pacote do catálogo e recuperação
+exploratory,RQ4,h14,h7,documented,Sistema completo contra dicionário simples
+exploratory,RQ5,h14_nodoc,h8,documented,Cadeia sem documentação contra indução simples
+exploratory,RQ5,h14,h8,undocumented,Cadeia sem documentação contra indução simples
+exploratory,RQ2,h5,d1,all,Planejamento temporal condicional
+exploratory,RQ2,h6,d1,all,Declaração e verificação da projeção
+exploratory,RQ2,h9,d1,all,Planejamento e sondagens antes do SQL
+candidate,RQ3,h10_nodoc,d1,all,Quanto o catálogo induzido acrescenta à base?
+candidate,RQ3,h10_nodoc,h8,all,O catálogo supera a recuperação simples das mesmas descrições?
+candidate,RQ3,h8,d1,all,Quanto as descrições induzidas acrescentam com recuperação simples?
+candidate,RQ3,h10_nodoc,cpt_ni,documented,Descrições induzidas e dicionário se equivalem no mesmo catálogo?
+candidate,RQ4,vote,h10_nodoc,all,O voto supera uma só geração?
+candidate,RQ4,vote,d1,all,O voto supera a base?
+candidate,RQ4,repair,h10_nodoc,all,Uma revisão após a execução ajuda?
+candidate,RQ1,h10_nodoc,cpt_noval,all,Os valores candidatos ajudam a candidata?

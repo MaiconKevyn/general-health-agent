@@ -1,5 +1,0 @@
-dataset,original,case_ops,case_ops_witnesses,empty_null,order_extreme,empty_order_extreme,control_failure,normalization_only,eligible,changed,witnesses,all_same,inconclusive,complete,complete_witnesses,prior_sample,prior,recovered,old_shifts,extra_scenarios,outside_sample,boolean,boolean_witnesses,boolean_flips,only_empty_null,only_numeric_close,beyond_empty_null_or_close,multiple
-mimic_iv,722,149,135,80,166,74,0,22,700,625,249,451,0,700,249,119,3,3,67,182,219,107,27,19,65,0,184,73
-eicu,709,149,136,71,174,68,0,0,709,592,256,453,0,709,256,125,4,4,80,176,206,113,47,40,46,0,210,60
-mimic_iii,738,182,105,71,165,69,0,0,738,546,198,540,0,738,198,142,4,4,64,134,165,130,30,23,55,0,143,62
-all,2169,480,376,222,505,211,0,22,2147,1763,703,1444,0,2147,703,386,11,11,211,492,590,350,104,82,166,0,537,195

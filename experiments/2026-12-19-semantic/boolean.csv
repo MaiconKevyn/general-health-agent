@@ -1,7 +1,0 @@
-dataset,subset,n,positive,tp,fn,tn,fp,other,missed,errors,null_predictions
-mimic_iv,all,124,98,92,5,15,6,6,6,0,0
-mimic_iv,existence,103,88,83,5,10,5,0,0,0,0
-eicu,all,147,135,106,18,7,2,14,10,3,1
-eicu,existence,133,124,97,17,4,2,13,10,3,0
-mimic_iii,all,146,134,119,9,11,0,7,4,2,1
-mimic_iii,existence,134,128,114,9,5,0,6,4,2,0

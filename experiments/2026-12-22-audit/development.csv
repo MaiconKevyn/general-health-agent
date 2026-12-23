@@ -1,4 +1,0 @@
-dataset,sampled_families,remaining_answerable,seen_family,unseen_family,other_families,seen_pct
-mimic_iv,60,851,339,512,74,39.8355
-eicu,51,1137,346,791,114,30.431
-mimic_iii,53,1131,352,779,114,31.1229

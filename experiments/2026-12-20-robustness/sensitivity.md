@@ -1,5 +1,0 @@
-# Análises secundárias
-
-Após observar os contrastes do MIMIC-IV, acrescentamos ao plano de análise dois recortes descritivos. O primeiro retira o cenário de caixa para medir quanto o resultado depende da alteração de vocabulário que afeta também a referência. O segundo remove ainda os pares classificados como vazio versus nulo ou diferença escalar numérica de até um milionésimo. Mostrar também quantos contraexemplos tiveram mudança apenas da referência, apenas da previsão ou de ambas. Os dados vêm dos mesmos pares previamente definidos, sem nova seleção ou mudança na métrica primária. Não inferir qual SQL é clinicamente preferível. Os cenários se sobrepõem.
-
-Após a inspeção de exemplos no desenvolvimento, verificar a presença estrutural de COLLATE NOCASE, LOWER, UPPER ou LIKE no SQL (indícios de tolerância a caixa ASCII), MIN ou MAX e ORDER BY com LIMIT. Contar associações entre essas construções e as diferenças observadas. A presença de uma operação em qualquer subconsulta não estabelece que ela seja a causa.

@@ -1,9 +1,0 @@
-component_pair,dataset,n,both,first_only,second_only,neither,interaction_pp
-documentacao_revisao,sihrd9,100,71,64,54,54,7.0000
-documentacao_revisao,spider,100,80,80,80,80,0.0000
-documentacao_revisao,bird,100,54,54,49,49,0.0000
-projecao_ranking,spider,100,80,80,81,81,0.0000
-projecao_ranking,bird,100,45,44,49,46,-2.0000
-projecao_ranking,ehrsql,80,58,47,50,46,8.7500
-projecao_ranking,eicu,67,40,40,41,36,-7.4627
-projecao_ranking,mimic_iii,67,39,33,31,28,4.4776
