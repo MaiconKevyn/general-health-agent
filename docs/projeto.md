@@ -34,13 +34,13 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 | Regra de voto | Não confirmada. [O voto sai](decisoes.md) |
 | G.1 | Implementado nos dois adaptadores. Aguardando os seis pares com Luna |
 | [Seleção de esquema e confiança](exploracao.md) | Verificadas em SQLite sintético. Sem medida de ganho real |
-| Correção após execução e retirada dos valores | Triagem encerrada. A pontuação integral é separada |
+| Correção após execução e retirada dos valores | [Medidas na população integral](decisoes.md). A correção fica e os valores saem |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
-| Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1 e a triagem. Falta revisão dos autores |
+| Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1, a correção e os valores. Falta revisão dos autores |
 
 ## Próxima decisão
 
-**Decidir sobre a correção e os valores.** Aplicar a [regra de decisão](protocolo.md#regra-de-decisão) à coleta integral própria. O efeito medido sobre H.10 não estima diretamente uma mudança em D.1.
+**Medir o agente que sobrou.** Pela [regra de decisão](protocolo.md#regra-de-decisão) ficam as instruções de saída, a grafia e a correção após execução. Essa combinação nunca foi medida. Falta autorizar a comparação com D.1 na população integral. O código recusado só sai depois disso.
 
 ## O que não podemos afirmar
 

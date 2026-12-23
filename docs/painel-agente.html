@@ -1411,7 +1411,7 @@
         "https://arxiv.org/abs/2502.00675",
         "ReFoRCE combina refinamento iterativo, consenso e exploração de colunas com retorno da execução.",
         "repair permite uma revisão após erro SQL, conjunto vazio ou saída inteiramente nula. O modelo recebe a categoria do sinal, sem linhas.",
-        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. A triagem teve um ganho em saúde, com intervalo que inclui zero.",
+        "Uma consulta correta pode retornar vazio. O teste sintético verifica o limite de revisão e a opção de manter o SQL. Na população integral houve 12 ganhos em saúde e nenhuma perda.",
         "How Much Can Text-to-SQL Agents Infer from Healthcare Databases? · From field descriptions to corrections",
         4,
       ],
@@ -1630,8 +1630,8 @@
         rq: 5,
         question: "Qual versão podemos defender e congelar?",
         evidence:
-          "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na triagem, a correção ganhou um acerto em saúde e os valores somaram sete, com quatro recusas corretas a menos.",
-        exit: "Aplicar a regra à coleta integral da correção e dos valores sobre H.10. Os efeitos nessa configuração não medem a mudança em D.1.",
+          "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na população integral, a correção ganhou 12 acertos em saúde sem perdas e fica. Os valores passaram em acertos, mas perderam 16 recusas corretas em 1.408 e saem.",
+        exit: "Medir a combinação que sobrou, com instruções de saída, grafia e correção, contra D.1. Ela nunca foi medida e a coleta ainda precisa de autorização.",
       },
     ];
     const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
@@ -1641,7 +1641,7 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "P9.1 e triagem conferidas. A grafia fica. Descrições induzidas, catálogo e voto saem da seleção autônoma.",
+          "P9.1, correção e valores medidos. A grafia e a correção ficam. Valores, descrições induzidas, catálogo e voto saem da seleção autônoma.",
           '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
@@ -1656,7 +1656,7 @@
         .join("")}
       </section><aside class="panel stack pad" id="decision" aria-live="polite"></aside></div>
       <div class="finish flex"><div>${icon("check", "teal")}</div><div><h3>Trilha exploratória</h3>
-      <p>A triagem da correção e dos valores terminou. A coleta integral dessas duas condições tem pontuação própria. A seleção de esquema e a confiança calibrada têm apenas testes sintéticos. <a href="#explore" class="blue">Ver protótipos e experimentos anteriores</a> · <a href="#scores" class="blue">Comparar os seis conjuntos</a></p></div></div>`;
+      <p>A correção e os valores foram medidos na população integral. A seleção de esquema e a confiança calibrada têm apenas testes sintéticos. <a href="#explore" class="blue">Ver protótipos e experimentos anteriores</a> · <a href="#scores" class="blue">Comparar os seis conjuntos</a></p></div></div>`;
       $("#view").append($("#reports").content.cloneNode(true));
       focusStage(nextStage < 0 ? stages.length - 1 : nextStage);
     }

@@ -2,7 +2,7 @@
 
 Agente experimental de Text-to-SQL para bancos de saúde. Recebe um banco desconhecido, aprende esquema, valores e relações sem regras escritas para aquele hospital, e responde em SQL ou se abstém. Não foi validado para decisões assistenciais.
 
-**Comece por [docs/projeto.md](docs/projeto.md)**, que traz a pergunta de pesquisa, o estado e a próxima decisão. O [painel](docs/painel-agente.html) separa a amostra da [P9.1 integral](results/p91/README.md). Consulte também a [triagem](docs/decisoes.md#triagem-da-correção-e-dos-valores).
+**Comece por [docs/projeto.md](docs/projeto.md)**, que traz a pergunta de pesquisa, o estado e a próxima decisão. O [painel](docs/painel-agente.html) separa a amostra da [P9.1 integral](results/p91/README.md). Consulte também a [medição da correção e dos valores](docs/decisoes.md).
 
 ## Como o repositório funciona
 
