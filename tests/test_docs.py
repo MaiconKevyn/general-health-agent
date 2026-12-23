@@ -89,3 +89,33 @@ def test_refusals_profiles_and_joins_match_the_outcomes():
     assert f"Correct refusals fell from {before} to {after} of 86" in TEX
     joins = list(run.pair("sihrd9", "f4", "f3")[2].values())
     assert (joins.count((1, 0)), joins.count((0, 1))) == (3, 4)
+
+
+def test_joint_selection_result_matches_paper():
+    trial = next(run for run in report.load() if run.name == "selection")
+
+    def summed(arm, answerable, column="correct"):
+        return sum(
+            int(r[column])
+            for d in report.HEALTH
+            for r in trial.cells[d, arm].values()
+            if int(r["answerable"]) == answerable
+        )
+
+    baseline, draft, final = "d1", "selected-draft", "selected-v1"
+    assert f"from {summed(baseline, 1):,} to {summed(draft, 1):,}" in TEX
+    assert f"recovered {summed(final, 1) - summed(draft, 1)} matches" in TEX
+    assert f"from {summed(baseline, 0):,} to {summed(final, 0):,} of 1,408" in TEX
+    assert (
+        f"from {summed(baseline, 1, 'refused')} to {summed(final, 1, 'refused')}" in TEX
+    )
+    for r in report.read(report.RESULTS / "effects.csv"):
+        if r["run"] == "selection" and r["rq"] == "RQ5":
+            assert f"${r['delta_pp']}$" in TEX
+            assert f"${r['low']}$ to ${float(r['high']):+.2f}$" in TEX
+    assert (
+        "remains unmeasured"
+        not in TEX.split("Providing candidate values")[1].split("Cost and uncertainty")[
+            0
+        ]
+    )
