@@ -86,3 +86,56 @@ def test_incomplete_generation_cannot_be_scored(tmp_path):
         log.put("intent", "pending", 1)
         with pytest.raises(ValueError, match="Unconfirmed"):
             study.verify_calls(log, {}, False)
+
+
+def test_blind_diagnosis_reuses_a_probe_without_observations_in_control():
+    from ablation.detection_review import diagnose
+
+    side = {"flags": {"grain": 2}, "labels": ["repeat"], "token": "common"}
+    plans = {"pair": {"tie": "abc", "sides": [side, side]}}
+    data = diagnose(plans, {"common": {"status": "ok", "counts": [20, 20, 5]}})["pair"]
+    assert data[study.ACTIVE] == [5, 10] and data[study.CONTROL] == [2, 4]
+    failed = diagnose(plans, {"common": {"status": "TimeoutError"}})["pair"]
+    assert failed[study.ACTIVE] == failed[study.CONTROL] == [2, 4]
+
+
+def test_ranking_uses_weaker_suspicion_then_total_then_request_digest():
+    from ablation.detection_review import rank
+
+    def risk(a, b, tie):
+        return {study.ACTIVE: [a, b], "tie": tie}
+
+    pairs = {
+        "one": risk(0, 8, "a"),
+        "two": risk(2, 4, "b"),
+        "three": risk(2, 4, "a"),
+        "four": risk(2, 5, "d"),
+    }
+    assert rank(pairs, study.ACTIVE) == ["four", "three", "two", "one"]
+
+
+def test_correct_refusal_is_exposed_but_never_a_target():
+    from ablation.detection_results import metrics
+
+    sample = {
+        "a": dict(
+            target=True,
+            correct=False,
+            refusal=False,
+            both_right=False,
+            unanswerable=False,
+            route="equal",
+        ),
+        "b": dict(
+            target=False,
+            correct=True,
+            refusal=True,
+            both_right=False,
+            unanswerable=True,
+            route="base_abstention",
+        ),
+    }
+    result = metrics(sample, {"a", "b"})
+    assert result["hits"] == result["outside_hits"] == result["false_positives"] == 1
+    assert result["correct_exposed"] == result["refusals_exposed"] == 1
+    assert result["precision"] == "0.500000"
