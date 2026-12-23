@@ -259,6 +259,7 @@ def build():
         next(run for run in runs if run.name == "full"),
         definitions,
         SCOPES,
+        read(RESULTS / "detection/metrics.csv"),
     )
     yield ROOT / "docs/painel-agente.html", page
 

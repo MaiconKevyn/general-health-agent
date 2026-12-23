@@ -129,3 +129,29 @@ python -m ablation.reconstruct audit "${args[@]}" &&
 python -m ablation.reconstruct generate "${args[@]}" --max-usd 0.25 &&
 python -m ablation.reconstruction_review score "${args[@]}"
 ```
+
+## Detecção de erros compartilhados na fase A
+
+O [protocolo da v3](investigation-v3a.md) foi congelado em `4b35ac8`. Os [dois diagnósticos](../healthbench/diagnosis/config.py) compartilham a mesma interpretação da pergunta. O estudo mede a prioridade para revisão e conserva todas as respostas anteriores. Por isso tem [tabelas próprias](../results/detection/README.md), separadas dos contrastes de EX em `results/runs.csv`.
+
+Para conferir os resultados públicos a partir das posições anônimas, sem API, bases ou diário privado, use:
+
+~~~bash
+python3 -S -m ablation.detection_results
+~~~
+
+Para verificar a correspondência com a coleta, aponte `H21_LOCAL` para o arquivo local da H.21, `SOURCE` para o projeto do avaliador externo, `DB` para o banco DuckDB autorizado e `OUT` para o diário da fase A. A verificação reconstrói os pedidos e as prioridades, sem chamadas ao provedor nem repetição das observações.
+
+~~~bash
+args=(--archive "$H21_LOCAL" --source "$SOURCE" --db "$DB" --out "$OUT")
+python -m ablation.detection_review verify "${args[@]}"
+~~~
+
+Somente para nova coleta autorizada, defina uma pasta inédita em `OUT` e reconstrua os argumentos. Apenas `generate` chama o provedor. A pontuação recusa substituir resultados públicos divergentes. Preserve cada coleta nova em destino próprio.
+
+~~~bash
+args=(--archive "$H21_LOCAL" --source "$SOURCE" --db "$DB" --out "$OUT")
+python -m ablation.detect audit "${args[@]}" &&
+python -m ablation.detect generate "${args[@]}" --max-usd 0.45 &&
+python -m ablation.detection_review score "${args[@]}"
+~~~

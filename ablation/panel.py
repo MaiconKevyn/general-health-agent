@@ -286,8 +286,56 @@ def selection_board(contrasts, effects, labels):
     return dict(data=data, effect=effect)
 
 
+def diagnostic_table(rows):
+    """Routing quality is separate from execution accuracy."""
+    body = []
+    for r in rows:
+        if r["rule"] != "budget" or r["dataset"] != "total":
+            continue
+        name = "H.21" if r["arm"] == "h21" else label(r["arm"])
+        body.append(
+            (
+                "Saúde" if r["cohort"] == "health" else "Seis conjuntos",
+                name,
+                (r["selected"], "n"),
+                (f"{r['hits']}/{r['targets']}", "n"),
+                (f"{100 * float(r['precision']):.1f}%".replace(".", ","), "n"),
+                (f"{r['outside_hits']}/{r['outside']}", "n"),
+                (r["correct_exposed"], "n"),
+                (r["refusals_exposed"], "n"),
+            )
+        )
+    return (
+        '<section class="panel"><div class="top"><h3>Detecção de erros compartilhados · fase A</h3>'
+        "<p>Mesmas vagas de revisão por população. Um acerto exposto é uma decisão correta da v1 que entraria na fila, inclusive uma recusa correta. Nenhuma resposta foi alterada.</p></div>"
+        + table(
+            (
+                "População",
+                "Método",
+                ("Vagas", "n"),
+                ("Detectados", "n"),
+                ("Precisão", "n"),
+                ("Fora da H.21", "n"),
+                ("Acertos expostos", "n"),
+                ("Destes, recusas", "n"),
+            ),
+            body,
+        )
+        + "</section>"
+    )
+
+
 def render(
-    components, effects, contrasts, runs, labels, development, full, definitions, scopes
+    components,
+    effects,
+    contrasts,
+    runs,
+    labels,
+    development,
+    full,
+    definitions,
+    scopes,
+    diagnostics,
 ):
     page = Path(__file__).with_name("panel.html").read_text()
     data = aggregates(development, full, definitions, scopes, contrasts, labels)
@@ -295,7 +343,9 @@ def render(
     for key, value in data.items():
         literal = json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
         page = page.replace(f"@@{key}@@", literal.replace('}, "', '},\n"'))
-    sections = tables(components, effects, contrasts, runs, labels)
+    sections = diagnostic_table(diagnostics) + tables(
+        components, effects, contrasts, runs, labels
+    )
     if (
         "@@" in page.replace("@@reports@@", "")
         or page.count("@@reports@@") != 1

@@ -139,3 +139,47 @@ def test_correct_refusal_is_exposed_but_never_a_target():
     assert result["hits"] == result["outside_hits"] == result["false_positives"] == 1
     assert result["correct_exposed"] == result["refusals_exposed"] == 1
     assert result["precision"] == "0.500000"
+
+
+def test_public_priorities_reproduce_all_diagnostic_counts():
+    from decimal import Decimal
+    from ablation import detection_results as results, report
+
+    rows = report.read(results.ROOT / "positions.csv")
+    assert len(rows) == 600 and all(
+        int(r["active_min"]) >= int(r["control_min"]) for r in rows
+    )
+    data = results.tables(rows)
+    for name, table in data.items():
+        assert report.dump(table) == (results.ROOT / (name + ".csv")).read_text()
+    for cohort, limit, targets, missed in [
+        ("health", 70, 97, 70),
+        ("all", 89, 157, 126),
+    ]:
+        totals = [
+            r
+            for r in data["metrics"]
+            if r["cohort"] == cohort
+            and r["dataset"] == "total"
+            and r["rule"] == "budget"
+        ]
+        assert len(totals) == 3
+        for row in totals:
+            assert (
+                row["selected"] == limit
+                and row["targets"] == targets
+                and row["outside"] == missed
+            )
+            assert row["hits"] + row["false_positives"] == limit
+            assert (
+                row["refusals_exposed"]
+                <= row["correct_exposed"]
+                <= row["false_positives"]
+            )
+        for cut in data["cutoffs"]:
+            if cut["cohort"] == cohort:
+                hits = next(r["hits"] for r in totals if r["arm"] == cut["arm"])
+                assert cut["low"] <= hits <= cut["high"]
+    usage = report.read(results.ROOT / "usage.csv")
+    assert sum(int(r["calls"]) for r in usage) == 600
+    assert sum(Decimal(r["usd"]) for r in usage) <= Decimal("0.45")

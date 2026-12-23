@@ -14,4 +14,4 @@ Seleção de esquema,RQ2,focus-v1,h10_nodoc,focus.py,aberta,Exploração em SQLi
 Abstenção calibrada,RQ4,confidence-v1,h10_nodoc,confidence.py,aberta,Exploração em SQLite sintético. Requer calibração independente antes de medir RS(10)
 Investigação dinâmica,RQ4,investigation-v1,investigation-control,investigation.py,aberta,Triagem encerrada. Dois ganhos e uma perda contra o mesmo plano sem observação. O intervalo inclui zero e a referência permanece D.1
 Reconstrução de SQL,RQ4,investigation-v2,investigation-v2-control,reconstruction.py,sai,Triagem encerrada. A terceira consulta recuperou um erro compartilhado e perdeu dois acertos em saúde frente à v1. Sem coleta integral
-Detecção de erros compartilhados,RQ4,investigation-v3,investigation-v3-control,detection.py,aberta,Fase A. Priorizar pares sem acerto com requisitos independentes e observações locais
+Detecção de erros compartilhados,RQ4,investigation-v3,investigation-v3-control,detection.py,aberta,Fase A concluída. Em saúde a v3 encontrou dois erros a mais que o controle e seis a mais que a H.21. Sem correção nem promoção

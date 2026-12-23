@@ -70,6 +70,9 @@ async function verify(browser, width) {
   }
   await nav("trace");
   assert.match(await page.locator("#view").innerText(), /selected-v1/);
+  const diagnostic = page.locator(".reports .panel").filter({hasText:"Detecção de erros compartilhados · fase A"});
+  assert.equal(await diagnostic.locator("tr").count(), 7);
+  assert.match(await diagnostic.innerText(), /27\/97/);
   await page.getByText("Valores e saída", {exact:true}).first().click();
   await page.waitForSelector("dialog[open]");
   const values = await page.locator("dialog[open]").innerText();

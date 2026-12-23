@@ -2,6 +2,12 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · V3 atende ao critério de detecção em saúde
+
+**RQ4.** A [fase A com Luna](../results/detection/README.md) encontrou mais erros compartilhados que os dois comparadores em saúde, expondo menos acertos da v1 que a H.21. O controle estrutural já recuperava a maioria dos casos novos. A diferença depende do desempate. A fila conjunta dos seis conjuntos mostrou empate com o controle e maior exposição de acertos que a H.21.
+
+**Decisão.** Encerrar a fase A com resultado favorável para discutir a hipótese de correção. Manter a detecção experimental e D.1 como referência. Nenhuma resposta foi corrigida. A fase B não está autorizada. O teste em fonte inédita continua pendente.
+
 ## 23 de dezembro de 2026 · Fase A da v3 antes das chamadas
 
 **RQ4.** [Protocolo de detecção](investigation-v3a.md). Hipótese de que observar os dados após interpretar a pergunta independentemente aumente a cobertura de erros compartilhados frente ao controle estrutural e à H.21. Mesmas 600 perguntas e 70 vagas de revisão em saúde. Exigir mais detecções que os dois comparadores sem aumentar a exposição de decisões corretas da v1 frente à H.21. Custo previsto de US$ 0,24 a 0,36, teto de US$ 0,45 com Luna. Somente fase A autorizada.

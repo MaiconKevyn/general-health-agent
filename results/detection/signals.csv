@@ -1,0 +1,12 @@
+cohort,signal,questions,targets,added,added_targets
+health,empty,21,12,3,2
+health,fanout,3,1,0,0
+health,invalid_plan,6,2,0,0
+health,missing_measure,3,1,0,0
+health,variation,13,3,4,1
+all,empty,28,18,3,2
+all,fanout,3,1,1,1
+all,invalid_plan,15,8,0,0
+all,missing_measure,3,1,0,0
+all,nulls,2,1,0,0
+all,variation,23,6,12,3

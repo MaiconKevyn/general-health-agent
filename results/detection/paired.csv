@@ -1,0 +1,7 @@
+cohort,rule,baseline,overlap,added,removed,targets_added,targets_removed,correct_added,correct_removed
+health,budget,h21,21,49,49,20,14,24,27
+health,budget,investigation-v3-control,63,7,7,3,1,2,6
+health,threshold,investigation-v3-control,35,9,0,5,0,2,0
+all,budget,h21,20,69,69,21,18,44,37
+all,budget,investigation-v3-control,73,16,16,6,6,8,7
+all,threshold,investigation-v3-control,53,17,0,7,0,8,0

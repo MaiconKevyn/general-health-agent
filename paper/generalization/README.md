@@ -22,6 +22,7 @@ O original fica em `Solaris/Papers/Towards Self-Adapting Text-to-SQL Agents for 
 | Sondas locais e escolha entre consultas | [H.20](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/ablation/h20/README.md) e [H.21](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/experiments/ablation/h21/README.md) |
 | Observação dinâmica sobre os pares da H.21 | [Protocolo](../../docs/investigation-v1.md) · [Triagem de investigação](../../results/investigation/README.md) |
 | Reconstrução nas divergências da H.21 | [Protocolo](../../docs/investigation-v2.md) · [Triagem da terceira consulta](../../results/reconstruction/README.md) |
+| Priorização de erros nas duas candidatas | [Protocolo](../../docs/investigation-v3a.md) · [Diagnósticos da fase A](../../results/detection/README.md) |
 | Trabalhos relacionados | [Literatura](../../docs/literatura.md) |
 
 ## Compilar

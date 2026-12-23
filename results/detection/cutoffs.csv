@@ -1,0 +1,5 @@
+cohort,arm,cut_min,cut_sum,above,tied,slots,targets_in_tie,low,high,expected_hits
+health,investigation-v3-control,2,4,51,48,19,16,25,41,31.333
+health,investigation-v3,2,4,60,42,10,14,29,39,32.333
+all,investigation-v3-control,2,4,75,76,14,23,29,43,33.237
+all,investigation-v3,2,5,84,8,5,3,32,35,33.875

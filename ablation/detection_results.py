@@ -200,6 +200,37 @@ def usage(plans, saved, calls):
         )
 
 
+def signal_summary(rows, plans, saved, groups):
+    """Post hoc description of the fixed selections. Never changes a ranking."""
+    from healthbench.components.detection import evidence
+
+    linked = link(rows)
+    for cohort, names, k in COHORTS:
+        active, control = (
+            set(groups[cohort, arm]["sorted_keys"][:k]) for arm in (ACTIVE, CONTROL)
+        )
+        counts = {}
+        for q, plan in plans.items():
+            if linked[q]["dataset"] not in names:
+                continue
+            signals = set()
+            if not plan["valid"]:
+                signals.add("invalid_plan")
+            for side in plan["sides"]:
+                if "token" in side:
+                    data = saved[side["token"]]
+                    if data["status"] == "ok":
+                        signals.update(evidence(side["labels"], data["counts"]))
+            for signal in signals:
+                values = counts.setdefault(signal, Counter())
+                values["questions"] += 1
+                values["targets"] += linked[q]["target"]
+                values["added"] += q in active - control
+                values["added_targets"] += q in active - control and linked[q]["target"]
+        for signal, v in sorted(counts.items()):
+            yield dict(cohort=cohort, signal=signal, **v)
+
+
 def export(name, rows, verify):
     path = ROOT / (name + ".csv")
     content = report.dump(rows)
@@ -234,6 +265,7 @@ def publish(samples, decisions, groups, plans, saved, calls, verify):
     costs = list(usage(plans, saved, calls))
     export("positions", rows, verify)
     export("usage", costs, verify)
+    export("signals", list(signal_summary(rows, plans, saved, groups)), verify)
     for name, values in data.items():
         export(name, values, verify)
     print("600 positions verified, USD", round(sum(float(r["usd"]) for r in costs), 9))
