@@ -62,3 +62,6 @@ candidate,RQ4,vote,d1,all,O voto supera a base?
 candidate,RQ4,repair,h10_nodoc,all,Uma revisão após a execução ajuda?
 candidate,RQ1,h10_nodoc,cpt_noval,all,Os valores candidatos ajudam a candidata?
 candidate,RQ1,h10_nodoc,cpt_noground,all,Quanto a grafia recupera no mesmo rascunho da candidata?
+candidate,RQ5,selected-v1,d1,all,A combinação selecionada supera D.1 sem documentação?
+candidate,RQ1,selected-draft,d1,all,O que muda ao retirar os candidatos de D.1?
+candidate,RQ4,selected-v1,selected-draft,all,Quanto a revisão recupera no mesmo rascunho sem candidatos?

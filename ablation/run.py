@@ -23,6 +23,7 @@ from . import report
 from .families import family_for
 from .journal import Client, journal
 from .replay import Journal as Earlier
+from .selection import ARMS, Selection
 
 MODEL = "gpt-6-luna"
 SEED = 20261222
@@ -39,6 +40,8 @@ def settings(preset):
 
 def config(args, earlier=None):
     reuse = dict(reuse=earlier.identity) if earlier else {}
+    if isinstance(earlier, Selection):
+        reuse.update(repair_source=earlier.supplement)
     return reuse | dict(
         model=args.model,
         scope=args.scope,
@@ -50,6 +53,15 @@ def config(args, earlier=None):
 
 
 def reusable(args):
+    if getattr(args, "reuse_repair", None):
+        if (
+            not args.reuse
+            or tuple(args.configs) != ARMS
+            or args.scope != "full"
+            or args.model != MODEL
+        ):
+            raise ValueError("Selection requires full Luna, P9.1 and " + " ".join(ARMS))
+        return Selection(args.reuse, args.reuse_repair)
     return Earlier(args.reuse) if getattr(args, "reuse", None) else None
 
 
@@ -130,8 +142,15 @@ class Executor:
 def generate(args):
     from healthbench.agent import Agent, Knowledge
 
-    with journal(args.out) as log, provider(args.model) as remote:
+    audit = getattr(args, "action", None) == "audit"
+    with (
+        journal(args.out) as log,
+        nullcontext() if audit else provider(args.model) as remote,
+    ):
         earlier = reusable(args)
+        selection = isinstance(earlier, Selection)
+        if audit and not selection:
+            raise ValueError("Audit requires --reuse-repair")
         log.freeze("config", "run", config(args, earlier))
         client = Client(log, remote, args.max_usd, earlier)
         learned = {}
@@ -156,12 +175,17 @@ def generate(args):
                     key = f"{name}/{i}/{preset}"
                     if log.get("prediction", key):
                         continue
+                    if selection and preset == "d1":
+                        log.put("prediction", key, earlier.baseline(f"{name}/{i}"))
+                        continue
                     result = agent(name, case, preset).ask(
                         case.question,
                         case.reference_time,
                         # The candidate itself was already paid for.
                         client=client.scope(
-                            f"{name}/{i}", paid=not (earlier and preset == "h10_nodoc")
+                            f"{name}/{i}",
+                            paid=not (earlier and preset == "h10_nodoc"),
+                            draft=earlier.drafts[f"{name}/{i}"] if selection else None,
                         ),
                     )
                     kept = ("status", "sql", "raw_sql", "signal", "first_signal")
@@ -178,6 +202,14 @@ def generate(args):
             for name, case in {str(c.db): (n, c) for n, _, c in jobs}.values():
                 for preset in args.configs:
                     agent(name, case, preset)
+            if selection:
+                plan = earlier.audit(jobs, agent)
+                print("Drafts:", plan["counts"], flush=True)
+                if audit:
+                    log.freeze("audit", "selection", plan)
+                    return
+                if log.get("audit", "selection") != plan:
+                    raise ValueError("Run audit first and verify identical sources")
         with ThreadPoolExecutor(args.workers) as pool:
             futures = [pool.submit(answer, *job) for job in jobs]
             try:
@@ -289,7 +321,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("action", choices=("plan", "generate", "score", "publish"))
+    parser.add_argument(
+        "action", choices=("plan", "audit", "generate", "score", "publish")
+    )
     parser.add_argument("--configs", nargs="+", choices=RUNNABLE, required=True)
     parser.add_argument(
         "--datasets", nargs="+", choices=datasets.NAMES, default=list(datasets.NAMES)
@@ -303,6 +337,11 @@ def main(argv=None):
     parser.add_argument("--db", type=Path, help="SIHRD9 database")
     parser.add_argument(
         "--reuse", type=Path, help="Finished collection with the same candidate drafts"
+    )
+    parser.add_argument(
+        "--reuse-repair",
+        type=Path,
+        help="Reuse P9.1 D.1 and exact full-repair calls for selection",
     )
     parser.add_argument("--name", help="Public name of the run")
     parser.add_argument("--protocol", help="Decision entry registered before the run")
@@ -324,7 +363,9 @@ def main(argv=None):
         parser.error("Real generation requires --max-usd")
     if args.action == "publish" and not (args.name and args.protocol):
         parser.error("Missing --name or --protocol")
-    dict(generate=generate, score=score, publish=publish)[args.action](args)
+    dict(audit=generate, generate=generate, score=score, publish=publish)[args.action](
+        args
+    )
 
 
 if __name__ == "__main__":

@@ -23,7 +23,12 @@ NAMES = dict(
     cpt_noground="CPT.NOGROUND",
     repair="Correção",
     vote="Voto",
-    **{"focus-v1": "Seleção", "confidence-v1": "Confiança"},
+    **{
+        "focus-v1": "Seleção",
+        "confidence-v1": "Confiança",
+        "selected-draft": "Rascunho sem candidatos",
+        "selected-v1": "Seleção v1",
+    },
 )
 SCOPES = dict(sample="100 perguntas fixas por conjunto", full="população integral")
 POPULATIONS = {

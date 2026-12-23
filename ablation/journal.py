@@ -138,16 +138,24 @@ class Client:
         self.log, self.provider, self.cap = log, provider, cap
         self.earlier = earlier  # A finished collection that may hold the same request.
         self.gate = threading.Lock()
+        self.capacity = threading.Condition(self.gate)
         self.spent = sum(r["usd"] or 0 for _, r in log.all("call"))
+        self.unknown = (log.count("intent") - log.count("call")) if provider else 0
         self.transit = 0
 
-    def scope(self, key, paid=True):
+    def scope(self, key, paid=True, *, draft=None):
+        def create(**request):
+            nonlocal draft
+            if draft is not None:
+                digest, source = draft
+                if fingerprint(request) != digest:
+                    raise ValueError("Initial request differs from the audited draft")
+                draft = None
+                return self.create(key, request, paid and not source)
+            return self.create(key, request, paid)
+
         return SimpleNamespace(
-            chat=SimpleNamespace(
-                completions=SimpleNamespace(
-                    create=lambda **request: self.create(key, request, paid)
-                )
-            )
+            chat=SimpleNamespace(completions=SimpleNamespace(create=create))
         )
 
     def create(self, scope, request, paid=True):
@@ -174,8 +182,14 @@ class Client:
             raise RuntimeError(
                 "A previous request has no confirmed answer. Inspect it."
             )
-        if self.spent + self.transit + self.RESERVE > self.cap:
-            raise Budget(f"US$ {self.spent:.4f} spent of {self.cap}")
+        while self.spent + self.transit + self.RESERVE > self.cap:
+            if self.transit < self.RESERVE / 2:
+                raise Budget(f"US$ {self.spent:.4f} spent of {self.cap}")
+            self.capacity.wait()
+        if self.unknown:
+            raise RuntimeError(
+                "A previous request has no confirmed answer. Inspect it."
+            )
         self.log.put("intent", key, time.time())
         self.transit += self.RESERVE
         start = time.monotonic()
@@ -185,6 +199,8 @@ class Client:
         finally:
             self.gate.acquire()
             self.transit -= self.RESERVE
+            self.unknown += 1
+            self.capacity.notify_all()
         choice = r.choices[0]
         record = dict(
             content=choice.message.content,
@@ -200,4 +216,5 @@ class Client:
         if record["model"] != request["model"] or record["usd"] is None:
             raise ValueError("Unexpected model or price")
         self.spent += record["usd"]
+        self.unknown -= 1
         return record

@@ -2,6 +2,15 @@
 
 Uma entrada por decisão, da mais nova para a mais antiga: o que foi decidido, com que evidência e com que limite. O [diário completo até 22 de dezembro](https://github.com/MaiconKevyn/general-health-agent/blob/paper2-pre-reorganizacao/docs/plano-cientifico-paper-2.md#diário-de-decisões-do-paper-2) traz hipóteses e protocolos de cada estudo.
 
+## 23 de dezembro de 2026 · Protocolo da seleção integral, antes das notas
+
+**RQ5.** A combinação sem catálogo supera D.1 em bancos conhecidos sem documentação externa? Comparar `selected-v1` com `d1` nas 6.675 perguntas da P9.1, incluindo as 600 de desenvolvimento. Uma passagem com `gpt-6-luna` nos seis conjuntos, autorizada pelo autor com teto de US$ 2,00. Estimativa de US$ 1,50 a 1,60. Configuração do agente congelada em `a01b16d`.
+
+- **Decisão principal.** Usar a [regra registrada](protocolo.md#regra-de-decisão). A média de EX nos quatro conjuntos de saúde tem pesos iguais. Exigir limite inferior do intervalo de 95% acima de zero e perda de no máximo um ponto percentual nas recusas corretas agrupadas. Usar as 10.000 reamostragens pareadas por família do relatório, sem arredondar antes de decidir. Mostrar também os três EHR sem SIHRD9 e os seis resultados individuais.
+- **Diagnóstico.** Guardar `selected-draft`, o SQL da seleção com grafia local antes da revisão. Compará-lo com D.1 e comparar a revisão com esse mesmo rascunho. Não fazer outra geração para o diagnóstico. Reportar perdas, recusas indevidas, falhas, chamadas e custo. Essas comparações não substituem a principal.
+- **Reuso.** Preservar a D.1 da P9.1. Para o primeiro pedido da seleção, buscar a mesma pergunta e o mesmo pedido de C.3, depois da coleta integral de correção e valores. Preservar também revisões idênticas se disponíveis. Pagar apenas o restante. Para SQL idêntico na mesma pergunta, priorizar a nota de D.1, depois as demais notas da P9.1 e da coleta integral anterior. Nunca expor notas ao agente.
+- **Limite.** Os conjuntos já orientaram a seleção. Um banco inédito com famílias e referências independentes continua necessário para confirmar transferência.
+
 ## 23 de dezembro de 2026 · Correção e valores na população integral
 
 A pontuação terminou. Reconstruímos os [20.025 desfechos](../results/outcomes/full-repair.csv) do diário local sem divergência de conteúdo. Cada uma das 6.675 perguntas recebeu uma nota em cada uma das três condições. A referência H.10 sem documentação coincidiu com a P9.1 em todas as perguntas. A coleta consumiu 3.024 chamadas novas de Luna, com custo estimado de US$ 1,74 ante o teto de US$ 2,30. A conferência não chamou o modelo.

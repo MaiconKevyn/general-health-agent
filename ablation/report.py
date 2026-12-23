@@ -187,6 +187,8 @@ def populations(item):
             yield "ehr", EHR
         else:
             yield "health", HEALTH
+            if item["intervention"] == "selected-v1":
+                yield "ehr", EHR
     elif item["scope"] == "all":
         yield "health", HEALTH
     # The documented scope has just one health set. Retain the individual

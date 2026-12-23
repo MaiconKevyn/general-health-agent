@@ -37,13 +37,13 @@ As decisões de cada componente estão no [painel](painel-agente.html), gerado d
 | G.1 | Implementado nos dois adaptadores. Aguardando os seis pares com Luna |
 | [Seleção de esquema e confiança](exploracao.md) | Verificadas em SQLite sintético. Sem medida de ganho real |
 | Correção após execução e retirada dos valores | [Pontuação integral conferida](decisoes.md). A correção fica e os valores candidatos saem |
-| Combinação selecionada | `selected-v1` passou nos testes sintéticos em SQLite e DuckDB. Desempenho conjunto ainda sem medição |
+| Combinação selecionada | `selected-v1` passou nos testes sintéticos em SQLite e DuckDB. Preparação da comparação integral com D.1 em andamento |
 | Banco de saúde inédito | Falta escolher o banco e quem escreve as referências |
 | Artigo | [Manuscrito](../paper/generalization/main.tex) com a P9.1, a correção e os valores. Falta revisão dos autores |
 
 ## Próxima decisão
 
-**Decidir se a combinação substitui D.1.** A comparação integral pareada de `selected-v1` com `d1` depende de autorização. Aplicar a [regra de decisão](protocolo.md#regra-de-decisão) antes de mudar o padrão.
+**Decidir se a combinação substitui D.1.** A [comparação integral pareada](decisoes.md) de `selected-v1` com `d1` foi autorizada. Aplicar a [regra de decisão](protocolo.md#regra-de-decisão) antes de mudar o padrão.
 
 ## O que não podemos afirmar
 

@@ -1489,12 +1489,12 @@
         status: "next",
         title: "Combinação final e congelamento",
         technique: "transfer",
-        note: "selected-v1 · ainda sem medição conjunta",
+        note: "selected-v1 · conferência do reuso",
         rq: 5,
         question: "Qual versão podemos defender e congelar?",
         evidence:
           "A P9.1 favorece manter D.1 como referência simples. O voto falhou nos dois critérios. Na população integral, a correção ganhou 12 acertos em saúde sem perdas e fica. Os valores passaram em acertos, mas perderam 16 recusas corretas em 1.408 e saem.",
-        exit: "Comparar selected-v1 com D.1 nas mesmas perguntas antes de substituir o padrão. A coleta ainda precisa de autorização. O ganho da correção foi medido sobre H.10.",
+        exit: "Comparar selected-v1 com D.1 nas mesmas perguntas antes de substituir o padrão. A coleta foi autorizada nos seis conjuntos. O ganho da correção foi medido sobre H.10.",
       },
     ];
     const labels = { done: "Concluído", next: "Próxima decisão", pending: "Pendente" };
@@ -1504,7 +1504,7 @@
       $("#view").innerHTML =
         intro(
           "Decisões do Paper 2",
-          "A seleção mantém instruções de saída, grafia local e uma correção após execução. A combinação está implementada como selected-v1. Falta medir o conjunto.",
+          "A seleção mantém instruções de saída, grafia local e uma correção após execução. A combinação está implementada como selected-v1. A comparação integral com D.1 está em preparação.",
           '<div class="flex" style="flex-wrap:wrap"><button class="btn" onclick="valuesReport()">Valores e saída ' + icon("arrow") + '</button><button class="btn" onclick="catalog()">Decisão do catálogo ' + icon("arrow") + "</button></div>",
         ) +
         `<div class="project"><section class="panel">
@@ -1587,7 +1587,7 @@
       [
         "Seleção",
         "Congelar uma combinação",
-        "Comparar selected-v1 com D.1 antes de trocar o padrão. A medição conjunta ainda precisa de autorização.",
+        "Comparar selected-v1 com D.1 antes de trocar o padrão. A verificação dos pedidos reutilizáveis está em andamento.",
       ],
       [
         "Transferência",
