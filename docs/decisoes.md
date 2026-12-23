@@ -33,6 +33,8 @@ Autorizada pelo autor com teto de US$ 2,30, com `gpt-6-luna`, nas 6.675 pergunta
 - **Critério.** A [regra de decisão](protocolo.md#regra-de-decisão), sem mudança. A correção fica se o intervalo do ganho médio em saúde ficar acima de zero e as recusas não caírem mais de 1 ponto. Os valores ficam sob o mesmo critério, com `h10_nodoc` contra `cpt_noval`. Se o intervalo incluir zero, o componente sai.
 - **Limites.** A população inclui as 600 perguntas da triagem, então não é confirmação independente. Os pedidos novos são sorteios próprios e não reaproveitam a triagem.
 
+**Coleta concluída em 23 de dezembro, sem notas.** 20.025 respostas, 3.024 chamadas pagas, US$ 1,74 e nenhuma falha. 6.735 respostas vieram da P9.1: 6.675 rascunhos e 60 induções. As consultas da candidata são iguais às da P9.1 nas 6.675 perguntas. A correção foi acionada em 372 perguntas e mudou a consulta em 74. Retirar os valores mudou a consulta final em 2.081. A pontuação aguarda a P9.1.
+
 ## 23 de dezembro de 2026 · Revisão da reorganização
 
 A triagem e a P9.1 seguem separadas. Preservar os pedidos e as pastas das coletas. Conferir, sem novas chamadas, os seis pares de cada contraste da triagem, as populações da RQ3 e os selos da P9.1. A média que misturava três EHR sem dicionário ao contraste de origem foi retirada. Nesse contraste, SIHRD9 é o único conjunto de saúde aplicável. A conclusão científica sobre a origem continua em aberto.
