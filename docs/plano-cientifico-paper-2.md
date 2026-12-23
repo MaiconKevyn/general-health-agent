@@ -192,6 +192,16 @@ Completar os 16 braços acrescentaria 46.725 previsões aplicáveis se houver re
 | RQ4 · a execução sinaliza erros recuperáveis | `repair-v1` contra o próprio rascunho nos SQLite, separar erro, vazio e NULL | Mais ganhos que perdas sem piorar recusas, examinar respostas vazias válidas | Uma geração e no máximo uma revisão |
 | RQ4 · concordância permite reduzir risco | `confidence-v1` contra o mesmo primeiro SQL, recusa total e acordo só de execução nos EHR, calibração em famílias separadas | Melhorar RS(10) com cobertura explícita, verificar EX, recusas e precisão em famílias reservadas | Uma geração e até duas verificações adicionais |
 
+### 23 de dezembro de 2026 · P9.1 encerrada · RQ3 e RQ5
+
+**Evidência.** O [relatório integral](../experiments/ablation/v2/luna-full/README.md) documenta 50.593 previsões verificadas, uma passagem de Luna, 37.191 chamadas confirmadas e US$ 15,04 estimados. Duas tentativas incertas mantêm US$ 1,25 de reserva dentro dos US$ 21. Os [pares](../experiments/ablation/v2/luna-full/contrasts.csv) separam as 600 posições de desenvolvimento e as 6.075 restantes. As duas partes vêm de bases conhecidas.
+
+**RQ3.** A hipótese de que descrições induzidas substituem o dicionário não encontrou apoio no SIHRD9. A troca de fonte na H.14 produziu 11 ganhos e 67 perdas. Com a indução ativa, disponibilizar o dicionário acrescentou 48 acertos líquidos no rascunho e sete na revisão. No BIRD o saldo da documentação foi +5 e no Spider foi zero. No SIHRD9, D.1 e C.3 tiveram os mesmos 261 acertos nesta repetição.
+
+**RQ5.** Contra D.1, H.14 sem documentação teve 204 ganhos e 171 perdas nas 3.733 respondíveis de saúde. A [média por conjunto](../experiments/ablation/v2/luna-full/rq5.csv) foi +0,55 p.p. em saúde e +1,15 nos três EHR (intervalo exploratório por família de +0,15 a +2,17). Houve empate líquido no eICU e queda de 1,25 p.p. no SIHRD9. As 47 recusas corretas adicionais vieram acompanhadas de 44 recusas indevidas adicionais em saúde.
+
+**Decisão.** Relatar dependência documental no SIHRD9 e efeitos heterogêneos nas bases conhecidas. O ganho da revisão sobre o próprio rascunho concentrou-se no SIHRD9 documentado. Sem documentação, H.14 não ganhou nem perdeu acertos frente a H.10. Preservar H.10 sem documentação como candidata de desenvolvimento e H.14 como referência da rodada integral. A P9.1 não confirma transferência prospectiva e não autoriza outra coleta. O [artigo](../paper/generalization/main.tex) separa a Tabela III dos estudos de desenvolvimento.
+
 ## Perguntas e decisões científicas
 
 | Pergunta | Comparação principal | O que faria mudar a conclusão |
@@ -231,7 +241,7 @@ Exemplo sintético. Duas datas ordenadas sugerem início e término. A ordem soz
 
 ## Plano de experimentos para o CBMS 2027
 
-**Estado em 22 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. A amostra de desenvolvimento inclui os três controles medidos. A [P9.1](../experiments/ablation/v2/luna-full/protocol.md) começou com nove condições. Os resultados integrais estão pendentes. O [piloto de custo](../experiments/history/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
+**Estado em 23 de dezembro de 2026.** A [v2 em c2e87cd](https://github.com/MaiconKevyn/general-health-agent/tree/c2e87cd05f786be949fca8103df3b65aa230a369/experiments/ablation/v2) implementa as condições e os contrastes. A amostra de desenvolvimento inclui os três controles medidos. A [P9.1](../experiments/ablation/v2/luna-full/protocol.md) terminou com nove condições. Os [resultados integrais](../experiments/ablation/v2/luna-full/README.md) foram conferidos no diário selado. O [piloto de custo](../experiments/history/luna-pilot-r1/README.md) usa R1. Este plano propõe a ordem de trabalho. Não autoriza coleta, uso de API ou transferência de dados.
 
 ### 1. Delimitar a população e as fontes
 

@@ -22,7 +22,9 @@ A P9.1 é uma rodada independente nos conjuntos já conhecidos. Na máquina que 
 python -m research.priority9_review runs/luna-priority9-20261222/real runs/ablation-v1/confirmed
 ~~~
 
-Revisar RQ3, RQ5 e D.1 − C.3 no SIHRD9. Separar população integral, 600 posições de desenvolvimento e 6.075 restantes. Os 600 já fazem parte do total. Nunca trocar o controle H.14 da P9.1 pela candidata de desenvolvimento.
+A [P9.1 concluída](../experiments/ablation/v2/luna-full/README.md) inclui os 42 contrastes aplicáveis, os custos e os intervalos por grupo. O [exportador](../research/priority9_export.py) verifica também cada pontuação contra a previsão correspondente, as dependências dos rascunhos e as contagens por condição. Para conferir os derivados públicos sem o diário, rode `python -m pytest -q tests/test_priority9_export.py`.
+
+Ao interpretar RQ3, RQ5 e D.1 − C.3 no SIHRD9, usar os pares da própria rodada. Separar população integral, 600 posições de desenvolvimento e 6.075 restantes. Os 600 já fazem parte do total. Nunca trocar o controle H.14 da P9.1 pela candidata de desenvolvimento.
 
 ## Como preparar uma comparação
 

@@ -6,6 +6,8 @@ Agente experimental de Text-to-SQL para bancos de saúde. Dada uma pergunta e um
 
 **Paper 2** mantém 17 contrastes e quatro controles. [H.10 sem documentação](experiments/ablation/components/catalog.md) é a candidata de desenvolvimento. A [análise de valores e saída](experiments/ablation/components/rq1.md) cobre os 18 pares da RQ1. O [painel](docs/painel-agente.html) mostra a próxima decisão, a arquitetura e o placar de EX e recusas por conjunto.
 
+**[Rodada integral P9.1](experiments/ablation/v2/luna-full/README.md)** · As nove condições de Luna cobriram 6.675 perguntas em 35 bancos. Sem documentação externa, a H.14 ganhou 0,55 ponto percentual de EX sobre a D.1 na média dos quatro conjuntos de saúde. No SIHRD9, teve 256 acertos sem o dicionário e 311 com ele em 400 perguntas. Esta rodada usa os mesmos conjuntos já explorados e permanece separada da seleção da candidata.
+
 **[Trilha exploratória](healthbench_lab/README.md)** desenvolve seleção de esquema, revisão guiada pela execução e abstenção por confiança. Os protótipos foram testados com SQLite sintético. A avaliação real e a calibração continuam em aberto. O código e os caches ficam separados dos braços congelados.
 
 **[Matriz de ablação por componente](experiments/ablation/components/README.md)** · [Efeitos por conjunto](experiments/ablation/components/effects.md) · [Interações](experiments/ablation/components/interactions.csv) · [Início rápido](#início-rápido)
